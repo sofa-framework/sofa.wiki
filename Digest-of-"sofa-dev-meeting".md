@@ -1,3 +1,52 @@
+# 13/07/2022
+## News
+- SOFA Website is down since Sunday due to an act of vandalism where our servers are located, see [question posted on GitHub Discussions #3127](https://github.com/sofa-framework/sofa/discussions/3127)
+- SOFA v22.06 release: due to the above point, the release process is delayed because of unavailability of CI infrastructure
+- Summer school "[Deformation in robotics](https://defrobotics2022.sciencesconf.org/)" was a success with more than 40 participants presenting their work in soft-robotics! Feedback very positive!
+- This Monday tool place the [SOFA workshop at EMBC 2022](https://www.sofa-framework.org/about/news/workshop-accepted-at-embc-2022/) in Glasgow. Attendees were motivated, interested and many questions came up!
+
+## Technical discussions
+
+- LICENSE at SOFA root: we should find a way to display it without changing the file
+- Several PR were to be discussed before v22.06
+
+### SOFA PR review
+
+- [#3119 [GUI.Qt] Save scene graph lock state persistently](https://github.com/sofa-framework/sofa/pull/3119)
+Save the state of the graph lock and remember it
+→ ready
+- [#3116 [Mass] Make warnings become info_msg in masses](https://github.com/sofa-framework/sofa/pull/3116)
+Make msg homogeneous with other l_topology, for now we accept the search in the graph and it removes the warnings in all scenes. For later, a SceneChecker for explicit link could be created instead of checking this component per component
+→ ready
+- [#3120 [CMake] Use standard macros + fix out-of-tree builds](https://github.com/sofa-framework/sofa/pull/3120)
+Init in Sofa.GUI is fine but else it should not be a plugin. Add a new macro sofa_add_library when it is a library not containing components (not loadable as RequiredPlugin)
+→ wip
+- [#3090 [All] Lifecycle update before v22.06](https://github.com/sofa-framework/sofa/pull/3090)
+Change CMake to move GLOBAL loc
+→ wip
+
+
+### SofaPython3 PR review
+
+- [#284 [SofaPython3] Separates the pre-loaded python modules out of the python (Fix issue #283)](https://github.com/sofa-framework/SofaPython3/pull/284)
+→ ready and issue created to add GHA test for SOFA use in a python interpreter [#287](https://github.com/sofa-framework/SofaPython3/issues/287)
+
+
+### PR merged within the week
+
+- [#3122 [GUI] Completing text description for mouse interaction with springs](https://github.com/sofa-framework/sofa/pull/3122)
+- [#3121 [examples] Minor fix in file for topological change process](https://github.com/sofa-framework/sofa/pull/3121)
+- [#3112 [Sofa.Component] Put the initilization code in init() instead of the entrypoint initExternalPlugin()](https://github.com/sofa-framework/sofa/pull/3112)
+- [#3107 [CollisionOBBCapsule] Fix module name](https://github.com/sofa-framework/sofa/pull/3107)
+- [#3106 [runSofa] Clean up in case GUI init fails](https://github.com/sofa-framework/sofa/pull/3106)
+- [#3102 [CMake] Replace references of SofaNG codename to SOFA](https://github.com/sofa-framework/sofa/pull/3102)
+- [#3101 [GUI.Qt] Redirect Qt messages to the SOFA output stream](https://github.com/sofa-framework/sofa/pull/3101)
+- [#3087 [SofaCUDA] Fail gracefully if no cuda device found](https://github.com/sofa-framework/sofa/pull/3087)
+- [#3084 [IO.Mesh] Fix binary loading in case of degenerated triangles](https://github.com/sofa-framework/sofa/pull/3084)
+- [#3080 [Core] Dynamic control of the computation of the bounding box](https://github.com/sofa-framework/sofa/pull/3080)
+- [#3026 [runSofa] Add a button and a mechanism to activate the scenegraph updates](https://github.com/sofa-framework/sofa/pull/3026)
+
+
 # 06/07/2022
 ## News
 

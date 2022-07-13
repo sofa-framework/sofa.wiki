@@ -48,7 +48,7 @@ Change CMake to move GLOBAL loc
 
 
 # 06/07/2022
-## News
+### News
 
 - [Summer school "Deformation in robotics"](https://defrobotics2022.sciencesconf.org/) was a success with more than [40 participants](https://twitter.com/Defrost_Lille/status/1543891977439166468%20) presenting their work in soft-robotics!
 - Next week
@@ -56,11 +56,11 @@ Change CMake to move GLOBAL loc
   - SOFA v22.06 should be released
 
 
-## Technical discussions
+### Technical discussions
 
 - Issue of rendering in QtViewer brought on GitHub [discussions #3100](https://github.com/sofa-framework/sofa/discussions/3100%20), branch being tested and seems to work
 
-##SOFA PR review
+### SOFA PR review
 
 - [#3101 [GUI.Qt] Redirect Qt messages to the SOFA output stream](https://github.com/sofa-framework/sofa/pull/3101)
 Ready but not 7 day old
@@ -92,7 +92,7 @@ Ready only one pointer could be set as unique instead
 → ready
 
 
-## SofaPython3 PR review
+### SofaPython3 PR review
 
 - [#268 Compilation without Compatibility Layer from SOFA](https://github.com/sofa-framework/SofaPython3/pull/268)
 Seems perfect! (poked guparan)
@@ -101,12 +101,12 @@ Seems perfect! (poked guparan)
 PR has some conflicts, issue created [#282](https://github.com/sofa-framework/SofaPython3/issues/282)
 → back to wip
 
-## BeamAdapter PR
+### BeamAdapter PR
 
 - Issue of rendering in QtViewer brought on GitHub [discussions #3100](https://github.com/sofa-framework/sofa/discussions/3100%20), branch being tested and seems to work
 
 
-## PR merged within the week
+### PR merged within the week
 
 - [#3098 [Sofa.GL] Fix cmake config file for out-of-tree when trying to find glew on Windows](https://github.com/sofa-framework/sofa/pull/3098)
 - [#3095 Fixed draw method of ArticulatedSystemMapping](https://github.com/sofa-framework/sofa/pull/3095)

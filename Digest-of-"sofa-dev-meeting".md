@@ -1,11 +1,11 @@
 # 13/07/2022
-## News
+### News
 - SOFA Website is down since Sunday due to an act of vandalism where our servers are located, see [question posted on GitHub Discussions #3127](https://github.com/sofa-framework/sofa/discussions/3127)
 - SOFA v22.06 release: due to the above point, the release process is delayed because of unavailability of CI infrastructure
 - Summer school "[Deformation in robotics](https://defrobotics2022.sciencesconf.org/)" was a success with more than 40 participants presenting their work in soft-robotics! Feedback very positive!
 - This Monday tool place the [SOFA workshop at EMBC 2022](https://www.sofa-framework.org/about/news/workshop-accepted-at-embc-2022/) in Glasgow. Attendees were motivated, interested and many questions came up!
 
-## Technical discussions
+### Technical discussions
 
 - LICENSE at SOFA root: we should find a way to display it without changing the file
 - Several PR were to be discussed before v22.06

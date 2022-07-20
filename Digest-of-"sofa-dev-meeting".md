@@ -1,3 +1,65 @@
+# 20/07/2022
+### News
+- [Twinical startup project](https://twitter.com/Eric_Vibert/status/1543990414100799489) got the 1st Prize of the ILab challenge
+- SOFA v22.06 release: postponed to August when Guillaume comes back. TODO before:
+  - Merge all v22.06-tagged PR
+  - Test a full build (custom job on CI) as for the Summer School
+- [Open-source is a philosophy](https://twitter.com/SofaFramework/status/1549290940816412677), get involved in [your own way](https://www.sofa-framework.org/community/get-involved/)!
+
+
+### SOFA PR review
+
+- [#3123 [GUI] Remove the reset button, replaced by reload scene](https://github.com/sofa-framework/sofa/pull/3123)
+Only the button reset is removed, used by no one. For the future, the work on improving the SOFA API has to be done to ensure a good initialization / update of components. A good test would be to run sequentially: storeResetState() and reset()
+→ ready
+- [#3120 [CMake] Use standard macros + fix out-of-tree builds](https://github.com/sofa-framework/sofa/pull/3120)
+This PR might be breaking for plugin compilation (including move of files), this PR changes the way we organize / name the code (which is good!). It would be therefore nice to rediscuss it with @guparan and @fredroy to all agree on the organization and merge it, but a question comes: should the PR be integrated in the release.
+→ keep to review
+- [#3115 [GL.Rendering3D] Clean up GL components](https://github.com/sofa-framework/sofa/pull/3115)
+→ ready
+- [#3109 [Helper] Make clearer from where plugins are loaded](https://github.com/sofa-framework/sofa/pull/3109)
+UX is not perfect : some plugins loaded are in blue in the GUI (the one loaded by the GUI itself).
+Even with a tooltip, the user can be a bit confused but this is a dev feature.
+An issue was created on the [double mechanism of plugin loading #3147](https://github.com/sofa-framework/sofa/issues/3147)
+→ ready
+- [#3105 [GUI.Qt] Move default format setup before application creation](https://github.com/sofa-framework/sofa/pull/3105)
+→ wip
+- [#3090 [All] Lifecycle update before v22.06](https://github.com/sofa-framework/sofa/pull/3090)
+→ ready and we will wait before backporting it
+- [#3077 [SofaCUDA] Fix CMake to compile plugin without legacy headers option](https://github.com/sofa-framework/sofa/pull/3077)
+Remove BoxStiffSpringForceField (unavailable since not anymore in the compiled packages)
+→ wip
+- [#3059 [Sofa.Core] Linear time getRoot() method in BaseNode and Node](https://github.com/sofa-framework/sofa/pull/3159)
+Test using a smart pointer will be done and tested on the CI
+→ wip
+- [#3053 [Constraint.Lagrangian] Add the NNCG as NLCP solver in GenericCS](https://github.com/sofa-framework/sofa/pull/3053)
+Rename data as solverMethod
+Issue suggesting the [factorization of ConstraintSolvers was created in #3148](https://github.com/sofa-framework/sofa/issues/3148)
+→ wip
+- [#2988 [All] Propose a new gravity API](https://github.com/sofa-framework/sofa/pull/2988)
+Propose this new mechanism in a new issue to be discussed with all users / devs, [see #3149](https://github.com/sofa-framework/sofa/issues/3149)
+→ back to wip
+
+
+### SofaPython3 PR review
+
+- [#265 [SofaPython3] Add a LinkPath object in both the binding and plugin.](https://github.com/sofa-framework/SofaPython3/pull/265)
+Interesting proposal to have an object LinkPath for the path in the graph of objects and associated binding in SofaPython3. Unify the different ways to access this path. Simply the scene writing.
+→ ready
+
+### PR merged within the week
+
+- [#3146 [examples] Last pass of plugin finder before the release](https://github.com/sofa-framework/sofa/pull/3146)
+- [#3135 [Lagrangian.Correction] LinearSolverConstraintCorrection: Trivial optimisations for MSVC](https://github.com/sofa-framework/sofa/pull/3135)
+- [#3129 [Sofa.Type] Fix cmake typo, which was disabling tests](https://github.com/sofa-framework/sofa/pull/3129)
+- [#3123 [GUI] Remove the reset button, replaced by reload scene](https://github.com/sofa-framework/sofa/pull/3123)
+- [#3119 [GUI.Qt] Save scene graph lock state persistently](https://github.com/sofa-framework/sofa/pull/3119)
+- [#3116 [Mass] Make warnings become info_msg in masses](https://github.com/sofa-framework/sofa/pull/3116)
+- [#3104 [scenes] Remove all uses of DefaultCollisionGroupManager](https://github.com/sofa-framework/sofa/pull/3104)
+- [#3055 [Constraint.Lagrangian.Correction] Searching for Direct Linear Solver in LinearSolverConstraintCorrection](https://github.com/sofa-framework/sofa/pull/3055)
+- [#2890 [plugins] Add BeamAdapter as a new plugin](https://github.com/sofa-framework/sofa/pull/2890)
+
+
 # 13/07/2022
 ### News
 - SOFA Website is down since Sunday due to an act of vandalism where our servers are located, see [question posted on GitHub Discussions #3127](https://github.com/sofa-framework/sofa/discussions/3127)

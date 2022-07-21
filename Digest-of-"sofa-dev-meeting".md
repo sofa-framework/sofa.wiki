@@ -23,7 +23,7 @@ Even with a tooltip, the user can be a bit confused but this is a dev feature.
 An issue was created on the [double mechanism of plugin loading #3147](https://github.com/sofa-framework/sofa/issues/3147)
 → ready
 - [#3105 [GUI.Qt] Move default format setup before application creation](https://github.com/sofa-framework/sofa/pull/3105)
-→ wip
+→ ready
 - [#3090 [All] Lifecycle update before v22.06](https://github.com/sofa-framework/sofa/pull/3090)
 → ready and we will wait before backporting it
 - [#3077 [SofaCUDA] Fix CMake to compile plugin without legacy headers option](https://github.com/sofa-framework/sofa/pull/3077)

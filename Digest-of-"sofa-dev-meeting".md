@@ -1,3 +1,66 @@
+----
+# 03/08/2022
+
+No SOFA dev meeting
+
+----
+
+# 27/07/2022
+### News
+- [SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/): preparation started and[ registration is open](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration)!
+
+### SOFA PR review
+- [#3167 [all] Remove pointer to itself in initData](https://github.com/sofa-framework/sofa/pull/3167)
+Poke @damienmarchal @JeremieA
+→ wip
+- [#3154 [SofaSparseSolver] Parallelize the assembly of the compliance matrix for the LDL solver](https://github.com/sofa-framework/sofa/pull/3154)
+Choice should be offered to the user to use a multithreaded approach, through a data e.g. Evaluate the overhead due to use of Task with only 1 thread. Same for #3093
+→ wip
+- [#3151 [Core] Make src an explicit link and support late update](https://github.com/sofa-framework/sofa/pull/3151)
+Warnings and test failure to investigate
+→ wip
+- [#3142 [Core.Topology] Fix info message when Topology given to topologyHandler is not dynamic](https://github.com/sofa-framework/sofa/pull/3142)
+→ ready
+- [#3141 [SolidMechanics.FEM.HyperElastic] Reformat and clean TetrahedronHyperelasticityFEMForceField](https://github.com/sofa-framework/sofa/pull/3141)
+→ ready
+- [#3138 [Sofa.Type] Quat: Optimize rotate() (and inverseRotate())](https://github.com/sofa-framework/sofa/pull/3138)
+→ ready
+- [#3124 [Sofa.Type] Deprecate unsafe Vec constructor from pointer](https://github.com/sofa-framework/sofa/pull/3124)
+Strange scene crash on Windows (image plugin), rebuild and see
+→ keep to review and then merge (CI)
+- [#3120 [CMake] Use standard macros + fix out-of-tree builds](https://github.com/sofa-framework/sofa/pull/3120)
+Reply needed on : #3120 (review)
+→ keep to review
+- [#3053 [Constraint.Lagrangian] Add the NNCG as NLCP solver in GenericCS](https://github.com/sofa-framework/sofa/pull/3153)
+Create separate functions in buildSystem. Avoid using else function with the d_resolutionMethod. Add a regression scene with unbuilt.
+→ wip
+
+### SofaPython3 PR review
+- [#289 Binding to access to the compliance matrix in constraint space](https://github.com/sofa-framework/SofaPython3/pull/289)
+W compliance matrix can be accessed, only MacOS tests are strangely failing.
+→ ready (and investigate compilation on MacOS on dashboard)
+
+### PR merged within the week
+- [#3174 [Sofa.Defaulttype] Name() should be compile-time evaluable](https://github.com/sofa-framework/sofa/pull/3174)
+- [#3160 [all] Minor changes to use new SOFA-NG includes](https://github.com/sofa-framework/sofa/pull/3160)
+- [#3158 [GUI.Common] FIX unused variable](https://github.com/sofa-framework/sofa/pull/3158)
+- [#3153 [Core] Remove warning from VisualManagerLoop](https://github.com/sofa-framework/sofa/pull/3153)
+- [#3146 [examples] Last pass of plugin finder before the release](https://github.com/sofa-framework/sofa/pull/3146)
+- [#3145 [all] Uniformize includes](https://github.com/sofa-framework/sofa/pull/3145)
+- [#3144 [SofaCUDA][SofaSphFluid] Remove some getTemplateName deprecated methods](https://github.com/sofa-framework/sofa/pull/3144)
+- [#3143 [Topology.Container] Fix save/restoreLastState in draw method were missing](https://github.com/sofa-framework/sofa/pull/3143)
+- [#3140 Remove duplicate entry in clang-format](https://github.com/sofa-framework/sofa/pull/3140)
+- [#3123 [GUI] Remove the reset button, replaced by reload scene](https://github.com/sofa-framework/sofa/pull/3123)
+- [#3118 [All] Remove warnings](https://github.com/sofa-framework/sofa/pull/3118)
+- [#3115 [GL.Rendering3D] Clean up GL components](https://github.com/sofa-framework/sofa/pull/3115)
+- [#3109 [Helper] Make clearer from where plugins are loaded](https://github.com/sofa-framework/sofa/pull/3109)
+- [#3105 [GUI.Qt] Move default format setup before application creation](https://github.com/sofa-framework/sofa/pull/3105)
+- [#3104 [scenes] Remove all uses of DefaultCollisionGroupManager](https://github.com/sofa-framework/sofa/pull/3104)
+- [#3090 [All] Lifecycle update before v22.06](https://github.com/sofa-framework/sofa/pull/3090)
+- [#3077 [SofaCUDA] Fix CMake to compile plugin without legacy headers option](https://github.com/sofa-framework/sofa/pull/3077)
+
+----
+
 # 20/07/2022
 ### News
 - [Twinical startup project](https://twitter.com/Eric_Vibert/status/1543990414100799489) got the 1st Prize of the ILab challenge
@@ -59,6 +122,7 @@ Interesting proposal to have an object LinkPath for the path in the graph of obj
 - [#3055 [Constraint.Lagrangian.Correction] Searching for Direct Linear Solver in LinearSolverConstraintCorrection](https://github.com/sofa-framework/sofa/pull/3055)
 - [#2890 [plugins] Add BeamAdapter as a new plugin](https://github.com/sofa-framework/sofa/pull/2890)
 
+----
 
 # 13/07/2022
 ### News
@@ -108,6 +172,7 @@ Change CMake to move GLOBAL loc
 - [#3080 [Core] Dynamic control of the computation of the bounding box](https://github.com/sofa-framework/sofa/pull/3080)
 - [#3026 [runSofa] Add a button and a mechanism to activate the scenegraph updates](https://github.com/sofa-framework/sofa/pull/3026)
 
+---- 
 
 # 06/07/2022
 ### News

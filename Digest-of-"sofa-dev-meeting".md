@@ -1,5 +1,5 @@
 
-# 27/07/2022
+# 10/08/2022
 ### News
 - [SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/): preparation started and[ registration is open](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration)!
 - Release will be out by Friday, [stay tuned](https://www.sofa-framework.org/download/)!

@@ -1,4 +1,65 @@
+# 17/08/2022
+### News
+- SOFA v22.06 is out!
+  - [Download it here](https://www.sofa-framework.org/download/)
+  - [Discover all features online](https://www.sofa-framework.org/about/sofa-v22-06/%20)
+  - Give us feedback and [share your enthusiasm](https://github.com/sofa-framework/sofa/discussions/3215%20)
 
+### Technical discussions
+- Opening codes foster the robustness of these!
+Never hesitate to share your contributions to benefit from our dev engineering community!
+
+### SOFA PR review
+- [#3224 [core] remove shadow variables](https://github.com/sofa-framework/sofa/pull/3224)
+Ask for more modern C++ changes
+→ wip
+- [#3223 [SofaImplicitField] Fix CMake for new NG architecture](https://github.com/sofa-framework/sofa/pull/3223)
+→ ready
+- [#3221 [Sofa.Type] Constexpr Quaternion](https://github.com/sofa-framework/sofa/pull/3221)
+→ ready (wait for the 7 days)
+- [#3217 [Type] Add NoInit constructor for Quat class](https://github.com/sofa-framework/sofa/pull/3217)
+→ ready (wait for the 7 days)
+- [#3216 [Topology.c.dynamic] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216)
+→ ready
+- [#3183 [objectmodel] Remove memory leaks](https://github.com/sofa-framework/sofa/pull/3183)
+PR looks really nice, wait for devs to take a look
+→ keep to review (to be merged next week)
+- [#3175 [Spring] RestSpringsForceField: Unify Vec/Rigid implementation](https://github.com/sofa-framework/sofa/pull/3175)
+Code for Rigid was in cpp, therefore when instantiating in CUDA you need to include the cpp. Factorization was needed. It would also ensure a better coherency of the code.
+The check for the DataType isRigid could be moved in sofa::defaulttype (in another PR)
+→ ready
+- [#3164 [SofaCUDA] Make CudaConstantForceField compatible with CudaRigid types](https://github.com/sofa-framework/sofa/pull/3164)
+→ ready
+- [#3155 [linearsolver] Create data links for preconditioners and ShewchukPCGLinearSolver](https://github.com/sofa-framework/sofa/pull/3155)
+→ ready
+- [#3152 [constraint.lagrangian] Create data links in ConstraintCorrection for linear solver](https://github.com/sofa-framework/sofa/pull/3152)
+→ ready
+
+### SofaPython3 PR review
+- [#296 [Plugin][CMake] Explicit RELOCATABLE parameter](https://github.com/sofa-framework/SofaPython3/pull/296)
+→ ready and merged
+- [#294 Get info to try to fix the failing test](https://github.com/sofa-framework/SofaPython3/pull/294)
+It is a PR for debug
+→ wip
+- [#293 Fixed Memory Leak in DataContainer.array() and DataContainer.writeable()](https://github.com/sofa-framework/SofaPython3/pull/293)
+Need review of @damienmarchal
+→ keep to review
+
+### PR merged within the week
+- [#3220 [GUI.Qt] Fix MSAA sampling setup](https://github.com/sofa-framework/sofa/pull/3220)
+- [#3218 [Project] Start v22.12 dev phase](https://github.com/sofa-framework/sofa/pull/3218)
+- [#3214 [Sofa.Config] Rename ide folder for libraries](https://github.com/sofa-framework/sofa/pull/3214)
+- [#3212 [core] remove shadow variables](https://github.com/sofa-framework/sofa/pull/3212)
+- [#3209 [Plugins] Fix Cmake configuration w/o compat](https://github.com/sofa-framework/sofa/pull/3209)
+- [#3200 [tutorials] Fix CMakeLists targets](https://github.com/sofa-framework/sofa/pull/3200)
+- [#3196 [collections] Install collections in their own directory](https://github.com/sofa-framework/sofa/pull/3196)
+- [#3190 [objectmodel] Remove redefinition of initData](https://github.com/sofa-framework/sofa/pull/3190)
+- [#3173 [MappedMatrix] MechanicalMatrixMapper: adds option](https://github.com/sofa-framework/sofa/pull/3173)
+- [#3163 [all] Remove code disabled in v21.06](https://github.com/sofa-framework/sofa/pull/3163)
+- [#3053 [Constraint.Lagrangian] Add the NNCG as NLCP solver in GenericCS](https://github.com/sofa-framework/sofa/pull/3053)
+- [#3004 [SofaCUDA] Add ConstraintCorrection instantiation in CudaVec3f/CudaVec3f1](https://github.com/sofa-framework/sofa/pull/3004)
+
+----
 # 10/08/2022
 ### News
 - [SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/): preparation started and[ registration is open](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration)!

@@ -1,3 +1,7 @@
+Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadevmeetings
+
+
+----
 # 17/08/2022
 ### News
 - SOFA v22.06 is out!

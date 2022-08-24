@@ -1,5 +1,70 @@
 Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadevmeetings
 
+----
+# 24/08/2022
+### News
+- SOFA Week is coming: [request a place on stage and present your work](https://www.sofa-framework.org/sofa-events/sofa-week-2022/#Symposium%20)
+- SOFA v22.06 is out!
+  - Download it here: https://www.sofa-framework.org/download/
+  - Discover all features online: [https://www.sofa-framework.org/about/sofa-v22-06/ ](https://www.sofa-framework.org/about/sofa-v22-06/)
+  - Give us feedback and share your enthusiasm: https://github.com/sofa-framework/sofa/discussions/3215
+
+### SOFA PR review
+- [#3230 [SolidMechanics] Remove useless data indice attribute in SpringFF](https://github.com/sofa-framework/sofa/pull/3230)
+Code removed is actually used
+→ closed
+- [#3227 [all] Set of warning fixes](https://github.com/sofa-framework/sofa/pull/3227)
+→ ready
+- [#3226 [LinearSolver.Direct] BTDLinearSolver: Clean debug informations and rename data](https://github.com/sofa-framework/sofa/pull/3226)
+Additional refactoring of message should be done later
+→ ready
+- [#3225 [CMake] FIX parent modules library consistency](https://github.com/sofa-framework/sofa/pull/3225)
+→ ready
+- [#3224 [core] remove shadow variables](https://github.com/sofa-framework/sofa/pull/3224)
+Ok to keep it as is, but naming should be improved and the for loop should be modernized. To be done in a following PR.
+→ keep to review until next PR
+- [#3221 [Sofa.Type] Constexpr Quaternion](https://github.com/sofa-framework/sofa/pull/3221)
+Feedback expected from @damienmarchal else ready. Move Quat<Real>::writeOpenGlMatrix in another PR.
+→ keep to review
+- [#3216 [Topology.c.dynamic] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216)
+CI says no, fix tests
+→ wip
+- [#3188 [objectmodel] Avoid extra copy in DataFileNameVector](https://github.com/sofa-framework/sofa/pull/3188)
+→ ready
+- [#3183 [objectmodel] Remove memory leaks](https://github.com/sofa-framework/sofa/pull/3183)
+→ ready
+- [#3151 [Core] Make src an explicit link and support late update](https://github.com/sofa-framework/sofa/pull/3151)
+Warnings and test failure to investigate. PR will be separated in two, keep only the src as a data
+→ wip
+- [#3063 [metis] Upgrade metis and GKlib](https://github.com/sofa-framework/sofa/pull/3063)
+PR done to check a metis-related issue. Potential source of error, mark it as postponed if needed later
+→ closed
+
+### SofaPython3 PR review
+- [#297 Fix warnings](https://github.com/sofa-framework/SofaPython3/pull/297)
+Review merged. Wait for CI then merged
+→ ready
+- [#294 Get info to try to fix the failing test](https://github.com/sofa-framework/SofaPython3/pull/294)
+Function "PythonFactory::toPython" finding the downcast where an error must occur.
+To be investigated
+→ wip
+
+### BeamAdapter PR review
+- [#50 [Mapping] Clean and optimize AdaptiveBeamMapping](https://github.com/sofa-framework/BeamAdapter/pull/50)
+Configuration code could be set in SOFA, but we should agree on the way to use multithreading.
+→ ready
+
+### PR merged within the week
+- [#3235 [SolidMechanics] Fix draw in MeshSpringForceField](https://github.com/sofa-framework/sofa/pull/3235)
+- [#3233 [Geometry] Make global variables constexpr](https://github.com/sofa-framework/sofa/pull/3233)
+- [#3232 [constraint.lagrangian.solver] fixes verbose GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/3232)
+- [#3229 [CMake] FIX out-of-tree SofaGui and runSofa locations](https://github.com/sofa-framework/sofa/pull/3229)
+- [#3223 [SofaImplicitField] Fix CMake for new NG architecture](https://github.com/sofa-framework/sofa/pull/3223)
+- [#3217 [Type] Add NoInit constructor for Quat class](https://github.com/sofa-framework/sofa/pull/3217)
+- [#3175 [Spring] RestSpringsForceField: Unify Vec/Rigid implementation](https://github.com/sofa-framework/sofa/pull/3175)
+- [#3164 [SofaCUDA] Make CudaConstantForceField compatible with CudaRigid types](https://github.com/sofa-framework/sofa/pull/3164)
+- [#3155 [linearsolver] Create data links for preconditioners and ShewchukPCGLinearSolver](https://github.com/sofa-framework/sofa/pull/3155)
+- [#3152 [constraint.lagrangian] Create data links in ConstraintCorrection for linear solver](https://github.com/sofa-framework/sofa/pull/3152)
 
 ----
 # 17/08/2022

@@ -1,6 +1,71 @@
 Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 31/08/2022
+### News
+- Save your seat for the 14-18th November: [SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/#Symposium%20)
+- SOFA v22.06 is out!
+  - Discover [all features online](https://www.sofa-framework.org/about/sofa-v22-06)
+  - Give us feedback and share [your enthusiasm](https://github.com/sofa-framework/sofa/discussions/3215%20)
+- End of Stephane’s internship :
+  - CUDA code incoming in a dedicated plugin
+  - Benchmarking code remains to do on several PR
+
+### Technical discussions
+- Update about the [SofaMatrix project](https://github.com/sofa-framework/sofa/projects/15)
+  - Refactoring is over
+  - 10% last percent (which are taking 90% of the time)
+  - A doc has been written
+  - New feature: able to check column and row value given when filling the matrix (data in the matrix assembler): no check, check system size, check submatrix, topology-aware check
+  - Maybe looking at a compatibility layer
+  - Later (after merge in master)
+      - Modify all components with the new API
+        (ongoing) Geometric stiffness : non-linear mapping which is itself non-mapped
+        → need to differentiate linear and nonlinear mappings
+      - Speed up of matrix mapping
+      - Python bindings
+      - Multithreading
+      - CUDA compat
+      - Test
+- PRs to be backported in v22.06 have been sorted, ready for backport v22.06.01
+
+### SOFA PR review
+- [#3216 [Topology] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216)
+Test to fix
+→ wip
+- [#3176 [Core] Minor cleaning](https://github.com/sofa-framework/sofa/pull/3176)
+→ ready
+- [#3151 [Core] Make src an explicit link and support late update](https://github.com/sofa-framework/sofa/pull/3151)
+Still tests failing
+→ wip
+- [#3126 [Lagrangian.Model] Remove use of LateSpecialization pattern](https://github.com/sofa-framework/sofa/pull/3126)
+Try to find a design pattern to treat properly the specialization cases in SOFA. Vec3Type and Rigid3Type are working so far (but not taking CudaType).
+→ keep to review
+- [#3059 [Sofa.Core] Linear time getRoot() method in BaseNode and Node](https://github.com/sofa-framework/sofa/pull/3059)
+Test with a SPtr but not convincing and no way to guarantee the fact that there is no circular dependency
+→ ready
+
+### SofaPython3 PR review
+- [#293 Fixed Memory Leak in DataContainer.array() and DataContainer.writeable()](https://github.com/sofa-framework/SofaPython3/pull/293)
+Not sure about the fix, we may need to find another design avoid the new, discussion ongoing
+→ keep to review
+
+### PR merged within the week
+- [#3251 [linearalgebra] Remove deprecated code](https://github.com/sofa-framework/sofa/pull/3251)
+- [#3250 [Topology] Remove Disabled and Deprecated method <= 22.06](https://github.com/sofa-framework/sofa/pull/3250)
+- [#3243 [Sofa.Core] Remove compilation warning because of un-used argument in BaseClass.h](https://github.com/sofa-framework/sofa/pull/3243)
+- [#3240 [Constraint.Lagrangian] Make class abstract and add key function](https://github.com/sofa-framework/sofa/pull/3240)
+- [#3236 [All] Remove deprecation warnings while building the deprecated thing itself](https://github.com/sofa-framework/sofa/pull/3236)
+- [#3233 [Geometry] Make global variables constexpr](https://github.com/sofa-framework/sofa/pull/3233)
+- [#3232 [constraint.lagrangian.solver] fixes verbose GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/3232)
+- [#3227 [all] Set of warning fixes](https://github.com/sofa-framework/sofa/pull/3227)
+- [#3226 [LinearSolver.Direct] BTDLinearSolver: Clean debug informations and rename data](https://github.com/sofa-framework/sofa/pull/3226)
+- [#3225 [CMake] FIX parent modules library consistency](https://github.com/sofa-framework/sofa/pull/3225)
+- [#3188 [objectmodel] Avoid extra copy in DataFileNameVector](https://github.com/sofa-framework/sofa/pull/3188)
+- [#3183 [objectmodel] Remove memory leaks](https://github.com/sofa-framework/sofa/pull/3183)
+- [#2935 [SofaCUDA] FIX namespaces](https://github.com/sofa-framework/sofa/pull/2935)
+
+----
 # 24/08/2022
 ### News
 - SOFA Week is coming: [request a place on stage and present your work](https://www.sofa-framework.org/sofa-events/sofa-week-2022/#Symposium%20)

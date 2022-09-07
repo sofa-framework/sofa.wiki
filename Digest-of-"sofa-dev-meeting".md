@@ -9,7 +9,7 @@ Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadev
 - SOFA v22.06 is out, get it here: https://www.sofa-framework.org/download/
 
 ### Technical discussions
--[SofaCUDALinearSolver](https://github.com/SofaDefrost/SofaCUDALinearSolver%20) : GPU-based direct linear solver: further to Stephane’s work, a direct GPU linear solver based on cusolver library (available in CUDA toolkit). However, inveistation and limitations remain :
+- [SofaCUDALinearSolver](https://github.com/SofaDefrost/SofaCUDALinearSolver%20) : GPU-based direct linear solver: further to Stephane’s work, a direct GPU linear solver based on cusolver library (available in CUDA toolkit). However, inveistation and limitations remain :
   - the library is opaque (API does not provide access to factors/submatrices, and therefore it does not allow a CPU-GPU hybrid factorization-resolution)
   - a limitation is that it cannot take advantage of the constant pattern of the system matrix: another matrix is available for this.cusolver_rf (only a LU factorization) → an investigation to do
 - [Type] Constexpr Quaternion #3221

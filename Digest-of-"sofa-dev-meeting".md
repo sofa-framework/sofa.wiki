@@ -1,5 +1,57 @@
 Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadevmeetings
 
+
+----
+# 07/09/2022
+### News
+- SOFA recruits, find out[ more about these job opportunities](https://www.sofa-framework.org/about/jobs/)
+- Do not miss the annual conference for SOFA: [Symposium day on 15th November](https://www.sofa-framework.org/sofa-events/sofa-week-2022/#Symposium)
+- SOFA v22.06 is out, get it here: https://www.sofa-framework.org/download/
+
+### Technical discussions
+-[SofaCUDALinearSolver](https://github.com/SofaDefrost/SofaCUDALinearSolver%20) : GPU-based direct linear solver: further to Stephane’s work, a direct GPU linear solver based on cusolver library (available in CUDA toolkit). However, inveistation and limitations remain :
+  - the library is opaque (API does not provide access to factors/submatrices, and therefore it does not allow a CPU-GPU hybrid factorization-resolution)
+  - a limitation is that it cannot take advantage of the constant pattern of the system matrix: another matrix is available for this.cusolver_rf (only a LU factorization) → an investigation to do
+- [Type] Constexpr Quaternion #3221
+  - Constexpr requires to define all in the header file (making compilation time higher)
+  - Let's test to define it constexpr while defining it in the inl file (including it in the header) and see if it works as constexpr
+
+### SOFA PR review
+- [#3239 [GUI.performer] Add remove elements function for LineCollisionModel](https://github.com/sofa-framework/sofa/pull/3239)
+A comment to be added. Missing a check on the found topology.
+→ wip
+- [#3237 [Sofa.DefaultType] Constexpr VecTypes and RigidTypes](https://github.com/sofa-framework/sofa/pull/3237)
+Wait for #3221
+→ keep to review
+- [#3231 [Constraint.Lagrangian.Correction] LinearSolverCC: use FullVector API if detected](https://github.com/sofa-framework/sofa/pull/3231)
+Loss of genericity and complexity with the lambda function. Todo: make the lambda include the two for loops.
+→ wip
+- [#3221 [Type] Constexpr Quaternion](https://github.com/sofa-framework/sofa/pull/3221)
+Let's test to define it constexpr while defining it in the inl file (including it in the header) and see if it works as constexpr
+→ keep to review
+- [#3216 [Topology] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216)
+Rebuild taking into account regression PR and then ready if CI is ok
+→ keep to review
+- [#3126 [Lagrangian.Model] Remove use of LateSpecialization pattern](https://github.com/sofa-framework/sofa/pull/3126)
+Try to find a design pattern to properly treat the specialization cases in SOFA. Vec3Type and Rigid3Type are working so far (but not taking CudaType). Check if the proposed pattern does suit a sfinae design.
+→ keep to review
+
+### SofaPython3 PR review
+- [#301 [all] Fix memory leak](https://github.com/sofa-framework/SofaPython3/pull/301)
+More see [#293](https://github.com/sofa-framework/SofaPython3/pull/293)
+→ will be closed after investigation
+- [#293 Fixed Memory Leak in DataContainer.array() and DataContainer.writeable()](https://github.com/sofa-framework/SofaPython3/pull/293)
+The PR #301 opened suggests a new solution. Should be merged into #293. Remain todo: solve the new case (solved by the std::make_unique) to have something generic whatever the version of pybind. Damien will have a look at it
+→ keep to review
+
+### PR merged within the week
+- [#3272 [SofaSphFluid] Fix required plugin in scenes](https://github.com/sofa-framework/sofa/pull/3272)
+- [#3264 [Core] Reduce calls to getValue in collisions](https://github.com/sofa-framework/sofa/pull/3264)
+- [#3260 [DrawToolGL] Fix ill-formed drawLines with multiple colors](https://github.com/sofa-framework/sofa/pull/3260)
+- [#3176 [Core] Minor cleaning](https://github.com/sofa-framework/sofa/pull/3176)
+- [#3059 [Sofa.Core] Linear time getRoot() method in BaseNode and Node](https://github.com/sofa-framework/sofa/pull/3059)
+
+
 ----
 # 31/08/2022
 ### News

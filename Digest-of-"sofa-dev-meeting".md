@@ -14,18 +14,13 @@ Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadev
 ### SOFA PR review
 - [#3216 [Topology] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216) (ready, postpone... ) 
 - [#3221 [Type] Constexpr Quaternion](https://github.com/sofa-framework/sofa/pull/3221) (ready, a future PR will come to implement constexpr validation in unittest)
-
 - [#3231 [Constraint.Lagrangian.Correction] LinearSolverCC: use FullVector API if detected](https://github.com/sofa-framework/sofa/pull/3231) (ready, future discussion planned on more general refactoring to have dynamic_cast less architecture if possible)
-
 - [#3239 [GUI.performer] Add remove elements function for LineCollisionModel](https://github.com/sofa-framework/sofa/pull/3239) (ready, wait the CI is back)
-
 - [#3249 [SolidMechanics.Spring] RestShapeSpringForceField: Fix addKToMatrix](https://github.com/sofa-framework/sofa/pull/3249) (ready, opened a discussion about how we should handle the "conditionale" sizing of the array)
-
 - [#3283 [Core][Type] Minor warning fixes](https://github.com/sofa-framework/sofa/pull/3283) (ready)
-
 - [#3284 [StateContainer] Optimize vector operations](https://github.com/sofa-framework/sofa/pull/3284) (ready)
-
 - [#3265 [Config] Remove deprecated macros](https://github.com/sofa-framework/sofa/pull/3265) (back to wip to only handle the case with Quat, BaseData will be in #3279)
+
 
 ### SofaPython3 PR review
 - [#302 [bindings.SofaTypes] Follow changes in Mat](https://github.com/sofa-framework/SofaPython3/pull/302) (ready, wait the CI)

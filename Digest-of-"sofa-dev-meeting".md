@@ -1,7 +1,7 @@
 Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
-# XX/XX/2022
+# 14/09/2022
 ### News
 - Due to new malicious act on Inria Lille infrastructure, our website [http://sofa-framework.org](https://www.sofa-framework.org) is down for now. We'll keep you posted when to register again for the [#SOFAWeek2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration/)
 - The CI is down, investigation shows this is related to a problem in the Inria infrastructure a ticket was open

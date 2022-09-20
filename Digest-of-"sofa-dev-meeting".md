@@ -1,5 +1,51 @@
 Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadevmeetings
 
+----
+# XX/XX/2022
+### News
+- Due to new malicious act on Inria Lille infrastructure, our website [http://sofa-framework.org](https://www.sofa-framework.org) is down for now. We'll keep you posted when to register again for the [#SOFAWeek2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration/)
+- The CI is down, investigation shows this is related to a problem in the Inria infrastructure a ticket was open
+- Presentation of the work to be done by Leo Hunout
+- Work on parallel linear solver performed by Stephane & Alex is now public:  https://github.com/SofaDefrost/SofaCUDALinearSolver
+- SOFA recruits, find out more about [these opportunities](https://www.sofa-framework.org/about/jobs/)
+- Guillaume Paran as guest star in the SOFA dev meeting!
+
+
+### SOFA PR review
+- [#3216 [Topology] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216) (ready, postpone... ) 
+- [#3221 [Type] Constexpr Quaternion](https://github.com/sofa-framework/sofa/pull/3221) (ready, a future PR will come to implement constexpr validation in unittest)
+
+- [#3231 [Constraint.Lagrangian.Correction] LinearSolverCC: use FullVector API if detected](https://github.com/sofa-framework/sofa/pull/3231) (ready, future discussion planned on more general refactoring to have dynamic_cast less architecture if possible)
+
+- [#3239 [GUI.performer] Add remove elements function for LineCollisionModel](https://github.com/sofa-framework/sofa/pull/3239) (ready, wait the CI is back)
+
+- [#3249 [SolidMechanics.Spring] RestShapeSpringForceField: Fix addKToMatrix](https://github.com/sofa-framework/sofa/pull/3249) (ready, opened a discussion about how we should handle the "conditionale" sizing of the array)
+
+- [#3283 [Core][Type] Minor warning fixes](https://github.com/sofa-framework/sofa/pull/3283) (ready)
+
+- [#3284 [StateContainer] Optimize vector operations](https://github.com/sofa-framework/sofa/pull/3284) (ready)
+
+- [#3265 [Config] Remove deprecated macros](https://github.com/sofa-framework/sofa/pull/3265) (back to wip to only handle the case with Quat, BaseData will be in #3279)
+
+### SofaPython3 PR review
+- [#302 [bindings.SofaTypes] Follow changes in Mat](https://github.com/sofa-framework/SofaPython3/pull/302) (ready, wait the CI)
+- [#301 [all] Fix memory leak](https://github.com/sofa-framework/SofaPython3/pull/301) (validated by Paul, ready wait the CI)
+- [#300 [examples] Update all plugins and remove DefaultVisualManagerLoop](https://github.com/sofa-framework/SofaPython3/pull/300) (back to wip)
+- [#298 [Core] Improve some tests related to the binding of getClassName()](https://github.com/sofa-framework/SofaPython3/pull/298) (ready, wait the CI)
+- [#293 Fixed Memory Leak in DataContainer.array() and DataContainer.writeable()](https://github.com/sofa-framework/SofaPython3/pull/293) (closed integrated in #301)
+
+### PR merged within the week
+- [#3285 [Test] Remove the output of a test from file versioning](https://github.com/sofa-framework/sofa/pull/3285)
+- [#3284 [StateContainer] Optimize vector operations](https://github.com/sofa-framework/sofa/pull/3284)
+- [#3283 [Core][Type] Minor warning fixes](https://github.com/sofa-framework/sofa/pull/3283)
+- [#3277 [all] Split Tag & TagSet into separated files and fix missing includes.](https://github.com/sofa-framework/sofa/pull/3277)
+- [#3276 [SofaCarving] Fix bug in CarvingManager when searching for target collision model](https://github.com/sofa-framework/sofa/pull/3276)
+- [#3264 [Core] Reduce calls to getValue in collisions](https://github.com/sofa-framework/sofa/pull/3264)
+- [#3260 [DrawToolGL] Fix ill-formed drawLines with multiple colors](https://github.com/sofa-framework/sofa/pull/3260)
+- [#3249 [SolidMechanics.Spring] RestShapeSpringForceField: Fix addKToMatrix](https://github.com/sofa-framework/sofa/pull/3249)
+- [#3239 [GUI.performer] Add remove elements function for LineCollisionModel](https://github.com/sofa-framework/sofa/pull/3239)
+- [#3234 [Helper] Reorganize accessors files and add tests](https://github.com/sofa-framework/sofa/pull/3234)
+- [#3216 [Topology] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216)
 
 ----
 # 07/09/2022

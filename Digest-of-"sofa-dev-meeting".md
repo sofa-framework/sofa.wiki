@@ -2,7 +2,7 @@ Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadev
 ----
 # 28/09/2022
 ### News
--[SOFA recruits, find out more about these opportunities](https://www.sofa-framework.org/about/jobs/%20)
+- [SOFA recruits, find out more about these opportunities](https://www.sofa-framework.org/about/jobs/%20)
 - Servers back online, take the opportunity to register for the [SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/)
 - First participants are [listed here](https://www.sofa-framework.org/sofa-events/sofa-week-2022/#Participants)
 

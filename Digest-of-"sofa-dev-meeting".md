@@ -7,7 +7,7 @@ Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadev
 - First participants are [listed here](https://www.sofa-framework.org/sofa-events/sofa-week-2022/#Participants)
 
 ### Technical discussions
--[New gravity API proposed in #2988](https://github.com/sofa-framework/sofa/pull/2988)
+- [New gravity API proposed in #2988](https://github.com/sofa-framework/sofa/pull/2988)
 Presentation done, but to be further discussed with other physics developers. Main changes are for users, therefore scene description must be clearly explained to users.
 → to review
 - [Performance issue coming from #3280](https://github.com/sofa-framework/sofa/pull/3280)

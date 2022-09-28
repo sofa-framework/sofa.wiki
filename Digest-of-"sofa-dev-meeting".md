@@ -73,7 +73,7 @@ Tests remain to be added, the work will then be widely presented
 - [#3302 [ExternalBehaviorModel] Without compatibility layer](https://github.com/sofa-framework/sofa/pull/3302)
 - [#3300 [Sofa.Core] Move operator<<(Data&) into operator<<(BaseData).](https://github.com/sofa-framework/sofa/pull/3300)
 - [#3298 Add fixedarray aliases and BoundingBox3D](https://github.com/sofa-framework/sofa/pull/3298)
-- #3297 [Sofa.Core] Add missing #include](https://github.com/sofa-framework/sofa/pull/3297)
+- [#3297 [Sofa.Core] Add missing #include](https://github.com/sofa-framework/sofa/pull/3297)
 - [#3296 [SofaValidation] is a plugin, not a collection](https://github.com/sofa-framework/sofa/pull/3296)
 - [#3285 [Test] Remove the output of a test from file versioning](https://github.com/sofa-framework/sofa/pull/3285)
 - [#3284 [StateContainer] Optimize vector operations](https://github.com/sofa-framework/sofa/pull/3284)

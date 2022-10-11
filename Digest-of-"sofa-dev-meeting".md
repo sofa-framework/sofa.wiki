@@ -1,5 +1,77 @@
 Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadevmeetings
+
 ----
+
+# 06/10/2022
+### News
+- SOFA recruits, find out more about [these opportunities](https://www.sofa-framework.org/about/jobs/)
+- SOFA Week 2022: First participants are[listed here](https://www.sofa-framework.org/sofa-events/sofa-week-2022/#Participants)
+
+### Technical discussions
+- Program STC #14 for days 2 & 3 (November 17-18th): [feel free to add any topic to discuss](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0)
+
+### SOFA PR review
+- [#3237](https://github.com/sofa-framework/sofa/pull/3237): ready. Needed to be rebased due to conflicts.
+- [#3242](https://github.com/sofa-framework/sofa/pull/3242): Add comments with link to the PR with details. After that => Ready
+- [#3245](https://github.com/sofa-framework/sofa/pull/3245): Ready
+- [#3269](https://github.com/sofa-framework/sofa/pull/3269): Changes requested
+- [#3278](https://github.com/sofa-framework/sofa/pull/3278): Failing unit tests. A description is requested.
+- [#3287](https://github.com/sofa-framework/sofa/pull/3287): Change requested, otherwise ready.
+- [#3288](https://github.com/sofa-framework/sofa/pull/3288): FAiling tests on Windows. This PR will be discussed next week.
+- [#3289](https://github.com/sofa-framework/sofa/pull/3289): Compilation failing
+- [#3290](https://github.com/sofa-framework/sofa/pull/3290): postponed. The need to repeat using Inherit1::initData is not understood
+- [#3294](https://github.com/sofa-framework/sofa/pull/3294): WIP
+- [#3299](https://github.com/sofa-framework/sofa/pull/3299): Compilation failing => WIP
+- [#3301](https://github.com/sofa-framework/sofa/pull/3301): Failing scenes => WIP. Wait for https://github.com/sofa-framework/sofa/pull/3351
+- [#3304](https://github.com/sofa-framework/sofa/pull/3304): Ready
+- [#3305](https://github.com/sofa-framework/sofa/pull/3305): Ready. To present next dev meeting so everyone is aware of this PR
+- [#3314](https://github.com/sofa-framework/sofa/pull/3314): Ready. To present next dev meeting so everyone is aware of this PR
+- [#3315](https://github.com/sofa-framework/sofa/pull/3315): Ready. But an issue has been written.
+- [#3327](https://github.com/sofa-framework/sofa/pull/3327): Deprecation requested. Await answer from M. Talbot.
+- [#3331](https://github.com/sofa-framework/sofa/pull/3331): Ready
+- [#3332](https://github.com/sofa-framework/sofa/pull/3332): Ready
+- [#3334](https://github.com/sofa-framework/sofa/pull/3334): Keep to review. Need more feedback. Deprecation requested.
+- [#3338](https://github.com/sofa-framework/sofa/pull/3338): Ready
+- [#3339](https://github.com/sofa-framework/sofa/pull/3339): Answer requested. Need more investigation => WIP
+- [#3344](https://github.com/sofa-framework/sofa/pull/3344): Keep to review
+- [#3345](https://github.com/sofa-framework/sofa/pull/3345): Need more tests
+
+
+### BeamAdapter PR review
+- [#50](https://github.com/sofa-framework/BeamAdapter/pull/50): wait to review https://github.com/sofa-framework/sofa/pull/3358. An alternative is to support only compilers with parallel algorithms support.
+- [#57](https://github.com/sofa-framework/BeamAdapter/pull/57): Ready. Vector of gravity vectors has been replaced by a single gravity vector from the current Node
+- [#59](https://github.com/sofa-framework/BeamAdapter/pull/59): Ready
+- [#62](https://github.com/sofa-framework/BeamAdapter/pull/62): Keep to review
+- [#64](https://github.com/sofa-framework/BeamAdapter/pull/64): Need regression tests. Keep to review
+
+
+### PR merged within the week
+- [[Type] equalsZero returns bool, not a real](https://github.com/sofa-framework/sofa/pull/3371)
+- [[Type] Remove explicit template instantiation to restore performances](https://github.com/sofa-framework/sofa/pull/3349)
+- [[Topology.Container.Grid] trivial optimization in GridTopology](https://github.com/sofa-framework/sofa/pull/3348)
+- [[Type] Deprecate Color.h](https://github.com/sofa-framework/sofa/pull/3347)
+- [[Type] Disable deprecated methods](https://github.com/sofa-framework/sofa/pull/3346)
+- [[Helper] RAII for DrawTool state life cycle](https://github.com/sofa-framework/sofa/pull/3338)
+- [[Core.Collision] Fix memory leak in NarrowPhaseDetection and IntersectorFactory](https://github.com/sofa-framework/sofa/pull/3337)
+- [[LinearAlgebra] Explicit instantiations and extern template for some matrices](https://github.com/sofa-framework/sofa/pull/3334)
+- [[SofaCarving] Some cleaning in carvingManager to use link instead of string and clean warning in scenes](https://github.com/sofa-framework/sofa/pull/3332)
+- [[Topology] Update getLastElementIndex in TopologySubsetIndices](https://github.com/sofa-framework/sofa/pull/3331)
+- [[GUI/runSofa] Cmake: tweaks and fixes](https://github.com/sofa-framework/sofa/pull/3323)
+- [[all] Type conversion cleaning (+ user-defined literal)](https://github.com/sofa-framework/sofa/pull/3314)
+- [[Config] Option to set the number of MSVC processes](https://github.com/sofa-framework/sofa/pull/3313)
+- [Introduce CMake presets](https://github.com/sofa-framework/sofa/pull/3305)
+- [[Sofa.Core] Remove the use of Link in MechanicalParams & ConstraintParams](https://github.com/sofa-framework/sofa/pull/3304)
+- [[Collision] Cleaning pass on types](https://github.com/sofa-framework/sofa/pull/3287)
+- [[Sofa.Defaulttype] Move Rigid{Coord, Deriv, Mass} from RigidTypes into their own headers](https://github.com/sofa-framework/sofa/pull/3282)
+- [[Sofa.Core] Finally disable deprecated code in BaseData and ExectParam's Aspects.](https://github.com/sofa-framework/sofa/pull/3279)
+- [[Sofa.Core] Add some const qualifier to collision methods & use SReal & nodiscard.](https://github.com/sofa-framework/sofa/pull/3270)
+- [[SolidMechanics][Spring] Implement applyRemovedEdges for SpringForceField](https://github.com/sofa-framework/sofa/pull/3269)
+- [[Topology_test] Add tests in EdgeSetTopology_test to check topological changes](https://github.com/sofa-framework/sofa/pull/3245)
+- [[Sofa.DefaultType] Constexpr VecTypes and RigidTypes](https://github.com/sofa-framework/sofa/pull/3237)
+
+
+----
+
 # 28/09/2022
 ### News
 - [SOFA recruits, find out more about these opportunities](https://www.sofa-framework.org/about/jobs/%20)

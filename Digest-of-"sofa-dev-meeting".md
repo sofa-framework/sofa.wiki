@@ -1,6 +1,78 @@
 Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 12/10/2022
+### News
+- SOFA recruits, find out more about these opportunities
+- [[SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/)] More than 95 participants registered already, spread the word!
+- Test the Matrix branch : #2777 [LinearSystem] Refactor matrix assembly
+- Another SOFA Training session occurred on Monday!
+
+### Technical discussions
+- CI issues on MacOS, machines rebooted
+- Upcoming discussion about the progress of the Matrix project and objectives: naming, blocking points, specific cases
+- STC #14: [add the topics](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0) you would like to address in discussions https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0 
+- [#3299 [all] Replace all Vector2, Vector3, Vector4 by their short name alias Vec2, Vec3](https://github.com/sofa-framework/sofa/pull/3299)
+This change should not have a strong impact on regression. Only issues should come when compiling in float. This raises a question: do we really want to support float (required for several API, CUDA, OpenGL) and how to keep the simplest and most readable code.
+In many codes, the member types are generic while in fact the implementation only works for a specific template (eg. Vec3).
+Now: check compilation and regression. Then ready!
+- [Good first issues](https://github.com/sofa-framework/sofa/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are available, give it a try!
+
+### SOFA PR review
+- [#3365 [CImgPlugin] Replace new keyword with creating unique pointers to properly clean up allocated memory.](https://github.com/sofa-framework/sofa/pull/3365)
+→ ready
+- [#3353 [sceneutility] Deprecate MakeAlias and MakeDataAlias](https://github.com/sofa-framework/sofa/pull/3353)
+→ closed
+- [#3351 [examples] Another pass of plugin finder](https://github.com/sofa-framework/sofa/pull/3351)
+One crash on scene test (error 139).
+Name of some classes are really not good : see issue [#3320](https://github.com/sofa-framework/sofa/issues/3320) https://github.com/sofa-framework/sofa/issues/3320 
+→ back to wip
+- [#3345 [Config] Option to enable interprocedural optimization](https://github.com/sofa-framework/sofa/pull/3345)
+New test to be conducted to check whether it activates properly the interprocedural optimization on Windows
+→ back to wip
+- [#3344 [git] Add various temporary files to .gitignore](https://github.com/sofa-framework/sofa/pull/3344)
+Other folder should be also ignored (extlibs, license, include)
+→ ready
+- [#3329 [Constraint.Lagrangian] Update BilateralInteractionConstraint to support topological changes](https://github.com/sofa-framework/sofa/pull/3329)
+Test failing and review comments to take into account
+→ back to wip
+- [#3328 [Constraint.Lagrangian] Remove merge option from BilateralInteractionConstraint](https://github.com/sofa-framework/sofa/pull/3328)
+→ ready
+- [#3327 [Constraint.lagrangian] Fix BilateralInteractionConstraint double init and clean some Data](https://github.com/sofa-framework/sofa/pull/3327)
+Activating constraint at a specific time, should now be done through a script or a controller
+→ ready
+- [#3315 [S.C.MechanicalLoad] PlaneForcefield: Fix "potential divide by zero" warnings in msvc](https://github.com/sofa-framework/sofa/pull/3315)
+→ ready
+- [#3278 [Sofa.Core] minor refactoring for Data::read() to move into BaseData the reading code](https://github.com/sofa-framework/sofa/pull/3278)
+Tests are failing
+→ back to wip
+- [#3271 [Topology] Improve TopologyHandler registration](https://github.com/sofa-framework/sofa/pull/3271)
+One test added in the PR is failing
+→ back to wip
+- [#3242 [Core] Make some functions non-virtual](https://github.com/sofa-framework/sofa/pull/3242)
+Add comment in the code referring to the PR
+→ to review, then ready
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+Unit tests added! To be reviewed @all. Performances using the benchmark scenes seem similar to the current ones.
+→ keep to review and meeting upcoming
+
+### PR merged within the week
+- [#3371 Type] equalsZero returns bool, not a real](https://github.com/sofa-framework/sofa/pull/3371)
+- [#3366 [SofaMatrix] Fix crash if init fails in FillReducingOrdering](https://github.com/sofa-framework/sofa/pull/3366)
+- [#3334 [LinearAlgebra] Explicit instantiations and extern template for some matrices](https://github.com/sofa-framework/sofa/pull/3334)
+- [#3332 [SofaCarving] Some cleaning in carvingManager to use link instead of string and clean warning in ](https://github.com/sofa-framework/sofa/pull/3332)#3331 [[Topology] Update getLastElementIndex in TopologySubsetIndices](https://github.com/sofa-framework/sofa/pull/3331)
+- [#3327 [Constraint.lagrangian] Fix BilateralInteractionConstraint double init and clean some Data](https://github.com/sofa-framework/sofa/pull/3327)
+- [#3315 [S.C.MechanicalLoad] PlaneForcefield: Fix "potential divide by zero" warnings in msvc](https://github.com/sofa-framework/sofa/pull/3315)
+- [#3314 [all] Type conversion cleaning (+ user-defined literal)](https://github.com/sofa-framework/sofa/pull/3314)
+- [#3313 [Config] Option to set the number of MSVC processes](https://github.com/sofa-framework/sofa/pull/3313)
+- [#3305 [cmake] Introduce CMake presets](https://github.com/sofa-framework/sofa/pull/3305)
+- [#3304 [Sofa.Core] Remove the use of Link in MechanicalParams & ConstraintParams](https://github.com/sofa-framework/sofa/pull/3304)
+- [#3287 [Collision] Cleaning pass on types](https://github.com/sofa-framework/sofa/pull/3287)
+- [#3269 [SolidMechanics][Spring] Implement applyRemovedEdges for SpringForceField](https://github.com/sofa-framework/sofa/pull/3269)
+- [#3245 [Topology_test] Add tests in EdgeSetTopology_test to check topological changes](https://github.com/sofa-framework/sofa/pull/3245)
+- [#3237 [Sofa.DefaultType] Constexpr VecTypes and RigidTypes](https://github.com/sofa-framework/sofa/pull/3237)
+
+----
 
 # 06/10/2022
 ### News

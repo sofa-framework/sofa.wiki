@@ -11,7 +11,7 @@ Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadev
 ### Technical discussions
 - CI issues on MacOS, machines rebooted
 - Upcoming discussion about the progress of the Matrix project and objectives: naming, blocking points, specific cases
-- STC #14: [add the topics](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0) you would like to address in discussions https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0 
+- STC #14: [add the topics](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0) you would like to address in discussions
 - [#3299 [all] Replace all Vector2, Vector3, Vector4 by their short name alias Vec2, Vec3](https://github.com/sofa-framework/sofa/pull/3299)
 This change should not have a strong impact on regression. Only issues should come when compiling in float. This raises a question: do we really want to support float (required for several API, CUDA, OpenGL) and how to keep the simplest and most readable code.
 In many codes, the member types are generic while in fact the implementation only works for a specific template (eg. Vec3).

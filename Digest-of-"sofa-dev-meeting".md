@@ -57,7 +57,7 @@ Unit tests added! To be reviewed @all. Performances using the benchmark scenes s
 → keep to review and meeting upcoming
 
 ### PR merged within the week
-- [#3371 Type] equalsZero returns bool, not a real](https://github.com/sofa-framework/sofa/pull/3371)
+- [#3371 Type equalsZero returns bool, not a real](https://github.com/sofa-framework/sofa/pull/3371)
 - [#3366 [SofaMatrix] Fix crash if init fails in FillReducingOrdering](https://github.com/sofa-framework/sofa/pull/3366)
 - [#3334 [LinearAlgebra] Explicit instantiations and extern template for some matrices](https://github.com/sofa-framework/sofa/pull/3334)
 - [#3332 [SofaCarving] Some cleaning in carvingManager to use link instead of string and clean warning in ](https://github.com/sofa-framework/sofa/pull/3332)#3331 [[Topology] Update getLastElementIndex in TopologySubsetIndices](https://github.com/sofa-framework/sofa/pull/3331)

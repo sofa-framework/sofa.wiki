@@ -5,7 +5,7 @@ Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadev
 ### News
 - SOFA recruits, find out more about these opportunities
 - [[SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/)] More than 95 participants registered already, spread the word!
-- Test the Matrix branch : #2777 [LinearSystem] Refactor matrix assembly
+- Test the Matrix branch : [#2777](https://github.com/sofa-framework/sofa/pull/2777) waiting your reviews!
 - Another SOFA Training session occurred on Monday!
 
 ### Technical discussions

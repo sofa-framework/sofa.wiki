@@ -1,6 +1,83 @@
 Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 19/10/2022
+### News
+- [[SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/)] More than 130 participants registered already, spread the word!
+- First PR from Leo Hunout on the SofaGym project!
+
+### Technical discussions
+- CI issues on MacOS, solved by reboot
+- STC #14: [add the topics you would like to address](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0) in discussions
+- #3288 [all] Removal of datatype info from Data.h (step 2)
+To be discussed !
+…
+→ 
+
+
+### SOFA PR review
+- [#3386 [all] Implement getModuleComponentList for most modules](https://github.com/sofa-framework/sofa/pull/3386)
+→ ready
+- [#3376 [Simulation] Change LoadFromMemory signature to remove unused parameter Size](https://github.com/sofa-framework/sofa/pull/3376)
+→ ready
+- [#3373 [Helper] Deprecate error-prone resize and add emplace_back](https://github.com/sofa-framework/sofa/pull/3373)
+→ ready
+- [#3369 [Topology] Fix topologyHandler removal](https://github.com/sofa-framework/sofa/pull/3369)
+Test are failing 
+→ back to wip
+- [#3368 [Topology] Add fonction in BaseMeshTopology to compute all topology containers](https://github.com/sofa-framework/sofa/pull/3368)
+Scene test is failing and function naming to be improved
+→ back to wip
+- [#3360 [DefaultType] fix rigidcoord compilation](https://github.com/sofa-framework/sofa/pull/3360)
+Changes requested
+→ back to wip
+- [#3358 [Core] STL parallelism support](https://github.com/sofa-framework/sofa/pull/3358)
+Postponed until support of Ubuntu 20.04 is dropped
+→ postponed
+- [#3356 [All] Reduce calls to getValue](https://github.com/sofa-framework/sofa/pull/3356)
+Conflicts to solve
+→ If conflicts are solve: ready
+- [#3345 [Config] Option to enable interprocedural optimization](https://github.com/sofa-framework/sofa/pull/3345)
+→ ready
+- [#3335 [LinearAlgebra] Remove unused operations on BaseMatrix](https://github.com/sofa-framework/sofa/pull/3335)
+Postponed because code could be used in private plugins
+→ postponed
+- [#3329 [Constraint.Lagrangian] Update BilateralInteractionConstraint to support topological changes](https://github.com/sofa-framework/sofa/pull/3329)
+one last tiny change and ready
+→ to review
+- [#3299 [all] Replace all Vector2, Vector3, Vector4 by their short name alias Vec2, Vec3](https://github.com/sofa-framework/sofa/pull/3299)
+A unit test to fix and conflicts to solve. Otherwise ready
+→ to review
+- [#3294 [Constraint.Lagrangian.Solver] Add GetConstraintForce component](https://github.com/sofa-framework/sofa/pull/3294)
+Support of multiple objects is validated. Force norm is validated. Unit test is required.
+→ wip
+- [#3271 [Topology] Improve TopologyHandler registration](https://github.com/sofa-framework/sofa/pull/3271)
+→ ready
+- [#3242 [Core] Make some functions non-virtual](https://github.com/sofa-framework/sofa/pull/3242)
+wait more PR related to unit testing to validate. One unit test fails
+→ wip
+
+### PR merged within the week
+- [#3400 [SofaDistanceGrid] Set invalid state if cannot load mesh](https://github.com/sofa-framework/sofa/pull/3400)
+- [#3399 [SofaDistanceGrid] Clean examples](https://github.com/sofa-framework/sofa/pull/3399)
+- [#3396 [Lagrangian.Solver] Move GenericConstraintProblem in its own files](https://github.com/sofa-framework/sofa/pull/3396)
+- [#3391 [Lagrangian.Solver] Move MechanicalGetConstraintViolationVisitor in its own files](https://github.com/sofa-framework/sofa/pull/3391)
+- [#3390 [Lagrangian.Solver] Move MechanicalGetConstraintResolutionVisitor in its own files](https://github.com/sofa-framework/sofa/pull/3390)
+- [#3383 [BarycentricMappers] Fix potential division by 0](https://github.com/sofa-framework/sofa/pull/3383)
+- [#3382 [CMake] Speed-up Configuration (again)](https://github.com/sofa-framework/sofa/pull/3382)
+- [#3381 [Config] Change type of CMake message when adding a module](https://github.com/sofa-framework/sofa/pull/3381)
+- [#3380 [all] [Unit tests for getTemplateName in some components](https://github.com/sofa-framework/sofa/pull/3380)
+- [#3367 [Regression] Add HexahedronFEMForceFieldAndMass to regression tests](https://github.com/sofa-framework/sofa/pull/3367)
+- [#3365 [CImgPlugin] Replace new keyword with creating unique pointers to properly clean up allocated ](https://github.com/sofa-framework/sofa/pul/3365)#3359 [[image] Fix CMake warning from deprecated function](https://github.com/sofa-framework/sofa/pull/3359)
+- [#3351 [examples] Another pass of plugin finder](https://github.com/sofa-framework/sofa/pull/3351)
+- [#3345 [Config] Option to enable interprocedural optimization](https://github.com/sofa-framework/sofa/pull/3345)
+- [#3344 [git] Add various temporary files to .gitignore](https://github.com/sofa-framework/sofa/pull/3344)
+- [#3328 [Constraint.Lagrangian] Remove merge option from BilateralInteractionConstraint](https://github.com/sofa-framework/sofa/pull/3328)
+- [#3327 [Constraint.lagrangian] Fix BilateralInteractionConstraint double init and clean some Data](https://github.com/sofa-framework/sofa/pull/3327)
+- [#3315 [S.C.MechanicalLoad] PlaneForcefield: Fix "potential divide by zero" warnings in msvc](https://github.com/sofa-framework/sofa/pull/3315)
+- [#3301 [SofaSimpleGUI] Without compatibility layer](https://github.com/sofa-framework/sofa/pull/3301)
+
+----
 # 12/10/2022
 ### News
 - SOFA recruits, find out more about these opportunities

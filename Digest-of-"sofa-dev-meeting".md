@@ -9,10 +9,8 @@ Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadev
 ### Technical discussions
 - CI issues on MacOS, solved by reboot
 - STC #14: [add the topics you would like to address](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0) in discussions
-- #3288 [all] Removal of datatype info from Data.h (step 2)
-To be discussed !
-…
-→ 
+- [#3288 [all] Removal of datatype info from Data.h (step 2)](https://github.com/sofa-framework/sofa/pull/3288)
+→  Damien presented the PR and no objection was raised, only a few minor suggestions. Need to keep working on it to complete the PR.
 
 
 ### SOFA PR review

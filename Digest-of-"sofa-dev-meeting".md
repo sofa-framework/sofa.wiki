@@ -66,7 +66,7 @@ wait more PR related to unit testing to validate. One unit test fails
 - [#3383 [BarycentricMappers] Fix potential division by 0](https://github.com/sofa-framework/sofa/pull/3383)
 - [#3382 [CMake] Speed-up Configuration (again)](https://github.com/sofa-framework/sofa/pull/3382)
 - [#3381 [Config] Change type of CMake message when adding a module](https://github.com/sofa-framework/sofa/pull/3381)
-- [#3380 [all] [Unit tests for getTemplateName in some components](https://github.com/sofa-framework/sofa/pull/3380)
+- [#3380 [all] Unit tests for getTemplateName in some components](https://github.com/sofa-framework/sofa/pull/3380)
 - [#3367 [Regression] Add HexahedronFEMForceFieldAndMass to regression tests](https://github.com/sofa-framework/sofa/pull/3367)
 - [#3365 [CImgPlugin] Replace new keyword with creating unique pointers to properly clean up allocated ](https://github.com/sofa-framework/sofa/pul/3365)#3359 [[image] Fix CMake warning from deprecated function](https://github.com/sofa-framework/sofa/pull/3359)
 - [#3351 [examples] Another pass of plugin finder](https://github.com/sofa-framework/sofa/pull/3351)

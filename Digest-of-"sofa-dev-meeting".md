@@ -63,15 +63,15 @@ branch is protected. Please open it so that we can update and your PR
 Await for regression PR to be merged
 → keep to review
 
-### Regression PR review
-- [#2 [CMake] Fix NG compil without compat](https://github.com/sofa-framework/Regression/pull/2)
+### Registration PR review
+- [#2 [CMake] Fix NG compil without compat](https://github.com/sofa-framework/Registration/pull/2)
 → closed
-- [#4 getTemplateName is no longer virtual](https://github.com/sofa-framework/Regression/pull/4)
+- [#4 getTemplateName is no longer virtual](https://github.com/sofa-framework/Registration/pull/4)
 merge master and rebuild
 → keep to review
-- [#5 Restore tests and add test on getTemplateName](https://github.com/sofa-framework/Regression/pull/5)
+- [#5 Restore tests and add test on getTemplateName](https://github.com/sofa-framework/Registration/pull/5)
 → merged
-- [#7 Remove example scenes requiring Flexible plugin](https://github.com/sofa-framework/Regression/pull/7)
+- [#7 Remove example scenes requiring Flexible plugin](https://github.com/sofa-framework/Registration/pull/7)
 → merged
 
 ### PR merged within the week

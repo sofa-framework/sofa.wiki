@@ -54,7 +54,7 @@ Compilation issue in tests and bindings. Moreover, types with new naming are pro
 → wip
 - [#3339 [Mapping] Add checks at init in TopologicalMapping](https://github.com/sofa-framework/sofa/pull/3339)
 CanCreate of TopologicalMapping calls findLinkDest() which checks the link at creation and if not found, the search continues in parent nodes. Issue [#3449](https://github.com/sofa-framework/sofa/issues/3449) created.
-To be rebased once #3428 is merged, then if CI agrees ready
+To be rebased once [#3428](https://github.com/sofa-framework/sofa/pull/3428) is merged, then if CI agrees ready
 → keep to review
 - [#3329 [Constraint.Lagrangian] Update BilateralInteractionConstraint to support topological changes](https://github.com/sofa-framework/sofa/pull/3329)
 Test has been fixed. New force full build (QuaterAngle test strangely failing).

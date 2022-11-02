@@ -31,7 +31,7 @@ Use of signature using SReal
 Reviewed and approved
 → ready and merge
 - [#3424 [Helper] Add mutex in IdFactory](https://github.com/sofa-framework/sofa/pull/3424)
-Linked to #3422
+Linked to [#3422](https://github.com/sofa-framework/sofa/pull/3422)
 → keep to review
 - [#3422 [Helper] Portable thread local storage duration](https://github.com/sofa-framework/sofa/pull/3422)
 A priori (Francois J.) since C+11 a thread-safe instantiation is done when initializing a static variable

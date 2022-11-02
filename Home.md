@@ -5,4 +5,4 @@ Welcome to the SOFA wiki!
 You will find here various documents:
 - [Digests of the weekly "sofa-dev meeting"
 ](https://github.com/sofa-framework/sofa/wiki/Digest-of-%22sofa-dev-meeting%22)  - :arrow_right: [subscribe to the sofa-dev mailing list](https://sympa.inria.fr/sympa/subscribe/sofa-dev) to attend the meeting!
-- Documentation describing the migration further to the [SOFA-NG project](https://github.com/sofa-framework/sofa/projects/9)
+- [Documentation describing the migration](https://github.com/sofa-framework/sofa/wiki/SOFA-NG:-documentation-on-transition) further to the [SOFA-NG project](https://github.com/sofa-framework/sofa/projects/9)

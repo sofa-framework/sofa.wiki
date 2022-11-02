@@ -1,5 +1,86 @@
 Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadevmeetings
 
+----
+# 02/11/2022
+### News
+- SOFA Week 2022 in two weeks, time to [RE-GI-STER](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration/)
+- Release manager needed! [Share all our job offers](https://www.sofa-framework.org/about/jobs/%20)
+
+### Technical discussions
+- Timeout seems to occur in debug, Fred suggested to increase the timer for debug only
+- Backport of PRs should be done and a tag v22.06.01 should be created
+- A discussion about a "SOFA 2.0" is scheduled on [day 2 of the STC](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0%20) (Thursday 17th). Do not hesitate to join and create your SOFA wish-list
+- Types in SOFA: internal type in class or SOFA type::
+  - When to use internal types
+  - Define a naming convention for internal types (through a PR in doc)
+  - Issue of manpower: how to propagate this change among many other
+
+### SOFA PR review
+- [#3448 [Simulation.Core] Clean Multithreading code](https://github.com/sofa-framework/sofa/pull/3448)
+→ ready
+- [#3439 [plugins] Fix warnings in SofaSphFluid and image](https://github.com/sofa-framework/sofa/pull/3439)
+Message should not be addressed to users, the drawing should just be invalidated
+→ wip
+- [#3436 [Sofa.Config] CMake: Remove "both" as a choice for SOFA_FLOATING_POINT_TYPE parameter](https://github.com/sofa-framework/sofa/pull/3436)
+→ ready
+- [#3435 [All] Fix compilation with float as floating_point_type](https://github.com/sofa-framework/sofa/pull/3435)
+Nice! Compilation and running the caduceus scene with floats is fixed. FYI no performance gain.
+Use of signature using SReal
+→ ready
+- [#3428 [core.topology] Add mechanism to check checkTopologyInputTypes](https://github.com/sofa-framework/sofa/pull/3428)
+Reviewed and approved
+→ ready and merge
+- [#3424 [Helper] Add mutex in IdFactory](https://github.com/sofa-framework/sofa/pull/3424)
+Linked to #3422
+→ keep to review
+- [#3422 [Helper] Portable thread local storage duration](https://github.com/sofa-framework/sofa/pull/3422)
+A priori (Francois J.) since C+11 a thread-safe instantiation is done when initializing a static variable
+While here using thread_local, it creates one static variable per thread.
+AdvancedTimer may not itself be thread-safe. Error might come from a concurrent writing of new events in a map in AdvancedTimer.
+→ keep to review
+- [#3413 [solidmechanics.fem] Clean and optimise TriangularFEMForceField draw method](https://github.com/sofa-framework/sofa/pull/3413)
+→ ready
+- [#3404 [Core] Convert warning to error in object factory](https://github.com/sofa-framework/sofa/pull/3404)
+Conflicts to be solved.
+→ wip
+- [#3369 [Topology] Fix topologyHandler removal](https://github.com/sofa-framework/sofa/pull/3369)
+New mechanism with  a set storing the registered topologies
+→ ready
+- [#3368 [Topology] Add fonction in BaseMeshTopology to compute all topology containers](https://github.com/sofa-framework/sofa/pull/3368)
+Two tests are failing and a comment to be added
+→ wip
+- [#3357 [all] Remove in-class typedefs to Vector3](https://github.com/sofa-framework/sofa/pull/3357)
+Compilation issue in tests and bindings. Moreover, types with new naming are proposed. Should be discussed with all. If so, PR title should be updated.
+→ wip
+- [#3339 [Mapping] Add checks at init in TopologicalMapping](https://github.com/sofa-framework/sofa/pull/3339)
+CanCreate of TopologicalMapping calls findLinkDest() which checks the link at creation and if not found, the search continues in parent nodes. Issue [#3449](https://github.com/sofa-framework/sofa/issues/3449) created.
+To be rebased once #3428 is merged, then if CI agrees ready
+→ keep to review
+- [#3329 [Constraint.Lagrangian] Update BilateralInteractionConstraint to support topological changes](https://github.com/sofa-framework/sofa/pull/3329)
+Test has been fixed. New force full build (QuaterAngle test strangely failing).
+→ keep to review
+
+### PR merged within the week
+- [#3447 [test] Fix mutiple component init calls in several tests](https://github.com/sofa-framework/sofa/pull/3447)
+- [#3446 [All] Fix unnecessary copy to access topology buffer when const ref can be used](https://github.com/sofa-framework/sofa/pull/3446)
+- [#3434 [Topology.Container] Check at init for Container in Modifier](https://github.com/sofa-framework/sofa/pull/3434)
+- [#3432 [Mapping.Linear] Fix assert](https://github.com/sofa-framework/sofa/pull/3432)
+- [#3429 [Topology.mapping] Replace all beginEdit by writeAccessor to access Loc2GlobMap](https://github.com/sofa-framework/sofa/pull/3429)
+- [#3427 [SofaNewmat] Fix modules](https://github.com/sofa-framework/sofa/pull/3427)
+- [#3426 [helper.accessor] Support more std vector methods in WriteAccessorVector](https://github.com/sofa-framework/sofa/pull/3426)
+- [#3423 [SofaMatrix] Update plugin CMakeLists to avoid strong dependency on Qt](https://github.com/sofa-framework/sofa/pull/3423)
+- [#3421 [image] Remove example scenes requiring Flexible plugin](https://github.com/sofa-framework/sofa/pull/3421)
+- [#3420 [FEM.Elastic] Speedup hexa drawing in force field](https://github.com/sofa-framework/sofa/pull/3420)
+- [#3418 [Lagrangian.Solver] Add events in the constraint solver pipeline](https://github.com/sofa-framework/sofa/pull/3418)
+- [#3412 [TriangularFEMForceField] Avoid double write access to the TriangleInfo Data in TriangularFEMForceField](https://github.com/sofa-framework/sofa/pull/3412)
+- [#3408 [Topology.mapping] Types cleaning in Edge2QuadTopologicalMapping](https://github.com/sofa-framework/sofa/pull/3408)
+- [#3407 [SofaCarving] Update and add more tests in SofaCarving_test](https://github.com/sofa-framework/sofa/pull/3407)
+- [#3401 [Sofa.Core] VecId: move definition of VecTypeLabels in its own Translation Unit](https://github.com/sofa-framework/sofa/pull/3401)
+- [#3398 [Engine.Analyze] ClusteringEngine: set correct values in load()](https://github.com/sofa-framework/sofa/pull/3398)
+- [#3393 [Lagrangian.Solver] Deprecate MechanicalAccumulateConstraint](https://github.com/sofa-framework/sofa/pull/3393)
+- [#3369 [Topology] Fix topologyHandler removal](https://github.com/sofa-framework/sofa/pull/3369)
+- [#3299 [all] Replace all Vector2, Vector3, Vector4 by their short name alias Vec2, Vec3](https://github.com/sofa-framework/sofa/pull/3299)
+- [#3242 [Core] Make some functions non-virtual](https://github.com/sofa-framework/sofa/pull/3242)
 
 ----
 # 26/10/2022

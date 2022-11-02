@@ -1,4 +1,4 @@
-Join us every Wednesday 10 am CET online: https://rendez-vous.renater.fr/sofadevmeetings
+Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
 # 02/11/2022

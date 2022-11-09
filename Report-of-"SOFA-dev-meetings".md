@@ -1,6 +1,70 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 09/11/2022
+### News
+- [SOFA Week 2022 : next week!!!](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration/%20) Already +185 registered participants and program all available online
+- Release manager needed! Share all [our job offers](https://www.sofa-framework.org/about/jobs/%20)
+- STC #14: [add the topics you would like to address in discussions](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0%20)
+
+### Technical discussions
+- Timer for debug only has been increased by Fred
+- A new test is failing : RemovingBilateralInteractionConstraint.scn on MacOS
+
+
+### SOFA PR review
+- [#3465 Use DataTypeInfo in NameDecoder](https://github.com/sofa-framework/sofa/pull/3465)
+Refactoring could be done in NameDecoder to keep only string resolution from the compiler, but for class template, the code could be moved in BaseClass using defaulttype. Damien will work on it
+→ wip
+- [#3464 Revert "[Sofa.Core] Linear time getRoot() method in BaseNode and Node"](https://github.com/sofa-framework/sofa/pull/3464)
+Breaks some scenes with a diamond (node with multiple parents). Issue reported in #3469 https://github.com/sofa-framework/sofa/issues/3469
+→ ready
+- [#3462 [DefaultType] fix rigidcoord compilation](https://github.com/sofa-framework/sofa/pull/3462)
+Follows #3424
+→ ready
+- [#3461 [DefaultType] Remove template aliases](https://github.com/sofa-framework/sofa/pull/3461)
+Might be closed since #3465 has been opened.
+→ closed
+- [#3456 [GUI.Qt] Restore Stats (Charts) and DocBrowser for Qt6](https://github.com/sofa-framework/sofa/pull/3456)
+We know fully support Qt6, we should update the doc accordingly.
+→ ready
+- [#3454 [GUI.Qt] Restore QGLViewer for Qt6](https://github.com/sofa-framework/sofa/pull/3454)
+→ ready
+- [#3452 [image, Component.FEM, Component.LinearSolver] fix Eigen3 assertion with SVD](https://github.com/sofa-framework/sofa/pull/3452)
+→ ready
+- [#3424 [Helper] Add mutex in IdFactory](https://github.com/sofa-framework/sofa/pull/3424)
+Not sure it solves any problem and it might degrade performances. A full refactoring of AdvancedTimer should be the objective to make it simple, thread-safe and shiny!
+→ close
+- [#3422 [Helper] Portable thread local storage duration](https://github.com/sofa-framework/sofa/pull/3422)
+Go for it! AdvancedTimer may not itself be thread-safe (and a pretty complex class)
+→ ready
+- [#3360 [DefaultType] fix rigidcoord compilation](https://github.com/sofa-framework/sofa/pull/3360)
+It would be nice to have an associated test. Translation in 3,3 case is not supported (toMatrix gives only a rotation matrix). This PR fixes the compilation
+→ ready
+- [#3357 [all] Remove in-class typedefs to Vector3](https://github.com/sofa-framework/sofa/pull/3357)
+Types with new naming are proposed. Should be moved in another PR
+→ wip
+- [#3042 [Core, Helper] Add spelling suggestion in ObjectFactory](https://github.com/sofa-framework/sofa/pull/3042)
+Checking spelling is nice, a single header only lib has been added. A test is added as well.
+→ ready
+
+
+### PR merged within the week
+- [#3460 [SofaCuda] Add method in CudaVector Accessor and CudaBilateralInteractionConstraint](https://github.com/sofa-framework/sofa/pull/3460)
+- [#3453 [Examples] Fix & Clean ProjectToPlaneConstraint and RegularGridTopology_dimension scenes](https://github.com/sofa-framework/sofa/pull/3453)
+- [#3448 [Simulation.Core] Clean Multithreading code](https://github.com/sofa-framework/sofa/pull/3448)
+- [#3439 [plugins] Fix warnings in SofaSphFluid and image](https://github.com/sofa-framework/sofa/pull/3439)
+- [#3436 [Sofa.Config] CMake: Remove "both" as a choice for SOFA_FLOATING_POINT_TYPE parameter](https://github.com/sofa-framework/sofa/pull/3436)
+- [#3435 [All] Fix compilation with float as floating_point_type](https://github.com/sofa-framework/sofa/pull/3435)
+- [#3428 [core.topology] Add mechanism to check checkTopologyInputTypes](https://github.com/sofa-framework/sofa/pull/3428)
+- [#3413 [solidmechanics.fem] Clean and optimise TriangularFEMForceField draw method](https://github.com/sofa-framework/sofa/pull/3413)
+- [#3369 [Topology] Fix topologyHandler removal](https://github.com/sofa-framework/sofa/pull/3369)
+- [#3339 [Mapping] Add checks at init in TopologicalMapping](https://github.com/sofa-framework/sofa/pull/3339)
+- [#3329 [Constraint.Lagrangian] Update BilateralInteractionConstraint to support topological changes](https://github.com/sofa-framework/sofa/pull/3329)
+- [#3042 [Core, Helper] Add spelling suggestion in ObjectFactory](https://github.com/sofa-framework/sofa/pull/3042)
+
+
+----
 # 02/11/2022
 ### News
 - SOFA Week 2022 in two weeks, time to [RE-GI-STER](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration/)

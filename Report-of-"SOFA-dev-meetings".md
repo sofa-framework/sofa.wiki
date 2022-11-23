@@ -1,5 +1,56 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
+
+----
+# XX/XX/2022
+### News
+- Update further to the [SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/): 231 registered participants!!!
+  - Training working smoothly
+  - Symposium
+    - Hard to motivate people to contribute → does not produce a real contribution
+    - Consortium : could present the community activity worldwide
+    - Nice event showing the activity of international partners, mostly users
+    - Inria : would be nice to have general presentation of the team
+  - STC
+    - No real dynamics, hard to embark new people
+    - Coding-sprints : should we skip it or make it separated?
+    - Coding-sprints : onsite event should help
+    - Coding-sprints : STC tasks too large / complicated – coding sprint more focused !
+    - Coding-sprints : e.g. a week with a scrum organization
+- Preparation of the 2023 agenda: make your 2023 events known!
+- Accompany new users and make them become developers
+  - Weekly meetings : open to all (including Inria teams)
+  - Support + companionship till the contribution
+  - At the SOFA dev → presentation of technical topics, one topic per month, upvoted by the students/engineers
+
+### SOFA PR review
+- [#3476 [MultiThreading] Clean file format](https://github.com/sofa-framework/sofa/pull/3476)
+→ ready
+- [#3474 [Lagrangian.Solver] Merge duplicated code into small but expressive functions](https://github.com/sofa-framework/sofa/pull/3474)
+→ ready
+- [#3471 [Visual] Introduce TrailRenderer](https://github.com/sofa-framework/sofa/pull/3471)
+→ ready
+- [#3465 [Sofa.Helper] Use DataTypeInfo in NameDecoder](https://github.com/sofa-framework/sofa/pull/3465)
+Unit and scene tests are failing due to Ogl 
+→ wip
+- [#3357 [all] Remove in-class typedefs pointing to common sofa::type](https://github.com/sofa-framework/sofa/pull/3357)
+Test is failing. GItHub diff is unclear. [ci-build][force-full-build] to see if the test is related to the PR.
+→ keep to review
+
+### PR merged within the week
+- [#3488 [applications] remove shadow variable](https://github.com/sofa-framework/sofa/pull/3488)
+- [#3475 [Topology.container] Fix missing TopologyElementType setting in SparseGridTopology init](https://github.com/sofa-framework/sofa/pull/3475)
+- [#3468 [Constraint.lagrangian] Update BilateralInteractionConstraint namespace](https://github.com/sofa-framework/sofa/pull/3468)
+- [#3466 [Sofa.Core, SofaSphFluid] Fix compilation with MSVC 2022, v17.4](https://github.com/sofa-framework/sofa/pull/3466)
+- [#3464 Revert "[Sofa.Core] Linear time getRoot() method in BaseNode and Node"](https://github.com/sofa-framework/sofa/pull/3464)
+- [#3462 [DefaultType] fix rigidcoord compilation](https://github.com/sofa-framework/sofa/pull/3462)
+- [#3456 [GUI.Qt] Restore Stats (Charts) and DocBrowser for Qt6](https://github.com/sofa-framework/sofa/pull/3456)
+- [#3454 [GUI.Qt] Restore QGLViewer for Qt6](https://github.com/sofa-framework/sofa/pull/3454)
+- [#3452 [image, FEM, LinearSolver] fix Eigen3 assertion with SVD](https://github.com/sofa-framework/sofa/pull/3452)
+- [#3422 [Helper] Portable thread local storage duration](https://github.com/sofa-framework/sofa/pull/3422)
+- [#3404 [Core] Convert warning to error in object factory](https://github.com/sofa-framework/sofa/pull/3404)
+- [#3042 [Core, Helper] Add spelling suggestion in ObjectFactory](https://github.com/sofa-framework/sofa/pull/3042)
+
 ----
 # 09/11/2022
 ### News

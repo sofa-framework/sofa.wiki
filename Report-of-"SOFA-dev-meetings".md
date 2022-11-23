@@ -2,7 +2,7 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 
 ----
-# XX/XX/2022
+# 23/11/2022
 ### News
 - Update further to the [SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/): 231 registered participants!!!
   - Training working smoothly

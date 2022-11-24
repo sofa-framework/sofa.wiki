@@ -951,10 +951,6 @@ Need review of @damienmarchal
 - [#3120 [CMake] Use standard macros + fix out-of-tree builds](https://github.com/sofa-framework/sofa/pull/3120)
 - [#3077 [SofaCUDA] Fix CMake to compile plugin without legacy headers option](https://github.com/sofa-framework/sofa/pull/3077)
 
-----
-# 03/08/2022
-
-No SOFA dev meeting
 
 ----
 

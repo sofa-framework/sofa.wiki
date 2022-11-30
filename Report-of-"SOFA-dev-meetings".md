@@ -1,5 +1,63 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
+----
+# 30/11/2022
+### News
+- Preparation of the 2023 agenda: make your 2023 events known!
+Share them with us: [contact@sofa-framework.org](mailto:contact@sofa-framework.org)
+
+### Technical discussions
+- Discuss the creation of the v22.12 branch and freeze for release
+  - Branch will be created and frozen
+  - Notify us for any upcoming contributions to be integrated
+  - Only pending contribution we are aware of: matrix assembly
+- Contribution process for large contribution (breaking / incompatible with SOFA)
+  - A scheme presenting the process for integration of such contributions could be formalized
+- [Erik PR for v22.06](https://github.com/InfinyTech3D/sofa/pull/1%20): the very same branch will be created and merged in the SOFA repository
+
+### SOFA PR review
+- [#3508 [FEM.Elastic] Clean draw method](https://github.com/sofa-framework/sofa/pull/3508)
+→ ready
+- [#3505 [VectorTypeInfo] Change default handling of data buffer](https://github.com/sofa-framework/sofa/pull/3505)
+→ ready
+- [#3491 [Simulation] Worker threads are no longer static](https://github.com/sofa-framework/sofa/pull/3491)
+Sounds good but PR needs a rebase, it will ease the review
+→ keep to review
+- [#3482 [Simulation] Task scheduler can accept callable](https://github.com/sofa-framework/sofa/pull/3482)
+Sounds good but PR needs a rebase, it will ease the review
+→ keep to review
+- [#3480 [Simulation] Separate factory code from TaskScheduler](https://github.com/sofa-framework/sofa/pull/3480)
+→ ready
+- [#3465 [Sofa.Helper] Use DataTypeInfo in NameDecoder](https://github.com/sofa-framework/sofa/pull/3465)
+Test failing
+→back to wip
+
+### SofaPython3 PR review
+- [#318 [DataHelper] Change default access of vector data buffer](https://github.com/sofa-framework/SofaPython3/pull/318)
+→ ready
+- [#316 FIX Issue 313](https://github.com/sofa-framework/SofaPython3/pull/316)
+Set a proper title, CI jobs restarted
+→ keep to reveiw
+- [#315 [SofaConstraintSolver] Add bindings to set W, lambda and dfree](https://github.com/sofa-framework/SofaPython3/pull/315)
+Awaiting reply to comment
+→ keep to review
+- [#314 [Sofa.Core] Add spelling suggestion to addObject & addChild.](https://github.com/sofa-framework/SofaPython3/pull/314)
+Update of pybind11 required, to be done but not urgent (no time currently, sorry)
+→ keep to review
+
+### PR merged within the week
+- [#3503 [MechanicalLoad] Move getValue call out of the loops](https://github.com/sofa-framework/sofa/pull/3503)
+- [#3500 [Solver.Direct] Unit tests on empty system](https://github.com/sofa-framework/sofa/pull/3500)
+- [#3498 [Type] Conversion to scalar for Mat1x1](https://github.com/sofa-framework/sofa/pull/3498)
+- [#3495 [Core] Support getObjects on set containers](https://github.com/sofa-framework/sofa/pull/3495)
+- [#3494 [all] Remove compilation warnings](https://github.com/sofa-framework/sofa/pull/3494)
+- [#3492 [Core] Minor cleaning](https://github.com/sofa-framework/sofa/pull/3492)
+- [#3488 [applications] remove shadow variable](https://github.com/sofa-framework/sofa/pull/3488)
+- [#3476 [MultiThreading] Clean file format](https://github.com/sofa-framework/sofa/pull/3476)
+- [#3474 [Lagrangian.Solver] Merge duplicated code into small but expressive functions](https://github.com/sofa-framework/sofa/pull/3474)
+- [#3471 [Visual] Introduce TrailRenderer](https://github.com/sofa-framework/sofa/pull/3471)
+- [#3357 [all] Remove in-class typedefs pointing to common sofa::type](https://github.com/sofa-framework/sofa/pull/3357)
+
 
 ----
 # 23/11/2022

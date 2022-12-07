@@ -1,5 +1,56 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
+
+----
+# 07/12/2022
+### News
+- SOFA v22.12 freeze of branch today, release process will start right after this branch creation
+- Next week is the last 2022 meeting! We are now preparing the [2023 agenda](https://www.sofa-framework.org/sofa-events/agenda-2023/) (exact dates are being validated)
+- HackaTech in Grenoble in January
+
+### Technical discussions
+- Integration of matrix assembly branch: further to STC, the conclusion was that the interaction between several objects is a feature which is interesting to keep. There is therefore still work to do and this branch will not get into the release however it should be merged in master as soon as possible (January is targeted).
+- PRs respecting the lifecycle are open: [#3534](https://github.com/sofa-framework/sofa/pull/3534) & [#3535](https://github.com/sofa-framework/sofa/pull/3535)
+- Label "[pr: test](https://github.com/sofa-framework/sofa/labels/pr%3A%20test)" is added
+
+### SOFA PR review
+- [#3529 [LinearSolver.Direct] Segfault in SparseLDLSolver due to empty system matrix](https://github.com/sofa-framework/sofa/pull/3529)
+Damned let's rebase it and re-run the CI. After doing it: fix are legit and must be fixed.
+→ back to wip
+- [#3526 [All] Fix example scenes showing warnings or errors](https://github.com/sofa-framework/sofa/pull/3526)
+Not ready yet, let's see if it has to be in v22.12.00 or to be later backported in v22.12.01. Comments done.
+→ keep to review
+- [#3520 [SofaPhysicsAPI] Add several methods using output parameters](https://github.com/sofa-framework/sofa/pull/3520)
+To be rebased, commented
+→ wip
+- [#3519 [SofaPhysicsAPI] Some small cleaning and add access to VisualModel*](https://github.com/sofa-framework/sofa/pull/3519)
+→ready
+- [#3491 [Simulation] Worker threads are no longer static](https://github.com/sofa-framework/sofa/pull/3491)
+Rebase made the diff way clearer. Wait for CI then ready
+→ keep to review
+- [#3482 [Simulation] Task scheduler can accept callable](https://github.com/sofa-framework/sofa/pull/3482)
+Wait for CI then ready
+→ keep to review
+
+### SofaPython3 PR review
+- [#316 Add a counter to memcach so that we can detect data change](https://github.com/sofa-framework/SofaPython3/pull/316)
+Fix needed when we use the cache of SOFA data loaded into python. The unit test had an issue but not emitting a proper test error. A benchmark comparing the use and no use of this cache in term of performance would be really nice.
+→ ready
+- [#315 [SofaConstraintSolver] Add bindings to set W, lambda and dfree](https://github.com/sofa-framework/SofaPython3/pull/315)
+PR is a nice hack which is being tested by various users. API of SOFA needs to be updated and would therefore need more work. Let's keep it
+→ to review + experimental
+- [#314 [Sofa.Core] Add spelling suggestion to addObject & addChild](https://github.com/sofa-framework/SofaPython3/pull/314)
+→ ready
+
+### PR merged within the week
+- [#3518 [All][v22.06] Push PR to be backported to create SOFA v22.06.01](https://github.com/sofa-framework/sofa/pull/3518)
+- [#3514 [plugins] SofaCUDA does not require Sofa.GL](https://github.com/sofa-framework/sofa/pull/3514)
+- [#3512 [LinearSolver.Direct] Fix crashing unit tests](https://github.com/sofa-framework/sofa/pull/3512)
+- [#3508 [FEM.Elastic] Clean draw method](https://github.com/sofa-framework/sofa/pull/3508)
+- [#3505 [VectorTypeInfo] Change default handling of data buffer](https://github.com/sofa-framework/sofa/pull/3505)
+- [#3480 [Simulation] Separate factory code from TaskScheduler](https://github.com/sofa-framework/sofa/pull/3480)
+
+
 ----
 # 30/11/2022
 ### News

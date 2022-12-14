@@ -1,7 +1,7 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 
-See you in 2023 :christmas_tree: :gift:!
+# See you in 2023 :christmas_tree: :gift:!
 
 ----
 # 14/12/2022

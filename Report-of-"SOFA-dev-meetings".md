@@ -2,6 +2,61 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 
 ----
+# 14/12/2022
+### News
+- SOFA v22.12 release is postponed due to sick leave of the release manager
+Sorry for the delay!
+
+### Technical discussions
+- CI with macos-3 is down again
+Future investigation on why the comm macos-3 ↔ jenkins fails is needed
+- CGAL was disactivated see [commit](https://github.com/sofa-framework/ci/commit/7e8169b4900a2f4101044d5f9a0964c102c4749a)
+Consider reactivating CGAL plugin on the CI when the CI will be fixed
+
+### SOFA PR review
+- [#3526 [All] Fix example scenes showing warnings or errors](https://github.com/sofa-framework/sofa/pull/3526)
+Has not been reviewed yet. Need more time. Will probably not be ready for v22.12
+→ keep to review
+- [#3535 [all] Lifecycle v22.06](https://github.com/sofa-framework/sofa/pull/3535)
+Changes requested
+→ wip
+- [#3534 [all] Lifecycle v22.12](https://github.com/sofa-framework/sofa/pull/3534)
+Changes requested
+→ wip
+- [#3465 [Sofa.Helper] Use DataTypeInfo in NameDecoder](https://github.com/sofa-framework/sofa/pull/3465)
+Wait for CI then ready but wait for v23.06
+→ ready / postponed
+
+### BeamAdapter PR review
+- [#84 Remove deprecation warnings](https://github.com/sofa-framework/BeamAdapter/pull/84)
+Approved
+→ ready
+- [#80 Restore BeamLengthMapping](https://github.com/sofa-framework/BeamAdapter/pull/80)
+Restored for now, but don't know what this component does. To deprecate later if needed.
+→ keep to review
+- [#50 [Mapping] Clean and optimize AdaptiveBeamMapping](https://github.com/sofa-framework/BeamAdapter/pull/50)
+Still decisions to take on the support of std parallelism
+→ keep to review
+
+### SofaPython3 PR review
+- [#326  Remove v22.06 for the CI](https://github.com/sofa-framework/SofaPython3/pull/326)
+→ ready and merged
+- [#325  Fix: mass binding is defined to have multiple inheritance](https://github.com/sofa-framework/SofaPython3/pull/325)
+→ ready and merged
+
+### PR merged within the week
+- [#3547 [Core] Missing include in SingleStateAccessor](https://github.com/sofa-framework/sofa/pull/3547)
+- [#3543 [Simulation.Core] Add the _API flag to Task::Status](https://github.com/sofa-framework/sofa/pull/3543)
+- [#3542 [Tests] Update required plugins in tests](https://github.com/sofa-framework/sofa/pull/3542)
+- [#3529 [LinearSolver.Direct] Segfault in SparseLDLSolver due to empty system matrix](https://github.com/sofa-framework/sofa/pull/3529)
+- [#3520 [SofaPhysicsAPI] Add several methods using output parameters](https://github.com/sofa-framework/sofa/pull/3520)
+- [#3519 [SofaPhysicsAPI] Some small cleaning and add access to VisualModel*](https://github.com/sofa-framework/sofa/pull/3519)
+- [#3491 [Simulation] Worker threads are no longer static](https://github.com/sofa-framework/sofa/pull/3491)
+- [#3482 [Simulation] Task scheduler can accept callable](https://github.com/sofa-framework/sofa/pull/3482)
+
+
+
+----
 # 07/12/2022
 ### News
 - SOFA v22.12 freeze of branch today, release process will start right after this branch creation

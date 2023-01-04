@@ -1,7 +1,54 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 
-# See you in 2023 :christmas_tree: :gift:!
+# Welcome in 2023 :tada: :tada: !
+
+# 04/01/2023
+### News
+- SOFA v22.12 release process ongoing
+Last PR needed to be merged: [#3534](https://github.com/sofa-framework/sofa/pull/3534) [#3535](https://github.com/sofa-framework/sofa/pull/3535)
+
+### Technical discussions
+- CI MacOS using python has an issue, a workaround is [proposed here](https://github.com/sofa-framework/BeamAdapter/commit/e7e3e9d0de885efb17effc2baa450329a18e8f17%20), do not hesitate to apply it in your own plugin repositories.
+This might be fixed later (python action or homebrew)
+- Use of external libraries could be considered to implement C++ code compatible with any accelerating architecture (GPU, multithreaded CPU etc). Sycl is an interesting example (Intel, Khronos)
+
+### SOFA PR review
+- [#3548 [Core] Introduce parallel for each](https://github.com/sofa-framework/sofa/pull/3548)
+Nice work to avoid the boiler plate code of Task with the old TaskScheduler. Tested and applied in BeamAdapter by Fred
+→ ready but notify other reviewers to give them time to review/read
+- [#3545 [FEM.Elastic] Fix unit tests warnings](https://github.com/sofa-framework/sofa/pull/3545)
+→ ready
+- [#3541 [StateContainer] Avoid code duplication in MechanicalObject](https://github.com/sofa-framework/sofa/pull/3541)
+Performances will be tested in the coming days
+→ keep to review
+- [#3536 [DefaultType] RigidCoord/Deriv become iterable](https://github.com/sofa-framework/sofa/pull/3536)
+Need to know more about the utility, get back to Alex
+→ keep to review
+- [#3535 [all] Lifecycle v22.06](https://github.com/sofa-framework/sofa/pull/3535)
+For DISABLED macro, we must make sure that the compilation fails using =delete or DepreactedAndRemoved
+→ back to wip
+- [#3526 [All] Fix example scenes showing warnings or errors](https://github.com/sofa-framework/sofa/pull/3526)
+Milestone v23.06, deeper review needed (400 files changed)
+→ keep to review
+- [#3501 [Solver.Direct] Unit test on topological changes leading to empty system](https://github.com/sofa-framework/sofa/pull/3501)
+→ ready
+
+### SofaPython3 PR review
+- [#328 [CI] Fix mac ci with homebrew workaround](https://github.com/sofa-framework/SofaPython3/pull/328)
+→ ready
+- [#327 Add unit test for Mass multiple inheritance](https://github.com/sofa-framework/SofaPython3/pull/327)
+→ ready
+
+### PR merged within the week
+- [#3560 [Helper] Fix GenerateRigidMass redirection](https://github.com/sofa-framework/sofa/pull/3560)
+- [#3557 [SofaEulerianFluid] Fix: rename shadow variable in Fluid3D](https://github.com/sofa-framework/sofa/pull/3557)
+- [#3549 [GUI.Common] Cmake: Fix message when searching for Sofa.GL](https://github.com/sofa-framework/sofa/pull/3549)
+- [#3547 [Core] Missing include in SingleStateAccessor](https://github.com/sofa-framework/sofa/pull/3547)
+- [#3546 [Modeler] rename shadow variable](https://github.com/sofa-framework/sofa/pull/3546)
+- [#3540 [SofaPhysicsAPI] Add methods and C bindings to load SOFA ini file, plugins and messageHandler](https://github.com/sofa-framework/sofa/pull/3540)
+- [#3539 [SofaPhysicsAPI] Add C bindings to access C++ api](https://github.com/sofa-framework/sofa/pull/3539)
+
 
 ----
 # 14/12/2022

@@ -4,7 +4,7 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 # Welcome in 2023 :tada: :tada: !
 
 ----
-# XX/XX/2023
+# 11/01/2023
 ### News
 - SOFA v22.12 upcoming this week
 - SOFA Week 2022 - [Symposium and STC#14 recordings available on YouTube](https://www.youtube.com/playlist?list=PLL2-UDGHPj0h6x0pkP66Pz8yHjGpvUOW6)

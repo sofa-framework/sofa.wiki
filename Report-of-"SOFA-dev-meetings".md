@@ -3,6 +3,74 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 # Welcome in 2023 :tada: :tada: !
 
+----
+# XX/XX/2023
+### News
+- SOFA v22.12 upcoming this week
+- SOFA Week 2022 - [Symposium and STC#14 recordings available on YouTube](https://www.youtube.com/playlist?list=PLL2-UDGHPj0h6x0pkP66Pz8yHjGpvUOW6)
+
+### Technical discussions
+- [Sofa.LinearAlgebra] Pull Insimo's CompressedRowSparseMatrix into the main branch ([#3515](https://github.com/sofa-framework/sofa/pull/3515))
+Working branch only two tests were giving different results on non-zero values in CRS (python test check_matrix). Else useful and improving performance!
+Failing tests to be investigated.
+- [MultiThreading] Implement domain decomposition for a lock-free parallelism ([#3566](https://github.com/sofa-framework/sofa/pull/3566))
+Make a ForceField parallel using domain decomposition (it is therefore only useful in an unbuilt CG): within one domain we cannot have twice on the same node. The decomposition is done at init. After fixing a bug in the benchmark, the performance gain is not as good as expected …
+The investigation led to an PR improving the naive version.
+- Doc SofaPython3: a new way to generate the doc with sphinx and send it to readthedoc, using GitHub has to be investigated ([#329](https://github.com/sofa-framework/SofaPython3/pull/329/files))
+
+### SOFA PR review
+- [#3576 [CollisionOBBCapsule] Fix generation of configuration file for installation](https://github.com/sofa-framework/sofa/pull/3576)
+→ ready
+- [#3573 [Project] Start v23.06 dev phase](https://github.com/sofa-framework/sofa/pull/3573)
+Waiting for the release to be completed (possible change in CHANGELOG if anything is backported)
+→ keep to wip
+- [#3565 [Sofa.Config] Remove unused SOFA_WITH_THREADING option](https://github.com/sofa-framework/sofa/pull/3565)
+→ ready
+- [#3563 [FEM.Elastic] Consistent default values for poisson's ratio and Young's modulus](https://github.com/sofa-framework/sofa/pull/3563)
+→ ready
+- [#3561 [SofaEulerianFluid] Fix: rename shadow variable in Fluid2D](https://github.com/sofa-framework/sofa/pull/3561)
+→ ready
+- [#3559 [Sofa.Type] Quat: small optimization for axisToQuat()](https://github.com/sofa-framework/sofa/pull/3559)
+→ ready
+- [#3556 [LinearAlgebra, LinearSolver.Direct] make getSubMatrixDim() compile-time constant](https://github.com/sofa-framework/sofa/pull/3556)
+Could affect some private CUDA codes. Notify devs
+→ keep to review
+- [#3552 [MultiThreading] Introduce ParallelTetrahedronFEMForceField](https://github.com/sofa-framework/sofa/pull/3552)
+Merge #3548 first then ready
+→ ready
+- [#3550 [Sofa.GUI] GUI libraries as plugins](https://github.com/sofa-framework/sofa/pull/3550)
+Great work from Fred: runSofa was considering that Sofa.GUI was in charge of loading the libraries. This has been cleaned and now
+  - Qt/Batch/HeadLessRecorder are loadable plugins and register themselves in the GUIManager, if loaded .
+  - Batch is still forcefully loaded by runSofa
+  - SofaGui is officially deprecated
+→ keep to review until next week
+- [#3548 [Core] Introduce parallel for each](https://github.com/sofa-framework/sofa/pull/3548)
+Will be merged this week!
+→ ready
+- [#3541 [StateContainer] Avoid code duplication in MechanicalObject](https://github.com/sofa-framework/sofa/pull/3541)
+Report no visible change on either the speed or the accuracy
+→ ready
+- [#3536 [DefaultType] RigidCoord/Deriv become iterable](https://github.com/sofa-framework/sofa/pull/3536)
+Devs are circumspect about the iteration of two different things : Position and Orientation.
+→ close
+- [#3534 [all] Lifecycle v22.12](https://github.com/sofa-framework/sofa/pull/3534)
+→ ready
+
+### SofaPython3 PR review
+- [#329 Update SofaPython3 plugin documentation](https://github.com/sofa-framework/SofaPython3/pull/329)
+Firstly regenerate doc and see how to connect with readthedoc. Comments given
+→ wip
+
+### PR merged within the week
+- [#3564 [FEM.Elastic] Minor refactoring and optimization in draw](https://github.com/sofa-framework/sofa/pull/3564)
+- [#3562 [GUI] Revert unexpected change of behavior introduced in #3299](https://github.com/sofa-framework/sofa/pull/3562)
+- [#3560 [Helper] Fix GenerateRigidMass redirection](https://github.com/sofa-framework/sofa/pull/3560)
+- [#3551 [Core] Give threads a name on Windows](https://github.com/sofa-framework/sofa/pull/3551)
+- [#3545 [FEM.Elastic] Fix unit tests warnings](https://github.com/sofa-framework/sofa/pull/3545)
+- [#3501 [Solver.Direct] Unit test on topological changes leading to empty system](https://github.com/sofa-framework/sofa/pull/3501)
+
+----
+
 # 04/01/2023
 ### News
 - SOFA v22.12 release process ongoing

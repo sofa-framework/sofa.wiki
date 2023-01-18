@@ -36,7 +36,7 @@ Implementation could be extended to the addForce (even if not the computational 
 → wip
 - [#3570 [all] Fix some warnings further v22.12](https://github.com/sofa-framework/sofa/pull/3570)
 → ready
-[#3556 [LinearAlgebra, LinearSolver.Direct] make getSubMatrixDim() compile-time constant](https://github.com/sofa-framework/sofa/pull/3556)
+- [#3556 [LinearAlgebra, LinearSolver.Direct] make getSubMatrixDim() compile-time constant](https://github.com/sofa-framework/sofa/pull/3556)
 Parse function should warn when using the removed Data `blockSize` :pray:
 Then, without additional feedback, will be merged
 → wip

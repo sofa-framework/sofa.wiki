@@ -4,7 +4,7 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 # Welcome in 2023 :tada: :tada: !
 
 ----
-# XX/XX/2023
+# 18/01/2023
 ### News
 - [SOFA v22.12 is out](https://www.sofa-framework.org/about/sofa-v22-12/%20), experience it and share your [feedback](https://github.com/sofa-framework/sofa/discussions/3583)!
 - Tutorial on how to [contribute a bug fix in SOFA](https://www.youtube.com/watch?v=ZpNQeDl1pXI)?

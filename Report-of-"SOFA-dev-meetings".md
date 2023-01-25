@@ -4,6 +4,68 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 # Welcome in 2023 :tada: :tada: !
 
 ----
+# 25/01/2023
+### News
+- SOFA v22.12 is out, [experience it](https://www.sofa-framework.org/about/sofa-v22-12/)!
+- Community recruits!
+
+### Technical discussions
+- Coupling of SOFA and Unreal Engine is coming soon!
+- Caribou plugin: new investigation on CMake and FEM
+- Soon a tutorial video on coding with Multithreading plugin in SOFA
+- Float compilation: all scenes are usually using template=Vec3d we should use the SReal version template=Vec3 allowing us to test the float cases. Is float really useful?
+Remark added in [#3451](https://github.com/sofa-framework/sofa/issues/3451)
+
+### SOFA PR review
+- [#3601 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/3601)
+This PR does not change the namespaces, it only moves the files into the SOFA architecture and it adds a compatibility layer. SOFA_ENABLE_LEGACY_HEADERS variable is used to activate the compatibility layer.
+→ approved but let open for further review (<7 days)
+- [#3599 [MultiThreading] Prepare data for rendering in parallel](https://github.com/sofa-framework/sofa/pull/3599)
+→ ready
+- [#3598 [MultiThreading] Reorganize following SOFA structure](https://github.com/sofa-framework/sofa/pull/3598)
+Plugin proposing code is now following the architecture of SOFA. SOFA_ENABLE_LEGACY_HEADERS variable is used to activate the compatibility layer.
+→ ready
+- [#3597 [Simulation] SceneCheck can be added in plugins](https://github.com/sofa-framework/sofa/pull/3597)
+This PR arises from the fact that we want to invite more users to use codes from the Multithreading. SceneCheck is generalized. We discussed the fact that in the Multithreading plugin components are named MultithreadingNameOfChildClass: the SceneCheck now suggests to use this verbose component name.
+Discussion took place on the suggestion to use such code, should the MT classes be aliases of the sequential code, should the user have a boolean "threaded" data option that would activate one or the other version.
+→ ready
+- [#3596 [MultiThreading] Parallel springs](https://github.com/sofa-framework/sofa/pull/3596)
+Note on the call super. #3317 was a PR testing a new design. Call super issue open in [#785](https://github.com/sofa-framework/sofa/issues/785). Work todo: use modern accessors instead of beginEdit
+→ wip
+- [#3595 [GUI] Fix CMake Packaging](https://github.com/sofa-framework/sofa/pull/3595)
+→ ready
+- [#3592 [defaulttype] Template aliases for CRS matrices](https://github.com/sofa-framework/sofa/pull/3592)
+Related to #3451
+→ ready
+- [#3590 [Collision.Detection] Rename DefaultPipeline into CollisionPipeline](https://github.com/sofa-framework/sofa/pull/3590)
+To be rebased
+→ wip
+- [#3588 [examples] Apply Sofa/Component structure for all examples](https://github.com/sofa-framework/sofa/pull/3588)
+To be rebased
+→ wip
+- [#3586 [LinearAlgebra] Factorize rotateMatrix in RotationMatrix](https://github.com/sofa-framework/sofa/pull/3586)
+Iteration process of the loop updated
+→ ready
+
+
+### PR merged within the week
+- [#3603 [SofaCUDA] Missing support for double precision floating-points](https://github.com/sofa-framework/sofa/pull/3603)
+- [#3594 [Spring] Remove duplicated code](https://github.com/sofa-framework/sofa/pull/3594)
+- [#3593 [Mass] Remove empty loop in addForce](https://github.com/sofa-framework/sofa/pull/3593)
+- [#3591 [image] Fix Sofa.GUI dependency](https://github.com/sofa-framework/sofa/pull/3591)
+- [#3586 [LinearAlgebra] Factorize rotateMatrix in RotationMatrix](https://github.com/sofa-framework/sofa/pull/3586)
+- [#3581 [plugins] rename shadow variable](https://github.com/sofa-framework/sofa/pull/3581)
+- [#3575 [Core] Display flags spelling suggestion](https://github.com/sofa-framework/sofa/pull/3575)
+- [#3574 [MultiThreading] ParallelBruteForceBroadPhase: Fix assertion error](https://github.com/sofa-framework/sofa/pull/3574)
+- [#3573 [Project] Start v23.06 dev phase](https://github.com/sofa-framework/sofa/pull/3573)
+- [#3572 [Multithreading] 2 steps to maximize coalescing memory access](https://github.com/sofa-framework/sofa/pull/3572)
+- [#3570 [all] Fix some warnings further v22.12](https://github.com/sofa-framework/sofa/pull/3570)
+- [#3556 [LinearAlgebra, LinearSolver.Direct] make getSubMatrixDim() compile-time constant](https://github.com/sofa-framework/sofa/pull/3556)
+- [#3550 [GUI] GUI libraries as plugins](https://github.com/sofa-framework/sofa/pull/3550)
+- [#3526 [All] Fix example scenes showing warnings or errors](https://github.com/sofa-framework/sofa/pull/3526)
+- [#3465 [Helper] Use DataTypeInfo in NameDecoder](https://github.com/sofa-framework/sofa/pull/3465)
+
+----
 # 18/01/2023
 ### News
 - [SOFA v22.12 is out](https://www.sofa-framework.org/about/sofa-v22-12/%20), experience it and share your [feedback](https://github.com/sofa-framework/sofa/discussions/3583)!

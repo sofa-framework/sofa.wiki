@@ -16,16 +16,16 @@ Remark added in [#3451](https://github.com/sofa-framework/sofa/issues/3451)
 
 ### SOFA PR review
 - [#3601 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/3601)
-This PR does not change the namespaces, it only moves the files into the SOFA architecture and it adds a compatibility layer. SOFA_ENABLE_LEGACY_HEADERS variable is used to activate the compatibility layer.
+This PR does not change the namespaces, it only moves the files into the SOFA architecture and it adds a compatibility layer. `SOFA_ENABLE_LEGACY_HEADERS` variable is used to activate the compatibility layer.
 → approved but let open for further review (<7 days)
 - [#3599 [MultiThreading] Prepare data for rendering in parallel](https://github.com/sofa-framework/sofa/pull/3599)
 → ready
 - [#3598 [MultiThreading] Reorganize following SOFA structure](https://github.com/sofa-framework/sofa/pull/3598)
-Plugin proposing code is now following the architecture of SOFA. SOFA_ENABLE_LEGACY_HEADERS variable is used to activate the compatibility layer.
+Plugin proposing code is now following the architecture of SOFA. `SOFA_ENABLE_LEGACY_HEADERS` variable is used to activate the compatibility layer.
 → ready
 - [#3597 [Simulation] SceneCheck can be added in plugins](https://github.com/sofa-framework/sofa/pull/3597)
 This PR arises from the fact that we want to invite more users to use codes from the Multithreading. SceneCheck is generalized. We discussed the fact that in the Multithreading plugin components are named MultithreadingNameOfChildClass: the SceneCheck now suggests to use this verbose component name.
-Discussion took place on the suggestion to use such code, should the MT classes be aliases of the sequential code, should the user have a boolean "threaded" data option that would activate one or the other version.
+Discussion took place on the suggestion to use such code, should the MT classes be aliases of the sequential code, should the user have a boolean `threaded` data option that would activate one or the other version.
 → ready
 - [#3596 [MultiThreading] Parallel springs](https://github.com/sofa-framework/sofa/pull/3596)
 Note on the call super. #3317 was a PR testing a new design. Call super issue open in [#785](https://github.com/sofa-framework/sofa/issues/785). Work todo: use modern accessors instead of beginEdit
@@ -33,7 +33,7 @@ Note on the call super. #3317 was a PR testing a new design. Call super issue op
 - [#3595 [GUI] Fix CMake Packaging](https://github.com/sofa-framework/sofa/pull/3595)
 → ready
 - [#3592 [defaulttype] Template aliases for CRS matrices](https://github.com/sofa-framework/sofa/pull/3592)
-Related to #3451
+Related to issue [#3451](https://github.com/sofa-framework/sofa/issues/3451)
 → ready
 - [#3590 [Collision.Detection] Rename DefaultPipeline into CollisionPipeline](https://github.com/sofa-framework/sofa/pull/3590)
 To be rebased

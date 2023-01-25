@@ -11,7 +11,7 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 - Coupling of SOFA and Unreal Engine is coming soon!
 - Caribou plugin: new investigation on CMake and FEM
 - Soon a tutorial video on coding with Multithreading plugin in SOFA
-- Float compilation: all scenes are usually using template=Vec3d we should use the SReal version template=Vec3 allowing us to test the float cases. Is float really useful?
+- Float compilation: all scenes are usually using `template=Vec3d` we should use the SReal version `template=Vec3` allowing us to test the float cases. Is float really useful?
 Remark added in [#3451](https://github.com/sofa-framework/sofa/issues/3451)
 
 ### SOFA PR review

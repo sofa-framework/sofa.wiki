@@ -28,7 +28,7 @@ This PR arises from the fact that we want to invite more users to use codes from
 Discussion took place on the suggestion to use such code, should the MT classes be aliases of the sequential code, should the user have a boolean `threaded` data option that would activate one or the other version.
 → ready
 - [#3596 [MultiThreading] Parallel springs](https://github.com/sofa-framework/sofa/pull/3596)
-Note on the call super. #3317 was a PR testing a new design. Call super issue open in [#785](https://github.com/sofa-framework/sofa/issues/785). Work todo: use modern accessors instead of beginEdit
+Note on the call super. [#3317](https://github.com/sofa-framework/sofa/pull/3317) was a PR testing a new design. Call super issue open in [#785](https://github.com/sofa-framework/sofa/issues/785). Work todo: use modern accessors instead of beginEdit
 → wip
 - [#3595 [GUI] Fix CMake Packaging](https://github.com/sofa-framework/sofa/pull/3595)
 → ready

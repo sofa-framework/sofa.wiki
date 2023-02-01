@@ -6,7 +6,8 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 - New consortium member! University Clermont Auvergne interested in stent simulation, thanks for their support
 - New opensource plugin coupling [SOFA - Unreal Engine released by InfinyTech3D](https://github.com/InfinyTech3D/SofaUE5-Renderer)
 - New [tutorial on parallelism in SOFA](https://www.youtube.com/watch?v=MwvRX-1ouRk) from Alexandre
-- Training sessions going on! Check the next dates: https://www.sofa-framework.org/sofa-events/sofa-training-sessions/
+- Training sessions going on! [Check online for next dates](https://www.sofa-framework.org/sofa-events/sofa-training-sessions/
+)
 - Work on Caribou get restarted!
 
 ### Technical discussions

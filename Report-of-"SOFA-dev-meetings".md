@@ -1,6 +1,59 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 01/02/2023
+### News
+- New consortium member! University Clermont Auvergne interested in stent simulation, thanks for their support
+- New opensource plugin coupling [SOFA - Unreal Engine released by InfinyTech3D](https://github.com/InfinyTech3D/SofaUE5-Renderer)
+- New [tutorial on parallelism in SOFA](https://www.youtube.com/watch?v=MwvRX-1ouRk) from Alexandre
+- Training sessions going on! Check the next dates: https://www.sofa-framework.org/sofa-events/sofa-training-sessions/
+- Work on Caribou get restarted!
+
+### Technical discussions
+- [BeamAdapter] Change of behaviour in InterventionalRadiologyController [#87](https://github.com/sofa-framework/BeamAdapter/issues/87)
+Bug has been identified for beams that are not visible, the computation using the curvilinear abscissa fails
+→ a PR will be submitted by Camille with his python script possibly fixing the issue
+
+### SOFA PR review
+- [#3612 [SofaPhysicsAPI] Fix compilation by replacing use of SofaGUI by sofa::GUI::common](https://github.com/sofa-framework/sofa/pull/3612)
+    → ready
+- [#3611 [Cmake] Update warning replacement message for deprecated macro sofa_add_XX](https://github.com/sofa-framework/sofa/pull/3611)
+    → ready
+- [#3607 [MultiThreading] Factorize task scheduler user](https://github.com/sofa-framework/sofa/pull/3607)
+    Work factorizing and cleaning the code but compilation fails
+    → wip
+- [#3605 [SofaCUDA] Reorganize following SOFA structure (2/n)](https://github.com/sofa-framework/sofa/pull/3605)
+    Wait for #3596, apply the new architecture using SofaCUDA
+    → let it to review waiting for Alex feedback
+- [#3601 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/3601)
+    New architecture validated: SofaCUDA/component/…
+    namespace sofa::gpu::cuda remains for utility code, to be discussed if we want to keep it
+    → to review
+- [#3596 [MultiThreading] Parallel springs](https://github.com/sofa-framework/sofa/pull/3596)
+    Reviews taken into account
+    → ready
+- [#3590 [Collision.Detection] Rename DefaultPipeline into CollisionPipeline](https://github.com/sofa-framework/sofa/pull/3590)
+    Use SOFA_DEPRECATED_ATTRIBUTE instead
+    → wip
+
+### SofaPython3 PR review
+- [#332 Update cmake.in to fix configuration step](https://github.com/sofa-framework/SofaPython3/pull/332)
+→ ready and merged
+
+### PR merged within the week
+- [#3606 [Components] rename shadow variable](https://github.com/sofa-framework/sofa/pull/3606)
+- [#3603 [SofaCUDA] Missing support for double precision floating-points](https://github.com/sofa-framework/sofa/pull/3603)
+- [#3599 [MultiThreading] Prepare data for rendering in parallel](https://github.com/sofa-framework/sofa/pull/3599)
+- [#3598 [MultiThreading] Reorganize following SOFA structure](https://github.com/sofa-framework/sofa/pull/3598)
+- [#3597 [Simulation] SceneCheck can be added in plugins](https://github.com/sofa-framework/sofa/pull/3597)
+- [#3595 [GUI] Fix CMake Packaging](https://github.com/sofa-framework/sofa/pull/3595)
+- [#3594 [Spring] Remove duplicated code](https://github.com/sofa-framework/sofa/pull/3594)
+- [#3592 [defaulttype] Template aliases for CRS matrices](https://github.com/sofa-framework/sofa/pull/3592)
+- [#3588 [examples] Apply Sofa/Component structure for all examples](https://github.com/sofa-framework/sofa/pull/3588)
+- [#3586 [LinearAlgebra] Factorize rotateMatrix in RotationMatrix](https://github.com/sofa-framework/sofa/pull/3586)
+
+
+----
 
 # 25/01/2023
 ### News

@@ -43,7 +43,7 @@ Check force derivation but impossible to test in a simulation since the feature 
 - [#3624 [Tutorials] Fix CMake with Sofa.GUI](https://github.com/sofa-framework/sofa/pull/3624)
 Compilation error due to missing updates includes
 → wip
-[#3620 [Simulation.Graph] SimpleAPI: Remove reference to Node argument in createChild()](https://github.com/sofa-framework/sofa/pull/3620)
+- [#3620 [Simulation.Graph] SimpleAPI: Remove reference to Node argument in createChild()](https://github.com/sofa-framework/sofa/pull/3620)
 → ready
 - [#3607 [MultiThreading] Factorize task scheduler user](https://github.com/sofa-framework/sofa/pull/3607)
 Compilation has been fixed (decoration with deprecation was creating the error)

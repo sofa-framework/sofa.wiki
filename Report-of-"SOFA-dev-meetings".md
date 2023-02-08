@@ -1,6 +1,73 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 08/02/2023
+### News
+- 2-week Jessy's internship on SOFA with investigations on pip install / conda install (SOFA deployment for python environment)
+- Training material getting updated (continuum mechanics with Caribou)
+- Soon, Inria Days on HPC : topic of resolution of linear systems could be of interest. We'll keep you updated!
+- Events: SOFA has the opportunity to attend Vivatech & SoFraSimS 2023
+
+### Technical discussions
+- CI slaves : validity date extended
+Strange behavior using PenalityContactForceField with flashing contact point
+Update on the Caribou plugin
+Several repositories where CMake macros needed changed
+  - [https://github.com/remibessard/sofa/tree/for_Caribou_with_SOFA_CMake ](https://github.com/remibessard/sofa/tree/for_Caribou_with_SOFA_CMake)
+  - [https://github.com/remibessard/SofaPython3/tree/for_Caribou_with_SOFA_CMake ](https://github.com/remibessard/SofaPython3/tree/for_Caribou_with_SOFA_CMake)
+  - [https://github.com/remibessard/caribou/tree/CMake_refactoring_with_SOFA_Macros ](https://github.com/remibessard/caribou/tree/CMake_refactoring_with_SOFA_Macros)
+- Several questions risen
+  - On Windows, why dlls are not copied in bin/ in when installing (unless, executing runSofa is impossible)
+  - On Windows, why keeping the folders Release/Debug/...
+  - Why the rules sofa/cmake/Module/windeployqt.cmake specify specific rules for the folders "resources" et "location"?
+- What has been tested
+  - In-tree compilation (Windows / Linux(wsl/debian))
+  - Use of Python bindings (Windows / Linux(wsl/debian))
+- Remains to be tested
+  - MacOs
+  - Out-of-tree compilation
+
+### SOFA PR review
+- [#3629 [Component.Engine] Replace some explicit instanciations on double with SReal](https://github.com/sofa-framework/sofa/pull/3629)
+→ ready
+- [#3628 [Sofa.framework] Compile and run tests when SReal is float](https://github.com/sofa-framework/sofa/pull/3628)
+→ ready
+- [#3627 [Sofa] Remove warnings](https://github.com/sofa-framework/sofa/pull/3627)
+Suggestion made
+→ keep to review
+- [#3626 [Collision.Response.Contact] Implement addKToMatrix for PenalityContactForceField](https://github.com/sofa-framework/sofa/pull/3626)
+Check force derivation but impossible to test in a simulation since the feature is not available before #2777
+→ keep to review
+- [#3625 [Contributing] Update file to mention good first issue](https://github.com/sofa-framework/sofa/pull/3625)
+→ ready
+- [#3624 [Tutorials] Fix CMake with Sofa.GUI](https://github.com/sofa-framework/sofa/pull/3624)
+Compilation error due to missing updates includes
+→ wip
+[#3620 [Simulation.Graph] SimpleAPI: Remove reference to Node argument in createChild()](https://github.com/sofa-framework/sofa/pull/3620)
+→ ready
+- [#3607 [MultiThreading] Factorize task scheduler user](https://github.com/sofa-framework/sofa/pull/3607)
+Compilation has been fixed (decoration with deprecation was creating the error)
+→ ready
+- [#3605 [SofaCUDA] Reorganize following SOFA structure (2/n)](https://github.com/sofa-framework/sofa/pull/3605)
+Merged first #3601
+→ keep to review
+- [#3601 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/3601)
+Discussion on namespace (for code *.cu) will be updated later
+→ ready
+- [#2777 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/2777)
+PR is getting cleaned and updated (reason why the #3626 has been created).
+Before merging it, Alex would like to make sure that mapped non-linear mappings.
+InteractionForceFields are now working with the new API. However, performance and pattern-constance awareness are now paused. This could be done later.
+→ keep to review
+
+### PR merged within the week
+- [#3622 [all] Update totalmass to totalMass](https://github.com/sofa-framework/sofa/pull/3622)
+- [#3612 [SofaPhysicsAPI] Fix compilation by replacing use of SofaGUI by sofa::GUI::common](https://github.com/sofa-framework/sofa/pull/3612)
+- [#3611 [Cmake] Update warning replacement message for deprecated macro sofa_add_XX](https://github.com/sofa-framework/sofa/pull/3611)
+- [#3596 [MultiThreading] Parallel springs](https://github.com/sofa-framework/sofa/pull/3596)
+- [#3590 [Collision.Detection] Rename DefaultPipeline into CollisionPipeline](https://github.com/sofa-framework/sofa/pull/3590)
+
+----
 # 01/02/2023
 ### News
 - New consortium member! University Clermont Auvergne interested in stent simulation, thanks for their support

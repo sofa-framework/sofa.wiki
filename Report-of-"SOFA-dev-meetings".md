@@ -54,7 +54,7 @@ Merged first #3601
 - [#3601 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/3601)
 Discussion on namespace (for code *.cu) will be updated later
 → ready
-- [#2777 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/2777)
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
 PR is getting cleaned and updated (reason why the #3626 has been created).
 Before merging it, Alex would like to make sure that mapped non-linear mappings.
 InteractionForceFields are now working with the new API. However, performance and pattern-constance awareness are now paused. This could be done later.

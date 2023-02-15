@@ -1,5 +1,61 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
+
+----
+# 15/02/2023
+### News
+- Discussion about the organization of the SOFA Technical Committee (STC)
+- Update about [Jessy’s internship](https://namejess.gitlab.io/namejess-docs/inria/sofa-conda-build/)
+- Contributing guideline: a new scheme will be proposed to clarify the discussion & contribution process 
+- [Gitter moved to [Matrix]](https://app.gitter.im/#/room/#sofa-framework_sofa:gitter.im). TODO : add widget for recent activity
+
+### Technical discussions
+- [Cuda async template unavailable #3644](https://github.com/sofa-framework/sofa/discussions/3644)
+- Template auto-instantiation caused a problem with CUDA. The role of template auto-instantiation should be re-discussed while the current fix removing the replacement of CRS_f to CRS_d is satisfactory for now.
+Update on the Caribou plugin: CMake of the SofaCaribou is being made similar to SOFA. For Caribou, CMake macros are not doing what is needed on Windows with python
+- CUDA : review the content of SofaCUDA and make it compatible with other plugins (Defrost)
+- CI : idea of STC discussion could be to clean all tests/scenes on the CI
+
+### SOFA PR review
+- [#3650 [SofaCUDA] No longer use deprecated texture references in TetraTLED](https://github.com/sofa-framework/sofa/pull/3650)
+Texture references have been disabled. Texture object could also have been used but it would have needed a dense refactoring. So a GPU pointer has been preferred. Fred will test the PR, Hexahedron is to be done.
+→ keep to review
+- [#3649 [all] Lifecycle v23.06 2/n](https://github.com/sofa-framework/sofa/pull/3649)
+Wait for #3634
+→ keep to review
+- [#3635 [Scenes] Use "floating-point type"-independent templates](https://github.com/sofa-framework/sofa/pull/3635)
+→ ready
+- [#3634 [all] Lifecycle v23.06 1/n](https://github.com/sofa-framework/sofa/pull/3634)
+→ wait CI and then ready
+- [#3627 [Sofa] Remove warnings](https://github.com/sofa-framework/sofa/pull/3627)
+Remove both attribute [[maybe_used]] and the variable itself which does not seem to be actually used in the computation
+→ back to wip
+- [#3535 [all] Lifecycle v22.06](https://github.com/sofa-framework/sofa/pull/3535)
+Considered as ready
+→ ready
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+Will be rebased and tested in the next days
+→ keep to review
+
+
+### PR merged within the week
+- [#3646 [defaulttype] Fix cuda template instantiation](https://github.com/sofa-framework/sofa/pull/3646)
+- [#3637 [GUI.Qt, Multithreading] Fix compilation when SReal=float](https://github.com/sofa-framework/sofa/pull/3637)
+- [#3636 [Topology.Container.Grid] RegularGrid: Fix rounding errors with SReal=float](https://github.com/sofa-framework/sofa/pull/3636)
+- [#3633 [Type] Fix massive warning due to Mat.h](https://github.com/sofa-framework/sofa/pull/3633)
+- [#3632 [SofaCUDA] Clean removed code and add useful one](https://github.com/sofa-framework/sofa/pull/3632)
+- [#3629 [Component.Engine] Replace some explicit instanciations on double with SReal](https://github.com/sofa-framework/sofa/pull/3629)
+- [#3628 [Sofa.framework] Compile and run tests when SReal is float](https://github.com/sofa-framework/sofa/pull/3628)
+- [#3626 [Collision.Response.Contact] Implement addKToMatrix for PenalityContactForceField](https://github.com/sofa-framework/sofa/pull/3626)
+- [#3625 [Contributing] Update file to mention good first issue](https://github.com/sofa-framework/sofa/pull/3625)
+- [#3624 [Tutorials] Fix CMake with Sofa.GUI](https://github.com/sofa-framework/sofa/pull/3624)
+- [#3620 [Simulation.Graph] SimpleAPI: Remove reference to Node argument in createChild()](https://github.com/sofa-framework/sofa/pull/3620)
+- [#3607 [MultiThreading] Factorize task scheduler user](https://github.com/sofa-framework/sofa/pull/3607)
+- [#3605 [SofaCUDA] Reorganize following SOFA structure (2/n)](https://github.com/sofa-framework/sofa/pull/3605)
+- [#3601 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/3601)
+
+
+
 ----
 # 08/02/2023
 ### News

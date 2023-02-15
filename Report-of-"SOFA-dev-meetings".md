@@ -28,7 +28,7 @@ Wait for #3634
 - [#3634 [all] Lifecycle v23.06 1/n](https://github.com/sofa-framework/sofa/pull/3634)
 → wait CI and then ready
 - [#3627 [Sofa] Remove warnings](https://github.com/sofa-framework/sofa/pull/3627)
-Remove both attribute [[maybe_used]] and the variable itself which does not seem to be actually used in the computation
+Remove both attribute \[\[maybe_used\]\] and the variable itself which does not seem to be actually used in the computation
 → back to wip
 - [#3535 [all] Lifecycle v22.06](https://github.com/sofa-framework/sofa/pull/3535)
 Considered as ready

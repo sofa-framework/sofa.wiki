@@ -17,7 +17,7 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 - Work on non-linear mappings continues: RigidMapping has been reviewed. An API is still there (getK(), a data geometricStiffness) but seems to be broken. The implementation should be assessed
 
 ### SOFA PR review
--[#3672 [Helper] ArgumentParser: Fix map insertion when parsing more than once](https://github.com/sofa-framework/sofa/pull/3672)
+- [#3672 [Helper] ArgumentParser: Fix map insertion when parsing more than once](https://github.com/sofa-framework/sofa/pull/3672)
 Arguments of SOFA seem not to consider the path of a file if the arguments are given before the file path. Several scenes fail. It needs to be investigated and fixed in another PR
 → ready & merged
 - [#3671 [Helper, GL] Fix various memleaks](https://github.com/sofa-framework/sofa/pull/3671)

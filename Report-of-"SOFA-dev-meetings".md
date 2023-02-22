@@ -1,5 +1,65 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
+----
+
+# 22/02/2023
+### News
+- Organization of the [STC days](https://www.sofa-framework.org/sofa-events/technical-committees/) in Paris
+  - Location being defined
+  - [!!! Dates will be changed : 23 → 26th May !!!](https://www.sofa-framework.org/sofa-events/agenda-2023/)
+- A new graph to present how to contribute code projects in the dev process of SOFA: [Contributing guideline](https://drive.google.com/file/d/1R7zSbPBuQ4J9esZeRoTMJwLWGhJDkTnx/view?usp=sharing)
+
+### Technical discussions
+- ALL PR must be first rebased with #3672 to check the tests
+- Lifecycle for v23.06 is being prepared
+- [Log mutex locked twice (leading to crash) · Issue #3610](https://github.com/sofa-framework/sofa/issues/3610)
+- Qt error is catched and displayed with msg. This creates a msg within another msg which generates a double mutex. Recursive mutex could solve it but it looks more like a design issue. We should maybe avoid forwarding messages within a SOFA msg
+- Work on non-linear mappings continues: RigidMapping has been reviewed. An API is still there (getK(), a data geometricStiffness) but seems to be broken. The implementation should be assessed
+
+### SOFA PR review
+-[#3672 [Helper] ArgumentParser: Fix map insertion when parsing more than once](https://github.com/sofa-framework/sofa/pull/3672)
+Arguments of SOFA seem not to consider the path of a file if the arguments are given before the file path. Several scenes fail. It needs to be investigated and fixed in another PR
+→ ready & merged
+- [#3671 [Helper, GL] Fix various memleaks](https://github.com/sofa-framework/sofa/pull/3671)
+MeshTopologyLoader uses the FactoryMesh::create function which creates a pointer but does not delete it. More generally MeshTopologyLoader #42 mention the fact that this part of the code should be deprecated (but it is still used in SparseGridRamification)
+→ ready
+- [#3670 [MechanicalLoad] Fix ConstantForceField when no force given](https://github.com/sofa-framework/sofa/pull/3670)
+In the initData of the d_force data, it should be set to an explicit default value
+→ wip
+- [#3668 [MultiThreading] Implement addDForce in ParallelStiffSpringForceField](https://github.com/sofa-framework/sofa/pull/3668)
+→ ready
+- [#3666 [Helper,Geometry] Move proximity classes into free functions](https://github.com/sofa-framework/sofa/pull/3666)
+→ ready
+- [#3665 [Core] Use std::function for Link's Validator (and fix UB)](https://github.com/sofa-framework/sofa/pull/3665)
+→ ready
+- [#3664 [Core] Fix UB (misaligned address) when comparing string](https://github.com/sofa-framework/sofa/pull/3664)
+→ ready
+- [#3655 [all] Lifecycle v23.06 4/n](https://github.com/sofa-framework/sofa/pull/3655)
+Wait for CI and merge
+→ keep to review
+- [#3654 [all] Lifecycle v23.06 3/n](https://github.com/sofa-framework/sofa/pull/3654)
+→ ready
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+Should not wait for the integration of the feature of geometric stiffness. Few fixes to be done and then ALL should test their scene with this new API.
+→ keep to review
+
+### SofaPython3 PR review
+- [#333 Extract testing features from the main library](https://github.com/sofa-framework/SofaPython3/pull/3)
+→ ready
+
+### PR merged within the week
+- [#3672 [Helper] ArgumentParser: Fix map insertion when parsing more than once](https://github.com/sofa-framework/sofa/pull/3672)
+- [#3667 [MultiThreading] Remove obsolete documentation](https://github.com/sofa-framework/sofa/pull/3667)
+- [#3660 [SofaCUDA] Reorganize following SOFA structure (3/n)](https://github.com/sofa-framework/sofa/pull/3660)
+- [#3658 [Collision.Geometry] Fix transparency while displaying the Bounding Collision Cubemodel](https://github.com/sofa-framework/sofa/pull/3658)
+- [#3650 [SofaCUDA] No longer use deprecated texture references in TetraTLED](https://github.com/sofa-framework/sofa/pull/3650)
+- [#3649 [all] Lifecycle v23.06 2/n](https://github.com/sofa-framework/sofa/pull/3649)
+- [#3635 [Scenes] Use "floating-point type"-independent templates](https://github.com/sofa-framework/sofa/pull/3635)
+- [#3634 [all] Lifecycle v23.06 1/n](https://github.com/sofa-framework/sofa/pull/3634)
+- [#3627 [Sofa] Remove warnings](https://github.com/sofa-framework/sofa/pull/3627)
+- [#3626 [Collision.Response.Contact] Implement addKToMatrix for PenalityContactForceField](https://github.com/sofa-framework/sofa/pull/3626)
+- [#3605 [SofaCUDA] Reorganize following SOFA structure (2/n)](https://github.com/sofa-framework/sofa/pull/3605)
+- [#3535 [all] Lifecycle v22.06](https://github.com/sofa-framework/sofa/pull/3535)
 
 ----
 # 15/02/2023

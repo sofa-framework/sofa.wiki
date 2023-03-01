@@ -41,7 +41,7 @@ Feedback on the code given to Eulalie, and Paul will take a look
 Tests are added.
 → ready
 - [#2988 [All] Propose a new gravity API](https://github.com/sofa-framework/sofa/pull/2988)
-Not enough convincing argument to bring sucha  break unbg feature
+Not enough convincing arguments to bring such a breaking feature into SOFA.
 → close after STC#15
 - [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
 Geometric stiffness is managed even for mapped non-linear mappings. Only current implementations of non-linear mappings are strange in several codes (like RigidMapping, where geometric stiffness behavior is deactivated by default)

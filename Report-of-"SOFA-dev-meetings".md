@@ -2,6 +2,74 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+# 01/03/2023
+### News
+- [Organization of the STC#15](https://www.sofa-framework.org/sofa-events/technical-committees/): more information coming very soon!!
+
+### Technical discussions
+- Work on CMake  in Caribou plugin and associated SofaPython3 plugin by Rémi
+- Discussion about FEM for continuum mechanics: TetahedronFEMForceField vs TetrahedralCorotational no more differences
+  - TetrahedronFEMForceField proposes linear elasticity in small deformation, a corotational approach for large displacement, a corotational-SVD approach
+  -  TetrahedralCorotationalFEMForceField proposes the same with without factorizing code from TetrahedronFEMForceField (no inheritance). Erik started a work of factorization with TetrahedronFEMForceField
+  -  FastTetrahedralCorotationalForceField: results differ due to code optimizations/approximations
+
+### SOFA PR review
+- [#3692 [MechanicalLoad] Stupid check for consistency between state and topology](https://github.com/sofa-framework/sofa/pull/3692)
+→ ready
+- [#3691 [Spring] Check for nullptr in RestShapeSpringsForceField](https://github.com/sofa-framework/sofa/pull/3691)
+componentState to be added
+→ wip
+- [#3690 [FEM.Elastic] Check for nullptr in BeamFEMForceField](https://github.com/sofa-framework/sofa/pull/3690)
+→ ready
+- [#3687 [Collision] Make the (CubeModel) BoundingTree deterministic](https://github.com/sofa-framework/sofa/pull/3687)
+The use of stable_sort is slower than the basic sort. While having a deterministic result is expected for CI and for industrial applications. A more efficient while deterministic approach could be found like an additional check on other dimensions in the comparison operator. Test and benchmark should be done.
+→ to be rediscussed
+- [#3685 [all] Simple robustification](https://github.com/sofa-framework/sofa/pull/3685)
+→ ready
+- [#3684 [SofaCUDA] Remove BeamLinearMapping<Rigid3fTypes,.>](https://github.com/sofa-framework/sofa/pull/3684)
+→ ready and fast merge
+- [#3683 [Analyze] Raw pointers to Links](https://github.com/sofa-framework/sofa/pull/3683)
+In an effort of generating the documentation, Alex fixed components crashing at initialization without data input. Paul noted that AverageCoord might be wrong for the Quat parts since a statistical average should be computed. PR to come
+→ ready
+- [#3682 [all] Give reason when component cannot be created](https://github.com/sofa-framework/sofa/pull/3682)
+Clean is needed to clean the reason why a component cannot be created. Logs therefore are added, highlighting the fact that canCreate functions are sometimes copypasted. #3309 and #3311 were also going in this direction. #3309 factorizing this part of the code is set back to review.
+→ ready
+- [#3680 [mapping] RigidRigidMapping: fixes init](https://github.com/sofa-framework/sofa/pull/3680)
+Feedback on the code given to Eulalie, and Paul will take a look
+→ keep to review
+- [#3677 [Simulation] Error when trying to load a non-existing file](https://github.com/sofa-framework/sofa/pull/3677)
+Tests are added.
+→ ready
+- [#2988 [All] Propose a new gravity API](https://github.com/sofa-framework/sofa/pull/2988)
+Not enough convincing argument to bring sucha  break unbg feature
+→ close after STC#15
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+Geometric stiffness is managed even for mapped non-linear mappings. Only current implementations of non-linear mappings are strange in several codes (like RigidMapping, where geometric stiffness behavior is deactivated by default)
+→ stay tuned
+
+### PR merged within the week
+- [#3694 [Testing] Fix CMake config after removal of compat](https://github.com/sofa-framework/sofa/pull/3694)
+- [#3689 [IO.Mesh] Fix UB when filename is empty](https://github.com/sofa-framework/sofa/pull/3689)
+- [#3688 [SofaCUDA] Add missing templates for Cuda MechanicalObject](https://github.com/sofa-framework/sofa/pull/3688)
+- [#3686 [MultiThreading] Empty string instead of null pointer in DataExchange](https://github.com/sofa-framework/sofa/pull/3686)
+- [#3676 [Multithreading] Fix AnimationLoopParallelScheduler](https://github.com/sofa-framework/sofa/pull/3676)
+- [#3675 [Defaulttype] Add generic precision aliases for Mat templates](https://github.com/sofa-framework/sofa/pull/3675)
+- [#3674 [CI, Scenes] Restore custom parameters for the scene-tests](https://github.com/sofa-framework/sofa/pull/3674)
+- [#3672 [Helper] ArgumentParser: Fix map insertion when parsing more than once](https://github.com/sofa-framework/sofa/pull/3672)
+- [#3671 [Helper, GL] Fix various memleaks](https://github.com/sofa-framework/sofa/pull/3671)
+- [#3670 [MechanicalLoad] Fix ConstantForceField when no force given](https://github.com/sofa-framework/sofa/pull/3670)
+- [#3668 [MultiThreading] Implement addDForce in ParallelStiffSpringForceField](https://github.com/sofa-framework/sofa/pull/3668)
+- [#3666 [Helper,Geometry] Move proximity classes into free functions](https://github.com/sofa-framework/sofa/pull/3666)
+- [#3665 [Core] Use std::function for Link's Validator (and fix UB)](https://github.com/sofa-framework/sofa/pull/3665)
+- [#3664 [Core] Fix UB (misaligned address) when comparing string](https://github.com/sofa-framework/sofa/pull/3664)
+- [#3660 [SofaCUDA] Reorganize following SOFA structure (3/n)](https://github.com/sofa-framework/sofa/pull/3660)
+- [#3655  [all] Lifecycle v23.06 4/n](https://github.com/sofa-framework/sofa/pull/3655)
+- [#3654  [all] Lifecycle v23.06 3/n](https://github.com/sofa-framework/sofa/pull/3654)
+- [#3649 [all] Lifecycle v23.06 2/n](https://github.com/sofa-framework/sofa/pull/3649)
+
+
+----
+
 # 22/02/2023
 ### News
 - Organization of the [STC days](https://www.sofa-framework.org/sofa-events/technical-committees/) in Paris

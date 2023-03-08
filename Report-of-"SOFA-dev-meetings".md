@@ -1,6 +1,55 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 08/03/2023
+
+### Technical discussions
+- [[Collision] Make the (CubeModel) BoundingTree deterministic](https://github.com/sofa-framework/sofa/pull/3687)
+  - https://github.com/sofa-framework/sofa/pull/3703
+  - [#3687](https://github.com/sofa-framework/sofa/pull/3687) is selected to be merged (code is cleaner, easier to understand and performances difference are probably negligible. Remains to be done: re-generate the regression results.
+- [[InterventionalRadiologyController] Revert sampling change of behaviour](https://github.com/sofa-framework/BeamAdapter/pull/88)
+Change of behavior introduced in https://github.com/sofa-framework/BeamAdapter/pull/62. A fix to restore the previous behavior in:
+https://github.com/sofa-framework/BeamAdapter/pull/88. The fix must be tested on scenes using the components. Decision on the merge will be taken next dev meeting
+
+### SOFA PR review
+- [#3702 [IO.Mesh] Fix mesh creation if load called multiple times](https://github.com/sofa-framework/sofa/pull/3702)
+    This PR indicates that doLoad is called twice. It is called twice because the callback calls itself. The Data is edited whereas it is an output of the callback. The use of a WriteOnlyAccessor instead of WriteAccessor (or beginEdit) fixes this issue. Ready
+    An issue must be created to warn that a WriteAccessor (or beginEdit) cannot be used in a callback -> https://github.com/sofa-framework/sofa/issues/3709
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+    Reviews are required
+    → keep to review
+- [#3309 [Sofa.Core] Refactor BaseObject::canCreate & BaseObject::create](https://github.com/sofa-framework/sofa/pull/3309)
+    → wip
+- [#3687 [Collision] Make the (CubeModel) BoundingTree deterministic](https://github.com/sofa-framework/sofa/pull/3687)
+    Wait for regression results
+    → keep to review
+- [#3691 [Spring] Check for nullptr in RestShapeSpringsForceField](https://github.com/sofa-framework/sofa/pull/3691)
+    instead of invalidating the component, return silently
+    → wip
+
+### SofaPython3 PR review
+- [#337 Fix test according to the fix of string creation](https://github.com/sofa-framework/SofaPython3/pull/337)
+Depends on https://github.com/sofa-framework/sofa/pull/3702
+→ keep to review
+- [#336 Support dev environments on Windows](https://github.com/sofa-framework/SofaPython3/pull/336)
+Ready but to test with the installed SOFA.
+→ ready
+- [#335 Prevent division by zero](https://github.com/sofa-framework/SofaPython3/pull/335)
+Exception must be thrown if nfo.size() is zero. If nfo.size() is zero, it must indicate a bug in SOFA. Need to be investigate to locate the bug.
+→ keep to review
+
+### PR merged within the week
+- [#3698 [Geomagic] Fix potential crash at exit when device has not been init](https://github.com/sofa-framework/sofa/pull/3698)
+- [#3692 [MechanicalLoad] Stupid check for consistency between state and topology](https://github.com/sofa-framework/sofa/pull/3692)
+- [#3690 [FEM.Elastic] Check for nullptr in BeamFEMForceField](https://github.com/sofa-framework/sofa/pull/3690)
+- [#3685 [all] Simple robustification](https://github.com/sofa-framework/sofa/pull/3685)
+- [#3684 [SofaCUDA] Remove BeamLinearMapping<Rigid3fTypes,.>](https://github.com/sofa-framework/sofa/pull/3684)
+- [#3683 [Analyze] Raw pointers to Links](https://github.com/sofa-framework/sofa/pull/3683)
+- [#3682 [all] Give reason when component cannot be created](https://github.com/sofa-framework/sofa/pull/3682)
+- [#3678 [Config] Disable SOFA_EXTERN_TEMPLATE](https://github.com/sofa-framework/sofa/pull/3678)
+- [#3677 [Simulation] Error when trying to load a non-existing file](https://github.com/sofa-framework/sofa/pull/3677)
+
+----
 
 # 01/03/2023
 ### News

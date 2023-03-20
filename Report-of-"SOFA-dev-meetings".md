@@ -1,5 +1,33 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
+
+----
+# 15/03/2023
+
+### SOFA PR review
+- [#3714 [Core] TLink: Fix warnings about comparisons between unnamed enums](https://github.com/sofa-framework/sofa/pull/3714)
+→ ready
+- [#3713 [GUI.Qt] Clean and fix in the "inspector" panel](https://github.com/sofa-framework/sofa/pull/3713)
+→ ready
+- [#3711  [all] Remove a bunch of warnings](https://github.com/sofa-framework/sofa/pull/3711)
+→ ready
+- [#3706 [LinearSolver.Direct] Make sure the matrix is factorized in SparseCholeskySolver](https://github.com/sofa-framework/sofa/pull/3706)
+→ ready
+- [#3703 [Collision.Geometry] Replace comparison operator for deterministic sort](https://github.com/sofa-framework/sofa/pull/3703)
+→ closed
+- [#3693 [Helper] Fix FileRepository::relativeToPath](https://github.com/sofa-framework/sofa/pull/3693)
+→ ready
+- [#3691 [Spring] Check for nullptr in RestShapeSpringsForceField](https://github.com/sofa-framework/sofa/pull/3691)
+Reviews taken into account
+→ ready
+- [#3687 [Collision] Make the (CubeModel) BoundingTree deterministic](https://github.com/sofa-framework/sofa/pull/3687)
+No more regression
+→ ready, but [PR #39 in Regression](https://github.com/sofa-framework/Regression/pull/39) must be merged first
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+→ keep to review
+
+
+
 ----
 # 08/03/2023
 

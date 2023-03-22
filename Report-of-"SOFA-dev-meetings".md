@@ -1,5 +1,33 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
+----
+# 22/03/2023
+
+### SOFA PR review
+- [#3740 [Mapping.NonLinear] Geometric stiffness method in an OptionsGroup](https://github.com/sofa-framework/sofa/pull/3740)
+    Unit tests are failing
+    → wip
+- [#3738 [applications] rename shadow variable](https://github.com/sofa-framework/sofa/pull/3738)
+    → ready
+- [#3737 [Helper] Improve OptionsGroup](https://github.com/sofa-framework/sofa/pull/3737)
+    Unit tests are failing
+    → wip then ready if fixed within the week
+- [#3680 [Mapping] Adds template to RigidMapping](https://github.com/sofa-framework/sofa/pull/3680)
+    PR does not compile. Need thorough review. But the idea of the PR is accepted
+    → keep to review
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+    Todo: highlight the most important code
+    → keep to review
+
+### PR merged within the week
+- [#3727 [SofaCUDA] Fix includes pointing to compatibility layer](https://github.com/sofa-framework/sofa/pull/3727)
+- [#3713 [GUI.Qt] Clean and fix in the "inspector" panel](https://github.com/sofa-framework/sofa/pull/3713)
+- [#3711 [all] Remove a bunch of warnings](https://github.com/sofa-framework/sofa/pull/3711)
+- [#3707 [Mapping.NonLinear] Move DistanceMultiMapping in its own files](https://github.com/sofa-framework/sofa/pull/3707)
+- [#3706 [LinearSolver.Direct] Make sure the matrix is factorized in SparseCholeskySolver](https://github.com/sofa-framework/sofa/pull/3706)
+- [#3693 [Helper] Fix FileRepository::relativeToPath](https://github.com/sofa-framework/sofa/pull/3693)
+- [#3691 [Spring] Check for nullptr in RestShapeSpringsForceField](https://github.com/sofa-framework/sofa/pull/3691)
+- [#3687 [Collision] Make the (CubeModel) BoundingTree deterministic](https://github.com/sofa-framework/sofa/pull/3687)
 
 ----
 # 15/03/2023

@@ -55,6 +55,11 @@ No more regression
 → keep to review
 
 
+### PR merged within the week
+- [#3702 [IO.Mesh] Fix mesh creation if load called multiple times](https://github.com/sofa-framework/sofa/pull/3702)
+- [#3701 [SofaCUDA] Reorganize following SOFA structure (4/n)](https://github.com/sofa-framework/sofa/pull/3701)
+- [#3700 [LinearAlgebra] Fix crash when matrix has no nonzero values](https://github.com/sofa-framework/sofa/pull/3700)
+
 
 ----
 # 08/03/2023

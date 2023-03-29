@@ -1,6 +1,54 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 29/03/2023
+### News
+- New developers incoming in the community
+- Organization of the STC : topics of the coding sprint will be discussed next week
+- Next events:
+  - CMBBE SOFA workshop in Paris
+  - STC#15 in Paris
+  - SoFraSimS in Nice
+  - VivaTech in Paris
+
+### Technical discussions
+- Merge [#2777](https://github.com/sofa-framework/sofa/pull/2777) is imminent: test next week
+
+### SOFA PR review
+- [#3755 [Tests] S.Components tests compiles with SReal=float](https://github.com/sofa-framework/sofa/pull/3755)
+→ wait the CI, ready
+- [#3754 [Spring] Remove variable redefinitions](https://github.com/sofa-framework/sofa/pull/3754)
+→ ready
+- [#3753 [Type] Support structured binding for type::fixed_array](https://github.com/sofa-framework/sofa/pull/3753)
+Only supported by MSVC
+→ wait CR then ready
+- [#3751 [plugins] ArticulatedSystemMapping : adds size check & fixes typo](https://github.com/sofa-framework/sofa/pull/3751)
+we discussed about a solution: a callback including the validity check could be added on the data so that we are sure about the validity anytime
+→ wip
+- [#3749 [GUI.Qt] Register meta type to fix asynchronous Qt call](https://github.com/sofa-framework/sofa/pull/3749)
+Highlight the low quality of the GUI, looking forward to new work on GUI!
+→ ready
+- [#3741 [Helper] Deprecate constructor of OptionsGroup](https://github.com/sofa-framework/sofa/pull/3741)
+Conflicts to solve and to be rebased.
+→ keep to review
+- [#3740 [Mapping.NonLinear] Geometric stiffness method in an OptionsGroup](https://github.com/sofa-framework/sofa/pull/3740)
+For non-linear mappings, the option group becomes a data. A new PR will be done to create an intermediate class (NonLinearMapping and NonLinearMultiMapping) from which all non-linear classes must inherit.
+→ ready
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+Only remaining a regression on BeamForceFieldTest. Maybe due to the improvement of penalty forces taken into account with a direct (assembled) linear solver.
+→ still to review until the end of next week (April, 7th)
+
+### SofaPython3 PR review
+- [#336 Support dev environments on Windows](https://github.com/sofa-framework/SofaPython3/pull/336)
+→ ready
+
+### PR merged within the week
+- [#3742 [example] Introduce an example for DistanceMultiMapping](https://github.com/sofa-framework/sofa/pull/3742)
+- [#3738 [applications] rename shadow variable](https://github.com/sofa-framework/sofa/pull/3738)
+- [#3737 [Helper] Improve OptionsGroup](https://github.com/sofa-framework/sofa/pull/3737)
+- [#3714 [Core] TLink: Fix warnings about comparisons between unnamed enums](https://github.com/sofa-framework/sofa/pull/3714)
+
+----
 # 22/03/2023
 
 ### SOFA PR review

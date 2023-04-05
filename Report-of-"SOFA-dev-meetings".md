@@ -3,7 +3,7 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 ----
 # 05/04/2023
 ### News
-- SOFA Technical Committee in Paris from May 23th to 26th - Organization
+- [SOFA Technical Committee in Paris from May 23th to 26th](https://www.sofa-framework.org/sofa-events/technical-committees/) - Organization
   - Email will be sent by next week (with registration link)
   - Questions to members / EPIs: which dev topics to tackle
   - [Sprint topics are being listed here](https://github.com/sofa-framework/sofa/issues?q=is%3Aopen+is%3Aissue+label%3ASTC%2315+)

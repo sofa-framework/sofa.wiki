@@ -6,7 +6,7 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 - SOFA Technical Committee in Paris from May 23th to 26th - Organization
   - Email will be sent by next week (with registration link)
   - Questions to members / EPIs: which dev topics to tackle
-  - Sprint topics are being listed [https://github.com/sofa-framework/sofa/issues?q=is%3Aopen+is%3Aissue+label%3ASTC%2315+ ](https://github.com/sofa-framework/sofa/issues?q=is%3Aopen+is%3Aissue+label%3ASTC%2315+)
+  - [Sprint topics are being listed here](https://github.com/sofa-framework/sofa/issues?q=is%3Aopen+is%3Aissue+label%3ASTC%2315+)
   - Dedicated page will be created and updated with all STC#15 information
 - Defrost team is willing to increase the training materials to level up!
 

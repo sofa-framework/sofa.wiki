@@ -1,6 +1,56 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 05/04/2023
+### News
+- SOFA Technical Committee in Paris from May 23th to 26th - Organization
+  - Email will be sent by next week (with registration link)
+  - Questions to members / EPIs: which dev topics to tackle
+  - Sprint topics are being listed [https://github.com/sofa-framework/sofa/issues?q=is%3Aopen+is%3Aissue+label%3ASTC%2315+ ](https://github.com/sofa-framework/sofa/issues?q=is%3Aopen+is%3Aissue+label%3ASTC%2315+)
+  - Dedicated page will be created and updated with all STC#15 information
+- Defrost team is willing to increase the training materials to level up!
+
+### Technical discussions
+- Freeze the release branch v23.06 at the **beginning of May**
+
+### SOFA PR review
+- [#3761 [Mapping.NonLinear] Fix SquareMapping applyDJT](https://github.com/sofa-framework/sofa/pull/3761)
+Test added which was failing due to a misimplementation in the SquareMapping when a K cached matrix was not stored
+→ ready
+- [#3757 [examples] Apply rest position in mappings](https://github.com/sofa-framework/sofa/pull/3757)
+Could be nice to see the impact of applyRestPosition=True as a default value
+→ ready
+- [#3756 [examples] Introduce examples for DistanceMapping and SquareDistanceMapping](https://github.com/sofa-framework/sofa/pull/3756)
+→ ready
+- [#3751 [plugins] ArticulatedSystemMapping : adds size check & fixes typo](https://github.com/sofa-framework/sofa/pull/3751)
+Callback has been properly added
+→ ready
+- [#3680 [Mapping] Adds template to RigidMapping](https://github.com/sofa-framework/sofa/pull/3680)
+Looks good! Last reviews are being done
+→ keep to review
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+Two tasks ongoing:
+on geometric stiffness: combination of non-linear mappings is not working for now (to be done in a next PR)
+on geometric stiffness: take constraint forces into account
+generate the references for the regressions
+→ wip
+
+### SofaPython3 PR review
+- 
+
+### PR merged within the week
+- [#3763 [Core] Fix MSVC warning in Link](https://github.com/sofa-framework/sofa/pull/3763)
+- [#3760 [SofaCUDA] Reorganize following SOFA structure (6/n)](https://github.com/sofa-framework/sofa/pull/3760)
+- [#3758 [SofaCUDA] Reorganize following SOFA structure (5/n)](https://github.com/sofa-framework/sofa/pull/3758)
+- [#3755 [Tests]  S.Components tests compiles with SReal=float](https://github.com/sofa-framework/sofa/pull/3755)
+- [#3754 [Spring] Remove variable redefinitions](https://github.com/sofa-framework/sofa/pull/3754)
+- [#3753 [Type] Support structured binding for type::fixed_array](https://github.com/sofa-framework/sofa/pull/3753)
+- [#3749 [GUI.Qt] Register meta type to fix asynchronous Qt call](https://github.com/sofa-framework/sofa/pull/3749)
+- [#3741 [Helper] Deprecate constructor of OptionsGroup](https://github.com/sofa-framework/sofa/pull/3741)
+- [#3740 [Mapping.NonLinear] Geometric stiffness method in an OptionsGroup](https://github.com/sofa-framework/sofa/pull/3740)
+- [#3714 [Core] TLink: Fix warnings about comparisons between unnamed enums](https://github.com/sofa-framework/sofa/pull/3714)
+
+----
 # 29/03/2023
 ### News
 - New developers incoming in the community

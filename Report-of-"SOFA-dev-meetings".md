@@ -35,9 +35,6 @@ on geometric stiffness: take constraint forces into account
 generate the references for the regressions
 → wip
 
-### SofaPython3 PR review
-- 
-
 ### PR merged within the week
 - [#3763 [Core] Fix MSVC warning in Link](https://github.com/sofa-framework/sofa/pull/3763)
 - [#3760 [SofaCUDA] Reorganize following SOFA structure (6/n)](https://github.com/sofa-framework/sofa/pull/3760)

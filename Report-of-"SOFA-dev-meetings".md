@@ -29,7 +29,7 @@ Revert and just remove the return
 - [#3768 [examples] Introduce example and tests for SquareMapping](https://github.com/sofa-framework/sofa/pull/3768)
 Related to the comment in #2777, this scene and regression is testing the non-linear mappings in series
 → wait for the CI and then ready (regression)
-[#3680 [Mapping] Adds template to RigidMapping](https://github.com/sofa-framework/sofa/pull/3680)
+- [#3680 [Mapping] Adds template to RigidMapping](https://github.com/sofa-framework/sofa/pull/3680)
 Review done
 → ready
 - [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)

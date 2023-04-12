@@ -1,6 +1,53 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 12/04/2023
+### News
+- SOFA Technical Committee [in Paris from May 23th to 26th - SAVE THE DATE](https://www.sofa-framework.org/sofa-events/technical-committees/)
+Announcement email incoming!!!
+  - Registration will be compulsory
+  - Sprint topics are being listed https://github.com/sofa-framework/sofa/issues?q=is%3Aopen+is%3Aissue+label%3ASTC%2315+
+
+### Technical discussions
+- Freeze the release branch v23.06 at the beginning of May
+- Documentation for SofaCUDA should be updated : at least mentioning that CUDA12 is not supported so far (could be updated for the v23.06)
+
+### SOFA PR review
+- [#3782 [Core.Visual, Component.Visual] Create VisualState (formerly Vec3State)](https://github.com/sofa-framework/sofa/pull/3782)
+In the objective to have an Ogl model fully in float for performances, this is a first step towards templating the OglModelImpl. Evaluation of performance gain on Fred’s plugin is ongoing.
+→ keep to review
+- [#3780 [Config] Remove suspicious Eigen macro preventing vectorization](https://github.com/sofa-framework/sofa/pull/3780)
+→ ready
+- [#3776 [Mapping.NonLinear] Implement missing applyJT](https://github.com/sofa-framework/sofa/pull/3776)
+→ ready
+- [#3774 Update CONTRIBUTING.md](https://github.com/sofa-framework/sofa/pull/3774)
+→ ready
+- [#3771 [SofaPhysicsAPI] Remove unreachable code](https://github.com/sofa-framework/sofa/pull/3771)
+Issue pointed by maddin. The return could simply be removed, as well as all GUI related code.
+Revert and just remove the return
+→ wip
+- [#3768 [examples] Introduce example and tests for SquareMapping](https://github.com/sofa-framework/sofa/pull/3768)
+Related to the comment in #2777, this scene and regression is testing the non-linear mappings in series
+→ wait for the CI and then ready (regression)
+[#3680 [Mapping] Adds template to RigidMapping](https://github.com/sofa-framework/sofa/pull/3680)
+Review done
+→ ready
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+Non-linear mappings in series are now supported. Regressions have been updated.
+Last todo : check that constraints are taken into account in non-linear mappings.
+A last discussion takes place today before the merge
+→ keep to review
+
+### PR merged within the week
+- [#3775 [LinearAlgebra] Restore insertion operator for BaseVector](https://github.com/sofa-framework/sofa/pull/3775)
+- [#3763 [Core] Fix MSVC warning in Link](https://github.com/sofa-framework/sofa/pull/3763)
+- [#3761 [Mapping.NonLinear] Fix SquareMapping applyDJT](https://github.com/sofa-framework/sofa/pull/3761)
+- [#3760 [SofaCUDA] Reorganize following SOFA structure (6/n)](https://github.com/sofa-framework/sofa/pull/3760)
+- [#3757 [examples] Apply rest position in mappings](https://github.com/sofa-framework/sofa/pull/3757)
+- [#3756 [examples] Introduce examples for DistanceMapping and SquareDistanceMapping](https://github.com/sofa-framework/sofa/pull/3756)
+- [#3751 [plugins] ArticulatedSystemMapping : adds size check & fixes typo](https://github.com/sofa-framework/sofa/pull/3751)
+
+----
 # 05/04/2023
 ### News
 - [SOFA Technical Committee in Paris from May 23th to 26th](https://www.sofa-framework.org/sofa-events/technical-committees/) - Organization

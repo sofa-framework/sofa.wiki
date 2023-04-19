@@ -1,6 +1,58 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 19/04/2023
+### News
+- [SOFA Technical Committee](https://www.sofa-framework.org/sofa-events/technical-committees/) in Paris from May 23th to 26th - Organization
+  - [REGISTER NOW!!!](https://www.sofa-framework.org/sofa-events/technical-committees/registration/)
+  - Location information: Cap Digital, 14 rue Alexandre Parodi, Paris
+- SOFA application for the French national prize for Open Science
+- New plugin for elasticity on shells using FEM:  https://github.com/SofaDefrost/Shell
+- Several training sessions taking place and [new dates are available](https://www.sofa-framework.org/sofa-events/sofa-training-sessions/)
+
+### Technical discussions
+- Freeze the release branch v23.06 at the **beginning of May**
+- Documentation for SofaCUDA : installation of the drivers should be tested on both Linux and Win. PR is opened but needs to be updated [#87](https://github.com/sofa-framework/doc/pull/87%20)
+
+### SOFA PR review
+- [#3802 [PreassembledMass] Make it external](https://github.com/sofa-framework/sofa/pull/3802)
+→ ready
+- [#3800 [BulletCollisionDetection] Revive project](https://github.com/sofa-framework/sofa/pull/3800)
+→ ready
+- [#3799 [Simulation] Suggest required plugin in the syntax of the scene loader](https://github.com/sofa-framework/sofa/pull/3799)
+Very useful for users!
+→ ready
+- [#3796 [Constraint] Add data to access constraint forces in LCPCS](https://github.com/sofa-framework/sofa/pull/3796)
+→ ready
+- [#3792 [Hyperelastic] Reformat files and add override attribute](https://github.com/sofa-framework/sofa/pull/3792)
+Just cleaning and formatting.
+→ ready
+- [#3783 [Sofa.Component.StateContainer] Fix bug in dynamic data registration.](https://github.com/sofa-framework/sofa/pull/3783)
+Changes suggested, waiting for feedback
+→ wip
+- [#3782 [Core.Visual, Component.Visual] Create VisualState (formerly Vec3State)](https://github.com/sofa-framework/sofa/pull/3782)
+Work on full-floating visualization is paused, let’s merge it as is.
+→ ready
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+Last week, a discussion took place about some plugin compatibility. Now compilation is fixed for all plugins.
+The discussion also led to the conclusion that GPU codes should be opened
+Some issues remain about geometric stiffness to manage both forces and constraint forces. Even if no solution is implemented yet on this very specific case, the PR should be merged.
+A last clean will be done, then un-draft the PR and force-full-build.
+→ to be merged
+
+### PR merged within the week
+- [#3795 [SofaCUDA] Reorganize following SOFA structure (8/n)](https://github.com/sofa-framework/sofa/pull/3795)
+- [#3791 [AnimationLoop] Call super init in FreeMotionAnimationLoop](https://github.com/sofa-framework/sofa/pull/3791)
+- [#3785 [SofaCUDA] Reorganize following SOFA structure (7/n)](https://github.com/sofa-framework/sofa/pull/3785)
+- [#3784 [Rendering3D] Missing StateLifeCycle](https://github.com/sofa-framework/sofa/pull/3784)
+- [#3780 [Config] Remove suspicious Eigen macro preventing vectorization](https://github.com/sofa-framework/sofa/pull/3780)
+- [#3776 [Mapping.NonLinear] Implement missing applyJT](https://github.com/sofa-framework/sofa/pull/3776)
+- [#3774 Update CONTRIBUTING.md](https://github.com/sofa-framework/sofa/pull/3774)
+- [#3771 [SofaPhysicsAPI] Remove unreachable code](https://github.com/sofa-framework/sofa/pull/3771)
+- [#3768 [examples] Introduce example and tests for SquareMapping](https://github.com/sofa-framework/sofa/pull/3768)
+- [#3680 [Mapping] Adds template to RigidMapping](https://github.com/sofa-framework/sofa/pull/3680)
+
+----
 # 12/04/2023
 ### News
 - SOFA Technical Committee [in Paris from May 23th to 26th - SAVE THE DATE](https://www.sofa-framework.org/sofa-events/technical-committees/)

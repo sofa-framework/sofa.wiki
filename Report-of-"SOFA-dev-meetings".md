@@ -1,6 +1,59 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 26/04/2023
+### News
+- SOFA Technical Committee in Paris from May 23th to 26th - Organization
+  - [REGISTER NOW!](https://www.sofa-framework.org/sofa-events/technical-committees/registration/)
+  - Location : [Cap Digital](https://www.capdigital.com/nos-lieux/location-despaces/)
+- Reminder: new plugin for elasticity on [shells using FEM](https://github.com/SofaDefrost/Shell)
+- Several training sessions taking place and new dates are available
+
+### Technical discussions
+- Freeze the release branch v23.06 at the **beginning of May**
+- Issue in the RegularGrid of SOFA with Hexahedra where the first hexahedron is ordering the edges in a different order then the next hexahedra (next hexas are using udpateQuads())
+- Need to another GUI for SOFA : ImGui is not very professional/user-friendly. The project SofaQtQuick was an idea but the project is over. To be further discussed at STC!
+
+### SOFA PR review
+- [#3823 [All] Remove trivial warnings](https://github.com/sofa-framework/sofa/pull/3823)
+→ ready
+- [#3822 [Rendering3D] OglModel: Use glMapBufferRange to update buffers](https://github.com/sofa-framework/sofa/pull/3822)
+→ ready
+- [#3821 [Components] Add functions to visualization of TetrahedronFemForceField](https://github.com/sofa-framework/sofa/pull/3821)
+Waiting for Ziqiu's feedback, the feature of node stress data rendered on tetrahedra and clean on if conditions should be integrated.
+→ wip
+- [#3815 [Visual] VisualModelImpl: Fix updateVisual()](https://github.com/sofa-framework/sofa/pull/3815)
+→ ready
+- [#3806 [SofaCUDA] Explicit instantiation of ForceField class for Cuda types](https://github.com/sofa-framework/sofa/pull/3806)
+Poke the user to test alxbilger's branch
+→ keep to review
+- [#3805 [Visual] VisualModelImpl: Clean and optimize slightly ComputeNormals()](https://github.com/sofa-framework/sofa/pull/3805)
+→ ready
+- [#3803 [Mapping.Nonlinear] Fix matrix assembly in RigidMapping](https://github.com/sofa-framework/sofa/pull/3803)
+A few questions are to be discussed with alxbilger
+→ keep to review
+- [#3783 [StateContainer] Fix bug in dynamic data registration](https://github.com/sofa-framework/sofa/pull/3783)
+→ keep to review
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+Two related PR to merge in associated repositories (Regression and SofaPython30. Now force full-build when CI makes the last check, merge the PR.
+BRACE YOURSELF and report any issues related to this PR.
+→ ready
+
+### PR merged within the week
+- [#3818 [Components] rename shadow variable](https://github.com/sofa-framework/sofa/pull/3818)
+- [#3816 [Constraint] Change print variable names to be consistent with doc](https://github.com/sofa-framework/sofa/pull/3816)
+- [#3807 [SofaCUDA] Move explicit template instantiations from CudaTypes.cpp to CudaMultiMapping.cpp](https://github.com/sofa-framework/sofa/pull/3807)
+- [#3802 [PreassembledMass] Make it external](https://github.com/sofa-framework/sofa/pull/3802)
+- [#3800 [BulletCollisionDetection] Revive project](https://github.com/sofa-framework/sofa/pull/3800)
+- [#3799 [Simulation] Suggest required plugin in the syntax of the scene loader](https://github.com/sofa-framework/sofa/pull/3799)
+- [#3798 [SofaCarving] Refresh : update file architecture and cmake](https://github.com/sofa-framework/sofa/pull/3798)
+- [#3796 [Constraint] Add data to access constraint forces in LCPCS](https://github.com/sofa-framework/sofa/pull/3796)
+- [#3792 [Hyperelastic] Reformat files and add override attribute](https://github.com/sofa-framework/sofa/pull/3792)
+- [#3782 [Core.Visual, Component.Visual] Create VisualState (formerly Vec3State)](https://github.com/sofa-framework/sofa/pull/3782)
+
+
+
+----
 # 19/04/2023
 ### News
 - [SOFA Technical Committee](https://www.sofa-framework.org/sofa-events/technical-committees/) in Paris from May 23th to 26th - Organization

@@ -1,6 +1,42 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 03/05/2023
+### News
+- [SOFA Technical Committee](https://www.sofa-framework.org/sofa-events/technical-committees/) in Paris from May 23th to 26th - Organization
+→ [REGISTER NOW!](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+- Merge of the PR [[LinearSystem] Refactor matrix assembly #2777](https://github.com/sofa-framework/sofa/pull/2777)
+
+### Technical discussions
+- Freeze the release branch v23.06 imminent
+- Issue in the RegularGrid of SOFA with Hexahedra: a workaround has been found,  and an issue will be created to track the problem
+- Need to integrate PRs from BeamAdapter
+
+### SOFA PR review
+- [#3821 [Components] Add functions to visualization of TetrahedronFemForceField](https://github.com/sofa-framework/sofa/pull/3821) 
+→ introduce a data for scaling the gap between the elements
+Instead of a showForceField data, use a VisualStyle
+Add the `d_` prefix to the introduced data
+- [#3806 [SofaCUDA] Explicit instantiation of ForceField class for Cuda types](https://github.com/sofa-framework/sofa/pull/3806)
+→ wait for the user feedback
+- [#3803 [Mapping.Nonlinear] Fix matrix assembly in RigidMapping](https://github.com/sofa-framework/sofa/pull/3803)
+→ ready and merged
+- [#3783 [StateContainer] Fix bug in dynamic data registration](https://github.com/sofa-framework/sofa/pull/3783)
+→ keep to review
+- [#3515 [LinearAlgebra] Pull Insimo's CompressedRowSparseMatrix into the main branch](https://github.com/sofa-framework/sofa/pull/3515)
+→ to review, in particular the failing test
+
+
+### PR merged within the week
+- [#3823 [All] Remove trivial warnings](https://github.com/sofa-framework/sofa/pull/3823)
+- [#3822 [Rendering3D] OglModel: Use glMapBufferRange to update buffers](https://github.com/sofa-framework/sofa/pull/3822)
+- [#3815 [Visual] VisualModelImpl: Fix updateVisual()](https://github.com/sofa-framework/sofa/pull/3815)
+- [#3805 [Visual] VisualModelImpl: Clean and optimize slightly ComputeNormals()](https://github.com/sofa-framework/sofa/pull/3805)
+- [#3802 [PreassembledMass] Make it external](https://github.com/sofa-framework/sofa/pull/3802)
+- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
+
+
+----
 # 26/04/2023
 ### News
 - SOFA Technical Committee in Paris from May 23th to 26th - Organization

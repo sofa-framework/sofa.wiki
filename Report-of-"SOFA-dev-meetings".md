@@ -1,6 +1,67 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
 ----
+# 10/05/2023
+### News
+- [SOFA Technical Committee #15](https://www.sofa-framework.org/sofa-events/technical-committees/) in Paris from May 23th to 26th - Organization
+  - [REGISTER NOW!](https://www.sofa-framework.org/sofa-events/technical-committees/registration/)
+  - Social events are booked!
+- For next STCs, Lille as a location might be preferred regarding the hotel / facilities availability
+
+### Technical discussions
+- Merge of the [Matrix Assembly update #2777](https://github.com/sofa-framework/sofa/pull/2777) feedback: not much feedback in general, the SoftRobots plugin has been successfully updated in [#213](https://github.com/SofaDefrost/SoftRobots/pull/213)
+- Cosserat plugin:
+  - some GitHub CI issue, related to pybind version (forcing to use C++14), used for Cosserat bindings
+  - State of code: clean of examples is required
+→ a tool is required to test python scenes in plugins
+- [Issue when changing the `group` data dynamically in CollisionModel](https://github.com/sofa-framework/SofaPython3/issues/346#issuecomment-1541843730), the change is not taken into account: it seems that setting a value in a set insert the new value, but does not remove the old one
+→ feedback from Damien is expected
+- Creation of the [v23.06 release branch](https://github.com/sofa-framework/sofa/tree/v23.06): done today. Remaining todo:
+  - All PR must now have a milestone specified
+  - Share process to release
+  - Extend it to plugins
+- Reviews on [BeamAdapter PR](https://github.com/sofa-framework/BeamAdapter/pulls) are needed as well!
+
+### SOFA PR review
+- [#3843 [SceneChecking] Add check when setting contactStiffness uselessly](https://github.com/sofa-framework/sofa/pull/3843)
+Factorize checks in separate functions
+→ wip
+- [#3838 [Mapping.NonLinear] Warns when non-symmetric matrix is produced](https://github.com/sofa-framework/sofa/pull/3838)
+Renaming `mparams->symmetricMatrix` in as `mparams->supportOnlySymmetricMatrix` should be done in another PR
+→ wait for CI then ready
+- [#3834 [LinearAlgebra] Change access specifier for the method set.](https://github.com/sofa-framework/sofa/pull/3834)
+Merge the `public:` area, then ready
+→ wip
+- [#3833 [Lagrangian.Model] Missing _API keyword](https://github.com/sofa-framework/sofa/pull/3833)
+→ wait for CI then ready
+- [#3821 [Components] Add functions to visualization of TetrahedronFemForceField](https://github.com/sofa-framework/sofa/pull/3821)
+Ziqiu requested some assistance, Hugo should help
+→ wip
+- [#3806 [SofaCUDA] Explicit instantiation of ForceField class for Cuda types](https://github.com/sofa-framework/sofa/pull/3806)
+Include of inl classes inheriting from ForceField should be done. Another PR will be open .
+→ closed
+- [#3783 [StateContainer] Fix bug in dynamic data registration](https://github.com/sofa-framework/sofa/pull/3783)
+Check if when adding an existing alias throws a warning, merge changes and ready
+→ keep to review
+- [#3515 [LinearAlgebra] Pull Insimo's CompressedRowSparseMatrix into the main branch](https://github.com/sofa-framework/sofa/pull/3515)
+Classes for the different uses of CRS are now well separated. Index to change, breaking alias with assistance message. Breaking with SofaCUDA.
+→ keep to review
+
+### Registration PR review
+- [#42 Fix references for EulerExplicitSolver and Mesh2PointTopologicalMapping](https://github.com/sofa-framework/Regression/pull/42)
+Some regression results were missing (because not located in the right folder, now fixed) and no error got emitted.
+→ merged
+
+### PR merged within the week
+- [#3841 [Rendering3D] OglModel: Revert back to glBufferSubData](https://github.com/sofa-framework/sofa/pull/3841)
+- [#3840 [LinearSolver.Iterative] CMake: Fix package configuration](https://github.com/sofa-framework/sofa/pull/3840)
+- [#3833 [Lagrangian.Model] Missing _API keyword](https://github.com/sofa-framework/sofa/pull/3833)
+- [#3832 [LinearAlgebra] Fix matrix unit test](https://github.com/sofa-framework/sofa/pull/3832)
+- [#3803 [Mapping.Nonlinear] Fix matrix assembly in RigidMapping](https://github.com/sofa-framework/sofa/pull/3803)
+
+----
+
+
 # 03/05/2023
 ### News
 - [SOFA Technical Committee](https://www.sofa-framework.org/sofa-events/technical-committees/) in Paris from May 23th to 26th - Organization

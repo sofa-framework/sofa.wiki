@@ -47,7 +47,7 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
     → keep to review
 
 ### BeamAdapter PR review
-- #95  Disable BeamLengthMapping test
+- [#95  Disable BeamLengthMapping test](https://github.com/sofa-framework/BeamAdapter/pull/95)
 Test failing to investigate. The issue seems to be a precision issue (1e-13~14), epernod nicely proposed himself
 → keep to review
 - [#94 [MultiAdaptiveBeamMapping] Fix potential bug when removing baseEdge](https://github.com/sofa-framework/BeamAdapter/pull/94)

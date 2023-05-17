@@ -7,3 +7,4 @@ You will find here various documents:
 ](https://github.com/sofa-framework/sofa/wiki/Report-of-%22SOFA-dev-meetings%22) 
   - :arrow_right: [subscribe to the sofa-dev mailing list](https://sympa.inria.fr/sympa/subscribe/sofa-dev) to attend the meeting!
 - [Documentation describing the migration](https://github.com/sofa-framework/sofa/wiki/SOFA-NG:-documentation-on-transition) further to the [SOFA-NG project](https://github.com/sofa-framework/sofa/projects/9)
+- a page on [How to release SOFA](https://github.com/sofa-framework/sofa/wiki/Release-management-for-SOFA)

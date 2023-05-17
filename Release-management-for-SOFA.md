@@ -5,7 +5,7 @@ Steps to follow for a bi-annual SOFA release (here v23.06):
 (`*_DEPRECATED` --> `*_DISABLED`, regex: `_DEPRECATED.*\([^,]*,*"v22.12"`)  
   - remove the features disabled in v22.12
   - it's also the occasion to check for deprecated code / warnings in SOFA
-- Creation branch
+- Creation of the release branch
   - update ChangeLog, using the categories: Architecture, Modules, Plugins / Projects, Examples / Scenes, Scripts / Tools
   - update version of SOFA in CMake (root + plugins)
 - Generate binaries

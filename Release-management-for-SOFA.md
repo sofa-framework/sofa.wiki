@@ -18,7 +18,7 @@ Steps to follow for a bi-annual SOFA release (here v23.06):
   - cherry-pick the ChangeLog
   - bump version towards xx.xx.99
 - Make sure plugins are following
-  - branch is created
+  - stable branch compatible with the release branch is created
   - possibly .git/workflows are updated
 - Web (sofa-framework.org) update
   - release page

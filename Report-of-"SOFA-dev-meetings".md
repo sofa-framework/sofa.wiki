@@ -1,5 +1,66 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
+
+----
+# 17/05/2023
+### News
+- [SOFA Technical Committee](https://www.sofa-framework.org/sofa-events/technical-committees/) in Paris from May 23th to 26th - Next week !
+- VivaTech 2023 : 3 demos based on SOFA!
+
+### Technical discussions
+- Page on [how to release on the wiki](https://github.com/sofa-framework/sofa/wiki/Release-management-for-SOFA%20)
+- Issue when changing the `group` data dynamically in CollisionModel [#346](https://github.com/sofa-framework/SofaPython3/issues/346%20)
+  - Quick dirty fix suggested
+  - AbstractTypeInfo could be updated to offer a consistent API, [see comment](https://github.com/sofa-framework/sofa/pull/3851#issuecomment-1545409905%20)
+- Creation and freeze of the v23.06 release branch
+  - Share process to release
+  - Extend it to plugins : will be done while doing the release
+- SOFA in conda by Olivier: packages will be done for each plugin + SOFA
+→ first PR on conda forge will soon take place
+
+### SOFA PR review
+- [#3865 [all] include base class inl file](https://github.com/sofa-framework/sofa/pull/3865)
+    Required if compatibility with CUDA 12 is desired
+    → to review
+- [#3861 [all] Change variable name supportOnlySymmetricMatrix in MParams](https://github.com/sofa-framework/sofa/pull/3861)
+    → ready
+- [#3858 [Constraint.Lagrangian] Add messages when no compliance is given](https://github.com/sofa-framework/sofa/pull/3858)
+    → ready
+- [#3857 [Constraint.Lagrangian] Activate the export of lambda forces by default](https://github.com/sofa-framework/sofa/pull/3857)
+    Wait for CI and then merge
+    → ready
+- [#3855 [plugins] Remove fetching of SofaPython](https://github.com/sofa-framework/sofa/pull/3855)
+    → ready
+- [#3850 [Spring] Limit spring force to some axis](https://github.com/sofa-framework/sofa/pull/3850)
+    Interesting contributions (componentState, cleans) but the feature constraining the direction of the force of a RestShapeSFF is not that interesting for SOFA.
+    → to be discussed (waiting feedback from Youness)
+- [#3843 [SceneChecking] Add check when setting contactStiffness uselessly](https://github.com/sofa-framework/sofa/pull/3843)
+    → ready
+- [#3834 [LinearAlgebra] Change access specifier for the method set](https://github.com/sofa-framework/sofa/pull/3834)
+    Reviews taken into account
+    → ready
+- [#3821 [Components] Add functions to visualization of TetrahedronFemForceField](https://github.com/sofa-framework/sofa/pull/3821)
+    Review to be done by hugtalbot
+    → keep to review
+- [#3783 [StateContainer] Fix bug in dynamic data registration](https://github.com/sofa-framework/sofa/pull/3783)
+    Reviews to take into account. Small change
+    → keep to review
+
+### BeamAdapter PR review
+- #95  Disable BeamLengthMapping test
+Test failing to investigate. The issue seems to be a precision issue (1e-13~14), epernod nicely proposed himself
+→ keep to review
+- [#94 [MultiAdaptiveBeamMapping] Fix potential bug when removing baseEdge](https://github.com/sofa-framework/BeamAdapter/pull/94)
+Small fix on type avoiding auto
+→ ready and merged
+
+
+### PR merged within the week
+- [#3848 [Spring] Remove unused dependencies](https://github.com/sofa-framework/sofa/pull/3848)
+- [#3834 [LinearAlgebra] Change access specifier for the method set](https://github.com/sofa-framework/sofa/pull/3834)
+- [#3838 [Mapping.NonLinear] Warns when non-symmetric matrix is produced](https://github.com/sofa-framework/sofa/pull/3838)
+
+
 ----
 # 10/05/2023
 ### News

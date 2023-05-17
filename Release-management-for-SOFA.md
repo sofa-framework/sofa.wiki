@@ -29,9 +29,9 @@ Steps to follow for a bi-annual SOFA release (here v23.06):
 
 ![](https://media.tenor.com/AY7Ykibnf4YAAAAC/god-of-thunder-thor.gif)
 
-\==============================
+\==============
 Issues detected in SOFA while creating the release
-\==============================
+\==============
 - fix with a PR
 - when fix is merged, cherry-pick the commit from master to the release branch
 - we update the Changelog on the release branch

@@ -1,9 +1,9 @@
 Steps to follow for a bi-annual SOFA release (here v23.06):
 - Make sure all PR have milestones
 - Life cycle in the code
-  - deprecated features to disable : SOFA_DEPRECATED_HEADER --> SOFA_DISABLED_HEADER
-(`*_DEPRECATED` --> `*_DISABLED`, regex: `_DISABLED.*\([^,]*,*"v22.12"`)  
-  - disabled features to remove (v23.06)
+  - disable the deprecated features  : SOFA_DEPRECATED_HEADER --> SOFA_DISABLED_HEADER
+(`*_DEPRECATED` --> `*_DISABLED`, regex: `_DEPRECATED.*\([^,]*,*"v22.12"`)  
+  - remove the features disabled in v22.12
   - it's also the occasion to check for deprecated code / warnings in SOFA
 - Creation branch
   - update ChangeLog, using the categories: Architecture, Modules, Plugins / Projects, Examples / Scenes, Scripts / Tools

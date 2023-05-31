@@ -40,7 +40,7 @@ PR still to review, data renaming using d_ should be done in another PR
 → keep to review
 
 
-### PR merged within the week (for the last 2 weeks)
+### PR merged within the last 2 weeks
 - [#3902 [SofaCUDA] Replace deprecated vector types](https://github.com/sofa-framework/sofa/pull/3902)
 - [#3886 [examples] Fix unstable scene constantMomentum.scn](https://github.com/sofa-framework/sofa/pull/3886)
 - [#3515 [LinearAlgebra] Pull Insimo's CompressedRowSparseMatrix into the main branch](https://github.com/sofa-framework/sofa/pull/3515)

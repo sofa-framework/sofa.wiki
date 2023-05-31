@@ -1,5 +1,7 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
+
+----
 # 31/05/2023
 ### News
 - Feedback from [SOFA Technical Committee #15](https://www.sofa-framework.org/sofa-events/technical-committees/). A new format could be suggested: separate STC roadmap discussions from the coding sprint, this would have the advantage of taking the time to converge on the roadmap.

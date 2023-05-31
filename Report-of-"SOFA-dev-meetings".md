@@ -1,5 +1,66 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
 
+# 31/05/2023
+### News
+- Feedback from [SOFA Technical Committee #15](https://www.sofa-framework.org/sofa-events/technical-committees/). A new format could be suggested: separate STC roadmap discussions from the coding sprint, this would have the advantage of taking the time to converge on the roadmap.
+- Next event: SOFA at VivaTech 2023 on Friday 16th of June!
+
+### Technical discussions
+- [#3903 [Spring] Rename RestShapeSpringsForceField to a more user-oriented name](https://github.com/sofa-framework/sofa/pull/3903)
+A common use of RestShapeSpringsForceField is to fix some points using forces and sometimes fixing points to another object. In general this raises the question of: defining a naming convention on such components to distinguish:
+  - projective constraints (physicless, forceless)
+  - weak force constraints (physicless with forces)
+  - Lagrange-based constraints (taking into account the physics and applying forces)
+- Process for the v23.06 release will start soon
+
+### SOFA PR review
+- [#3888 [Constraint] Add tag to classify constraints](https://github.com/sofa-framework/sofa/pull/3888)
+Proof of concept further to STC#15 discussions but so far, no use of this mechanism. Feedback from the community requested. A usecase could be to warn the user in LCPConstraintSolver when adding BilateralInteractionConstraint while this constraint solver does not support it.
+→ keep to review
+- [#3887 [SolidMechanics] Use accessors & make geometrical data required in BFF](https://github.com/sofa-framework/sofa/pull/3887)
+→  ready
+- [#3884 [contact] Add missing call to super init](https://github.com/sofa-framework/sofa/pull/3884)
+→  ready
+- [#3882 [plugin] Add fetchable SoftRobots](https://github.com/sofa-framework/sofa/pull/3882)
+An `examples/` folder should be at the root in SoftRobots for the CI to find it. It would be nice to have SoftRobots following this format. Possibly we should add STLIB.
+If this does not work, we will ignore the scenes.
+→  wip
+- [#3871  [all] Deprecate unused verbose data](https://github.com/sofa-framework/sofa/pull/3871)
+→ ready
+- [#3870 [Config] Fix cross-compilation for embedded external libs](https://github.com/sofa-framework/sofa/pull/3870)
+→ ready
+- [#3868 [SofaCUDA] No longer use deprecated texture references in HexaTLED](https://github.com/sofa-framework/sofa/pull/3868)
+The added scene is failing because CUDA scene are not tested on the CI. Add the scene to the ignore list, then rebase, then ready
+→ keep to review
+- [#3850 [Spring] Limit spring force to some axis](https://github.com/sofa-framework/sofa/pull/3850)
+An idea to avoid this new data was to use a mapping but it has been concluded that it would complexify too much the scene and no one is available for the implementation.
+→ wip
+- [#3821 [Components] Add functions to visualization of TetrahedronFemForceField](https://github.com/sofa-framework/sofa/pull/3821)
+PR still to review, data renaming using d_ should be done in another PR
+→ keep to review
+
+
+### PR merged within the week (for the last 2 weeks)
+- [#3902 [SofaCUDA] Replace deprecated vector types](https://github.com/sofa-framework/sofa/pull/3902)
+- [#3886 [examples] Fix unstable scene constantMomentum.scn](https://github.com/sofa-framework/sofa/pull/3886)
+- [#3515 [LinearAlgebra] Pull Insimo's CompressedRowSparseMatrix into the main branch](https://github.com/sofa-framework/sofa/pull/3515)
+- [#3876 [test] Fix failing unit test](https://github.com/sofa-framework/sofa/pull/3876)
+- [#3869 [SofaCUDA] Deprecated CudaTexture.h](https://github.com/sofa-framework/sofa/pull/3869)
+- [#3865 [all] include base class inl file](https://github.com/sofa-framework/sofa/pull/3865)
+- [#3864 [test] Fix unit test on RestShapeSpringsForceField](https://github.com/sofa-framework/sofa/pull/3864)
+- [#3861 [all] Change variable name supportOnlySymmetricMatrix in MParams ](https://github.com/sofa-framework/sofa/pull/3861)
+- [#3858 [Constraint.Lagrangian] Add messages when no compliance is given](https://github.com/sofa-framework/sofa/pull/3858)
+- [#3857 [Constraint.Lagrangian] Activate the export of lambda forces by default](https://github.com/sofa-framework/sofa/pull/3857)
+- [#3855 [plugins] Remove fetching of SofaPython](https://github.com/sofa-framework/sofa/pull/3855)
+- [#3848 [Spring] Remove unused dependencies](https://github.com/sofa-framework/sofa/pull/3848)
+- [#3843 [SceneChecking] Add check when setting contactStiffness uselessly](https://github.com/sofa-framework/sofa/pull/3843)
+- [#3783 [StateContainer] Fix bug in dynamic data registration](https://github.com/sofa-framework/sofa/pull/3783)
+- [#3834 [LinearAlgebra] Change access specifier for the method set](https://github.com/sofa-framework/sofa/pull/3834)
+ 
+
+----
+# 24/05/2023
+:x: No meeting due to the [SOFA Technical Committee #15](https://www.sofa-framework.org/sofa-events/technical-committees/) taking place in Paris!
 
 ----
 # 17/05/2023

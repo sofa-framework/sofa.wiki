@@ -2,6 +2,57 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 
 ----
+
+# 07/06/2023
+### News
+- VivaTech 2023 is coming, join us in Paris on Friday 16th of June!
+- CI MacOS is down due to [moving of the SOFA consortium staff and infrastructure](https://twitter.com/SofaFramework/status/1665717705813422081)
+- Nice dev activity!
+
+
+### Technical discussions
+- Release v23.06 process ongoing
+    - SofaPython3: merged PR [#351](https://github.com/sofa-framework/SofaPython3/pull/351)
+    - Remove reference:  SofaPython, THMPGSpatialHashing, Flexible, Compliant, OptiTrackNatNet, OpenCTMPlugin
+    - Make sure a v23.06 branch is available in your plugins: Tearing, IT3DToolkit, Cosserat, SoftRobots, MOR, STLIB
+    - Test the addition of a new plugin: Caribou
+- Lifecycle for v23.12 will start after the release
+- PR to review
+    - [#3903 [Spring] Rename RestShapeSpringsForceField to a more user-oriented name](https://github.com/sofa-framework/sofa/pull/3903)
+    The [new nomenclature](https://github.com/sofa-framework/sofa/pull/3903#issuecomment-1580109913) suit all developers, renaming upcoming!
+    - [#3912 [Mass] Deprecate and make DiagonalMass inherit from MeshMatrixMass](https://github.com/sofa-framework/sofa/pull/3912)
+    Todo:
+        - assess again performances on large mesh
+        - remove CUDADiagonalMass
+        - edge implementation to backport in MMM
+        - deprecate XspLoaders (later, create an issue)
+    
+- Damien is progressing well on the update of the SofaPython3 documentation
+ 
+### SOFA PR review
+- [#3918 [Core] Access cumulative sum of VecIds through proxy class](https://github.com/sofa-framework/sofa/pull/3918)
+With non-linear mappings, the derivative of J times the forces (on the mapped object) f has to be computed. Several forces apply: physical forces and Lagrangian forces contained in two different data (stored in different VecIds). The refactoring associated to the new matrix assemlby broke the fact that Lagrangian forces were taken into account in the geometric stiffness. This PR fixes this.
+→  ready
+- [#3882 [plugin] Add fetchable SoftRobots](https://github.com/sofa-framework/sofa/pull/3882)
+Now SoftRobots plugin have a repository `examples/`. Force full build triggered, let's wait CI.
+→ keep to review
+- [#3850 [Spring] Limit spring force to some axis](https://github.com/sofa-framework/sofa/pull/3850)
+→ ready
+
+### PR merged within the week
+- [#3919 [examples] Remove example for MechanicalMatrixMapper](https://github.com/sofa-framework/sofa/pull/3919)
+- [#3920 [applications] remove unused variable](https://github.com/sofa-framework/sofa/pull/3920)
+- [#3911 [All] Remove warnings for v23.06](https://github.com/sofa-framework/sofa/pull/3911)
+- [#3821 [Components] Add functions to visualization of TetrahedronFemForceField](https://github.com/sofa-framework/sofa/pull/3821)
+- [#3913 [Helper] Improve text message for users in ComponentChange](https://github.com/sofa-framework/sofa/pull/3913)
+- [#3887 [SolidMechanics] Use accessors & make geometrical data required in BFF](https://github.com/sofa-framework/sofa/pull/3887)
+- [#3884 [contact] Add missing call to super init](https://github.com/sofa-framework/sofa/pull/3884)
+- [#3871  [all] Deprecate unused verbose data](https://github.com/sofa-framework/sofa/pull/3871)
+- [#3870 [Config] Fix cross-compilation for embedded external libs](https://github.com/sofa-framework/sofa/pull/3870)
+- [#3868 [SofaCUDA] No longer use deprecated texture references in HexaTLED](https://github.com/sofa-framework/sofa/pull/3868)
+
+---
+
 # 31/05/2023
 ### News
 - Feedback from [SOFA Technical Committee #15](https://www.sofa-framework.org/sofa-events/technical-committees/). A new format could be suggested: separate STC roadmap discussions from the coding sprint, this would have the advantage of taking the time to converge on the roadmap.

@@ -18,7 +18,8 @@ Such a formatting tool has a great interest for SOFA, but for now not to apply o
   - must be done in a synchronized way (for developer with multiple branches)
   - then suggest/automatize/enforce format in PR (through CI, or GitHub actions) → Paul
 - [#3924 [MechanicalLoad] Replace doUpdateInternal by callback: ConstantFF](https://github.com/sofa-framework/sofa/pull/3924)
-  - doUpdateInternal API 
+  - doUpdateInternal API was a DataEngine mechanism in all BaseObject to allow for a triggered update of components through the doUpdateInternal function.
+It was allowing for having input and output data but it is not spread and could be replaced by data
   - #3636 is pursueing the work by separating the callback to have one per data, and it adds new data as input while having read-only data which are coherent
     - have the read-only constraint (more than only GUI) and how to implement it (check in `beginEdit()`, BaseData, Data)
     - break circular dependencies seems a good property, but we could keep only one input with an engine allowing to have other input

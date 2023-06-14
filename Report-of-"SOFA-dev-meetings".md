@@ -3,6 +3,67 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+# 14/06/2023
+### News
+- VivaTech 2023 is coming, join us in Paris on Friday 16th of June!
+- CI MacOS is down due to moving of the SOFA consortium staff and infrastructure
+- Still a very nice dev activity (but therefore a lot of review effort)!
+
+
+### Technical discussions
+- [#3930 [Sofa.Type] Reformat code](https://github.com/sofa-framework/sofa/pull/3930)
+Such a formatting tool has a great interest for SOFA, but for now not to apply on the whole codebase. With 25+ open PR, applying it to all SOFA would generate conflicts as well as make the comparison with older codes complicated. Moreover, only one rule (e.g. only the code tabulation) can not be applied. Howevever, the script can be applied on separated modules. Alex will test clang-format in command line and a review of the format is needed.
+  - Remark: OK to apply it on Sofa.Type. Exntending it to SOFA is not a priority, minimum effort for PR author and for the core-dev
+  - it would be simpler to apply it once on the whole code base (easy to do in the Sofa.Core)
+  - must be done in a synchronized way (for developer with multiple branches)
+  - then suggest/automatize/enforce format in PR (through CI, or GitHub actions) → Paul
+- [#3924 [MechanicalLoad] Replace doUpdateInternal by callback: ConstantFF](https://github.com/sofa-framework/sofa/pull/3924)
+  - doUpdateInternal API 
+  - #3636 is pursueing the work by separating the callback to have one per data, and it adds new data as input while having read-only data which are coherent
+    - have the read-only constraint (more than only GUI) and how to implement it (check in `beginEdit()`, BaseData, Data)
+    - break circular dependencies seems a good property, but we could keep only one input with an engine allowing to have other input
+    - a dedicated discussion will take place next week!
+
+
+
+
+### SOFA PR review
+- [#3925 [Projective] Fix and test FixedPlaneConstraint](https://github.com/sofa-framework/sofa/pull/3925)
+→ ready
+- [#3905 [Constraint.Lagrangian.Solver] LCPConstraintSolver: Fix when mu=0 (no friction)](https://github.com/sofa-framework/sofa/pull/3905)
+A discussion remains (but out of the PR scope): how to have a cleaner, simpler and more generic way to define friction
+→ ready
+- [#3903 [Spring] Rename RestShapeSpringsForceField to a more user-oriented name](https://github.com/sofa-framework/sofa/pull/3903)
+Agreement on names found [here](https://github.com/sofa-framework/sofa/pull/3903#issuecomment-1580109913). An issue will be created.
+→ closed
+- [#3894 [LinearAlgebra] Implement CompressedRowSparseMatrixConstraint](https://github.com/sofa-framework/sofa/pull/3894)
+Brings back the InSimo's work to replace MapMapSparseMatrix. Some refactoring could be done but a deep review is needed from a max number of devs.
+→ keep to  review
+- [#3891 [all] Rename DefaultContactManager into CollisionResponse](https://github.com/sofa-framework/sofa/pull/3891)
+→ ready
+- [#3890 [Plugins] ADD external collisions plugins](https://github.com/sofa-framework/sofa/pull/3890)
+PR on plugins merged, it's ready. Just note that those plugins do not have any CI, use at your own risk.
+→ ready
+- [#3889 [Sofa.Simulation] First steps to remove the singleton Simulation](https://github.com/sofa-framework/sofa/pull/3889)
+Fred noticed the change of `init()` functions which disappeared but `initNode()` has changed and a new `initNodeNoContextUpdate()` has been added. Damien suggests the use of different namespace to explicit the perimeter of the init function but `sofa::simulation::simulation::init()` could be misleading. A coherent renaming will be proposed
+→ keep to review
+- [#3882 [plugin] Add fetchable SoftRobots](https://github.com/sofa-framework/sofa/pull/3882)
+CI works on the SoftRobots scenes and Alex is working on fixing the failing scenes in the plugin. If fixing becomes too complex, some scenes might be added to the ignored files. 
+→ wip
+
+### PR merged within the week
+- [#3921 [Mapping.NonLinear] Implement buildGeometricStiffnessMatrix for DistanceFromTargetMapping + example](https://github.com/sofa-framework/sofa/pull/3921)
+- [#3949 [IO.Mesh] More debug info in the error message in MeshSTLLoader](https://github.com/sofa-framework/sofa/pull/3949)
+- [#3933 [Helper] Properly deprecate an already deprecated function](https://github.com/sofa-framework/sofa/pull/3933)
+- [#3932 [all] Cosmetic: apply nested namespaces style](https://github.com/sofa-framework/sofa/pull/3932)
+- [#3914 [Logging] Suggestion to better highlight warnings in console](https://github.com/sofa-framework/sofa/pull/3914)
+- [#3918 [Core] Access cumulative sum of VecIds through proxy class](https://github.com/sofa-framework/sofa/pull/3918)
+- [#3922 [Config] Allow fast math mode for gcc/clang](https://github.com/sofa-framework/sofa/pull/3922)
+- [#3915 [all] Minor clean of types](https://github.com/sofa-framework/sofa/pull/3915)
+- [#3850 [Spring] Limit spring force to some axis](https://github.com/sofa-framework/sofa/pull/3850)
+
+---
+
 # 07/06/2023
 ### News
 - VivaTech 2023 is coming, join us in Paris on Friday 16th of June!

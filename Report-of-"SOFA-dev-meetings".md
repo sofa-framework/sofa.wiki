@@ -10,6 +10,7 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
     - [Compliance Robotics booth](https://twitter.com/ChristianDuriez/status/1666799824136445952)
 
 ### Technical discussions
+- Careful: MacOS CI is not yet online :warning: wait before massive merge!
 - Preparation of the v23.06 release
     - Linux and Windows are successfully generated, and tested
     - Waiting for MacOS CI to generate them

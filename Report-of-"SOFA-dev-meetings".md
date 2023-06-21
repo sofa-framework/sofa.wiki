@@ -3,6 +3,73 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+# 21/06/2023
+### News
+- Feedback on VivaTech 2023
+    - [SOFA booth](https://twitter.com/infinyTech3D/status/1669665532750987264) along with InfinyTech3D
+    - [Compliance Robotics booth](https://twitter.com/ChristianDuriez/status/1666799824136445952)
+
+### Technical discussions
+- Preparation of the v23.06 release
+    - Linux and Windows are successfully generated, and tested
+    - Waiting for MacOS CI to generate them
+    - Issues on Caribou:
+        - change repo name
+        - change project name
+        - clean scenes
+        - ship scenes within install
+        - check the use of the Cosserat bindings
+        - add it to the fetchable plugins
+- Go further with [#354 Support copy of some binary files](https://github.com/sofa-framework/SofaPython3/pull/354)
+    - when preparing the python packages at install, the `configure_file()` is corrupting some files
+    - investigate what does the macro and the `configure_file()` file (probably not only a simple copy)
+    - Alex will give a try and could be a good first complicated topic for Paul
+
+### SOFA PR review
+- [#3963 [Project] Start dev phase v23.12](https://github.com/sofa-framework/sofa/pull/3963)
+→ ready
+- [#3960 [plugins] Remove references to old plugins](https://github.com/sofa-framework/sofa/pull/3960)
+PreassembledMass and RigidScale should be removed to due to the hard link to Compliant and/or Flexible
+→ wip
+- [#3937 [all] Make local variables const](https://github.com/sofa-framework/sofa/pull/3937)
+Ready but wait for the MacOS CI
+→ ready (wait MACOS)
+- [#3934 [all] Add DeprecatedData and RemovedData](https://github.com/sofa-framework/sofa/pull/3934)
+Deeper review on the change in Base will be done. Reviews added, test failing (which is nice, this PR detected them!) and problem of indentation to solve
+→ keep to review
+- [#3931 Use NVI design pattern for drawVisual](https://github.com/sofa-framework/sofa/pull/3931)
+Missing deprecation layer on the data `d_visible` in OglLabel. Else wait for the discussion "component and data update"
+→ wip
+- [#3930 [Sofa.Type] Reformat code](https://github.com/sofa-framework/sofa/pull/3930)
+New rule `AllowShortCaseLabelsOnASingleLine: false` could be added, then the format script should be tested by other devs
+→ keep to review
+- [#3929 [FEM.Elastic] Implement buildStiffnessMatrix for FastTetrahedralCorotationalForceField](https://github.com/sofa-framework/sofa/pull/3929)
+Failing tests are due to a CI machine not cleaned (due to MacOS missing CI), two reviews validating the PR.
+→ ready
+- [#3894 [LinearAlgebra] Implement CompressedRowSparseMatrixConstraint](https://github.com/sofa-framework/sofa/pull/3894)
+Reviews taken into account. In the class, CompressedRowSparseMatrixConstraint a utilitary code was present: Fred removed it. 
+Wait for MacOS CI to merge
+→ ready (wait MACOS)
+- [#3889 [Sofa.Simulation] First steps to remove the singleton Simulation](https://github.com/sofa-framework/sofa/pull/3889)
+Change function name `sofa::simulation::node::init(node)` and `sofa::simulation::node::initRoot(rootNode)`
+→ ready
+- [#3882 [plugin] Add fetchable SoftRobots](https://github.com/sofa-framework/sofa/pull/3882)
+Warnings with the topologyHandler in the SoftRobots plugin were remaining. When the scene in constructed, some nodes are initialized before the global initialization. This double `init()` on Mass, the topology handlers are sending a warning. A proposed solution is to use the static MeshTopology instead, a longer term solution would be to avoid these double init.
+→ keep to review
+
+
+### PR merged within the week
+- [#3957 [Simulation.Core] Deprecate unused classes *VisitorScheduler](https://github.com/sofa-framework/sofa/pull/3957)
+- [#3890 [Plugins] ADD external collisions plugins](https://github.com/sofa-framework/sofa/pull/3890)
+- [#3955 [Mapping/tests] Remove dependency on SceneCreator](https://github.com/sofa-framework/sofa/pull/3955)
+- [#3954 [Sofa.Simulation] Remove Node::bwdInit](https://github.com/sofa-framework/sofa/pull/3954)
+- [#3946 [all] Remove few lines of code that do nothing](https://github.com/sofa-framework/sofa/pull/3946)
+- [#3935 [MechanicalLoad] Restore addKToMatrix and test SurfacePressureForceField](https://github.com/sofa-framework/sofa/pull/3935)
+- [#3925 [Projective] Fix and test FixedPlaneConstraint](https://github.com/sofa-framework/sofa/pull/3925)
+- [#3891 [all] Rename DefaultContactManager into CollisionResponse](https://github.com/sofa-framework/sofa/pull/3891)
+
+---
+
 # 14/06/2023
 ### News
 - VivaTech 2023 is coming, join us in Paris on Friday 16th of June!

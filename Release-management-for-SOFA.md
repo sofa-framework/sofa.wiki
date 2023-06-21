@@ -13,7 +13,7 @@ Steps to follow for a bi-annual SOFA release (here v23.06):
 - Test the release
   - check the examples
   - check a complex example like the SoftRobots tutorial
-  - check the out-of-tree build of a plugin like SofaPython3
+  - check the out-of-tree build of a plugin like [MyAwesomeComponents](https://github.com/sofa-framework/MyAwesomeComponents/) and [SofaPython3](https://github.com/sofa-framework/sofapython3/)
 - Update SOFA master branch
   - cherry-pick the ChangeLog
   - bump version towards xx.xx.99

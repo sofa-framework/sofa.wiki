@@ -24,7 +24,7 @@ Steps to follow for a bi-annual SOFA release (here v23.06):
   - release page
   - download page
 - Publish release
-  - GitHub release note
+  - GitHub [new release note](https://github.com/sofa-framework/sofa/releases/new)
   - Close milestone and open a new one
 
 ![](https://media.tenor.com/AY7Ykibnf4YAAAAC/god-of-thunder-thor.gif)

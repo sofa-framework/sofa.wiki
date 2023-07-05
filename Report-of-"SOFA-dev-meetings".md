@@ -3,6 +3,68 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+# 05/07/2023
+### News
+- New consortium staff: [Paul Baksic joining the force](https://www.sofa-framework.org/consortium/presentation/#Staff)!
+- More than #4000 PR now!
+
+### Technical discussions
+- [#4001 [LinearSystem] Optim: Only account for affected DoFs](https://github.com/sofa-framework/sofa/pull/4001)
+Optimize the assembly of mapped ForceFields JtKJ by identifying the useful terms of the Jacobian matrix with regards to the K matrix shape. A regression appeared on BeamFEMForceField and a scene test seems to fail SpatialGridPointModel.scn
+- [#3977 [Core] Suggestion of a better displayFlag name : ContactInteractions](https://github.com/sofa-framework/sofa/pull/3977)
+A new flag could be created displaying the DetectionOuput to visualize contact points whether you are using Penalities or Langrangian (new issue). But the suggestion will not be integrated as is. PR closed
+- A proof-of-concept plugin [SofaRaylib](https://github.com/alxbilger/SofaRaylib) which adds a GUI and a new API to draw in SOFA using the raylib library
+
+### SOFA PR review
+- [#3994 [AnimationLoop] Change the default constraint solver in FreeMotionAnimationLoop](https://github.com/sofa-framework/sofa/pull/3994)
+Setting the componentState as Valid at the end and returning when Invalid, else OK
+→ wip
+- [#3986 [LinearSolver.Direct] Parallelization of H A^-1 H^T in SparseLDLSolver](https://github.com/sofa-framework/sofa/pull/3986)
+Nice PR presenting the parallel version of the SparseLDLSolver, only benchmarks are coming soon.
+→ keep to review
+- [#3972 [MechanicalLoad] Implement buildStiffnessMatrix for PlaneForceField](https://github.com/sofa-framework/sofa/pull/3972)
+Introduce a generalized version of the dyadic operator. Wait for CI then ready
+→ ready
+- [#3959 [Simulation.Core] Refactor DefaultAnimationLoop + multithreading](https://github.com/sofa-framework/sofa/pull/3959)
+Scenes are failing
+→ back to wip
+- [#3945 [all] Unify how Animation/Visual loops are handling their "targetNode"](https://github.com/sofa-framework/sofa/pull/3945)
+Compilation failing 
+→ back to wip
+- [#3942 [Tests] Properly remove exported files](https://github.com/sofa-framework/sofa/pull/3942)
+Wait for MacOS CI
+→ keep to review
+- [#3938 [Sofa.Core] Implements a template deduction system in the object factory](https://github.com/sofa-framework/sofa/pull/3938)
+Question pending
+→ keep to review
+- [#3931 [all] Use NVI design pattern for drawVisual](https://github.com/sofa-framework/sofa/pull/3931)
+Reviews have been done, waiting for an answer
+→ wip
+- [#3930 [Sofa.Type] Reformat code](https://github.com/sofa-framework/sofa/pull/3930)
+Remains to test the PR with clang-format + solve conflicts
+→ wip
+- [#3882 [plugin] Add fetchable SoftRobots](https://github.com/sofa-framework/sofa/pull/3882)
+At install, CMake copies python files using `configure_file()`, but when applying on binary files they get corrupted. A pure copy is now used, instead of `configure_file()`. One last scene is failing *examples/thematicalDocs/T1-Elements_TetraHexaBeam/Hexa.Hexa.py*. Scene will be investigated and the SofaPython3 PR [#354](https://github.com/sofa-framework/SofaPython3/pull/354) has been merged
+→ wip
+
+### PR merged within the week
+- [#3993 [Spring] Implement buildStiffnessMatrix for AngularSpringForceField](https://github.com/sofa-framework/sofa/pull/3993)
+- [#3962 [Core.Topology] Restore invalid ids in invalid containers](https://github.com/sofa-framework/sofa/pull/3962)
+- [#3978 [Mapping.NonLinear] Fix assert in RigidMapping](https://github.com/sofa-framework/sofa/pull/3978)
+- [#3969 [FEM.Elastic] Implement buildStiffnessMatrix in HexahedralFEMForceField](https://github.com/sofa-framework/sofa/pull/3969)
+- [#3982 [tests] Restore commented unit tests](https://github.com/sofa-framework/sofa/pull/3982)
+- [#3948 [all] Implement empty buildDampingMatrix](https://github.com/sofa-framework/sofa/pull/3948)
+- [#3937 [all] Make local variables const](https://github.com/sofa-framework/sofa/pull/3937)
+- [#3889 [Sofa.Simulation] First steps to remove the singleton Simulation](https://github.com/sofa-framework/sofa/pull/3889)
+- [#3944 [Helper] add the experimental filesystem library for gcc-8 compilation](https://github.com/sofa-framework/sofa/pull/3944)
+- [#3894 [LinearAlgebra] Implement CompressedRowSparseMatrixConstraint](https://github.com/sofa-framework/sofa/pull/3894)
+- [#3961 [Helper.System] Introduce function append for paths](https://github.com/sofa-framework/sofa/pull/3961)
+- [#3985 [LinearSystem.Direct] More details in the error message](https://github.com/sofa-framework/sofa/pull/3985)
+- [#3888 [Constraint] Add tag to classify constraints](https://github.com/sofa-framework/sofa/pull/3888)
+
+---
+
+
 # 28/06/2023
 ### News
 - Release upcoming this week

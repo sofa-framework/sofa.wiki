@@ -3,6 +3,84 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+# 12/07/2023
+### News
+- The SOFA consortium staff [moved into a new building in Strasbourg](https://www.sofa-framework.org/about/news/opening-ceremony-of-our-new-building/)!
+- Vladimir PhD student at KU Leuven is visiting the SOFA team for 3 months!
+
+### Technical discussions
+- [[Core] Unification of addDForce and buildStiffnessMatrix](https://github.com/sofa-framework/sofa/pull/4010)
+- [[LinearSystem] Optim: Only account for affected DoFs](https://github.com/sofa-framework/sofa/pull/4001)
+At the matrix assembly, @fredroy noticed that the function `assembledMappedMatrix` --> `applytJT()` is called less often thus improving performances. A regression is still present on BeamFEMForceField
+
+### SOFA PR review
+- [#4026 [constraint] Update PrecomputedConstraintCorrection logs when loading compliance file.](https://github.com/sofa-framework/sofa/pull/4026)
+Some suggestions done
+→ else ready
+- [#4025 [GuiQt] Remove some unactivated code](https://github.com/sofa-framework/sofa/pull/4025)
+Removing code and macro unsused for +15 years. One last macro will be removed, let's do it in this PR!
+→ wip
+- [#4019 [MechanicalLoad] Remove the data force in ConstantFF and solves circular dependency ](https://github.com/sofa-framework/sofa/pull/4019)
+Last reviews done
+→ wip then ready
+- [#4010 [Core] Unification of addDForce and buildStiffnessMatrix](https://github.com/sofa-framework/sofa/pull/4010)
+Looks nice but the transition phase and the PR needs to be further discussed, let's open the discussion next week with Alex !
+- [#4009 [Spring] Implement buildStiffnessMatrix in PolynomialRestShapeSpringsForceField](https://github.com/sofa-framework/sofa/pull/4009)
+→ ready
+- [#4005 [MechanicalLoad] Implement buildStiffnessMatrix in EllipsoidForceField](https://github.com/sofa-framework/sofa/pull/4005)
+Reviews to take into account, macro issue.
+→ wip
+- [#4000 [SofaCUDA] Implement buildStiffnessMatrix and buildDampingMatrix in TLED](https://github.com/sofa-framework/sofa/pull/4000)
+→ ready
+- [#3999 [MechanicalLoad] Restore computation of derivatives in DiagonalVelocityDampingForceField](https://github.com/sofa-framework/sofa/pull/3999)
+Comment done, else the PR is OK
+→ ready
+- [#3998 [CHANGELOG] Update further to latest changes in v23.06](https://github.com/sofa-framework/sofa/pull/3998)
+→ ready
+- [#3990 [all] Replace canCreate with init() when approapriate](https://github.com/sofa-framework/sofa/pull/3990)
+Wait for [#3938](https://github.com/sofa-framework/sofa/pull/3938)
+→ keep to review
+- [#3987 [all] Replace canCreate with the getTemplateFromMechaniclState deduction rule.](https://github.com/sofa-framework/sofa/pull/3987)
+Wait for [#3938](https://github.com/sofa-framework/sofa/pull/3938)
+→ keep to review
+- [#3986 [LinearSolver.Direct] Parallelization of H A^-1 H^T in SparseLDLSolver](https://github.com/sofa-framework/sofa/pull/3986)
+Benchmark done by Fred but to do it again, since the feature is active by default. It would be nice to have a scene making sure that both sequential and parallel versions give the same result.
+→ keep to review
+- [#3959 [Simulation.Core] Refactor DefaultAnimationLoop + multithreading](https://github.com/sofa-framework/sofa/pull/3959)
+Review must be done by all and scenes are crashing (ArticulatedArm.robot.py). In addition the function `buildConstraintMatrix()` could be removed in the DefaultAnimationLoop
+→ keep to review
+- [#3945 [all] Unify how Animation/Visual loops are handling their "targetNode"](https://github.com/sofa-framework/sofa/pull/3945)
+Compilation is failing again: `error: 'gnode' was not declared in this scope; did you mean 'node'?`
+→ wip
+- [#3942 [Tests] Properly remove exported files](https://github.com/sofa-framework/sofa/pull/3942)
+→ ready
+- [#3938 [Sofa.Core] Implements a template deduction system in the object factory](https://github.com/sofa-framework/sofa/pull/3938)
+Pending discussion
+→ keep to review
+- [#3924 [MechanicalLoad] Replace doUpdateInternal by callback: ConstantFF](https://github.com/sofa-framework/sofa/pull/3924)
+Ready but to be merged with [#4019](https://github.com/sofa-framework/sofa/pull/4019)
+→ ready
+- [#3882 [plugin] Add fetchable SoftRobots](https://github.com/sofa-framework/sofa/pull/3882)
+ Test Result 2 failures (time out). CI restarted let's wait and see
+→ keep to review
+
+### PR merged within the week
+- [#4015 [SolidMechanics] Implement buildStiffnessMatrix for QuadBendingFEMForceField](https://github.com/sofa-framework/sofa/pull/4015)
+- [#3994 [AnimationLoop] Change the default constraint solver in FreeMotionAnimationLoop](https://github.com/sofa-framework/sofa/pull/3994)
+- [#4006 [Spring] Implement buildStiffnessMatrix in FastTriangularBendingSprings](https://github.com/sofa-framework/sofa/pull/4006)
+- [#4020 [LinearAlgebra] CompressedRowSparseMatrix: add virtual destructor](https://github.com/sofa-framework/sofa/pull/4020)
+- [#4007 [MechanicalLoad] Implement buildStiffnessMatrix for OscillatingTorsionPressureForceField](https://github.com/sofa-framework/sofa/pull/4007)
+- [#3989 [FEM.Linear] FIX & Minor refactor of buildStiffnessMatrix in TriangleFEMForceField](https://github.com/sofa-framework/sofa/pull/3989)
+- [#4018 [MechanicalLoad] Implement buildStiffnessMatrix for QuadPressureForceField](https://github.com/sofa-framework/sofa/pull/4018)
+- [#4012 [Diffusion] Fix buildStiffnessMatrix in TetrahedronDiffusionFEMForceField](https://github.com/sofa-framework/sofa/pull/4012)
+- [#4004 [MechanicalLoad] Implement buildStiffnessMatrix in EdgePressureForceField](https://github.com/sofa-framework/sofa/pull/4004)
+- [#4013 Follow changes from SOFA #3889](https://github.com/sofa-framework/sofa/pull/4013)
+- [#3931 [all] Use NVI design pattern for drawVisual](https://github.com/sofa-framework/sofa/pull/3931)
+- [#3997 [MechanicalLoad] Implement buildStiffnessMatrix for ConicalForceField](https://github.com/sofa-framework/sofa/pull/3997)
+- [#3972 [MechanicalLoad] Implement buildStiffnessMatrix for PlaneForceField](https://github.com/sofa-framework/sofa/pull/3972)
+
+---
+
 # 05/07/2023
 ### News
 - New consortium staff: [Paul Baksic joining the force](https://www.sofa-framework.org/consortium/presentation/#Staff)!

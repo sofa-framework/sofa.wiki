@@ -3,6 +3,66 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+
+# 19/07/2023
+### News
+- The *two first weeks of August* will be down for most of the SOFA community!
+Put the sunglasses on 😎 but do not forget to book [the SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/)!
+- Vladimir PhD student at KU Leuven is visiting: cutting simulation (Harders hybrid cutting approach) and remeshing further to cutting using [MMG](https://www.mmgtools.org/)
+
+
+### Technical discussions
+- [No lifecycle info in RemovedData/DeprecatedData #4043](https://github.com/sofa-framework/sofa/issues/4043): two additional fields should be added to specify the deprecated date and removal date in both RemovedData/DeprecatedData
+- [[MechanicalLoad] Implement buildStiffnessMatrix in EllipsoidForceField #4005](https://github.com/sofa-framework/sofa/pull/4005): clean way to rename a data for developers
+
+
+### SOFA PR review
+- [#4029 [Geometry] Add method intersectionWithEdge in Edge structure](https://github.com/sofa-framework/sofa/pull/4029)
+Test CI along with [#4028](https://github.com/sofa-framework/sofa/pull/4028)
+→ keep to review
+- [#4028 [Geometry] Add method isPointOnEdge in Edge structure](https://github.com/sofa-framework/sofa/pull/4028)
+Scenes are crashing on windows using potentially inyersection methods.
+→ investigate the scenes crash and keep to review
+- [#4027 [fem] Add option to compute principal stress direction in TriangularFEMForceFieldOptim ](https://github.com/sofa-framework/sofa/pull/4027)
+Wait for Alex feedback, else ready
+→ keep to review
+- [#4019 [MechanicalLoad] Remove the data force in ConstantFF and solves circular dependency ](https://github.com/sofa-framework/sofa/pull/4019)
+Several unit tests and scenes tests are failing due to removal of `force`
+This PR removes the `force` data but it also proposes a new design for the data update : depending on which data is set initially by the user, only the data used at init can be updated. Drawback : a double udpate is always performed
+→ keep to review
+- [#4005 [MechanicalLoad] Implement buildStiffnessMatrix in EllipsoidForceField](https://github.com/sofa-framework/sofa/pull/4005)
+Validate with Alex about the use of union, else ready
+→ keep to review then ready
+- [#3991 [FEM.Linear] Implement buildStiffnessMatrix and addKToMatrix for TriangularFEMForceField](https://github.com/sofa-framework/sofa/pull/3991)
+Review of epernod still ongoin
+→ keep to review
+- [#3986 [LinearSolver.Direct] Parallelization of H A^-1 H^T in SparseLDLSolver](https://github.com/sofa-framework/sofa/pull/3986)
+Issue in the demo scene, a point behaves strangely when the contact occurs when using the feature branch. To be investigated
+→ keep to review
+- [#3983 [FEM.Elastic] Minor refactor of buildStiffnessMatrix in TetrahedronFEMForceField](https://github.com/sofa-framework/sofa/pull/3983)
+→ ready
+- [#3959 [Simulation.Core] Refactor DefaultAnimationLoop + multithreading](https://github.com/sofa-framework/sofa/pull/3959)
+CI sees apparently twice an error in advancedtimer. Also could be tested to remove `buildConstraintMatrix()` unused in DefaultAnimationLoop
+→ keep to review
+- [#3924 [MechanicalLoad] Replace doUpdateInternal by callback: ConstantFF](https://github.com/sofa-framework/sofa/pull/3924)
+Review needed. This PR comes along with [#4019](https://github.com/sofa-framework/sofa/pull/4019).
+→ keep to review
+
+
+### PR merged within the week
+- [#4025 [GuiQt] Remove some unactivated code](https://github.com/sofa-framework/sofa/pull/4025)
+- [#3882 [plugin] Add fetchable SoftRobots](https://github.com/sofa-framework/sofa/pull/3882)
+- [#3981 [FEM.Elastic] Implement buildStiffnessMatrix for TetrahedralCorotationalFEMForceField](https://github.com/sofa-framework/sofa/pull/3981)
+- [#4047 [plugins] Remove PSL files, add ExternalProjectConfig and update CMakeLists](https://github.com/sofa-framework/sofa/pull/4047)
+- [#4044 [Core] Fix drawing of Objects when hiding Visual Models ](https://github.com/sofa-framework/sofa/pull/4044)
+- [#4026 [constraint] Update PrecomputedConstraintCorrection logs when loading compliance file](https://github.com/sofa-framework/sofa/pull/4026)
+- [#3974 [Collision.Response.Contact] Implement buildStiffnessMatrix in PenalityContactForceField](https://github.com/sofa-framework/sofa/pull/3974)
+- [#4009 [Spring] Implement buildStiffnessMatrix in PolynomialRestShapeSpringsForceField](https://github.com/sofa-framework/sofa/pull/4009)
+- [#3998 [CHANGELOG] Update further to latest changes in v23.06](https://github.com/sofa-framework/sofa/pull/3998)
+- [#3942 [Tests] Properly remove exported files](https://github.com/sofa-framework/sofa/pull/3942)
+
+---
+
 # 12/07/2023
 ### News
 - The SOFA consortium staff [moved into a new building in Strasbourg](https://www.sofa-framework.org/about/news/opening-ceremony-of-our-new-building/)!

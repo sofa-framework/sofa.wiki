@@ -23,7 +23,6 @@ The use of union to enable the use of old data name could become a norm
 → Raises a problem with the destructor. It forces the destructor of the class to be defined. Inside of it we need to explicitly tell which data of the union is destroyed (memory leak if not done but is it really an issue ?). This would also imply to remove the destructor at the end of the lifecycle (this could be eased by destructing the deprecated data instead of the new one as a convention to raise ocmpilation errors). The use of this would require to update the doc and be very explicit on what to do regarding the destructor. 
 
 ### SOFA PR review
-- [#3924 [MechanicalLoad] Replace doUpdateInternal by callback: ConstantFF](https://github.com/sofa-framework/sofa/pull/3924)
 - [#4045 [Core] Make doDrawVisual final](https://github.com/sofa-framework/sofa/pull/4045)
 → to review 
 - [#4041 [GUI.Qt] Remove unused recorder feature](https://github.com/sofa-framework/sofa/pull/4041)

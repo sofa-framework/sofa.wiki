@@ -64,9 +64,9 @@ Alex would like to add modification and unitary tests
 Requires an investigation on why the scene in sph is crashing. 
 A PR should be added to try and remove the buildConstraintMatrix step. 
 → scene check + new PR then ready 
-- [#3945 [all] Unify how Animation/Visual loops are handling their "targetNode"](https://github.com/sofa-framework/sofa/pull/4045)
+- [#3945 [all] Unify how Animation/Visual loops are handling their "targetNode"](https://github.com/sofa-framework/sofa/pull/3945)
 → ready
-- [#3938 [Sofa.Core] Implements a template deduction system in the object factory](https://github.com/sofa-framework/sofa/pull/4045)
+- [#3938 [Sofa.Core] Implements a template deduction system in the object factory](https://github.com/sofa-framework/sofa/pull/3938)
 Discussion to plan with Damien and Alex to talk about this PR 
 → wip 
 - [#3924 [MechanicalLoad] Replace doUpdateInternal by callback: ConstantFF](https://github.com/sofa-framework/sofa/pull/3924)

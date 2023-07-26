@@ -3,6 +3,100 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+# 26/07/2023
+### News
+- SOFA Week 2023 : registrations are now open!!
+- Training sessions are open for august and september, [register now !](https://www.sofa-framework.org/sofa-events/sofa-training-sessions/) 
+- It's summer times, the SOFA community will slow down the two first weeks of August. Enjoy your summer and see you in the second half of August!
+
+### Technical discussions
+- **[Core] Unification of addDForce and buildStiffnessMatrix [(#4010)](https://github.com/sofa-framework/sofa/pull/4010)**
+This is resulting from the matrix refactoring [(#2777)](https://github.com/sofa-framework/sofa/pull/2777). The idea was to unify the two metyhod by always using the build matrix method instead of addDforce. This makes the unbuilt version slower (especially for corotationnal).
+→ The idea is to use this unification to make the addDForce override optional but warn the user that the unbuilt version will be slower and that they should override it if they want the real mechanism.
+
+- **[LinearSystem] Optim: Only account for affected DoFs [(#4001)](https://github.com/sofa-framework/sofa/pull/4001)**
+The question was why this PR is accelerating the Caduceus given the fact that it isn't using any penality.
+→ This maybe due to the fact that the matrix building baypass the mechanical flag of the mappings. Filtering the affected dof has thus the side effect to take the flag into account implicitly. It would be better to take the mapping flags into account explicitly. 
+
+- **[Lifecycle] On the use of union for data name depreciation [(#4046)](https://github.com/sofa-framework/sofa/pull/4046)**
+The use of union to enable the use of old data name could become a norm
+→ Raises a problem with the destructor. It forces the destructor of the class to be defined. Inside of it we need to explicitly tell which data of the union is destroyed (memory leak if not done but is it really an issue ?). This would also imply to remove the destructor at the end of the lifecycle (this could be eased by destructing the deprecated data instead of the new one as a convention to raise ocmpilation errors). The use of this would require to update the doc and be very explicit on what to do regarding the destructor. 
+
+### SOFA PR review
+- [#3924 [MechanicalLoad] Replace doUpdateInternal by callback: ConstantFF](https://github.com/sofa-framework/sofa/pull/3924)
+- [#4045 [Core] Make doDrawVisual final](https://github.com/sofa-framework/sofa/pull/4045)
+→ to review 
+- [#4041 [GUI.Qt] Remove unused recorder feature](https://github.com/sofa-framework/sofa/pull/4041)
+→ ready
+- [#4040 [all] Lifecycle v23.12 2/n](https://github.com/sofa-framework/sofa/pull/4040)
+→ to review 
+- [#4034 [all] Lifecycle v23.12 1/n](https://github.com/sofa-framework/sofa/pull/4034)
+No line in ComponentChange should ever be removed to insure that old scene could be easily fixes. Even more because this is practically free for compilation and totaly harmless in run time and maintenance.
+This should lead to a technical discussion on ComponentChange doc
+→ to review
+- [#4029 [Geometry] Add method intersectionWithEdge in Edge structure](https://github.com/sofa-framework/sofa/pull/4029)
+→ to review
+- [#4028 [Geometry] Add method isPointOnEdge in Edge structure](https://github.com/sofa-framework/sofa/pull/4028)
+→ to review
+- [#4027 [fem] Add option to compute principal stress direction in TriangularFEMForceFieldOptim](https://github.com/sofa-framework/sofa/pull/4027)
+→ ready
+- [#4019 [MechanicalLoad] Remove the data force in ConstantFF and solves circular dependency](https://github.com/sofa-framework/sofa/pull/4019)
+Need to fix the output to get the CI to validate the scenes tests 
+→ wip
+- [#4010 [Core] Unification of addDForce and buildStiffnessMatrix](https://github.com/sofa-framework/sofa/pull/4010)
+→ wip (see technical discussions)
+- [#4005 [MechanicalLoad] Implement buildStiffnessMatrix in EllipsoidForceField](https://github.com/sofa-framework/sofa/pull/4005)
+→ ready 
+- [#3991 [FEM.Linear] Implement buildStiffnessMatrix and addKToMatrix for TriangularFEMForceField](https://github.com/sofa-framework/sofa/pull/3991)
+Waiting for Erik's review then ready
+→ to review
+- [#3990 [all] Replace canCreate with init() when approapriate](https://github.com/sofa-framework/sofa/pull/3990)
+Depends on #3938 so waiting for the discussion
+→ wip 
+- [#3987 [all] Replace canCreate with the getTemplateFromMechanicalState deduction rule](https://github.com/sofa-framework/sofa/pull/3987)
+Depends on #3938 so waiting for the discussion
+→ wip 
+- [#3986 [LinearSolver.Direct] Parallelization of H A^-1 H^T in SparseLDLSolver](https://github.com/sofa-framework/sofa/pull/3986)
+Regression test is not rigorous enough, the error is the mean over all nodes but in cases like the benchmark introduced here by Paul, it passes easily for any regression over 10e-7. 
+We whould discuss how to modify the regression test to catch this : infinite norm ?
+Alex would like to add modification and unitary tests 
+→ wip
+- [#3959 [Simulation.Core] Refactor DefaultAnimationLoop + multithreading](https://github.com/sofa-framework/sofa/pull/3959)
+Requires an investigation on why the scene in sph is crashing. 
+A PR should be added to try and remove the buildConstraintMatrix step. 
+→ scene check + new PR then ready 
+- [#3945 [all] Unify how Animation/Visual loops are handling their "targetNode"](https://github.com/sofa-framework/sofa/pull/4045)
+→ ready
+- [#3938 [Sofa.Core] Implements a template deduction system in the object factory](https://github.com/sofa-framework/sofa/pull/4045)
+Discussion to plan with Damien and Alex to talk about this PR 
+→ wip 
+- [#3924 [MechanicalLoad] Replace doUpdateInternal by callback: ConstantFF](https://github.com/sofa-framework/sofa/pull/3924)
+→ ready 
+
+### SOFAPYTHON3 PR review
+- [#364 Disable MacOS CI build for now.](https://github.com/sofa-framework/SofaPython3/pull/364)
+Removing macos ci is not good, we should instead modify the ci to publish the release even when macos is not working
+→ to review
+- [#362 Follow changes from #3959](https://github.com/sofa-framework/SofaPython3/pull/362)
+→ waiting on sofa pr #3959 then ready
+- [#357 Follow changes from SOFA #3889](https://github.com/sofa-framework/SofaPython3/pull/357)
+→ waiting for ci then ready
+- [#356 [examples] Fix all example warnings and add all files in CMakeLists](https://github.com/sofa-framework/SofaPython3/pull/356)
+→ ready
+- [#335 Prevent division by zero](https://github.com/sofa-framework/SofaPython3/pull/335)
+→ ready
+
+### PR merged within the week
+- [#4061 [FEM.Elastic] Compute BBox in triangle FEM](https://github.com/sofa-framework/sofa/pull/4061)
+- [#3278 [Sofa.Core] minor refactoring for Data::read() to move into BaseData the reading code](https://github.com/sofa-framework/sofa/pull/3278)
+- [#4068 Revert "[Sofa.Core] minor refactoring for Data::read() to move into BaseData the reading code"](https://github.com/sofa-framework/sofa/pull/4068)
+- [#4067 [all] Fix warnings related to Vec and unused var](https://github.com/sofa-framework/sofa/pull/4067)
+- [#4062 [FEM.Elastic] Fix typo in error message](https://github.com/sofa-framework/sofa/pull/4062)
+- [#4060 [LinearSolver.Direct] More details in error message](https://github.com/sofa-framework/sofa/pull/4060)
+- [#4055 [examples] Introduce falling beam example](https://github.com/sofa-framework/sofa/pull/4055)
+
+---
+
 
 # 19/07/2023
 ### News

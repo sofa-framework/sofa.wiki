@@ -3,6 +3,49 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+# 16/08/2023
+### News
+- Still many devs in vacations! Getting tanned for the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/)
+
+### SOFA PR review
+- [#4059 [all] Add dates for user deprecation classes RemovedData and DeprecatedData](https://github.com/sofa-framework/sofa/pull/4059)
+→ ready
+- [#4048 [Visual] ADD a visualization flag and draw method for NarrowPhaseDetection](https://github.com/sofa-framework/sofa/pull/4048)
+Unit test failing due to the increased number of visual flag
+→ wip
+- [#4034 [all] Lifecycle v23.12 1/n](https://github.com/sofa-framework/sofa/pull/4034)
+Object at compilation are considered as too large. Either we clean the ComponentChange file or we split it into several files. To be discussed with more
+→ keep to review
+- [#4029 [Geometry] Add method intersectionWithEdge in Edge structure](https://github.com/sofa-framework/sofa/pull/4029)
+Test Edge_test.cpp was failing. Fixed by fredroy, waiting for CI then ready
+→ keep to review
+- [#4028 [Geometry] Add method isPointOnEdge in Edge structure](https://github.com/sofa-framework/sofa/pull/4028)
+All changes taken into account
+→ ready
+- [#4019 [MechanicalLoad] Remove the data force in ConstantFF and solves circular dependency ](https://github.com/sofa-framework/sofa/pull/4019)
+→ ready
+- [#4001 [LinearSystem] Optim: Only account for affected DoFs](https://github.com/sofa-framework/sofa/pull/4001)
+Approved by reviewers, waiting for the author to get back
+→ keep to review, ready to be merged
+- [#3959 [Simulation.Core] Refactor DefaultAnimationLoop + multithreading](https://github.com/sofa-framework/sofa/pull/3959)
+It seems strange that the factorization of the mapping propagation at the end of the time step makes the scene crashes, to be discussed further.
+→ keep to review 
+
+### PR merged within the summer break
+
+- [#4057 [all] Clean unused warnings in SOFA](https://github.com/sofa-framework/sofa/pull/4057)
+- [#4045 [Core] Make doDrawVisual final](https://github.com/sofa-framework/sofa/pull/4045)
+- [#4041 [GUI.Qt] Remove unused recorder feature](https://github.com/sofa-framework/sofa/pull/4041)
+- [#4027 [FEM] Add option to compute principal stress direction in TriangularFEMForceFieldOptim](https://github.com/sofa-framework/sofa/pull/4027)
+- [#4005 [MechanicalLoad] Implement buildStiffnessMatrix in EllipsoidForceField](https://github.com/sofa-framework/sofa/pull/4005)
+- [#3991 [FEM.Linear] Implement buildStiffnessMatrix and addKToMatrix for TriangularFEMForceField](https://github.com/sofa-framework/sofa/pull/3991)
+- [#3986 [LinearSolver.Direct] Parallelization of H A^-1 H^T in SparseLDLSolver](https://github.com/sofa-framework/sofa/pull/3986)
+- [#3945 [all] Unify how Animation/Visual loops are handling their "targetNode"](https://github.com/sofa-framework/sofa/pull/3945)
+- [#3924 [MechanicalLoad] Replace doUpdateInternal by callback: ConstantFF](https://github.com/sofa-framework/sofa/pull/3924)
+
+
+---
+
 # 26/07/2023
 ### News
 - SOFA Week 2023 : registrations are now open!!

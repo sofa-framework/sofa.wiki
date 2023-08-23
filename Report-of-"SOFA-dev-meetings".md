@@ -3,6 +3,75 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+
+
+# 23/08/2023
+### News
+- New marketplace online: [sofa-framework.org/applications/plugins](https://www.sofa-framework.org/applications/plugins/)
+- Do not forget to early register for the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week/)!
+
+### Technical discussions
+- Folder for python site-packages is *python3/* but it does not help differentiating the versions, best would be e.g. *python3.8.10/site-packages/*. A variable allows this in the plugin SofaPython3 but not in plugins. Discussion with Damien for possible explanation, else :+1: 
+- Nightly build of SOFA are working again (branch v23.06 on sofa/ci)
+- [#4034 [all] Lifecycle v23.12 1/n](https://github.com/sofa-framework/sofa/pull/4034)
+- Close old opened PR on the fly during the week
+- SofaPython3 2 PR pending review to be done on the fly during the week
+- Issue on SofaGLFW: GitHub action nightly generating releases for master and v23.06. But each nightly add a new set of release. Comparison with Regression to be done and the action in SofaPython3 should be updated to be really nightly.
+
+### SOFA PR review
+- [#4099 [MechanicalLoad] Implement buildStiffnessMatrix for SphereForceField](https://github.com/sofa-framework/sofa/pull/4099)
+→ ready
+- [#4098 [MechanicalLoad] Fix plane force field buildStiffnessMatrix](https://github.com/sofa-framework/sofa/pull/4098)
+→ ready
+- [#4097 [MechanicalLoad] Implement buildStiffnessMatrix in SurfacePressureForceField](https://github.com/sofa-framework/sofa/pull/4097)
+→ ready
+- [#4075 [all] Remove some simple uses of bwdInit()](https://github.com/sofa-framework/sofa/pull/4075)
+Take reviews into account
+→ wip
+- [#4065 [all] Update code regarding lifecycle in Topology.h](https://github.com/sofa-framework/sofa/pull/4065)
+Waiting for [#4058](https://github.com/sofa-framework/sofa/pull/4058)
+→ keep to review
+- [#4064 [plugins] Fix OptionGroup deprecated constructor in image and SofaCUDA](https://github.com/sofa-framework/sofa/pull/4064)
+→ ready
+- [#4063 [LinearAlgebra] Fix matrix sizes when filtering](https://github.com/sofa-framework/sofa/pull/4063)
+Still a test to be added
+→ wip
+- [#4048 [Visual] ADD a visualization flag and draw method for NarrowPhaseDetection](https://github.com/sofa-framework/sofa/pull/4048)
+Fixed test but error on DeprecatedData API, soon fixed
+→ keep to review
+- [#4046 [MechanicalLoad] Use prefix d_ in DiagonalVelocityDampingForceField](https://github.com/sofa-framework/sofa/pull/4046)
+Ask for explanation on why using `union` would be a problem
+→ keep to review
+- [#4034 [all] Lifecycle v23.12 1/n](https://github.com/sofa-framework/sofa/pull/4034)
+Revert changes on ComponentChange, split to be done in another PR
+→ wip
+- [#4029 [Geometry] Add method intersectionWithEdge in Edge structure](https://github.com/sofa-framework/sofa/pull/4029)
+One condition is the code is incorrect, to be fixed.
+→ wip
+- [#4001 [LinearSystem] Optim: Only account for affected DoFs](https://github.com/sofa-framework/sofa/pull/4001)
+With the new matrix API visual mappings were computed. With this PR, we get back to previous perf. Note that with this mechanism we should not need anymore the boolean check `isMechanical` in mappings
+→ ready
+- [#3959 [Simulation.Core] Refactor DefaultAnimationLoop + multithreading](https://github.com/sofa-framework/sofa/pull/3959)
+→ ready
+- [#3912 [Mass] Deprecate and make DiagonalMass inherit from MeshMatrixMass](https://github.com/sofa-framework/sofa/pull/3912)
+In `parse()` of a specialized class DiagonalMass : warning for user + deprecation for devs. Add callback on lumping to warn user.
+→ wip
+
+
+### SofaPython3 PR review
+- [#366 Binding to setup task scheduler (nb threads) #366 ](https://github.com/sofa-framework/SofaPython3/pull/366)
+Comment done for formatting else OK
+→ wip then ready
+
+
+
+### PR merged within the week
+- [#4094 [MechanicalLoad] Fix compilation further to new RemovedData constructor](https://github.com/sofa-framework/sofa/pull/4094)
+- [#4059 [all] Add dates for user deprecation classes RemovedData and DeprecatedData](https://github.com/sofa-framework/sofa/pull/4059)
+- [#4019 [MechanicalLoad] Remove the data force in ConstantFF and solves circular dependency ](https://github.com/sofa-framework/sofa/pull/4019)
+
+---
+
 # 16/08/2023
 ### News
 - Still many devs in vacations! Getting tanned for the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/)

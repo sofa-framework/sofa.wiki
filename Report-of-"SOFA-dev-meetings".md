@@ -13,7 +13,6 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 ### Technical discussions
 - Folder for python site-packages is *python3/* but it does not help differentiating the versions, best would be e.g. *python3.8.10/site-packages/*. A variable allows this in the plugin SofaPython3 but not in plugins. Discussion with Damien for possible explanation, else :+1: 
 - Nightly build of SOFA are working again (branch v23.06 on sofa/ci)
-- [#4034 [all] Lifecycle v23.12 1/n](https://github.com/sofa-framework/sofa/pull/4034)
 - Close old opened PR on the fly during the week
 - SofaPython3 2 PR pending review to be done on the fly during the week
 - Issue on SofaGLFW: GitHub action nightly generating releases for master and v23.06. But each nightly add a new set of release. Comparison with Regression to be done and the action in SofaPython3 should be updated to be really nightly.

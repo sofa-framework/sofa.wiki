@@ -1,6 +1,6 @@
 CI can be configured in a PR through keywords in comments. Here is the list of known keywords:
 
-* `[ci-build]`:
+* `[ci-build]`: trigger another build.
 * `[ci-depends-on]`: the PR has an external dependency on a non-default branch of an external repository of a plugin compiled by the CI. Example `[ci-depends-on https://github.com/sofa-framework/SofaPython3/pull/204]`
 * `[ci-ignore]`: build ignored
 * `[with-scene-tests]`: run the scene tests. Not run by default.

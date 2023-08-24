@@ -4,3 +4,4 @@
   - [NG migration](https://github.com/sofa-framework/sofa/wiki/SOFA-NG:-documentation-on-transition)
   - [new matrix assembly API](https://github.com/sofa-framework/sofa/wiki/Matrix-Assembly-API)
 - [How to release SOFA](https://github.com/sofa-framework/sofa/wiki/Release-management-for-SOFA)
+- [Pull Request Keywords](https://github.com/sofa-framework/sofa/wiki/Pull-Request-Keywords)

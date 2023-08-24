@@ -9,3 +9,4 @@ You will find here various documents:
   - the [migration](https://github.com/sofa-framework/sofa/wiki/SOFA-NG:-documentation-on-transition) further to the [SOFA-NG project](https://github.com/sofa-framework/sofa/projects/9)
   - the [new matrix assembly API](https://github.com/sofa-framework/sofa/wiki/Matrix-Assembly-API) introduced in [#2777](https://github.com/sofa-framework/sofa/pull/2777)
 - a page on [How to release SOFA](https://github.com/sofa-framework/sofa/wiki/Release-management-for-SOFA)
+- [Pull Request Keywords](https://github.com/sofa-framework/sofa/wiki/Pull-Request-Keywords)

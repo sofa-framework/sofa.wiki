@@ -23,6 +23,8 @@ Steps to follow for a bi-annual SOFA release (here v23.06):
 - Web (sofa-framework.org) update
   - release page
   - download page
+  - update tag on applications/plugins "Available in v23.06"
+  - update doc SofaPython3
 - Publish release
   - GitHub [new release note](https://github.com/sofa-framework/sofa/releases/new)
   - Close milestone and open a new one

@@ -4,6 +4,66 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 ----
 
 
+# 30/08/2023
+### News
+- [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/) in less than 3 months, you can already register!
+- [SofaPython3 documentation](https://sofapython3.readthedocs.io/en/latest/) being updated
+
+### Technical discussions
+- access SOFA master nightly build: a change on the CI infrastructure at Inria blocked access to the nightly builds. This is solved, thus restoring the CI for the master branch of external plugins
+- SOFA has CMake/plugins multiple configurations: minimal,  standard, full (Jenkins). We should work on homogeneizing these configuration for:
+    - the release (full + plugins)
+    - the conda package
+    - and the [Plugins page](https://www.sofa-framework.org/applications/plugins/)
+- Repository site-package python3 for SOFA plugins see [MOR #72](https://github.com/SofaDefrost/ModelOrderReduction/pull/72): can be configured in SofaPython3 plugins but other plugins having bindings do not inherit of this configuration. Using the major.minor version format is fine and this property should be propagated. However, the python path could be added when SOFA binaries get installed (this would be for later)
+
+### SOFA PR review
+- [#4096 [GitHub] Add an action closing old discussion topics](https://github.com/sofa-framework/sofa/pull/4096)
+File should be yml and test it
+→ wip
+- [#4079 [GitHub] Action to check labels](https://github.com/sofa-framework/sofa/pull/4079)
+Test is failing, check syntax
+→ wip
+- [#4065 [all] Update code regarding lifecycle in Topology.h](https://github.com/sofa-framework/sofa/pull/4065)
+PR needs 4058, let's wait for the CI (fedora already compiles fine)
+→ keep to review
+- [#4063 [LinearAlgebra] Fix matrix sizes when filtering](https://github.com/sofa-framework/sofa/pull/4063)
+PR is fine but an explanation would enlight us
+→ keep to review
+- [#4053 [Geometry] Add methods pointBaryCoefs and isPointInTriangle in Triangle class](https://github.com/sofa-framework/sofa/pull/4053)
+Four tests failing to fix
+→ wip
+- [#4048 [Visual] ADD a visualization flag and draw method for NarrowPhaseDetection](https://github.com/sofa-framework/sofa/pull/4048)
+→ ready but wait for CI
+- [#4046 [MechanicalLoad] Use prefix d_ in DiagonalVelocityDampingForceField](https://github.com/sofa-framework/sofa/pull/4046)
+Union may prevent to use a variable x if you wrote in y which is exactly our case here. Let's use the setParent() on Data.
+→ wip
+- [#4034 [all] Lifecycle v23.12 1/n](https://github.com/sofa-framework/sofa/pull/4034)
+→ ready but wait for CI
+- [#4029 [Geometry] Add method intersectionWithEdge in Edge structure](https://github.com/sofa-framework/sofa/pull/4029)
+Condition in the code is fixed
+→ ready
+
+### PR merged within the week
+- [#4106 [plugins] Add fetchable ShapeMatchingPlugin](https://github.com/sofa-framework/sofa/pull/4106)
+- [#4112 [SofaMatrix] Remove CImgPlugin dependency](https://github.com/sofa-framework/sofa/pull/4112)
+- [#4105 [FEM.Elastic] Implement buildStiffnessMatrix for TriangularFEMForceFieldOptim](https://github.com/sofa-framework/sofa/pull/4105)
+- [#4081 [GitHub] Action to check PR titles](https://github.com/sofa-framework/sofa/pull/4081)
+- [#4103 [Tutorials] Update and fix oneTetrahedron tutorial](https://github.com/sofa-framework/sofa/pull/4103)
+- [#4064 [plugins] Fix OptionGroup deprecated constructor in image and SofaCUDA plugin](https://github.com/sofa-framework/sofa/pull/4064)
+- [#4120 [Core] VecId: set correct message for the deleted function holonomicC](https://github.com/sofa-framework/sofa/pull/4120)
+- [#4118 [all] Replace deprecated wbloc function by its new function name](https://github.com/sofa-framework/sofa/pull/4118)
+- [#4102 [GUI.Qt] Fix crash if filename is null](https://github.com/sofa-framework/sofa/pull/4102)
+- [#4111 [Helper] Fix wrong function called when writing jpg file](https://github.com/sofa-framework/sofa/pull/4111)
+- [#4099 [MechanicalLoad] Implement buildStiffnessMatrix for SphereForceField](https://github.com/sofa-framework/sofa/pull/4099)
+- [#4108 [Constraint.Lagrangian.Correction] Decrease the severity of not finding a file in PrecomputedConstraintCorrection](https://github.com/sofa-framework/sofa/pull/4108)
+- [#3959 [Simulation.Core] Refactor DefaultAnimationLoop + multithreading](https://github.com/sofa-framework/sofa/pull/3959)
+- [#4097 [MechanicalLoad] Implement buildStiffnessMatrix in SurfacePressureForceField](https://github.com/sofa-framework/sofa/pull/4097)
+- [#4098 [MechanicalLoad] Fix plane force field buildStiffnessMatrix](https://github.com/sofa-framework/sofa/pull/4098)
+- [#4001 [LinearSystem] Optim: Only account for affected DoFs](https://github.com/sofa-framework/sofa/pull/4001)
+
+---
+
 
 # 23/08/2023
 ### News

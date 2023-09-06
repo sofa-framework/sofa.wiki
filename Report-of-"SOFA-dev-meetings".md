@@ -4,6 +4,78 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 ----
 
 
+# 06/09/2023
+### News
+- [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/): a unique occasion to meet all the community, discover live demos and network!
+- Final version of the [SofaPython3 documentation is now online](https://sofapython3.readthedocs.io/en/latest/)!
+- The [community recruits](https://www.sofa-framework.org/about/jobs/), find out more online!
+- Project opened by Alex to compile SOFA compiled [Emscripten](https://emscripten.org/) (compiler toolchain to WebAssembly) and then possibly a rendering engine browser compatible (javascript as well)
+
+
+### Technical discussions
+- Update about the SOFA conda package by Olivier
+    - [PR #23085](https://github.com/conda-forge/staged-recipes/pull/23085) opened on conda forge
+    - Should be available at the beginning of October
+    - A tutorial may be provided during the SOFA Week!
+- Continuous integration:
+    - very long nightly builds due to pending macos blocking CI
+    - this Thursday new infra updates incoming
+- Sort out [old SOFA GitHub PR](https://github.com/sofa-framework/sofa/pulls?q=is%3Apr+is%3Aopen+sort%3Acreated-asc)
+- [PRs pending on BeamAdapter](https://github.com/sofa-framework/BeamAdapter/pulls)
+
+
+### SOFA PR review
+- [#4133 [Core] Store default value in a Data](https://github.com/sofa-framework/sofa/pull/4133)
+May be easier to display the value for every type but the stored value should remain in the original type. Remove teh template mechanism and store the default value for every type then ready.
+→ wip
+- [#4132 [Constraint.Lagrangian.Solver] GenericConstraintSolver: use given re-ordered list for unbuilt GS](https://github.com/sofa-framework/sofa/pull/4132)
+The speedup may be increased with a simple optim on memory. New pr will be added. 
+Regression fail may be due to difference in the way the convergence criteria is computed.
+→ ready
+- [#4129 [Constraint.Lagrangian.Solver] Fix default value for computeConstraintForces Data](https://github.com/sofa-framework/sofa/pull/4129)
+Default = value can be removed. Then ready
+→ ready
+- [#4128 [Mass] Add a callback on the lumping data in MMMass](https://github.com/sofa-framework/sofa/pull/4128)
+Changing the value doesn't seem to break the simulation but this is not explicitally supported. It is thus important to tell the user that this is not not possible and pass the mass to invalid -> may crash but it's  preferable
+→ ready
+- [#4126 [test] Make quaternion test deterministic and portable](https://github.com/sofa-framework/sofa/pull/4126)
+STL cannot be used since they are not portable
+→ ready
+- [#4117 [Constraint.Lagrangian.Solver] Unify lists of constraint corrections into a MultiLink](https://github.com/sofa-framework/sofa/pull/4117)
+Investigate the use of DoubleLink : What is the behavior and the usage of this ? Wouldn't be single link enough ? Investigate this then ready.
+→ keep to review
+- [#4116 [MechanicalLoad] Implement buildStiffnessMatrix for TaitSurfacePressureForceField](https://github.com/sofa-framework/sofa/pull/4116)
+→ ready
+- [#4075 [all] Remove some simple uses of bwdInit()](https://github.com/sofa-framework/sofa/pull/4075)
+Further to discussions, an event should be triggered once the initialization is done (init and bwdInit() -> create a new pr to propose a new mechanism for notifying the components that the scene is ready to be run
+→ wip
+- [#4063 [LinearAlgebra] Fix matrix sizes when filtering](https://github.com/sofa-framework/sofa/pull/4063)
+Inspecting values in the filtered system matrix, it has been noticed that the size info was incorrect (metadata, even if the matrix data itself were present)
+→ ready
+- [#4056 [all] Lifecycle v23.12 3/n](https://github.com/sofa-framework/sofa/pull/4056)
+Wait for the CI then ready
+→ ready
+- [#4053 [Geometry] Add methods pointBaryCoefs and isPointInTriangle in Triangle class](https://github.com/sofa-framework/sofa/pull/4053)
+Review done on function naming to make it clear for developers and user "coordinate"
+→ wip
+- [#4046 [MechanicalLoad] Use prefix d_ in DiagonalVelocityDampingForceField](https://github.com/sofa-framework/sofa/pull/4046)
+C++ union has been removed, now `setParent()` is used. However, if the child variable is changed, the parent (the one used) is not udpated. Discussion concludes that when renaming a data, we should directly remove the old one by using DepreactedAndRemoved type to emit a compilation error (which cannot be ignored!).
+→ wip
+- [#3457 [SofaCarving] Add an example written in python](https://github.com/sofa-framework/sofa/pull/3457)
+→ ready
+
+### PR merged within the week
+- [#4127 [SolidMechanics.TensorMass] Implement buildStiffnessMatrix for TetrahedralTensorMassForceField](https://github.com/sofa-framework/sofa/pull/4127)
+- [#4115 [MechanicalLoad] Implement buildStiffnessMatrix for TorsionForceField](https://github.com/sofa-framework/sofa/pull/4115)
+- [#4079 [GitHub] Action to check labels](https://github.com/sofa-framework/sofa/pull/4079)
+- [#4048 [Visual] ADD a visualization flag and draw method for NarrowPhaseDetection](https://github.com/sofa-framework/sofa/pull/4048)
+- [#4040 [all] Lifecycle v23.12 2/n](https://github.com/sofa-framework/sofa/pull/4040)
+- [#4110 [FEM.HyperElastic] Implement buildStiffnessMatrix for StandardTetrahedralFEMForceField](https://github.com/sofa-framework/sofa/pull/4110)
+- [#4034 [all] Lifecycle v23.12 1/n](https://github.com/sofa-framework/sofa/pull/4034)
+- [#4029 [Geometry] Add method intersectionWithEdge in Edge structure](https://github.com/sofa-framework/sofa/pull/4029)
+
+---
+
 # 30/08/2023
 ### News
 - [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/) in less than 3 months, you can already register!

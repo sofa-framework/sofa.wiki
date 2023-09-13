@@ -3,6 +3,59 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+# 13/09/2023
+### News
+- SOFA Week 2023: [first registered participants are here](https://www.sofa-framework.org/sofa-events/sofa-week-2023/#Participants), book your seats!
+- Final version of the [SofaPython3 documentation is now online](https://sofapython3.readthedocs.io/en/latest/)!
+- New open-source plugin for [Design Optimization](https://www.sofa-framework.org/applications/plugins/design-optimization/)
+
+
+
+### Technical discussions
+- CI MacOS still down
+- New Ubuntu CI : 22.04
+- Release of GPU codes: discussion incoming to sort codes
+- Investigate Jenkins configuration options (minimal/standard/full): CMakePreset.json could be used
+
+
+
+### SOFA PR review
+- [#4160 [all] Use SimulationInitDoneEvent instead of AnimateBeginEvent](https://github.com/sofa-framework/sofa/pull/4160)
+Unit tests failing
+→ wip
+- [#4138 [MultiThreading] Introduce parallel CG](https://github.com/sofa-framework/sofa/pull/4138)
+Performance issues noticed by Paul, now fixed by Alex. To be tested again. A regression test should be added to make sure that the single- and multi-threaded give the same results (make sure it is active, and maybe activated by default)
+→ keep to review
+- [#4075 [all] Remove some simple uses of bwdInit()](https://github.com/sofa-framework/sofa/pull/4075)
+[#4160](https://github.com/sofa-framework/sofa/pull/4160) uses the event to expert at begin. Conflict to solve and unit test failing.
+→ wip
+- [#4046 [MechanicalLoad] Use prefix d_ in DiagonalVelocityDampingForceField](https://github.com/sofa-framework/sofa/pull/4046)
+Reviews to take into account 
+→ wip
+- [#3938 [Sofa.Core] Implements a template deduction system in the object factory](https://github.com/sofa-framework/sofa/pull/3938)
+This PR along with the [#3987](https://github.com/sofa-framework/sofa/pull/3987) implements two possible mechanisms (implicit and explicit) to deduct the template of objects, but outside from `canCreate()`. The static version should be preferred but the other method should be removed. The [#3987](https://github.com/sofa-framework/sofa/pull/3987) should be carefully the one reviewed and tested locally to assess the mechanism. Afterwards, further cleanings on `canCreate()` (for example checks transfered to `init()`) will be reviewed.
+→ keep to review
+
+
+
+### PR merged within the week
+- [#4117 [Constraint.Lagrangian.Solver] Unify lists of constraint corrections into a MultiLink](https://github.com/sofa-framework/sofa/pull/4117)
+- [#4065 [all] Update code regarding lifecycle in Topology.h](https://github.com/sofa-framework/sofa/pull/4065)
+- [#4150 [SofaSphFluid] Fix: internal draw method not restoring default parameters](https://github.com/sofa-framework/sofa/pull/4150)
+- [#4149 [SofaSphFluid] Fix: scenes warnings and failing examples](https://github.com/sofa-framework/sofa/pull/4149)
+- [#4148 [IO.Mesh.Tests] Reduce number of logs by unactivating printlog](https://github.com/sofa-framework/sofa/pull/4148)
+- [#4058 [all] Lifecycle v23.12 4/n](https://github.com/sofa-framework/sofa/pull/4058)
+- [#4132 [Constraint.Lagrangian.Solver] GenericConstraintSolver: use given re-ordered list for unbuilt GS](https://github.com/sofa-framework/sofa/pull/4132)
+- [#4129 [Constraint.Lagrangian.Solver] Fix default value for computeConstraintForces Data](https://github.com/sofa-framework/sofa/pull/4129)
+- [#2999 [IO][Tests] Add basic test for the MeshSTLLoader](https://github.com/sofa-framework/sofa/pull/2999)
+- [#4053 [Geometry] Add methods getBarycentricCoordinates and isPointInTriangle in Triangle class](https://github.com/sofa-framework/sofa/pull/4053)
+- [#4056 [all] Lifecycle v23.12 3/n](https://github.com/sofa-framework/sofa/pull/4056)
+- [#4128 [Mass] Add a callback on the lumping data in MMMass](https://github.com/sofa-framework/sofa/pull/4128)
+- [#4126 [test] Make quaternion test deterministic and portable](https://github.com/sofa-framework/sofa/pull/4126)
+- [#4116 [MechanicalLoad] Implement buildStiffnessMatrix for TaitSurfacePressureForceField](https://github.com/sofa-framework/sofa/pull/4116)
+- [#4063 [LinearAlgebra] Fix matrix sizes when filtering](https://github.com/sofa-framework/sofa/pull/4063)
+
+---
 
 # 06/09/2023
 ### News

@@ -3,6 +3,56 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+
+# 20/09/2023
+### News
+- SOFA Week 2023: [first registered participants are here](https://www.sofa-framework.org/sofa-events/sofa-week-2023/#Participants), book your seats!
+- [SoftRobots.Inverse](https://github.com/SofaDefrost/SoftRobots.Inverse/) plugin is now open-source!
+
+
+
+### Technical discussions
+- Vladimir Poliakov working on a training simulator for hysteroscopy. He implemented an asynchronous GUI with adaptive time step (with a maximum garanteeing the simulation stability). Vladimir will soon be leaving back in KU Leuven, feel free to take a look at [filosofia](https://gitlab.com/polyakovkrylo/filasofia) and the coupling with [filament](https://github.com/google/filament).
+Parallel of simulation and rendering logically shows better performances than runSofa, this is something we could get inspired from.
+Vladimir will soon make his pending changes in SOFA as PRs.
+- Rising interest in SOFAGLFW+ImGui which could/should replace runSofa. Modularization of ImGui would be a plus
+- Scene tests run all examples even in plugins and when multithreading is involved, many timeouts occur
+- Prefabs should be deeply rediscussed
+- SOFA Vedo : have a visualization tool for python. Robin should discuss with Samuel to evaluate the need of this feature.
+- Profiler Tracy [#4182](https://github.com/sofa-framework/sofa/pull/4182) -> nice tool for profiling execution with good insights. (see pr review)
+
+
+### SOFA PR review
+- [#4182 [Config] Integrate Tracy profiler](https://github.com/sofa-framework/sofa/pull/4182)
+Presentation done by Alex with a multithreaded example. Each ScopedTimer is replaced by a macro and is visible in the profiler. Tracy needs to be launched first as a server, then runSofa as a client.
+Test must still be conducted whether Tracy affects the performances.
+We should be able to remove completely timers.
+- [#4179 [LinearAlgebra] Fix segfault when accessing and empty CSR matrix (through iterators)](https://github.com/sofa-framework/sofa/pull/4179)
+An alternative change should be made to ensure that iterator begin = end when the structure is empty, assess performances and add a test to avoid reproducing the issue
+→ wip (keep to review)
+- [#4158 [LinearSystem] Introduce constant sparsity matrix assembly](https://github.com/sofa-framework/sofa/pull/4158)
+PR to be tested on different use case (needle insertion, beams) + to be reviewed. 
+→ keep to review
+- [#4151 [Mass] Fix UniformMass vertexMass value should not be set to 0 if nbr of points reach 0](https://github.com/sofa-framework/sofa/pull/4151)
+→ ready 
+- [#4138 [MultiThreading] Introduce parallel CG](https://github.com/sofa-framework/sofa/pull/4138)
+A lot of timeouts. Test with freshly rebooted VM and see if the timeouts are caused by the vm itself or the pr. 
+→ keep to review
+- [#4046 [MechanicalLoad] Use prefix d_ in DiagonalVelocityDampingForceField](https://github.com/sofa-framework/sofa/pull/4046)
+→ wait for CI then ready
+
+
+### PR merged within the week
+- [#4144 [Constraint.Projective] Implement applyConstraint in LinearMovementConstraint](https://github.com/sofa-framework/sofa/pull/4144)
+- [#4075 [all] Remove some simple uses of bwdInit()](https://github.com/sofa-framework/sofa/pull/4075)
+- [#4181 [Helper] Fix warning in MeshTopologyLoader.cpp](https://github.com/sofa-framework/sofa/pull/4181)
+- [#4164 [Topology.Grid] Fix SparseGridTopology and SparseGridRamificationTopology crash at init if mesh file is not found](https://github.com/sofa-framework/sofa/pull/4164)
+- [#4165 [Topology] Rename Edge::pointBaryCoefs into Edge::getBarycentricCoordinates](https://github.com/sofa-framework/sofa/pull/4165)
+- [#4171 [GitHub] filter action if not on sofa-framework repository ](https://github.com/sofa-framework/sofa/pull/4171)
+- [#4142 [Sofa.GL] Fix doDrawVisual for OglLabel](https://github.com/sofa-framework/sofa/pull/4142)
+
+---
+
 # 13/09/2023
 ### News
 - SOFA Week 2023: [first registered participants are here](https://www.sofa-framework.org/sofa-events/sofa-week-2023/#Participants), book your seats!

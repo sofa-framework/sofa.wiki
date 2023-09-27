@@ -3,6 +3,66 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+# 27/09/2023
+### News
+- SOFA Week 2023: [first registered participants are here](https://www.sofa-framework.org/sofa-events/sofa-week-2023/#Participants), book your seats!
+- New plugin for [ViscoElasticity](https://www.sofa-framework.org/applications/plugins/visco-elasticity/) is now available!
+
+
+### Technical discussions
+- Update regarding SofaCUDA plugins: GPU thesis plugins are now open. Would be interesting to compare it to the Defrost [SofaCUDALinearSolver](https://github.com/SofaDefrost/SofaCUDALinearSolver)
+- HPC seminar at Inria ([CR available here](https://gitlab.inria.fr/sed-hpc/seminar-dev-tech))
+    - [Scotch](https://gitlab.inria.fr/scotch/scotch): package for graph and mesh/hypergraph partitioning, graph clustering, and sparse matrix ordering
+    - [SolverStack](https://solverstack.gitlabpages.inria.fr/): HPC linear algebra solver stack
+    - [MoReFem](https://showroom.saclay.inria.fr/asset/morefem/): high-performance scientific computing library for numerical simulation of multi-physical phenomena, based on the PETSc linear algebra library
+- Revive the [Pardiso plugin](https://www.sofa-framework.org/applications/plugins/pardiso-contact-solver/). Problem : it is not portable and the license is not open. It has been integrated to Intel MKL library, maybe create a plugin on this library for SOFA?
+
+
+### SOFA PR review 
+- [#4187 [examples] Fix warning of UncoupledCC in caduceus](https://github.com/sofa-framework/sofa/pull/4187)
+Understand how the `defaultCompliance` data is used. A new PR should be open to filter zero values in `defaultCompliance` or `compliance` (issue [#4202](https://github.com/sofa-framework/sofa/issues/4202))
+→ keep to review
+- [#4182 [Config] Integrate Tracy profiler](https://github.com/sofa-framework/sofa/pull/4182)
+Possible integration of Tracy in ImGUI (an issue is created [#4200](https://github.com/sofa-framework/sofa/issues/4200) to discuss at STC#16).
+→ ready
+- [#4180 [LinearSolver.Direct] SparseLDL: Fix crash in addJMInvJtLocal](https://github.com/sofa-framework/sofa/pull/4180)
+A more global discussion could be about questioning the use of sofa::vectors vs the std version and lighten our implementation. Else ready.
+→ ready
+- [#4179 [LinearAlgebra] Fix segfault when accessing and empty CSR matrix (through iterators)](https://github.com/sofa-framework/sofa/pull/4179)
+Alex wants to go through it more deeply to really indentify the problem.
+→ wip
+- [#4177 [all] Generalize the usage of ScopedAdvancedTimer](https://github.com/sofa-framework/sofa/pull/4177)
+Issue created [#4199](https://github.com/sofa-framework/sofa/issues/4199) on the `valSet` problem then merge.
+→ ready
+- [#4172 [LinearSystem] Assemble non-mapped and mapped matrices in parallel](https://github.com/sofa-framework/sofa/pull/4172)
+A question arised on the default behavior: should it be monothread or multithreaded by default. It has been decided to leave it monothreaded to avoid any result consistency and complete the [Multithread](https://www.sofa-framework.org/community/doc/using-sofa/performances/improve-performances/) dedicated documentation page. Update the `d_parallelAssemblyIndependentMatrices` default value
+→ keep to review
+- [#4168 [BatchGUI] Show progress bar](https://github.com/sofa-framework/sofa/pull/4168)
+Interesting and usefull : require to test the scene tests with the pr to see the behavior of the logs with this output. Update the license requirements for the 'indicators.hpp'. Allow to hide the progress bar. One failing test with `runSofa  -n infinite`
+→ keep to review
+- [#4163 [all] Deprecates the hard coded interactions in components](https://github.com/sofa-framework/sofa/pull/4163)
+This PR removes important mechanism without giving an alternative (recoding a controller). It is necessary to provide those controler to keep the features or remove these components from the PR. An issue will be created regarding the mesh exporter/loader standardization
+→ keep to review
+- [#4158 [LinearSystem] Introduce constant sparsity matrix assembly](https://github.com/sofa-framework/sofa/pull/4158)
+Unitary tests are fixed. Only meaningfull for compressed models. Need one test with needle insertion then merge
+→ keep to review
+- [#4138 [MultiThreading] Introduce parallel CG](https://github.com/sofa-framework/sofa/pull/4138)
+Investigate the timeout. Rebase with the PR reducing logs of Fred, see if this changes something
+→ keep to review
+
+
+### PR merged within the week
+- [#4189 [LinearSystem] MatrixLinearSystem: add registration in the factory for BTDMatrix6](https://github.com/sofa-framework/sofa/pull/4189)
+- [#4191 [Config] CMake: Dont check for IPO at every configure step](https://github.com/sofa-framework/sofa/pull/4191)
+- [#4193 [SofaCarving] Fix warnings in SofaCarving_test due to use of deprecated methods](https://github.com/sofa-framework/sofa/pull/4193)
+- [#4185 [Constraint.Lagrangian.Solver] Clean both constraint solvers](https://github.com/sofa-framework/sofa/pull/4185)
+- [#4184 [Scene] Eigen3-SVD.scn: disable printLog](https://github.com/sofa-framework/sofa/pull/4184)
+- [#4160 [all] Use SimulationInitDoneEvent instead of AnimateBeginEvent](https://github.com/sofa-framework/sofa/pull/4160)
+- [#4046 [MechanicalLoad] Use prefix d_ in DiagonalVelocityDampingForceField](https://github.com/sofa-framework/sofa/pull/4046)
+- [#4151 [Mass] Fix UniformMass vertexMass value should not be set to 0 if nbr of points reach 0](https://github.com/sofa-framework/sofa/pull/4151)
+- [#4170  [Constraint.Lagrangian.Solver] LCPConstraintSolver: remove useless computation if printLog is enabled](https://github.com/sofa-framework/sofa/pull/4170)
+
+---
 
 # 27/09/2023
 ### News

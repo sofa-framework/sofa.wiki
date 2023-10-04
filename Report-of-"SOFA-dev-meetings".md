@@ -3,6 +3,74 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+# SOFA DEV - Notes
+
+# 04/10/2023
+### News
+- SOFA Week 2023: [first registered participants are here](https://www.sofa-framework.org/sofa-events/sofa-week-2023/#Participants), book your seats!
+- Enjoy the new plugin lists online: https://www.sofa-framework.org/applications/plugins/
+- You like checking performances? Discover Alex's [integration of Tracy](https://github.com/sofa-framework/sofa/discussions/4209)
+
+
+### Technical discussions
+- Topological changes: current implementation by InfinyTech3D (higher level like: split a triangle in 2, split a triangle in 3)
+    - \*\*SetGeometryAlgorithms: are the only components accessing both the topology and the dofs. It already implements several topological methods
+    - an additional folder will be added in `Sofa.Component.Topology.Container.Dynamic` including all these files/header
+- Conda package update:
+    - Full review received on the PR on conda-forge: management of linking with static libraries, all external projects not header-only should be used through associated conda packages
+    - restore the linux support: solved!
+    - MacOS failure: `Fatal Python error: PyMUTEX_LOCK(gil->mutex) failed`
+- Sort [STC#16 labels](https://github.com/sofa-framework/sofa/labels/STC%2316)
+- CI: set up a new Ubuntu v22.04 LTS builder. Question came about the library versions: homogeneize all versions Linux/Mac/Windows
+
+
+### SOFA PR review
+- [#4213 [Constraint.Lagrangian.Solver] Another step to factorize both constraint solvers](https://github.com/sofa-framework/sofa/pull/4213)
+Need more time to review the code
+→ keep to review
+- [#4210 [all] Fix mismatch on explicit template instantiations](https://github.com/sofa-framework/sofa/pull/4210)
+→ ready
+- [#4205 [Lagrangian.Correction] Add callbacks to check zero compliance ](https://github.com/sofa-framework/sofa/pull/4205)
+Suggestion to take into account, then ready
+→ keep to review
+- [#4198 [GUI.Qt] Fix libQGLViewer cmake install](https://github.com/sofa-framework/sofa/pull/4198)
+Wait for the MacOS CI
+→ keep to review
+- [#4195 [Constraint.Lagrangian.Solver] GenericConstraintSolver: avoid repeated allocation in loops](https://github.com/sofa-framework/sofa/pull/4195)
+→ ready
+- [#4194 [Geometry] Update method intersectionWithEdge signature and redirect all methods to it in EdgeSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4194)
+Suggested changes applied but now compilation fails. The PR rised quesiton about the Equality threashold that is currently globally set and should be related to the scene size. To be discussed during the STC. Revert suggestion.
+→ wip
+- [#4192 [Topology.Container] Remove method writeMSHfile in GeometryAlgorithms components](https://github.com/sofa-framework/sofa/pull/4192)
+→ ready
+- [#4190 [Topology.Container] Update and rename methods in EdgeSetGeometryAlgorithms to compute barycentric coordinates](https://github.com/sofa-framework/sofa/pull/4190)
+Test CI MacOS then ready
+→ ready 
+- [#4172 [LinearSystem] Assemble non-mapped and mapped matrices in parallel](https://github.com/sofa-framework/sofa/pull/4172)
+→ ready
+- [#4168 [BatchGUI] Show progress bar](https://github.com/sofa-framework/sofa/pull/4168)
+Reviews taken into account. Let's test it on MacOS and check the output on the CI. Then ready
+→ ready
+- [#4163 [all] Deprecates the hard coded interactions in components](https://github.com/sofa-framework/sofa/pull/4163)
+Agreement that interactions should not be in any component but only in controllers. Controllers should be implemented to keep the desired features. Work on the transition / lifecycle. This last element is missing and should be implemented, then ready
+→ wip
+- [#4158 [LinearSystem] Introduce constant sparsity matrix assembly](https://github.com/sofa-framework/sofa/pull/4158)
+Special cases of use will be trated correspondly when necessary
+→ ready
+- [#4133 [Core] Store default value in a Data](https://github.com/sofa-framework/sofa/pull/4133)
+Changes taken into account
+→ ready
+
+
+### PR merged within the week
+- [#4187 [examples] Fix warning of UncoupledCC in caduceus](https://github.com/sofa-framework/sofa/pull/4187)
+- [#4203 [all] Replace ScopedAdvancedTimers by macros](https://github.com/sofa-framework/sofa/pull/4203)
+- [#4177 [all] Generalize the usage of ScopedAdvancedTimer](https://github.com/sofa-framework/sofa/pull/4177)
+- [#4182 [Config] Integrate Tracy profiler](https://github.com/sofa-framework/sofa/pull/4182)
+
+---
+
+
 # 27/09/2023
 ### News
 - SOFA Week 2023: [first registered participants are here](https://www.sofa-framework.org/sofa-events/sofa-week-2023/#Participants), book your seats!

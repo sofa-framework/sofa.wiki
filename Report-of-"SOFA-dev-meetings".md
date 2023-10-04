@@ -252,7 +252,7 @@ This PR along with the [#3987](https://github.com/sofa-framework/sofa/pull/3987)
 
 ### SOFA PR review
 - [#4133 [Core] Store default value in a Data](https://github.com/sofa-framework/sofa/pull/4133)
-May be easier to display the value for every type but the stored value should remain in the original type. Remove teh template mechanism and store the default value for every type then ready.
+May be easier to display the value for every type but the stored value should remain in the original type. Remove the template mechanism and store the default value for every type then ready.
 → wip
 - [#4132 [Constraint.Lagrangian.Solver] GenericConstraintSolver: use given re-ordered list for unbuilt GS](https://github.com/sofa-framework/sofa/pull/4132)
 The speedup may be increased with a simple optim on memory. New pr will be added. 

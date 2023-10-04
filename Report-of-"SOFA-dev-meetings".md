@@ -68,8 +68,6 @@ Changes taken into account
 
 ---
 
-# SOFA DEV - Notes
-
 # 04/10/2023
 ### News
 - SOFA Week 2023: [first registered participants are here](https://www.sofa-framework.org/sofa-events/sofa-week-2023/#Participants), book your seats!

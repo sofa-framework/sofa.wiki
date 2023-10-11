@@ -1,4 +1,70 @@
 Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
+# SOFA DEV - Notes
+
+----
+
+# 11/10/2023
+### News
+- Are you already registered? [SOFA Week 2023 registration](https://www.sofa-framework.org/sofa-events/sofa-week-2023/registration/) is compulsory to join us in Paris
+
+
+### Technical discussions
+- Now a merge option in PR on GitHub
+More rigorous and avoids problems with master. We need to do it in order to not do it multiple times. 
+Always merge master on the branch and not rebase: don't lose the history. 
+If this system becomes too blocking in terme of testing, consider modifying the CI (remove master compilation and only relly on the nightly build because each commit on the master branch will be tested before the merge) ?
+- [#4221](https://github.com/sofa-framework/sofa/issues/4221) Use of embedded external dependencies
+Conda integration : Request to clean up external SOFA dependencies linked statically.
+For header only libraries -> find or fetch mechanism (if not present in the environmenet, its sources are fetched and compiled by us)
+For static libraries -> make them shared
+Cas particuliers:
+  - *New mat* : take out the plugin to make it stand-alone, so as not to lose the work but no longer include it. 
+  - *miniFlowVR* : also to take out
+  - *json nlohmann* : in the long term remove this dependency
+  - Tiny xml : find or fetch (in the long term isolate the feature and 'find or deactivates')
+  - *cspare* : sparseLDL implements nearly everything it uses -> no real dependency on cspare. But other lesser-used objects depend on it, and we could take them out. 
+  - *Metis* : no need to worry about 'finding or fetching' as the embedded version is up to date.
+- Regression tests on windows are not launching but it will be fixed quickly.
+
+### SOFA PR review
+- [#4227 [SofaCUDA] Move cuda GUI dependent code](https://github.com/sofa-framework/sofa/pull/4227)
+Strange to have to look for cspare because it is shiped with CUDA.
+→ ready
+- [#4226 [DetectionOutput] New: added barycentric coords](https://github.com/sofa-framework/sofa/pull/4226)
+Provide an example/context (plugin using it) of use to see the interest of the contribution.
+Still alot to do to integrate it in a mor standardized way to be more generic regarding the type of element.
+Would need unit tests.
+→ wip
+- [#4220 [LinearSolver.Direct] Better distribution of tasks among threads](https://github.com/sofa-framework/sofa/pull/4220)
+→ ready
+- [#4219 [CollisionModel] New: added collision layer property](https://github.com/sofa-framework/sofa/pull/4219)
+Provide an example/context (plugin using it) of use to see the interest of the contribution. See how he handles differences in groupe/layers.
+This might remplace the group mechanism but would require to be able to have have multiple layers.
+Add unit tests
+→ wip 
+- [#4213 [Constraint.Lagrangian.Solver] Another step to factorize both constraint solvers](https://github.com/sofa-framework/sofa/pull/4213)
+Factorise code between GenericConstraintSolver and LCPConstraintSolver. LCP is important to keep because it converges more quickly and is a bit faster for only unilateral constraints.
+Test performances then ready
+→ keep to review
+- [#4205 [Lagrangian.Correction] Add callbacks to check zero compliance ](https://github.com/sofa-framework/sofa/pull/4205)
+Take changes into account
+→ wip
+- [#4194 [Geometry] Update method intersectionWithEdge signature and redirect all methods to it in EdgeSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4194)
+Fix compilation then ready
+→ wip
+
+### PR merged within the week
+- [#4210 [all] Fix mismatch on explicit template instantiations](https://github.com/sofa-framework/sofa/pull/4210)
+- [#4190 [Topology.Container] Update and rename methods in EdgeSetGeometryAlgorithms to compute barycentric coordinates](https://github.com/sofa-framework/sofa/pull/4190)
+- [#4198 [GUI.Qt] Fix libQGLViewer cmake install](https://github.com/sofa-framework/sofa/pull/4198)
+- [#4168 [BatchGUI] Show progress bar](https://github.com/sofa-framework/sofa/pull/4168)
+- [#4180 [LinearSolver.Direct] SparseLDL: Fix crash in addJMInvJtLocal](https://github.com/sofa-framework/sofa/pull/4180)
+- [#4172 [LinearSystem] Assemble non-mapped and mapped matrices in parallel](https://github.com/sofa-framework/sofa/pull/4172)
+- [#4158 [LinearSystem] Introduce constant sparsity matrix assembly](https://github.com/sofa-framework/sofa/pull/4158)
+- [#4138 [MultiThreading] Introduce parallel CG](https://github.com/sofa-framework/sofa/pull/4138)
+- [#4192 [Topology.Container] Remove method writeMSHfile in GeometryAlgorithms components](https://github.com/sofa-framework/sofa/pull/4192)
+- [#4195 [Constraint.Lagrangian.Solver] GenericConstraintSolver: avoid repeated allocation in loops](https://github.com/sofa-framework/sofa/pull/4195)
+- [#4133 [Core] Store default value in a Data](https://github.com/sofa-framework/sofa/pull/4133)
 
 
 ----

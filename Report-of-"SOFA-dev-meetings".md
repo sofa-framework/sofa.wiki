@@ -3,6 +3,60 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 
 ----
 
+# 18/10/2023
+### News
+- :rotating_light: Less than a month before the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/):rotating_light: Make sure you registered!!!
+- Felix Vanneste is back in the Defrost team to work on the [ModelOrderReduction plugin](https://github.com/SofaDefrost/ModelOrderReduction/)
+- Next sessions will be held on webex https://inria.webex.com/inria-en/j.php?MTID=m7d6d54a3164d18dfd5312ae085c6c787
+
+
+### Technical discussions
+- The configuration/version of the OS and associated librairies should be updated on the CI : the default rule is use the current ubuntu ditribution version (the one shipped with apt). But the version can be upgraded locally when required and not breaking
+  - Future requiremnt will be CMake >= 3.24 
+  - Update to a new version of MSVC 2022
+  - This will be widely discussed at the [STC#16](https://www.sofa-framework.org/sofa-events/sofa-week-2023/#STC)
+- Regression plugin failed running scene from external plugins due to path issues (e.g. BeamAdapter will failed as long as this is not fixed)
+- CI minimal configuration should now include the Multithreading plugin
+- New SOFA main scene has been presented by Paul: now optimizing it
+  - A bit disapointing in term of perf regarding the number of object. May be good to show the number of constraints in real time and/or show mor objects (little logos)
+  - May require to ship BeamAdapter with SOFA
+  - Paul will release his plugin contining the scene
+- Alexandre attempted to assemble matrices faster and shared his feedback
+  - Mechanical contribution to a matrix a done in two steps : computation then assembling (insertion in non-neglectible in term of computation time)
+  - The idea was to do the insertion in a dedicated asynchronous thread → forced to add an intermediate queue to store local contribution and insert in a lock-free way
+  - Contribution computation is sped up with this but the queue reading (depilation) takes a lot of time leading to no speed up at all
+  
+
+### SOFA PR review
+- [#4242 [Topology] Check indices out-of-bound in TriangleSetTopologyContainer](https://github.com/sofa-framework/sofa/pull/4242)
+The test is of interest. But the resulting behavior should be changed. It would require to put the component state to invalid ? Wait for Erik expertise.
+→ keep to review
+- [#4240 [all] Replace tinyxml by external tinyxml2](https://github.com/sofa-framework/sofa/pull/4240)
+Need the find or fetch mechanism otherwise the PR will not work on the CI. 
+→ wip
+- [#4238 [all] Fix warnings](https://github.com/sofa-framework/sofa/pull/4238)
+Change C-style cast into C++ cast (narrow_cast) than ready 
+→ keep to review
+- [#4236 [LinearAlgebra] Robustify accesses to empty matrices](https://github.com/sofa-framework/sofa/pull/4236)
+Paul will test the perf, else use `isInvalid` then ready
+→ keep to review
+- [#4234 [Mapping] add scale to rigid mapping to scale the initial mapping](https://github.com/sofa-framework/sofa/pull/4234)
+Change too specific (done as an example for a user), PR will be closed
+→ closed
+- [#4194 [Geometry] Update method intersectionWithEdge signature and redirect all methods to it in EdgeSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4194)
+Scene test failing, Erik is notified
+→ wip
+
+
+### PR merged within the week
+- [#4213 [Constraint.Lagrangian.Solver] Another step to factorize both constraint solvers](https://github.com/sofa-framework/sofa/pull/4213)
+- [#4237 [all] Forgotten scoped timers](https://github.com/sofa-framework/sofa/pull/4237)
+- [#4235 [Helper] Update ComponentChange for MechanicalMatrixMapper](https://github.com/sofa-framework/sofa/pull/4235)
+- [#4227 [SofaCUDA] Move cuda GUI dependent code](https://github.com/sofa-framework/sofa/pull/4227)
+- [#4220 [LinearSolver.Direct] Better distribution of tasks among threads](https://github.com/sofa-framework/sofa/pull/4220)
+
+---
+
 # 11/10/2023
 ### News
 - Are you already registered? [SOFA Week 2023 registration](https://www.sofa-framework.org/sofa-events/sofa-week-2023/registration/) is compulsory to join us in Paris

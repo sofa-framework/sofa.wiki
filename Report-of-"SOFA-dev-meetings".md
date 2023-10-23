@@ -7,7 +7,7 @@ Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofa
 ### News
 - :rotating_light: Less than a month before the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/):rotating_light: Make sure you registered!!!
 - Felix Vanneste is back in the Defrost team to work on the [ModelOrderReduction plugin](https://github.com/SofaDefrost/ModelOrderReduction/)
-- Next sessions will be held on webex https://inria.webex.com/inria-en/j.php?MTID=m7d6d54a3164d18dfd5312ae085c6c787
+- Next sessions will be held on webex https://www.sofa-framework.org/sofa-dev-meeting
 
 
 ### Technical discussions

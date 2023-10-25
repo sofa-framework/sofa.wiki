@@ -1,4 +1,4 @@
-Join us every Wednesday **9 am CET** online: https://rendez-vous.renater.fr/sofadevmeetings
+Join us every Wednesday **9 am CET** online: https://www.sofa-framework.org/sofa-dev-meeting
 # SOFA DEV - Notes
 
 ----

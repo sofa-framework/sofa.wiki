@@ -3,6 +3,59 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 25/10/2023
+### News
+- :rotating_light::rotating_light: 3 weeks before the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/):rotating_light::rotating_light: Register and join the force :zap:
+- Training session on [ModelOrderReduction plugin](https://github.com/SofaDefrost/ModelOrderReduction/) took place. [Request](https://www.sofa-framework.org/sofa-events/sofa-training-sessions/) your own anytime!
+- Next sessions will be held on webex https://www.sofa-framework.org/sofa-dev-meeting
+- MacOS releases for 23.06 has been generated!
+
+### Technical discussions
+- Some installation isssues
+    - SOFA on MacOS due to Apple certificate
+    - Caribou: Paul will propose an install script
+- Roadmap of the conda package
+    - new versions of libraries are needed (e.g. tinyxml)
+    - this needs the `find_or_fetch` feature, therefore an upgrade CMake >= 3.24 -> wait for the 23.12 release, which should be performed as soon as possible early December
+    - csparse: we said il last meeting that it could be totally take out of the core. Alexandre will deal with it.
+    - Json dependency on AdvancedTimer (header only): make it `find_or_fetch` or remove it? Olivier already made a PR implementing this mechanism but we could remove it totally for the next release
+    - add a mechanism making this `find_or_fetch` mechanism optional
+- Sort [issues](https://github.com/sofa-framework/sofa/issues?q=is%3Aissue+is%3Aopen+label%3ASTC%2316) in preparation of STC#16
+- On the timers we want to add CMake option to have the choice between:
+    - No time
+    - Tracy
+    - Advanced timer
+    - Tracy + advanced
+
+### SOFA PR review
+- [#4256 [example] Speedup TorusFall with parallel inverse product](https://github.com/sofa-framework/sofa/pull/4256)
+→ ready
+- [#4255 [LinearSolver] Implement parallel inverse product for all linear solvers](https://github.com/sofa-framework/sofa/pull/4255)
+Sometimes SparseLDL is more efficient sometime it's eigen. Need some try to know which one is the best one. May impact the CUDA solvers for Hadrien.
+→ ready
+- [#4253 [LinearAlgebra] Support 6x6 matrices accumulation in BaseMatrix](https://github.com/sofa-framework/sofa/pull/4253)
+Add issue to deprecate the MatrixX typedef and replace in all the code
+→ ready
+- [#4251 [Type, Helper] Remove unused __STL_MEMBER_TEMPLATES parts](https://github.com/sofa-framework/sofa/pull/4251)
+→ ready
+- [#4248 [LinearAlgebra] Speedup accumulation on BTDMatrix](https://github.com/sofa-framework/sofa/pull/4248)
+Tested by Fred and there is indeed a speedup on Windows but stangely not on Ubuntu. 
+→ ready
+- [#4242 [Topology] Check indices out-of-bound in TriangleSetTopologyContainer](https://github.com/sofa-framework/sofa/pull/4242)
+Maybe the problem is wrongly identified. This may be due to using a wrong component to construct the SubsetTopology. May be fixed by using a `SubsetTopologicalMapping`. 
+→ keep to review
+- [#4205 [Lagrangian.Correction] Add callbacks to check zero compliance ](https://github.com/sofa-framework/sofa/pull/4205)
+Ci scene tests still don't work, investigate why.
+→ wip
+### PR merged within the week
+- [#4236 [LinearAlgebra] Robustify accesses to empty matrices](https://github.com/sofa-framework/sofa/pull/4236)
+- [#4247 [MatrixAccumulator] adds 6x6 matrix handling](https://github.com/sofa-framework/sofa/pull/4247)
+- [#4244 [all] Remove TODO.md](https://github.com/sofa-framework/sofa/pull/4244)
+- [#4245 [all] Add the folder sofa-launcher to the resources component](https://github.com/sofa-framework/sofa/pull/4245)
+- [#4238 [all] Fix warnings](https://github.com/sofa-framework/sofa/pull/4238)
+
+---
+
 # 18/10/2023
 ### News
 - :rotating_light: Less than a month before the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/):rotating_light: Make sure you registered!!!

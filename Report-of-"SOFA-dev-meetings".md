@@ -3,6 +3,12 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 01/11/2023
+
+:x: No meeting due to the feast of All Saints (French day off). See you next week for the last SOFA dev meeting before the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/)!
+
+---
+
 # 25/10/2023
 ### News
 - :rotating_light::rotating_light: 3 weeks before the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/):rotating_light::rotating_light: Register and join the force :zap:

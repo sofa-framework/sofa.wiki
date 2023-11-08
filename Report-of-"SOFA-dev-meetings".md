@@ -3,6 +3,55 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 08/11/2023
+### News
+- :rotating_light::rotating_light::rotating_light: Last week before the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/):rotating_light::rotating_light::rotating_light:
+- Agenda of the SOFA Technical Committee #16 will be presented
+- Next July 2024: *Deformation in Robotics* Summer School
+
+### Technical discussion
+- Use of vcpkg or conan for external libraries (or simple compilation for the CI)
+    - one or the other is more of a guess
+    - common work (between olivier and the consortium) will append after the sofa week to speed up the release of the ne ci environement and the binaries
+
+### SOFA PR review
+- [#4274 [SofaCUDA] Dont use both version of cublas (legacy or v2)](https://github.com/sofa-framework/sofa/pull/4274)
+→ ready
+- [#4270 [All] ColorMap uses RGBAColor](https://github.com/sofa-framework/sofa/pull/4270)
+→ wait for [#4263](https://github.com/sofa-framework/sofa/pull/4263) and ready
+- [#4268  [GitHub] Add a python-based action managing discussions ](https://github.com/sofa-framework/sofa/pull/4268)
+Test it internally
+→ then ready
+- [#4266 [all] Externalize metis](https://github.com/sofa-framework/sofa/pull/4266)
+The metis package available on conda is built without the `GKRAND` option which improves the results. So it would require to install it differently, which apparently does not garantee to have the same results. May be fixed by using a mechanism of the type `find or fetch` but compatible with CMake 3.22 (same as what is done for cxxopt). But this will work only if there is one plugin dependent to metis. Eigen could be a source of inspiration
+ → keep still to review 
+- [#4263 [Type] RGBAColor: remove inheritance from type::fixed_array and use std::array to store its components](https://github.com/sofa-framework/sofa/pull/4263)
+The PR lacks some features previously enabled by the fact that it inherited from fixed-array. Those features can be added later if needed (such as multiplication or division by a scalar). Update lifecycle versions and reply to reviews.
+→ then ready
+- [#4258 [LinearSolver] Remove CSparse-based linear solvers](https://github.com/sofa-framework/sofa/pull/4258)
+Solver replaced with the Eigen LLT. Save the previous scenes in the new plugin.
+→ wip
+- [#4257 [all] Externalize nlohmann_json dependency with find or fetch mechanism](https://github.com/sofa-framework/sofa/pull/4257)
+Without the find or fetch mechanism (replaced by a find_package + package manager), it may not make sense anymore
+→ close
+- [#4240 [all] Replace tinyxml by external tinyxml2](https://github.com/sofa-framework/sofa/pull/4240)
+Wait for new CI builders
+→ keep still to review
+- [#4205 [Lagrangian.Correction] Add callbacks to check zero compliance ](https://github.com/sofa-framework/sofa/pull/4205)
+Factorize the boiler plate code in traits (sofa::type). In rigid cases, is this normal to have zero compliance?
+→ wip
+
+### PR merged within the week
+- [#4273 [all] Externalize cxxopts](https://github.com/sofa-framework/sofa/pull/4273)
+- [#4279 [Topology.Mapping] SimpleTesselatedHexaTopologicalMapping: use correct type for Index](https://github.com/sofa-framework/sofa/pull/4279)
+- [#4267 [github] Fix name of PR author in GitHub workflows](https://github.com/sofa-framework/sofa/pull/4267)
+- [#4259 [Helper] ADD option to cmake for advanced timer](https://github.com/sofa-framework/sofa/pull/4259)
+- [#4251 [Type, Helper] Remove unused __STL_MEMBER_TEMPLATES parts](https://github.com/sofa-framework/sofa/pull/4251)
+- [#4272 [all] Fix headeronly extlibs licenses](https://github.com/sofa-framework/sofa/pull/4272)
+- [#4269 [FEM, Mapping] dont mix type::fixed_array and type::Vec](https://github.com/sofa-framework/sofa/pull/4269)
+
+---
+
 # 01/11/2023
 
 :x: No meeting due to the feast of All Saints (French day off). See you next week for the last SOFA dev meeting before the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/)!

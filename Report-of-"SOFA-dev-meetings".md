@@ -3,6 +3,91 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 22/11/2023
+### News
+
+- Feedback from SOFA Week 2023 & STC #16
+    - Awards: 
+        - Ask for last realease compatibility or a demo video
+        - Ask for some slide upon inscription to have some insights on what it does
+        - Add a "level of expertise" rating for the jury, for each contribution, to ponderate the grade.
+    - Symposium: 
+        - Be more strict on registration timeline and abstract review to guaranty quality 
+        - Last minute registration for presentation will not be allowed anymore (add dead line for pres inscription)
+        - Have more break time to talk and see the booths
+        - Add timer to keep a hand on the clock
+        - Have a last organized drink on site after the conference to debrief and cool down a bit (instead of more break time)
+    - STC:
+        - No question when presenting to keep the clock
+        - For last six month maybe keep the presentation for the consortium --> only presentation of the next six months
+        - Prepare and identify a bit more the roadmap subjet to clearly define the person in charge of the roadmap
+        - The sprint time is maybe not sound because of the lack of good dev tool (laptop), we cannot really make ground changing PRs. May be good to define more doable issue beforehand. It should maybe stay a place for discussion of thechnical subject, to be well defined (e.g. conda package)
+- Late June 2024: Deformation in Robotics Summer School
+
+
+### Technical discussions
+- Finalize dicussion on SOFA Conda packages
+    - The following division has been agreed upon:
+        - sofa-core (including the core that we said + the batch runSofa)
+        - sofa-python3 (+ stlib)
+        - sofa-beamadapter
+        - sofa-modelorderreduction
+        - sofa-softrobots (direct and inverse robotics)
+        - sofa-cosserat
+        - sofa-gl
+        - sofa-gui-qt
+        - _sofa-gui-glfw (glfw + imgui) --> not prioritary_
+        - _sofa-advanced (with all the rest) --> not prioritary_
+    - In SOFA.Gui a part of the code includes component/common which could be part of sofa-core
+- Regression tests should be fixed
+    - BeamAdapter: 
+    - SPHFluid: references should be updated
+
+### SOFA PR review
+- [#4302 [Constraint] Make name of constraints more explicit](https://github.com/sofa-framework/sofa/pull/4302)
+Discuss on InteractionLagrangian with hugo and remove all the ProjectTo on projective constraints. Add info on the name changin in dedicated file `Sofa/framework/Helper/src/sofa/helper/ComponentChange.cpp`.
+→ wip
+- [#4301 [SolidMechanics] Implement buildStiffnessMatrix for PolynomialSpringsFF](https://github.com/sofa-framework/sofa/pull/4301)
+Launch test to check regression
+→ then ready
+- [#4296 [Type] Refactor Vec](https://github.com/sofa-framework/sofa/pull/4296)
+Wait for rebase, tests and full build 
+→ keep to review
+- [#4295 [SolidMechanics.Spring] Implement buildStiffnessMatrix for TriangularBendingSprings](https://github.com/sofa-framework/sofa/pull/4295)
+Use of the `AsyncSparseLDLSolver` prevents this scene to be used as a regression but highlights the use of this asynchronous direct solver
+→ ready
+- [#4294 [Sofa/MechanicalLoad/TrianglePressureForceField] Add buildStiffnessMatrix to TrianglePressureForceField](https://github.com/sofa-framework/sofa/pull/4294)
+Discrepancy between disabling and deprecating. The PR could be split in two: add the `buildStiffnessMatrix` and deprecated the data for non-constant forces (this latter topic should rediscussed)
+→ wip
+- [#4291 [all] Fix warnings](https://github.com/sofa-framework/sofa/pull/4291)
+Check scene errors
+→ wip
+- [#4290 [Sofa.GUI.Qt] Add cmake module for QGLViewer](https://github.com/sofa-framework/sofa/pull/4290)
+Plugin image fails, investigate qt.config or cmake.in
+→ wip
+- [#4270 [All] ColorMap uses RGBAColor](https://github.com/sofa-framework/sofa/pull/4270)
+Propagate consistency, CI says ok.
+→ wait for [#4263](https://github.com/sofa-framework/sofa/pull/4263) ready
+- [#4263 [Type] RGBAColor: remove inheritance from type::fixed_array and use std::array to store its compRGBAColoronents](https://github.com/sofa-framework/sofa/pull/4263)
+→ ready
+- [#4258 [LinearSolver] Remove CSparse-based linear solvers](https://github.com/sofa-framework/sofa/pull/4258)
+Unit test are failing, probably due to the mis-use of `ci-depends-on`. CMake version in the plugin should be updated
+→ waiting for tests, then ready
+
+
+### PR merged within the week
+
+None (too busy discussing at the [Technical Committee](https://www.sofa-framework.org/sofa-events/technical-committees/))
+
+---
+
+
+# 15/11/2023
+
+:x: No meeting due to the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/)!
+
+---
+
 # 08/11/2023
 ### News
 - :rotating_light::rotating_light::rotating_light: Last week before the [SOFA Week 2023](https://www.sofa-framework.org/sofa-events/sofa-week-2023/):rotating_light::rotating_light::rotating_light:

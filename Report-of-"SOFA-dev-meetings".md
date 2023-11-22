@@ -8,7 +8,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 - Feedback from SOFA Week 2023 & STC #16
     - Awards: 
-        - Ask for last realease compatibility or a demo video
+        - Ask for last release compatibility or a demo video
         - Ask for some slide upon inscription to have some insights on what it does
         - Add a "level of expertise" rating for the jury, for each contribution, to ponderate the grade.
     - Symposium: 
@@ -20,13 +20,13 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
     - STC:
         - No question when presenting to keep the clock
         - For last six month maybe keep the presentation for the consortium --> only presentation of the next six months
-        - Prepare and identify a bit more the roadmap subjet to clearly define the person in charge of the roadmap
-        - The sprint time is maybe not sound because of the lack of good dev tool (laptop), we cannot really make ground changing PRs. May be good to define more doable issue beforehand. It should maybe stay a place for discussion of thechnical subject, to be well defined (e.g. conda package)
+        - Prepare and identify a bit more the roadmap subject to clearly define the person in charge of the roadmap
+        - The sprint time is maybe not sound because of the lack of good dev tool (laptop), we cannot really make ground changing PRs. May be good to define more doable issue beforehand. It should maybe stay a place for discussion of technical subject, to be well defined (e.g. conda package)
 - Late June 2024: Deformation in Robotics Summer School
 
 
 ### Technical discussions
-- Finalize dicussion on SOFA Conda packages
+- Finalize discussion on SOFA Conda packages
     - The following division has been agreed upon:
         - sofa-core (including the core that we said + the batch runSofa)
         - sofa-python3 (+ stlib)
@@ -45,7 +45,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ### SOFA PR review
 - [#4302 [Constraint] Make name of constraints more explicit](https://github.com/sofa-framework/sofa/pull/4302)
-Discuss on InteractionLagrangian with hugo and remove all the ProjectTo on projective constraints. Add info on the name changin in dedicated file `Sofa/framework/Helper/src/sofa/helper/ComponentChange.cpp`.
+Discuss on InteractionLagrangian with hugo and remove all the ProjectTo on projective constraints. Add info on the name changing in dedicated file `Sofa/framework/Helper/src/sofa/helper/ComponentChange.cpp`.
 → wip
 - [#4301 [SolidMechanics] Implement buildStiffnessMatrix for PolynomialSpringsFF](https://github.com/sofa-framework/sofa/pull/4301)
 Launch test to check regression
@@ -57,7 +57,7 @@ Wait for rebase, tests and full build
 Use of the `AsyncSparseLDLSolver` prevents this scene to be used as a regression but highlights the use of this asynchronous direct solver
 → ready
 - [#4294 [Sofa/MechanicalLoad/TrianglePressureForceField] Add buildStiffnessMatrix to TrianglePressureForceField](https://github.com/sofa-framework/sofa/pull/4294)
-Discrepancy between disabling and deprecating. The PR could be split in two: add the `buildStiffnessMatrix` and deprecated the data for non-constant forces (this latter topic should rediscussed)
+Discrepancy between disabling and deprecating. The PR could be split in two: add the `buildStiffnessMatrix` and deprecated the data for non-constant forces (this latter topic should re-discussed)
 → wip
 - [#4291 [all] Fix warnings](https://github.com/sofa-framework/sofa/pull/4291)
 Check scene errors

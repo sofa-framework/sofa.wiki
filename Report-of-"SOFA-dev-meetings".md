@@ -3,6 +3,65 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 29/11/2023
+### News
+- SOFA consortium will make a demo at Inria's [Programme santé numérique](https://gnius.esante.gouv.fr/fr/a-la-une/evenements/le-rendez-vous-du-programme-sante-numerique-dinria) on Dec 6th (Paris Santé Campus)
+- Preparation of the agenda 2024
+
+### Technical discussions
+- SOFA integration into 3D Slicer: ongoing discussion with core developer team. Better define what is targeted as an integration. 
+→ We must be careful of the boundaries of such integration to insure that it stays stable (only projective, only volumetric mesh etc...). Mays also be used for visualization or registration. 
+- Question on Jenkins maintenance on Inria's side. They question the use of it given their gitlab solution, but it is not a solution for us because we need to stay on github. May require at some point to only rely on github actions. 
+- Metis compilation for windows : maybe compile/use both version 64/32 regarding the `SReal` type
+- SolidTypes : includes several pieces of codes like Frame, Transform
+
+--- 
+
+### SOFA PR review
+- [#4320 [Collections] Remove reference to non-existing SofaSimulation](https://github.com/sofa-framework/sofa/pull/4320)
+→ ready
+- [#4319 [SofaCUDA] FIX compilation SofaCUDA along with SparseGrid with Cuda12](https://github.com/sofa-framework/sofa/pull/4319)
+→ ready
+- [#4317 [LinearSystem] Speedup computation of Jacobian matrices ](https://github.com/sofa-framework/sofa/pull/4317)
+When there are interaction forcefields, those forces can be applied to multiples mechanical states. But when there isn't multiple mechanical state, the jacobean computation can be speedup by not computing the same jacobean twice. Other optimization will come in the future (particularly for MOR).
+→ ready
+- [#4314 [Core] Minor clean of DefaultAnimationLoop ](https://github.com/sofa-framework/sofa/pull/4314)
+Cleaning codes that were factorized from the AnimateVisitor but implementing useless Lagrange constraints in the DefaultAnimationLoop
+→ ready
+- [#4302 [Constraint] Make name of constraints more explicit](https://github.com/sofa-framework/sofa/pull/4302)
+Changes were not taken into account and this will be done further to v23.12
+→ wip
+- [#4301 [SolidMechanics] Implement buildStiffnessMatrix for PolynomialSpringsFF](https://github.com/sofa-framework/sofa/pull/4301)
+Change timer name, possibly change `m_dimension` to `Deriv::total_size` and update license header
+→ then ready
+- [#4296 [Type] Refactor Vec](https://github.com/sofa-framework/sofa/pull/4296)
+→ wait for [#4270](https://github.com/sofa-framework/sofa/pull/4270)
+- [#4295 [SolidMechanics.Spring] Implement buildStiffnessMatrix for TriangularBendingSprings](https://github.com/sofa-framework/sofa/pull/4295)
+→ ready for 24.06
+- [#4294 [Sofa/MechanicalLoad/TrianglePressureForceField] Add buildStiffnessMatrix to TrianglePressureForceField](https://github.com/sofa-framework/sofa/pull/4294)
+Comments not taken into account
+→ back to wip
+- [#4291 [all] Fix warnings](https://github.com/sofa-framework/sofa/pull/4291)
+Revert change of data nbThread to keep it as int to handle negative values (corresponding to the number of cores minus this value)
+→ wip
+- [#4290 [Sofa.GUI.Qt] Add cmake module for QGLViewer](https://github.com/sofa-framework/sofa/pull/4290)
+→ ready
+- [#4270 [All] ColorMap uses RGBAColor](https://github.com/sofa-framework/sofa/pull/4270)
+→ wait for [#4263](https://github.com/sofa-framework/sofa/pull/4263)
+- [#4263 [Type] RGBAColor: remove inheritance from type::fixed_array and use std::array to store its components](https://github.com/sofa-framework/sofa/pull/4263)
+→ ready for 24.06
+- [#4205 [Lagrangian.Correction] Add callbacks to check zero compliance ](https://github.com/sofa-framework/sofa/pull/4205)
+Ask for information about zero compliance in rigid case
+→ keep to review
+
+
+### PR merged within the week
+- [#4308 [GUI.Qt] Minor single-line cleaning](https://github.com/sofa-framework/sofa/pull/4308)
+- [#4258 [LinearSolver] Remove CSparse-based linear solvers](https://github.com/sofa-framework/sofa/pull/4258)
+- [#4293 [LinearAlgera, Core] Fix linking with LTO on MacOS/Clang](https://github.com/sofa-framework/sofa/pull/4293)
+
+---
+
 # 22/11/2023
 ### News
 

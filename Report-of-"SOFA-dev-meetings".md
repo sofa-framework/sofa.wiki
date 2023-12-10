@@ -3,6 +3,88 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+
+# 06/12/2023
+
+### News
+- SOFA consortium will be at Inria’s Programme santé numérique doing a demo during the SOFA-dev meeting, Alex will be your host
+- New hire at InfinyTech3D
+
+### Technical discussions
+- Haption plugin: no longer maintained. Could be externalized. In the meantime, we could make some changes so it can be compiled on the CI (to maintain compatibility with SOFA) using a fake virtuoseAPI header. Probably same conclusion with Xitact.
+
+### SofaPython3 PR review
+- [#383]
+-> More information requested
+- [#381 [GUIManager] Add SofaGLFW and SofaImgui at runtime](https://github.com/sofa-framework/SofaPython3/pull/381)
+→ need more time to review. Review requested from the consortium
+- [#380 [GUIManager] Add SofaGLFW and SofaImgui](https://github.com/sofa-framework/SofaPython3/pull/380)
+→ need more time to review. Review requested from the consortium
+- [#379 [Environment] Use standard python paths](https://github.com/sofa-framework/SofaPython3/pull/379)
+→ ready
+- [#376 [all] Fix warnings](https://github.com/sofa-framework/SofaPython3/pull/376)
+→ Changes requested
+- [#375 [Environment] Fix test for plugins envvars ](https://github.com/sofa-framework/SofaPython3/pull/375)
+→ ready
+- [#372 [CI] Update ci.yml](https://github.com/sofa-framework/SofaPython3/pull/372)
+→ Question if the PR is still relevent?
+- [#352 [doc] Rebuild the sphinx documentation for SofaPython3](https://github.com/sofa-framework/SofaPython3/pull/352)
+→ WIP because of merge problems. @hugo BACK TO WORK!!!
+
+### SOFA PR review
+- [#4341 [ODESolver.Backward] Convert double to SReal in NewmarkImplicitSolver](https://github.com/sofa-framework/sofa/pull/4341)
+→ 
+- [#4338 [Haption] Partially fix the plugin](https://github.com/sofa-framework/sofa/pull/4338)
+→ 
+- [#4334 [Core] POC introduction of iterators on scene graph](https://github.com/sofa-framework/sofa/pull/4334)
+→ compilation failing but the feature seems interesting
+- [#4333 [Core] Refactor VMultiOpEntry](https://github.com/sofa-framework/sofa/pull/4333)
+→ compilation failing but the feature seems interesting 
+- [#4330 [image] image_gui to compile with Qt6](https://github.com/sofa-framework/sofa/pull/4330)
+→ ready. Consider using Qt6 on the CI
+- [#4328 [Simulation.Core] Remove usage of ill-used nodeData in MechanicalGetNonDiagonalMassesCountVisitor and MechanicalVDotVisitor](https://github.com/sofa-framework/sofa/pull/4328)
+→ changes requested: convert SReal to an integer
+- [#4327 [Simulation.Core] Deprecate LocalStorage feature](https://github.com/sofa-framework/sofa/pull/4327)
+→ ready
+- [#4326 [SofaAssimp] Fix the FindAssimp.cmake](https://github.com/sofa-framework/sofa/pull/4326)
+→ wait for new builders
+- [#4325 [ODESolver] Fix compilation with SOFA_NO_VMULTIOP ](https://github.com/sofa-framework/sofa/pull/4325)
+→ ready
+- [#4324 [All] Changed message for scene check](https://github.com/sofa-framework/sofa/pull/4324)
+→ Conflicts, and the base PR must be merged first
+- [#4316 [SofaSPHFluid] Investigate CI failing regression](https://github.com/sofa-framework/sofa/pull/4316)
+→ Still in WIP
+- [#4309 [Constraint.Projective] Implement applyConstraint from new matrix assembly API](https://github.com/sofa-framework/sofa/pull/4309)
+→ Depreciation requested
+- [#4303 [image] Merge CImgPlugin into image](https://github.com/sofa-framework/sofa/pull/4303)
+→ discussion on the CImg dependency. Should we move the dependency out of SOFA instead of hosting the source code?
+- [#4302 [Constraint] Make name of constraints more explicit](https://github.com/sofa-framework/sofa/pull/4302)
+→ Still WIP
+- [#4301 [SolidMechanics] Implement buildStiffnessMatrix for PolynomialSpringsFF](https://github.com/sofa-framework/sofa/pull/4301)
+→ ready
+- [#4296 [Type] Refactor Vec](https://github.com/sofa-framework/sofa/pull/4296)
+→ ready. Another PR is requested to restore some performances on matrices
+- [#4268  [GitHub] Add a python-based action managing discussions ](https://github.com/sofa-framework/sofa/pull/4268)
+→ postponed
+- [#4266 [all] Externalize metis](https://github.com/sofa-framework/sofa/pull/4266)
+→ wait for new builders
+- [#4240 [all] Replace tinyxml by external tinyxml2](https://github.com/sofa-framework/sofa/pull/4240)
+→ wait for new builders
+- [#4205 [Lagrangian.Correction] Add callbacks to check zero compliance ](https://github.com/sofa-framework/sofa/pull/4205)
+→ Still need more information in the rigid case using zero compliance
+
+### PR merged within the week
+- [#4270 [All] ColorMap uses RGBAColor](https://github.com/sofa-framework/sofa/pull/4270)
+- [#4263 [Type] RGBAColor: remove inheritance from type::fixed_array and use std::array to store its components](https://github.com/sofa-framework/sofa/pull/4263)
+- [#4304 [SolidMechanics.Springs] Cleaning of QuadularBendingSprings](https://github.com/sofa-framework/sofa/pull/4304)
+- [#4332 [FEM.Elastic] Reference instead of a copy in TriangularFEMForceField](https://github.com/sofa-framework/sofa/pull/4332)
+- [#4291 [all] Fix warnings](https://github.com/sofa-framework/sofa/pull/4291)
+- [#4295 [SolidMechanics.Spring] Implement buildStiffnessMatrix for TriangularBendingSprings](https://github.com/sofa-framework/sofa/pull/4295)
+- [#4322 [All] Changed default plugins](https://github.com/sofa-framework/sofa/pull/4322)
+
+---
+
+
 # 29/11/2023
 ### News
 - SOFA consortium will make a demo at Inria's [Programme santé numérique](https://gnius.esante.gouv.fr/fr/a-la-une/evenements/le-rendez-vous-du-programme-sante-numerique-dinria) on Dec 6th (Paris Santé Campus)

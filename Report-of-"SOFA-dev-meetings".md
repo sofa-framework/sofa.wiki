@@ -2,7 +2,82 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 13/12/2023
 
+### News
+- Preparation of the upcoming release v23.12 started
+- Welcome to new InfinyTech3D member : Ronak Molazem. She also joined the SOFA dev team ! 
+
+### Technical discussions
+- GitHub Discussions
+    - Reordering upcoming to welcome dedicated area for Community Help on Plugins
+        - Question on the case of SoftRobot
+        - Question on regrouping InfinyTech3D plugins (Unity ?)
+    - [#4348 [github] fix stale action](https://github.com/sofa-framework/sofa/pull/4348) --> ready to update all discussions
+- Test SoftRobots on CI with scene `examples/tutorials/Tripod/myproject/step7.py` and it will be fixed by adding the `serial` python package on the new builders
+- Auto differentiation of simulation in SOFA: roadmap defined at the DEFROST team
+
+### SOFA PR review
+- [#4357 [CImgPlugin] Add fetchable CImg and remove embedded cimg](https://github.com/sofa-framework/sofa/pull/4357)
+→ to review
+- [#4356 [Config] CMake: support interface-type target for install macro](https://github.com/sofa-framework/sofa/pull/4356)
+Work to go for a fetch of CImg instead of using the heavy embedded cimg. However, this is an interface and it requires some work with not-recent versions of CMake.
+→ to review
+- [#4355 [LinearAlgebra] Factorize template specializations of filterValues in CRS matrix](https://github.com/sofa-framework/sofa/pull/4355)
+→ ready
+- [#4354 [GUI] FIX QDocBrowser](https://github.com/sofa-framework/sofa/pull/4354)
+To be tested in the compilation (hugtalbot)
+→ then ready
+- [#4352 [LinearAlgebra] constexpr if statement when possible](https://github.com/sofa-framework/sofa/pull/4352)
+→ ready
+- [#4351 [LinearAlgebra] Use class template argument deduction with MatrixExpr](https://github.com/sofa-framework/sofa/pull/4351)
+→ ready
+- [#4350 [Simulation.Core] BaseMechanicalVisitor: Deprecate rootData](https://github.com/sofa-framework/sofa/pull/4350)
+→ ready
+- [#4348 [github] fix stale action](https://github.com/sofa-framework/sofa/pull/4348)
+→ ready 
+- [#4334 [Core] POC introduction of iterators on scene graph](https://github.com/sofa-framework/sofa/pull/4334)
+POC is good, doesn't compile and allow to not rely on visitors, but still rely on a need of a global conductor (not entirely "visitor-less" as we might think of). The mechanism is of interest for some core components to make the call of their methods more explicit. 
+→ wip
+- [#4333 [Core] Refactor VMultiOpEntry](https://github.com/sofa-framework/sofa/pull/4333)
+The code doesn't compile rigth now and the goal is not yet reached. A question arised on the performance impact regarding the complexity : is it really worth it ? The cuda version may be worth it actually. 
+→ wip
+- [#4328 [Simulation.Core] Remove usage of ill-used nodeData in MechanicalGetNonDiagonalMassesCountVisitor and MechanicalVDotVisitor](https://github.com/sofa-framework/sofa/pull/4328)
+→ ready
+- [#4326 [SofaAssimp] Fix the FindAssimp.cmake](https://github.com/sofa-framework/sofa/pull/4326)
+Failing on Windows, will work on future builders
+→ wait for new builder and keep to review
+- [#4324 [All] Changed message for scene check](https://github.com/sofa-framework/sofa/pull/4324)
+Wait for [#4302](https://github.com/sofa-framework/sofa/pull/4302)
+→ wait for new builder and keep to review
+- [#4309 [Constraint.Projective] Implement applyConstraint from new matrix assembly API](https://github.com/sofa-framework/sofa/pull/4309)
+Review to be taken into account
+→ wip
+- [#4302 [Constraint] Make name of constraints more explicit](https://github.com/sofa-framework/sofa/pull/4302)
+UnilateralInteractionConstraint will become UnilateralLagrangeConstrainst. PR seems ready. Issue with the `SofaConstraintSolver_matrix_access_test_matrix_access`, check aliases with templates
+→ to review (quickly)
+- [#4266 [all] Externalize metis](https://github.com/sofa-framework/sofa/pull/4266)
+Add fork of METIS to ease the process of building/packaging
+→ wait for new builder
+- [#4240 [all] Replace tinyxml by external tinyxml2](https://github.com/sofa-framework/sofa/pull/4240)
+→ wait for new builder
+- [#4205 [Lagrangian.Correction] Add callbacks to check zero compliance ](https://github.com/sofa-framework/sofa/pull/4205)
+Need to talk to Christian
+→ wip
+
+
+### PR merged within the week
+- [#4296 [Type] Refactor Vec](https://github.com/sofa-framework/sofa/pull/4296)
+- [#4242 [Topology] Check indices out-of-bound in TriangleSetTopologyContainer](https://github.com/sofa-framework/sofa/pull/4242)
+- [#4338 [Haption] Partially fix the plugin](https://github.com/sofa-framework/sofa/pull/4338)
+- [#4347 [github] quick fix for GHD script](https://github.com/sofa-framework/sofa/pull/4347)
+- [#4330 [image] image_gui to compile with Qt6](https://github.com/sofa-framework/sofa/pull/4330)
+- [#4327 [Simulation.Core] Deprecate LocalStorage feature](https://github.com/sofa-framework/sofa/pull/4327)
+- [#4268  [GitHub] Add a python-based action managing discussions ](https://github.com/sofa-framework/sofa/pull/4268)
+- [#4325 [ODESolver] Fix compilation with SOFA_NO_VMULTIOP ](https://github.com/sofa-framework/sofa/pull/4325)
+- [#4301 [SolidMechanics] Implement buildStiffnessMatrix for PolynomialSpringsFF](https://github.com/sofa-framework/sofa/pull/4301)
+
+---
 
 # 06/12/2023
 

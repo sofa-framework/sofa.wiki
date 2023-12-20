@@ -2,6 +2,78 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+
+# 20/12/2023
+
+### News
+- [Agenda 2024](https://www.sofa-framework.org/sofa-events/agenda-2024/) is released! 
+    - Next STC#17 will be held in Strasbourg on June 10-12
+    - SOFA Week 2024 will be held in Lille on Nov 25-29
+    **_Save the dates!!_**
+- Preparation of the upcoming release v23.12 started
+
+### Technical discussions
+- GitHub Discussions
+    - Stale action running
+    - Centralized for all plugins (except SoftRobot for now)
+    - Add links to the proper discussion category in each plugin README
+- Metis upgrade to 5.2.1
+
+
+### SOFA PR review
+- [#4395 [VolumetricRendering][SofaCUDA] Move CUDA files related to VolumetricRendering](https://github.com/sofa-framework/sofa/pull/4395)
+This begins a big refactoring of the SofaCUDA plugin. Externalizaing the cuda-based code of external plugins into the plugins themselves. This is a first suggestion, that will then be applied to the rest of the code. Alex want to continue to think about a hat plugin (having the cuda plugin inside the cpu plugin) to ease the user comprehension of what is compiled and where is everything.  
+→ wip
+- [#4390 [SofaSimpleGUI] Fix calls to deprecated functions](https://github.com/sofa-framework/sofa/pull/4390)
+→ ready
+- [#4389 [Constraint.Lagrangian.Solver] Fix assert in GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/4389)
+An assert in the creation of the MultiVecCoordId appeared in Debug when constraints were not solved in velocity. See if an optional pointer would better work than a unique one.
+→ keep to review
+- [#4388 [Topology.Mapping] Edge2QuadTopologicalMapping: use States directly](https://github.com/sofa-framework/sofa/pull/4388)
+The condition used to know if the state is mechanical to know if ApplyJ has to be called seems weak. An issue will be opened. 
+→ ready
+- [#4386 [github] Add new action checking PR age](https://github.com/sofa-framework/sofa/pull/4386)
+→ ready
+- [#4370 [LinearSolver.Direct] Introduce other ordering methods in SparseLDL through Eigen](https://github.com/sofa-framework/sofa/pull/4370)
+Failing test in StaticSolver. Need to investigate and test performances. 
+→ wip
+- [#4362 [Topology.Container.Dynamic] GeometryAlgorithms: support generic State](https://github.com/sofa-framework/sofa/pull/4362)
+→ ready
+- [#4361 [Topology.Mapping] Edge2QuadTopologicalMapping: use Links for required QuadSet components](https://github.com/sofa-framework/sofa/pull/4361)
+→ ready
+- [#4360 [Core] BaseMapping: link mapConstraints to the "meta-alias" isMechanical](https://github.com/sofa-framework/sofa/pull/4360)
+→ ready
+- [#4357 [CImgPlugin] Add fetchable CImg and remove embedded cimg](https://github.com/sofa-framework/sofa/pull/4357)
+→ ready
+- [#4356 [Config] CMake: support interface-type target for install macro](https://github.com/sofa-framework/sofa/pull/4356)
+→ ready
+- [#4334 [Core] POC introduction of iterators on scene graph](https://github.com/sofa-framework/sofa/pull/4334)
+Work on merging BaseContext and BaseNode should first be addressed since the iterator would need to be able to iterate on both, but they have a different inheritance.
+→ suggest to close
+- [#4333 [Core] Refactor VMultiOpEntry](https://github.com/sofa-framework/sofa/pull/4333)
+→ wip
+- [#4309 [Constraint.Projective] Implement applyConstraint from new matrix assembly API](https://github.com/sofa-framework/sofa/pull/4309)
+Renamed data got reverted, now ready
+→ ready
+- [#4302 [Constraint] Make name of constraints more explicit](https://github.com/sofa-framework/sofa/pull/4302)
+Constraints (Lagrangian and projective) got renamed. A new feature has been added to define in the ComponentChange renamed components. A check is added in the ObjectFactory to check whether the class is renamed and if so it creates the class with a warning.
+→ ready
+
+
+### PR merged within the week
+- [#4392 [MultiThreading] Fix failing test on ParallelImplementationsRegistry](https://github.com/sofa-framework/sofa/pull/4392)
+- [#4393 [Core] Remove pragma directive in cpp file](https://github.com/sofa-framework/sofa/pull/4393)
+- [#4355 [LinearAlgebra] Factorize template specializations of filterValues in CRS matrix](https://github.com/sofa-framework/sofa/pull/4355)
+- [#4391 [Type] Remove test of a deprecated constructor](https://github.com/sofa-framework/sofa/pull/4391)
+- [#4363 [Mapping.Linear] Replace a few beginEdit by accessors](https://github.com/sofa-framework/sofa/pull/4363)
+- [#4354 [GUI] Fix compilation using QDocBrowser](https://github.com/sofa-framework/sofa/pull/4354)
+- [#4352 [LinearAlgebra] constexpr if statement when possible](https://github.com/sofa-framework/sofa/pull/4352)
+- [#4351 [LinearAlgebra] Use class template argument deduction with MatrixExpr](https://github.com/sofa-framework/sofa/pull/4351)
+- [#4348 [github] fix stale action](https://github.com/sofa-framework/sofa/pull/4348)
+- [#4328 [Simulation.Core] Remove usage of ill-used nodeData in MechanicalGetNonDiagonalMassesCountVisitor and MechanicalVDotVisitor](https://github.com/sofa-framework/sofa/pull/4328)
+
+---
+
 # 13/12/2023
 
 ### News

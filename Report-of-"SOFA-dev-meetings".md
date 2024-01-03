@@ -2,6 +2,46 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 03/01/2024
+
+### News
+- [Agenda 2024](https://www.sofa-framework.org/sofa-events/agenda-2024/) is released! **_Save the dates!!_**
+    - Next STC#17 will be held in Strasbourg on June 10-12
+    - SOFA Week 2024 will be held in Lille on Nov 25-29
+- Preparation of the upcoming release v23.12 started
+
+### Technical discussions
+- Issue raised in discussions [#4281](https://github.com/sofa-framework/sofa/discussions/4281) about update of anisotropic inertia matrix for rigids
+
+### SOFA PR review
+- [#4410 [All] Rename license file into LICENSE-LGPL.md to follow github repository rules](https://github.com/sofa-framework/sofa/pull/4410)
+Changed the license file to allow github to display the license in the *about* part of github.
+This would add problems with the gui and/or the plugins that are not in LGPL. Still requires some discussion. 
+→ keep to review
+- [#4398 [VolumetricRendering] Fix the compilation](https://github.com/sofa-framework/sofa/pull/4398)
+→ ready
+- [#4396 [Type] Refactor Mat](https://github.com/sofa-framework/sofa/pull/4396)
+PR is fine, just a change had to be done in Multithreading FF. Alex's review would be needed
+→ keep to review
+- [#4395 [VolumetricRendering][SofaCUDA] Move CUDA files related to VolumetricRendering](https://github.com/sofa-framework/sofa/pull/4395)
+New suggestion has been made, conclude about it with Alex
+→ keep to review
+- [#4389 [Constraint.Lagrangian.Solver] Fix assert in GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/4389)
+→ ready
+- [#4370 [LinearSolver.Direct] Introduce other ordering methods in SparseLDL through Eigen](https://github.com/sofa-framework/sofa/pull/4370)
+Still one unit test failing and reviews added
+→ keep to review
+- [#4194 [Geometry] Update method intersectionWithEdge signature and redirect all methods to it in EdgeSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4194)
+Still one unit test failing
+→ keep to review
+
+### PR merged within the week
+- [#4388 [Topology.Mapping] Edge2QuadTopologicalMapping: use States directly](https://github.com/sofa-framework/sofa/pull/4388)
+- [#4362 [Topology.Container.Dynamic] GeometryAlgorithms: support generic State](https://github.com/sofa-framework/sofa/pull/4362)
+- [#4361 [Topology.Mapping] Edge2QuadTopologicalMapping: use Links for required QuadSet components](https://github.com/sofa-framework/sofa/pull/4361)
+
+---
+
 
 # 20/12/2023
 

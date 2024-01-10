@@ -2,6 +2,60 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+
+# 10/01/2024
+
+### News
+- [Agenda 2024](https://www.sofa-framework.org/sofa-events/agenda-2024/) is released! **_Save the dates!!_**
+    - Next STC#17 will be held in Strasbourg on June 10-12
+    - SOFA Week 2024 will be held in Lille on Nov 25-29
+- Preparation of the upcoming release v23.12 started
+    - Builder Windows: template being set up
+
+
+### Technical discussions
+- Questions on the python [find_package](https://github.com/sofa-framework/SofaPython3/blob/master/CMakeLists.txt#L86) in SofaPython3
+    - CMakeLists.txt : the variable [PYBIND11_PYTHON_VERSION](https://github.com/sofa-framework/SofaPython3/blob/master/CMakeLists.txt#L83) is declared and only used here in place of the Python version --> why not use [PYTHON_VERSION](https://github.com/sofa-framework/SofaPython3/blob/master/CMakeLists.txt#L98). 
+    - It might also be usefull to add the parameter EXACT that'll help force the python version to one (this is cumbersome on MAC OS where it is current to have multiple python version installed)
+- Licenses: some remaining GPL codes remain mostly SceneCreator and in SofaTest. What should we do? Pass it to LGPL or externalize (see [#4416](https://github.com/sofa-framework/sofa/issues/4416))
+- [NanoBind](https://github.com/wjakob/nanobind) an interesting alternative to pybind
+- When using constant parsity pattern, a check can be added when inserting to make sure that the pattern is respected. This test has a cost
+    - It could be conditioned though a data (checkIndices already existing)
+    - Ideas on the use of flags set by downstream components if their pattern has changed can be more efficient
+    - Doubt about the interest of the block3x3 optimization case
+
+
+### SOFA PR review
+- [#4422 [sofaInfo] Fix compilation and behavior](https://github.com/sofa-framework/sofa/pull/4422)
+Depends on PR on ci
+→ ready
+- [#4420 [All] Fix subplugin regression tests](https://github.com/sofa-framework/sofa/pull/4420)
+Create issue to rethink the way it is done: maybe centralize the regression-tests files in Regression plugin.
+→ ready
+- [#4410 [All] Rename license file into LICENSE-LGPL.md to follow github repository rules](https://github.com/sofa-framework/sofa/pull/4410)
+Wait for removing of remaining GPL files then ready
+→ keep to review
+- [#4396 [Type] Refactor Mat](https://github.com/sofa-framework/sofa/pull/4396)
+→ ready
+- [#4395 [VolumetricRendering][SofaCUDA] Move CUDA files related to VolumetricRendering](https://github.com/sofa-framework/sofa/pull/4395)
+Add symetry and remove entrelacing folders. A dedicated discussion took place, we came up to [this proposal](https://github.com/sofa-framework/sofa/pull/4395/#issuecomment-1884626282)
+→ keep to review
+- [#4370 [LinearSolver.Direct] Introduce other ordering methods in SparseLDL through Eigen](https://github.com/sofa-framework/sofa/pull/4370)
+Create issue for AMD : not compiling and correct the unit tests.
+→ keep to review
+- [#4205 [Lagrangian.Correction] Add callbacks to check zero compliance ](https://github.com/sofa-framework/sofa/pull/4205)
+Add comments
+→ ready
+- [#4194 [Geometry] Update method intersectionWithEdge signature and redirect all methods to it in EdgeSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4194)
+→ keep to review
+
+### PR merged within the week
+- [#4417 [README] Minor update badges](https://github.com/sofa-framework/sofa/pull/4417)
+- [#4389 [Constraint.Lagrangian.Solver] Fix assert in GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/4389)
+- [#4398 [VolumetricRendering] Fix the compilation](https://github.com/sofa-framework/sofa/pull/4398)
+
+
+----
 # 03/01/2024
 
 ### News

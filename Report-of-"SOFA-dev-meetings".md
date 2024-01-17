@@ -3,6 +3,56 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+
+# 17/01/2024
+
+### News
+- Project on integrating SOFA into Slicer has been proposed to Slicer project week
+- Preparation of the upcoming release v23.12 started
+    - Builder Windows: template being set up : 
+    - might need to update METIS version https://ci.inria.fr/sofa-ci-dev/job/sofa-custom/CI_CONFIG=ubuntu_gcc,CI_PYTHON3_VERSION=3.10,CI_TYPE=release/7632/testReport/ --> cette compil est faite avec metis 5.2.1 (branche creee sur notre repo.) parce que la 5.1.1 segfaultait malgré les modifs d'Alex. (Oui c'est build avec GKRand à ON)
+
+### Technical discussions
+- [All] POC: ObjectFactory: Explicit components registration [#4429](https://github.com/sofa-framework/sofa/pull/4429)
+    - In an effort to include SOFA into a browser, a compilation of SOFA as a static library was needed. Several issues were faced : one of them being the RegisterObject functions (ObjectFactory). There was therefore the need to remove singleton like ObjectFactory and to explicit component registration
+    - Static compilation would be good anyway
+    - Choice is made to go further with Alex's first suggestion and refactoring of registerObject could be done later: factory triggers the commit → another pass will be done by Fred
+- [plugins] Update license to LGPL of remaining files [#4425](https://github.com/sofa-framework/sofa/pull/4425)
+
+
+### SOFA PR review
+- [#4436 [VolumetricRendering] Fix crashes in batch mode](https://github.com/sofa-framework/sofa/pull/4436)
+→ ready
+- [#4430 [SofaCUDA] Generalize the use of MessageDispatcher in SofaCUDA](https://github.com/sofa-framework/sofa/pull/4430)
+Wait for the scene tests then ready
+→ keep to review
+- [#4429 [All] POC: ObjectFactory: Explicit components registration ](https://github.com/sofa-framework/sofa/pull/4429)
+See above discussion
+→ keep to review
+- [#4428 [LinearSystem] Detect changes in sparsity pattern when using ConstantSparsityPatternSystem](https://github.com/sofa-framework/sofa/pull/4428)
+One last test in MatrixLinearSystem_test is failing and last review needed. Else the concept works.
+→ keep to review
+- [#4425 [plugins] Update license to LGPL of remaining files](https://github.com/sofa-framework/sofa/pull/4425)
+→ ready
+- [#4410 [All] Rename license file into LICENSE-LGPL.md to follow github repository rules](https://github.com/sofa-framework/sofa/pull/4410)
+→ ready
+- [#4395 [VolumetricRendering][SofaCUDA] Move CUDA files related to VolumetricRendering](https://github.com/sofa-framework/sofa/pull/4395)
+Discussions lately last week converged to an ideal format of a plugin [described here](https://github.com/sofa-framework/sofa/pull/4395#issuecomment-1884626282)
+→ keep to review
+
+
+### PR merged within the week
+- [#4432 [Core] Call super init() in MultiMapping and Multi2Mapping](https://github.com/sofa-framework/sofa/pull/4432)
+- [#4431 [Core] Add documentation for the method BaseMapping::buildGeometricStiffnessMatrix](https://github.com/sofa-framework/sofa/pull/4431)
+- [#4396 [Type] Refactor Mat](https://github.com/sofa-framework/sofa/pull/4396)
+- [#4422 [sofaInfo] Fix compilation and behavior](https://github.com/sofa-framework/sofa/pull/4422)
+- [#4420 [All] Fix subplugin regression tests](https://github.com/sofa-framework/sofa/pull/4420)
+- [#4205 [Lagrangian.Correction] Add callbacks to check zero compliance ](https://github.com/sofa-framework/sofa/pull/4205)
+
+----
+
+
+
 # 10/01/2024
 
 ### News

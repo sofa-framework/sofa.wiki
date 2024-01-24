@@ -3,6 +3,65 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 24/01/2024
+
+### News
+- Project on integrating SOFA into Slicer has been accepted at the Slicer Project Week. SOFA will be represented there ! 
+- Ubuntu builder are finished. Windows still pending
+- SOFA America Workshop may occur early June: what about STC#17 dates?
+
+
+### Technical discussions
+- Migration from Gitter to Discord
+- Issue [#393](https://github.com/sofa-framework/SofaPython3/issues/393) on SofaPython3 : Conda binaries are linked statically with libpython, which causes segfault on MacOS when loading another lib that is dynamivally linked to libpython. This is the case of libSofaPython3 linking with pybind11::embed (the python interpreter) which it self links to libpython.
+    - Good first idea seems to be decouple the library and extract the 'interpreter' part in order to remove the dynamic link
+    - A quick fix would be to compile on mac with the option `-undefined dynamic_linking` and force the libpython loading with `DYLD_INSERT_LIBRARIES=$CONDA_PREFIX/lib/libpython3.10.dylib ./runSofa` libpython with runSofa. The PR [#394](https://github.com/sofa-framework/SofaPython3/pull/394) can be a temporary fix/hack using pybind
+    - Too many RPath defined in Bindings, this should be fixed in a later PR
+- METIS version distributed by conda and the reason it is not fit for our package (GKRand, segfault): more recent versions of 5.1.0 have been tested to be compatible with conda but not GKRand and 5.1.1 fails. More recent versions are not available on conda-forge
+:arrow_right: we use a `find_package` and remove the embeded METIS version and rely on the 5.1.0 without GKRand and wait for the 24.06 to pluginize METIS-based code
+
+
+### SOFA PR review
+- [#4450 [LinearSolver.Direct] Dynamically link with embedded metis](https://github.com/sofa-framework/sofa/pull/4450)
+Need to add the find (v5.1.0) of fetch (our fork) mechanism. 
+→ keep to review
+- [#4448 [All] Add GIT_REF option for external plugins](https://github.com/sofa-framework/sofa/pull/4448)
+→ ready
+- [#4445 [GitHub] Add new actions to connect GitHub and Discord](https://github.com/sofa-framework/sofa/pull/4445)
+Preparation for the SOFA Discord channels migration. Add many action that send insights messages on the discord server 
+→ ready 
+- [#4443 [StateContainer] Accelerate copy of MatrixDeriv for CRS matrices](https://github.com/sofa-framework/sofa/pull/4443)
+Copy is now faster, especially with large mapped matrices. `copyToBaseMatrix` now takes about 2ms. This could be improved again for MOR were the mapping jacobian is constant so no copy is needed.
+→ ready
+- [#4442 [LinearAlgebra] Factorize value filtering](https://github.com/sofa-framework/sofa/pull/4442)
+CompressedRowSparseMatrixMechanical includes a `filterValues()` function which is templated. CompressedRowSparseMatrixMechanical.cpp defines 4 specialization of this function. Now everything is factorized. The object is that the `filterValues(TMatrix& ...)` handles only CompressedRowSparseMatrixMechanical but we would like also the CompressedRowSparseMatrixConstraint to be supported
+→ ready
+- [#4430 [SofaCUDA] Generalize the use of MessageDispatcher in SofaCUDA](https://github.com/sofa-framework/sofa/pull/4430)
+→ ready
+- [#4429 [All] POC: ObjectFactory: Explicit components registration](https://github.com/sofa-framework/sofa/pull/4429)
+Still need to think about the compatibility/depreciation layer. The next PR about it should suggest this layer. Remove the static boolean `registered` and remove compatibility for the component MappedObject. To be rediscussed next week
+→ keep to review
+- [#4428 [LinearSystem] Detect changes in sparsity pattern when using ConstantSparsityPatternSystem](https://github.com/sofa-framework/sofa/pull/4428)
+Still one unit test failing
+→ rebase and keep to review 
+- [#4395 [VolumetricRendering][SofaCUDA] Move CUDA files related to VolumetricRendering](https://github.com/sofa-framework/sofa/pull/4395)
+Document the plugin ordering to make it easier to apply it to new plugin creations
+→ to be closed and restarted in a fresh PR
+- [#4370 [LinearSolver.Direct] Introduce other ordering methods in SparseLDL through Eigen](https://github.com/sofa-framework/sofa/pull/4370)
+A test was failing and AMD was failing
+→ ready
+
+
+### PR merged within the week
+- [#4453 [SofaCUDA] Initialize module from another module](https://github.com/sofa-framework/sofa/pull/4453)
+- [#4447 [Helper] Fix new[]/delete mismatch](https://github.com/sofa-framework/sofa/pull/4447)
+- [#4451  [CMake] Fix SOFA install ](https://github.com/sofa-framework/sofa/pull/4451)
+- [#4410 [All] Rename license file into LICENSE-LGPL.md to follow github repository rules](https://github.com/sofa-framework/sofa/pull/4410)
+- [#4425 [plugins] Update license to LGPL of remaining files](https://github.com/sofa-framework/sofa/pull/4425)
+- [#4444 [GitHub] Clean existing actions](https://github.com/sofa-framework/sofa/pull/4444)
+- [#4436 [VolumetricRendering] Fix crashes in batch mode](https://github.com/sofa-framework/sofa/pull/4436)
+
+---
 
 # 17/01/2024
 

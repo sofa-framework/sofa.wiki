@@ -2,6 +2,62 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 31/01/2024
+
+### News
+- Project on integrating SOFA into Slicer has been accepted at the Slicer Project Week. SOFA will be represented there!
+- Migration from Gitter to Discord : share your feedback
+- New paper comparing SOFA for sim-2-real gap in robotics: https://arxiv.org/abs/2310.09543
+
+
+
+### Technical discussions
+- Prefab discussion ongoing
+- Issue [#393](https://github.com/sofa-framework/SofaPython3/issues/393) on SofaPython3 linking on libpython
+    - [#394](https://github.com/sofa-framework/SofaPython3/pull/394/files) proposes:
+        - remove pybind embed in CMakeLists of SofaPython3
+        - use the modern command pybind ([pybind_add_module](https://pybind11.readthedocs.io/en/stable/compiling.html#building-with-cmake)) which was reimplemented in SOFA (see [SofaPython3Tools.cmake](https://github.com/sofa-framework/SofaPython3/blob/f1ac0f03efd6f6e7c30df8b18259e16da523f0b2/CMake/SofaPython3Tools.cmake#L117-L121)). 
+    - however, the change could be applied at plugin initialization, to early manage the libpython loading
+
+
+### SOFA PR review
+- [#4471 [Testing] Externalize (find_package() or fetch) googletest/gtest](https://github.com/sofa-framework/sofa/pull/4471)
+PR should be tested: e.g. compile SP3 out-of-tree with an install version of SOFA. To be backported and tested at released
+→ keep to review
+- [#4469 [All] CMake: Remove deprecation warnings](https://github.com/sofa-framework/sofa/pull/4469)
+→ ready
+- [#4467 [Testing] Deprecate BaseSimulationTest::importPlugin](https://github.com/sofa-framework/sofa/pull/4467)
+→ ready
+- [#4466 [Helper] PluginManager: Check symbol (real) location and avoid calling wrong entrypoint (Mac/Linux)](https://github.com/sofa-framework/sofa/pull/4466)
+See [#4464](https://github.com/sofa-framework/sofa/pull/4464) discussion
+→ ready
+- [#4464 [Helper] PluginManager: testing loading a plugin with a dependency on an other plugin](https://github.com/sofa-framework/sofa/pull/4464)
+When a plugin depends on another plugin, and when the former does not define some plugin symbols, the PluginManager seeks for these symbols in the dependencies. See [issue #4462 here](https://github.com/sofa-framework/sofa/issues/4462). This PR along with [#4466](https://github.com/sofa-framework/sofa/pull/4466)
+→ ready
+- [#4459 [Sofa.Testing] Do not build Sofa.Testing if SOFA_BUILD_TESTS is OFF](h://github.com/sofa-framework/sofa/pull/4459)
+Link with gtest was performed even if SOFA_BUILD_TESTS is off, this PR prevents this. However, we might rather need to distinguish two cases: build the tests vs the test API (Testing). [#4471](h://github.com/sofa-framework/sofa/pull/4471) should be sufficient on conda but another 
+→ wip, to possibly find a CMake alternative
+- [#4450 [LinearSolver.Direct] Fix metis dependency](https://github.com/sofa-framework/sofa/pull/4450)
+Replace #4266. `find_package` and if not existing use the fork 5.2.1 created by Paul. Due to the conda community timing, we might have to backport the fork to the 5.1.0
+→ keep to review
+- [#4429 [All] POC: ObjectFactory: Explicit components registration ](https://github.com/sofa-framework/sofa/pull/4429)
+Test of int operator depreciation (not yet committed). Wait for the other PR on plugin configuration
+→ keep to review
+
+### PR merged within the week
+- [#4468 [GitHUb] Fix actions using cron condition](https://github.com/sofa-framework/sofa/pull/4468)
+- [#4455 [SofaDistanceGrid] remove shadow variable](https://github.com/sofa-framework/sofa/pull/4455)
+- [#4454 [Spring] Extract LinearSpring class in its own file](https://github.com/sofa-framework/sofa/pull/4454)
+- [#4465 [Defaulttype, LinearAlgera] Fix warnings](https://github.com/sofa-framework/sofa/pull/4465)
+- [#4456  [GitHub] Fix action using github.context](https://github.com/sofa-framework/sofa/pull/4456)
+- [#4448 [All] Add GIT_REF option for external plugins](https://github.com/sofa-framework/sofa/pull/4448)
+- [#4443 [StateContainer] Accelerate copy of MatrixDeriv for CRS matrices](https://github.com/sofa-framework/sofa/pull/4443)
+- [#4442 [LinearAlgebra] Factorize value filtering](https://github.com/sofa-framework/sofa/pull/4442)
+- [#4430 [SofaCUDA] Generalize the use of MessageDispatcher in SofaCUDA](https://github.com/sofa-framework/sofa/pull/4430)
+- [#4445 [GitHub] Add new actions to connect GitHub and Discord](https://github.com/sofa-framework/sofa/pull/4445)
+- [#4370 [LinearSolver.Direct] Introduce other ordering methods in SparseLDL through Eigen](https://github.com/sofa-framework/sofa/pull/4370)
+
+---
 
 # 24/01/2024
 

@@ -14,8 +14,8 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 → Need to add these requirements to the doc itself to officialize this. 
 - Regression tests not working on Windows because the exe cannot open libPython38.dll although the test scenes work
 → Investigate the path at the execution of Regression_test.exe and runSofa.exe to see if there are any differences.
-- Issue [#393](https://github.com/sofa-framework/SofaPython3/issues/393) on SofaPython3 linking on libpython
-→ Try to use an intermediate lib that link to SofaPython3 and LibPython that load libPython first bootstraping the loading. This is heavy and should be transparent for users and may affecty every distribution.
+- Issue [#393](https://github.com/sofa-framework/SofaPython3/issues/393) on SofaPython3 linking on libPython
+→ Try to use an intermediate lib that link to SofaPython3 and libPython that load libPython first bootstraping the loading. This is heavy and should be transparent for users and may affecty every distribution.
 
 
 
@@ -30,10 +30,10 @@ Remove gtest sources and update the version of this library.
 It overrides the PR 4266, at the end we want to. Problem with install (copying of tinyXML2 and metis) should be discussed later on. 
 → keep to review
 - [#4429 [All] POC: ObjectFactory: Explicit components registration ](https://github.com/sofa-framework/sofa/pull/4429)
-Waiting for 4466 and 4464, wait for rebase and decide if the new design is good for all of us. Would resuire to add a documentation before the merge.
+Waiting for 4466 and 4464, wait for rebase and decide if the new design is good for all of us. Would require to add a documentation before the merge.
 → keep to review
 - [#4428 [LinearSystem] Detect changes in sparsity pattern when using ConstantSparsityPatternSystem](https://github.com/sofa-framework/sofa/pull/4428)
-The PR introduces a mechanism avoiding crashes when the pattern changes by ignoring ne matrix entry, resulting in an explicit formulation of those new forces. This requires to monitor the pattern at each timestep which takes a lot of time : this is indeed only for debugging purposes.
+The PR introduces a mechanism avoiding crashes when the pattern changes by ignoring new matrix entry, resulting in an explicit formulation of those new forces. This requires to monitor the pattern at each timestep which takes a lot of time : this is indeed only for debugging purposes.
 → ready
 
 ### PR merged within the week

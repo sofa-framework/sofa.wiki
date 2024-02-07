@@ -2,6 +2,50 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+
+# 07/02/2024
+
+### News
+- Feedback from the [Sofa-Slicer integration project](https://projectweek.na-mic.org/PW40_2024_GranCanaria/Projects/SlicerSofaIntegration/) at Slicer Project Week. 
+
+
+### Technical discussions
+- New plugin tree instanciations, pr to review : [BeamAdapter](https://github.com/sofa-framework/BeamAdapter/pull/132) and [SoftRobots](https://github.com/SofaDefrost/SoftRobots/pull/259)
+→ Need to add these requirements to the doc itself to officialize this. 
+- Regression tests not working on Windows because the exe cannot open libPython38.dll although the test scenes work
+→ Investigate the path at the execution of Regression_test.exe and runSofa.exe to see if there are any differences.
+- Issue [#393](https://github.com/sofa-framework/SofaPython3/issues/393) on SofaPython3 linking on libpython
+→ Try to use an intermediate lib that link to SofaPython3 and LibPython that load libPython first bootstraping the loading. This is heavy and should be transparent for users and may affecty every distribution.
+
+
+
+### SOFA PR review
+- [#4477 [Core][LinearSolver] Introduction of ordering method components](https://github.com/sofa-framework/sofa/pull/4477)
+Modularization of the ordering method in a component allowing to remove Metis dependency in a plugin.
+→ ready
+- [#4471 [Testing] Externalize (find_package() or fetch) googletest/gtest](https://github.com/sofa-framework/sofa/pull/4471)
+Remove gtest sources and update the version of this library.
+→ ready
+- [#4450 [LinearSolver.Direct] Fix metis dependency](https://github.com/sofa-framework/sofa/pull/4450)
+It overrides the PR 4266, at the end we want to. Problem with install (copying of tinyXML2 and metis) should be discussed later on. 
+→ keep to review
+- [#4429 [All] POC: ObjectFactory: Explicit components registration ](https://github.com/sofa-framework/sofa/pull/4429)
+Waiting for 4466 and 4464, wait for rebase and decide if the new design is good for all of us. Would resuire to add a documentation before the merge.
+→ keep to review
+- [#4428 [LinearSystem] Detect changes in sparsity pattern when using ConstantSparsityPatternSystem](https://github.com/sofa-framework/sofa/pull/4428)
+The PR introduces a mechanism avoiding crashes when the pattern changes by ignoring ne matrix entry, resulting in an explicit formulation of those new forces. This requires to monitor the pattern at each timestep which takes a lot of time : this is indeed only for debugging purposes.
+→ ready
+
+### PR merged within the week
+- [#4478 [SofaCUDA] Fix spatial grid compilation with double](https://github.com/sofa-framework/sofa/pull/4478)
+- [#4474 [framework] Fix typo](https://github.com/sofa-framework/sofa/pull/4474)
+- [#4476 [GitHub] Use finally pull_request_target](https://github.com/sofa-framework/sofa/pull/4476)
+- [#4469 [All] CMake: Remove deprecation warnings](https://github.com/sofa-framework/sofa/pull/4469)
+- [#4475  [GitHub] Fix PR messages not properly sent ](https://github.com/sofa-framework/sofa/pull/4475)
+- [#4467 [Testing] Deprecate BaseSimulationTest::importPlugin](https://github.com/sofa-framework/sofa/pull/4467)
+
+---
+
 # 31/01/2024
 
 ### News

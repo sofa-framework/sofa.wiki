@@ -3,7 +3,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
-# 14/02/2024
+# 14/02/2024 :two_hearts: 
 
 ### News
 - We are thinking about implementing additional mechanical constitutive laws in SOFA

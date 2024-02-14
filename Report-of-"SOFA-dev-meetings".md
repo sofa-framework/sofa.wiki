@@ -3,6 +3,80 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 14/02/2024
+
+### News
+- We are thinking about implementing additional mechanical constitutive laws in SOFA
+:arrow_right: Let us know what you would expect in discussion [#4499](https://github.com/sofa-framework/sofa/discussions/4499)!
+- [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/) : 30-31 May in Montreal.
+Save the dates, call for presentation is coming soon!
+- _Reminder_, we migrated our chat to [Discord](https://discord.gg/CdeE4ETA) :love_letter: 
+
+
+### Technical discussions
+- [SofaGym] Use several SOFA simulations in python: 2 SOFA is parallel can run but not more using `os.fork`. Alex experienced C++ parallelism but less of python. `tools/sofa-launcher` could be useful to launch several well-separated SOFA. A meeting with Samuel will be schedueled. 
+- [Prefabs] Discussion incoming this week
+- The process of actually updating the builders started. The new builders should be up and running by the end of the week.
+- The PR[#4496 [Config] POC: enable assertions even in release mode](https://github.com/sofa-framework/sofa/pull/4496) shows errors in scene tests coming from asserts that are not usually tested in release mode. Those error should be fixed in the following weeks. 
+
+
+### SOFA PR review
+- [#4498 Update badge README.md](https://github.com/sofa-framework/sofa/pull/4498)
+→ ready
+- [#4495 [Simulation.Graph] Move SimpleApi into its own library](https://github.com/sofa-framework/sofa/pull/4495)
+→ ready
+- [#4494 [Topology] Fix method isQuadDeulaunayOriented and its use in splitAlongPath](https://github.com/sofa-framework/sofa/pull/4494)
+Failing test to fix.
+→ wip
+- [#4491 [Helper] PluginManager Fix test in debug](https://github.com/sofa-framework/sofa/pull/4491)
+→ ready
+- [#4490 [LinearSystem] Introduce components to map matrices](https://github.com/sofa-framework/sofa/pull/4490)
+Goal is to accelerate computation for cases where J (the mapping jacobian) is dense (e.g. MOR). In the future : develop new method for mappings for different usecases (e.g. ConstantSparsityPattern or Multithread). TODO: Add a scene to show the usage & use appropriate class names
+→ then ready
+- [#4487 [VolumetricRendering][SofaCUDA] Move CUDA files related to VolumetricRendering](https://github.com/sofa-framework/sofa/pull/4487)
+→ ready
+- [#4486 [Config] CMake: fix warning about upper/lowercase for Difflib](https://github.com/sofa-framework/sofa/pull/4486)
+Testing the reactivation of the regression tests on windows
+→ ready
+- [#4485 [all] Convert some loops to range-based](https://github.com/sofa-framework/sofa/pull/4485)
+Need some more careful review before merging.
+→ keep to review
+- [#4484 [image] Fix compilation on Windows](https://github.com/sofa-framework/sofa/pull/4484)
+Ambiguity related to CImg code.
+→ ready
+- [#4482 [all] Apply nested namespaces](https://github.com/sofa-framework/sofa/pull/4482)
+Need to revert modifications on Indicators.hpp
+→ then ready
+- [#4450 [LinearSolver.Direct] Fix metis dependency](https://github.com/sofa-framework/sofa/pull/4450)
+Need to update the fetch to checkout the right branch on our fork (5.1.0)
+→ keep to review
+- [#4429 [All] POC: ObjectFactory: Explicit components registration ](https://github.com/sofa-framework/sofa/pull/4429)
+We must first deprecate old way then modify all plugins to follow this new way of doing. The full propagation of the new API must be done before merging it. TODO: add warning at runtime
+→ keep to review
+- [#4326 [SofaAssimp] Fix the FindAssimp.cmake](https://github.com/sofa-framework/sofa/pull/4326)
+Last core-dev review then ready
+→ to review
+- [#4316 [SofaSPHFluid] Add option in ParticleSource to add/remove random values in the particles generation. Remove noise for CI scenes](https://github.com/sofa-framework/sofa/pull/4316)
+→ ready
+- [#4240 [all] Replace tinyxml by external tinyxml2](https://github.com/sofa-framework/sofa/pull/4240)
+Last core-dev review then ready
+→ to review
+- [#4194 [Geometry] Update method intersectionWithEdge signature and redirect all methods to it in EdgeSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4194)
+Depends on #4494 fixing the `isQuadDeulaunayOriented` method. Then this will fix the failing regression test
+→ then ready
+
+
+### PR merged within the week
+- [#4477 [Core][LinearSolver] Introduction of ordering method components](https://github.com/sofa-framework/sofa/pull/4477)
+- [#4428 [LinearSystem] Detect changes in sparsity pattern when using ConstantSparsityPatternSystem](https://github.com/sofa-framework/sofa/pull/4428)
+- [#4464 [Helper] PluginManager: testing loading a plugin with a dependency on an other plugin](https://github.com/sofa-framework/sofa/pull/4464)
+- [#4489 [Testing] Fix installation of gtest headers](https://github.com/sofa-framework/sofa/pull/4489)
+- [#4483 [all] Missing override keyword](https://github.com/sofa-framework/sofa/pull/4483)
+- [#4471 [Testing] Externalize (find_package() or fetch) googletest/gtest](https://github.com/sofa-framework/sofa/pull/4471)
+- [#4466 [Helper] PluginManager: Check symbol (real) location and avoid calling wrong entrypoint (Mac/Linux)](https://github.com/sofa-framework/sofa/pull/4466)
+
+---
+
 # 07/02/2024
 
 ### News

@@ -3,6 +3,58 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 21/02/2024
+
+### News
+- [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/) : 30-31 May in Montreal. See [all events online](https://www.sofa-framework.org/sofa-events/agenda-2024)!
+Save the dates, call for presentation is coming soon!
+- _Reminder_, we migrated our chat to [Discord](https://discord.gg/CdeE4ETA)
+- We are thinking about implementing additional mechanical constitutive laws in SOFA
+:arrow_right: Let us know what you would expect in discussion [#4499](https://github.com/sofa-framework/sofa/discussions/4499)!
+
+
+### Technical discussions
+- [Prefabs] PoC will be done to better think their design
+- Update about CI builders: seems all fine now (first release binaries being generated). You should update your CI by using ubuntu22.04 and windows-2022 builder and use sofa-setup-action@v5. This is not yet rock solid but will be fixed in the following days. MacOS CI is in a transitive state, will be updated soon. 
+- [\[Plugins\] Gather external plugins configs in a same folder (proposal) #4505 ](https://github.com/sofa-framework/sofa/pull/4505)
+
+### SOFA PR review
+- [#4513 [DefaultType] Extract inner classes from SolidTypes in files](https://github.com/sofa-framework/sofa/pull/4513)
+Missing deprecation layer (due to the move). TODO for the next PR. Move to `sofa::type` instead of `sofa::defaulttype`.
+→ wip
+- [#4509 [Simulation.Core] RequiredPlugin: Avoid calling loadPlugin() twice on start-up](https://github.com/sofa-framework/sofa/pull/4509)
+→ ready
+- [#4507 [All] Display reference name when pulling external plugins](https://github.com/sofa-framework/sofa/pull/4507)
+→ ready
+- [#4505 [Plugins] Gather external plugins configs in a same folder (proposal)](https://github.com/sofa-framework/sofa/pull/4505)
+Idea to better identify fetched and in source plugins. Better would be to externalize all plugins (except Multithreading, SofaCUDA and SofaPython3) for a cleaner understanding.
+→ close
+- [#4504 [Plugins] Move MeshSTEPLoader to an external repository](https://github.com/sofa-framework/sofa/pull/4504)
+Should be hosted under the sofa-framework organization.
+Add SOFA_FETCH_MESHSTEPLOADER=ON in the CI
+→ ready
+- [#4494 [Topology] Fix method isQuadDeulaunayOriented and its use in splitAlongPath](https://github.com/sofa-framework/sofa/pull/4494)
+→ ready
+- [#4490 [LinearSystem] Introduce components to map matrices](https://github.com/sofa-framework/sofa/pull/4490)
+Added example to illustrate the definition of MatrixProjectionMethod. As a reminder, this component by default is automatically added as a Slave 
+→ ready
+- [#4482 [all] Apply nested namespaces](https://github.com/sofa-framework/sofa/pull/4482)
+Issue with CI, restart to test one last time. Test on SofaPython3 failing due to missing scipy.
+→ CI then ready
+- [#4429 [All] POC: ObjectFactory: Explicit components registration ](https://github.com/sofa-framework/sofa/pull/4429)
+Remame RegisterObject as ObjectRegistrationData and add a deprecation layer. Handle the meta-module (e.g. Sofa.Component) to make sure that objects are not registered twice. ObjectFactory keeps this information but requires the PluginManager singleton. Not yet satisfied about the way we detect multiple registration of objects. Alex will take a look at it.
+→ keep to review
+- [#4194 [Geometry] Update method intersectionWithEdge signature and redirect all methods to it in EdgeSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4194)
+Wait for [#4494](https://github.com/sofa-framework/sofa/pull/4494) then ready
+→ ready
+
+### PR merged within the week
+- [#4506 [Simulation.Common] Fix downstream project compilation with tinyXML2](https://github.com/sofa-framework/sofa/pull/4506)
+- [#4326 [SofaAssimp] Fix the FindAssimp.cmake](https://github.com/sofa-framework/sofa/pull/4326)
+- [#4240 [all] Replace tinyxml by external tinyxml2](https://github.com/sofa-framework/sofa/pull/4240)
+
+---
+
 # 14/02/2024 :two_hearts: 
 
 ### News

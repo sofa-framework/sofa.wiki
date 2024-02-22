@@ -204,7 +204,7 @@ See [#4464](https://github.com/sofa-framework/sofa/pull/4464) discussion
 - [#4464 [Helper] PluginManager: testing loading a plugin with a dependency on an other plugin](https://github.com/sofa-framework/sofa/pull/4464)
 When a plugin depends on another plugin, and when the former does not define some plugin symbols, the PluginManager seeks for these symbols in the dependencies. See [issue #4462 here](https://github.com/sofa-framework/sofa/issues/4462). This PR along with [#4466](https://github.com/sofa-framework/sofa/pull/4466)
 → ready
-- [#4459 [Sofa.Testing] Do not build Sofa.Testing if SOFA_BUILD_TESTS is OFF](h://github.com/sofa-framework/sofa/pull/4459)
+- [#4459 [Sofa.Testing] Do not build Sofa.Testing if SOFA_BUILD_TESTS is OFF](https://github.com/sofa-framework/sofa/pull/4459)
 Link with gtest was performed even if SOFA_BUILD_TESTS is off, this PR prevents this. However, we might rather need to distinguish two cases: build the tests vs the test API (Testing). [#4471](h://github.com/sofa-framework/sofa/pull/4471) should be sufficient on conda but another 
 → wip, to possibly find a CMake alternative
 - [#4450 [LinearSolver.Direct] Fix metis dependency](https://github.com/sofa-framework/sofa/pull/4450)

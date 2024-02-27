@@ -11,9 +11,11 @@ Steps to follow for a bi-annual SOFA release (here v23.06):
 - Generate binaries
   - see below what to do when issues occur with SOFA
 - Test the release
-  - check the examples
-  - check a complex example like the SoftRobots tutorial
-  - check the out-of-tree build of a plugin like [MyAwesomeComponents](https://github.com/sofa-framework/MyAwesomeComponents/) and [SofaPython3](https://github.com/sofa-framework/sofapython3/)
+  - check regular examples
+  - check the SoftRobots tutorial (more complex scenes)
+  - check the out-of-tree build of a plugin
+     - [MyAwesomeComponents](https://github.com/sofa-framework/MyAwesomeComponents/)
+     - [SofaPython3](https://github.com/sofa-framework/sofapython3/)
 - Update SOFA master branch
   - cherry-pick the ChangeLog
   - bump version towards xx.xx.99

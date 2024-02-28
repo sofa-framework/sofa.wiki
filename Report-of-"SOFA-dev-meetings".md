@@ -6,6 +6,86 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # 21/02/2024
 
 ### News
+- Lifecycle for v24.06 started
+- [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/) : 30-31 May in Montreal. See [all events online](https://www.sofa-framework.org/sofa-events/agenda-2024)!
+Save the dates, call for presentation is coming soon!
+- _Reminder_, we migrated our chat to [Discord](https://discord.gg/CdeE4ETA)
+
+
+### Technical discussions
+- Temporary workaround for [MacOS users to use non-signed binary](https://github.com/sofa-framework/doc/pull/102)
+- GUI list through conda: at install of various packages through conda, the gui list file could be edited at each new GUI installed. But it needs to be tested since the path to the plugin_list.conf is edited using CMake variables (CMakeLists of runSofa)
+- If it is using the sofa-setup-actions script, the CI of plugins should be updated using the @v5
+- Invertible FE Model → to archive
+- [#4459 [Sofa.Testing] Do not build Sofa.Testing if SOFA_BUILD_TESTS is OFF](https://github.com/sofa-framework/sofa/pull/4459): Sofa.Testing should externalized in order to bring real modularization
+→ close again
+
+
+### SOFA PR review
+- [#4538 [Config] Add cxxopts cmake find module](https://github.com/sofa-framework/sofa/pull/4538)
+→ ready
+- [#4536 Refactor a bit the way runSofa is implementing the scenegraph colors](https://github.com/sofa-framework/sofa/pull/4536)
+Several points are below this PR:
+  - define a new design for managing colors by component
+  - should the color API allow for new colors
+  - Should Prefab be refactored in Sofa.Core ?
+→ wip (keep only the 2-line change)
+- [#4535 [Simulation.Core] Make TSAN pass for caduceus](https://github.com/sofa-framework/sofa/pull/4535)
+Have discussion on making taskSchedueler thread safe during the STC
+→ ready
+- [#4534 [Config] Add TSAN option](https://github.com/sofa-framework/sofa/pull/4534)
+Option name should be more explicit: ThreadSanitizer. Try all scene tests with this option. 
+→ ready
+- [#4533 [all] Lifecycle for v24.06 (2): remove Compat](https://github.com/sofa-framework/sofa/pull/4533)
+Fix Windows compilation then ready. Remove `SOFA_SIMULATION_CORE_API` to prevent Windows error.
+→ wip
+- [#4532 [all] Lifecycle for v24.06 (1)](https://github.com/sofa-framework/sofa/pull/4532)
+Is aimed at being closed.
+→ close
+- [#4529 [all] Fix some warnings](https://github.com/sofa-framework/sofa/pull/4529)
+C style cast are bad.
+→ wip
+- [#4526 [SofaSphFluid] Externalize SofaSphFluid](https://github.com/sofa-framework/sofa/pull/4526)
+Add flags on the new repository, README and license should be added.
+→ ready
+- [#4523 [GUI] Remove the New menu option](https://github.com/sofa-framework/sofa/pull/4523)
+Need to remove corresponding code in RealGUI then ready. Later, remove save button
+→ wip
+- [#4429 [All] POC: ObjectFactory: Explicit components registration ](https://github.com/sofa-framework/sofa/pull/4429)
+Meta module usefulness ? Maybe pass by regex in the plugin manager to include all plugin with same prefix (e.g. including `Sofa.Component` will include all `Sofa.Component.*`). One workaround to have an acceptable solution would be to pass through a static `getModuleName` to avoid dynamic string comparison.
+PluginManager is not satisfactory as the existing design of "meta-modules". ObjectFactory
+On the user side, RequiredPlugin
+Objects of concern:
+    - PluginManager -> is singleton the right design?
+    - ObjectFactory
+    - RequiredPlugin
+    - Are meta module necessary ?
+Create a diagram linking those various objects.
+→ postponed
+- [#4194 [Geometry] Update method intersectionWithEdge signature and redirect all methods to it in EdgeSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4194)
+One unit test on a scene is failing, this does not appear as a false-positive. Should be investigated
+→ wip
+### PR merged within the week
+- [#4513 [DefaultType] Extract inner classes from SolidTypes in files](https://github.com/sofa-framework/sofa/pull/4513)
+- [#4450 [LinearSolver.Direct] Fix metis dependency](https://github.com/sofa-framework/sofa/pull/4450)
+- [#4525 [Simulation.Common] Fix tinyXML2 install for windows](https://github.com/sofa-framework/sofa/pull/4525)
+- [#4530 [GitHub] Fix GH Discussions Announcements for Discord](https://github.com/sofa-framework/sofa/pull/4530)
+- [#4522  [GitHub] Update version of the actions/github-script ](https://github.com/sofa-framework/sofa/pull/4522)
+- [#4521 [Share] Remove DefaultCollisionGroupManager in the default scenes](https://github.com/sofa-framework/sofa/pull/4521)
+- [#4517 [image] Fix scene test](https://github.com/sofa-framework/sofa/pull/4517)
+- [#4482 [all] Apply nested namespaces](https://github.com/sofa-framework/sofa/pull/4482)
+- [#4494 [Topology] Fix method isQuadDeulaunayOriented and its use in splitAlongPath](https://github.com/sofa-framework/sofa/pull/4494)
+- [#4490 [LinearSystem] Introduce components to map matrices](https://github.com/sofa-framework/sofa/pull/4490)
+- [#4504 [Plugins] Move MeshSTEPLoader to an external repository](https://github.com/sofa-framework/sofa/pull/4504)
+- [#4507 [All] Display reference name when pulling external plugins](https://github.com/sofa-framework/sofa/pull/4507)
+- [#4509 [Simulation.Core] RequiredPlugin: Avoid calling loadPlugin() twice on start-up](https://github.com/sofa-framework/sofa/pull/4509)
+- [#4495 [Simulation.Graph] Move SimpleApi into its own library](https://github.com/sofa-framework/sofa/pull/4495)
+
+---
+
+# 21/02/2024
+
+### News
 - [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/) : 30-31 May in Montreal. See [all events online](https://www.sofa-framework.org/sofa-events/agenda-2024)!
 Save the dates, call for presentation is coming soon!
 - _Reminder_, we migrated our chat to [Discord](https://discord.gg/CdeE4ETA)

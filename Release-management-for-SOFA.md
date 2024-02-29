@@ -1,13 +1,22 @@
 Steps to follow for a bi-annual SOFA release (here v23.06):
-- Make sure all PR have milestones
+- Make sure all PR have milestones (backport-todo + no milestone)
 - Life cycle in the code
-  - disable the deprecated features  : SOFA_DEPRECATED_HEADER --> SOFA_DISABLED_HEADER
-(`*_DEPRECATED` --> `*_DISABLED`, regex: `_DEPRECATED.*\([^,]*,*"v22.12"`)  
-  - remove the features disabled in v22.12
+  - disable the deprecated features
+    - SOFA_ATTRIBUTE_DEPRECATED.*\n.*".*".*"v24.06" --> attributes (pour v24.06 et en plus vieux 23.12...)
+    - SOFA_ATTRIBUTE_DEPRECATED.*".*".*"v24.06" (le meme sans saut de ligne)
+    - SOFA_DEPRECATED_HEADER.*".*".*"v24.06" --> headers
+    - DeprecatedData.*\n.*".*".*"v24.06" --> (pour v23.12 et en plus vieux 23.06...) passer en DISABLED
+    - DeprecatedData.*".*".*"v24.06" (le meme sans saut de ligne)
+  - remove the features disabled in v23.06
+    - SOFA_ATTRIBUTE_DISABLED.*\n.*".*".*"v23.06" --> attributes (et plus vieux) remove (delta de 1 an)
+    - SOFA_ATTRIBUTE_DISABLED.*".*".*"v23.06" (le meme sans saut de ligne)
+    - SOFA_DISABLED_HEADER.*".*".*"v23.06" --> headers
+    - RemovedData.*\n.*".*".*"v23.06"       --> (et plus vieux) remove (delta de 1 an)
+    - RemovedData.*".*".*"v23.06" (le meme sans saut de ligne)
   - it's also the occasion to check for deprecated code / warnings in SOFA
 - Creation of the release branch
-  - update ChangeLog, using the categories: Architecture, Modules, Plugins / Projects, Examples / Scenes, Scripts / Tools
-  - update version of SOFA in CMake (root + plugins)
+  - update ChangeLog using script "create-changelog"
+  - update version of SOFA in CMakeLists.txt (root + applications/plugins)
 - Generate binaries
   - see below what to do when issues occur with SOFA
 - Test the release
@@ -25,7 +34,10 @@ Steps to follow for a bi-annual SOFA release (here v23.06):
 - Web (sofa-framework.org) update
   - release page
   - download page
-  - update tag on applications/plugins "Available in v23.06"
+  - update tag on applications/plugins "Available in v23.12"
+  - update list of supported plugins
+  - update doc Linux / Win / MacOS
+  - check validity of WinDepPack
   - update doc SofaPython3
 - Publish release
   - GitHub [new release note](https://github.com/sofa-framework/sofa/releases/new)

@@ -45,7 +45,7 @@ Less certain:
 
 
 ## :mag_right: To be decided :mag:
-- Design.Optimization -> reach tanguy
+- Design.Optimization -> reach Tanguy
 - Caribou
 - Visco-Elasticity -> reach Pasquale
 

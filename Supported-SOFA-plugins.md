@@ -1,0 +1,64 @@
+# Listing
+## SOFA-in-source plugins :inbox_tray:  
+- MultiThreading
+- SofaCUDA
+- Geomagic
+- SofaMatrix
+- SofaCarving
+- image
+- CImgPlugin
+- DiffusionSolver
+- ArticulatedSystemPlugin
+- ExternalBehaviorModel
+- ManualMapping
+- SofaDistanceGrid
+- SofaEulerianFluid
+- SofaImplicitField
+- SceneChecking (not loadable lib)
+
+## Consortium official :shield: 
+- SofaPython3
+- BeamAdapter
+- PluginExample
+- Registration
+- CollisionOBBCapsule
+- SofaMJEDFEM
+- SofaSphFluid 
+- Regression (*NOT shipped*)
+
+Less certain:
+- InvertibleFVM (*TO DEPRECATE*)
+- ManifoldTopologies
+- MeshSTEPLoader
+
+
+## Community supported :busts_in_silhouette:
+- Defrost officials
+    - SoftRobots
+    - SoftRobots.Inverse
+    - STLIB
+    - Cosserat
+    - ModelOrderReduction
+- SofaGLFW (Alex / Fred)
+- Tearing (InfinyTech3D)
+- InfinyToolkit (InfinyTech3D)
+
+
+## :mag_right: To be decided :mag:
+- Design.Optimization -> reach tanguy
+- Caribou
+- Visco-Elasticity -> reach Pasquale
+
+
+
+
+# SOFA versions :octopus: 
+
+*Ongoing discussion (Paul/Olivier)*
+
+- CI
+    - minimal -> Core
+    - standard -> Standard
+    - full -> full
+- conda
+- the ones listes on the [Applications](https://www.sofa-framework.org/applications/plugins/) webpage

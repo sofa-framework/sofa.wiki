@@ -23,7 +23,8 @@
 - Registration
 - CollisionOBBCapsule
 - SofaMJEDFEM
-- SofaSphFluid 
+- SofaSphFluid
+- SofaGLFW
 - Regression (*NOT shipped*)
 
 Less certain:
@@ -39,7 +40,6 @@ Less certain:
     - STLIB
     - Cosserat
     - ModelOrderReduction
-- SofaGLFW (Alex / Fred)
 - Tearing (InfinyTech3D)
 - InfinyToolkit (InfinyTech3D)
 

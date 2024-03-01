@@ -48,7 +48,7 @@ Less certain:
 - Design.Optimization -> reach Tanguy
 - Caribou
 - Visco-Elasticity -> reach Pasquale
-
+- SofaIGTLink
 
 
 

@@ -34,6 +34,7 @@ Steps to follow for a bi-annual SOFA release (here v23.06):
 - Web (sofa-framework.org) update
   - release page
   - download page
+  - compute checksums
   - update tag on applications/plugins "Available in v23.12"
   - update list of supported plugins
   - update doc Linux / Win / MacOS

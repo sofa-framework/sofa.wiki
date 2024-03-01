@@ -20,11 +20,11 @@
 - SofaPython3
 - BeamAdapter
 - PluginExample
+- SofaGLFW
 - Registration
 - CollisionOBBCapsule
 - SofaMJEDFEM
 - SofaSphFluid
-- SofaGLFW
 - Regression (*NOT shipped*)
 
 Less certain:

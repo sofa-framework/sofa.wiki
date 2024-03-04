@@ -40,6 +40,7 @@ Less certain:
     - STLIB
     - Cosserat
     - ModelOrderReduction
+    - SofaCUDALinearSolver
 - Tearing (InfinyTech3D)
 - InfinyToolkit (InfinyTech3D)
 

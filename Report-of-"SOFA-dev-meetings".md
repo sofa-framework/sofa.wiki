@@ -2,7 +2,79 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 21/02/2024
 
+### News
+- Release 23.12 is out !! --> https://github.com/sofa-framework/sofa/releases/tag/v23.12.00
+- [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/): on 30-31 May in Montreal (Canada). [Registration is open](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/registration)!
+- [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France). [Registration is open](https://www.sofa-framework.org/sofa-events/technical-committees/registration)!
+
+### Technical discussions
+- Discuss supported plugins → https://github.com/sofa-framework/sofa/wiki/Supported-SOFA-plugins
+- Update in ci.yml to be done in order to publish GitHub releases for plugins
+
+### SOFA PR review
+- [#4560 [script] Remove temporary layer and activate closing](https://github.com/sofa-framework/sofa/pull/4560)
+→ ready
+- [#4554 [cmake] Remove error in Findcxxopt](https://github.com/sofa-framework/sofa/pull/4554)
+If cxxopts is found but not the right version, it throws a warning only and then it fetches the right version.
+→ ready
+- [#4552 [LinearSystem] Introduce ConstantSparsityProjectionMethod](https://github.com/sofa-framework/sofa/pull/4552)
+Looks fine, and impressive speed-ups are presented!
+→ wait for #4547 (else ready)
+- [#4547 [LinearAlgebra] Refactor sparse matrix product](https://github.com/sofa-framework/sofa/pull/4547)
+Significant PR, needs a careful review
+→ keep to review
+- [#4544 [Project] Start dev phase v24.06](https://github.com/sofa-framework/sofa/pull/4544)
+Wait (PR drafted) for last cherry-picks in v23.12 to udpate changelog. Then ready.
+→ keep to review
+- [#4540 [all] Additional fixes further to v24.06 lifecycle](https://github.com/sofa-framework/sofa/pull/4540)
+→ wait for #4533 (else ready)
+- [#4533 [all] Lifecycle for v24.06 (2): remove Compat](https://github.com/sofa-framework/sofa/pull/4533)
+Merge all ci depends on
+→ ready
+- [#4529 [all] Fix some warnings](https://github.com/sofa-framework/sofa/pull/4529)
+Add narrow_cast
+→ keep to review
+
+
+### SOFA Python 3 PR review
+- [#403 Fix out-of-tree compilation of dependencies](https://github.com/sofa-framework/SofaPython3/pull/403)
+Let's merge this PR is MacOS compilation passes. However, tests will have to be fixed subsequently
+→ wait for CI, then ready
+- [#398 Add headers to the library so they're visible in IDE](https://github.com/sofa-framework/SofaPython3/pull/398)
+→ ready
+- [#396 Introduce bindings to linear system](https://github.com/sofa-framework/SofaPython3/pull/396)
+→ ready
+- [#392 Minor update of README.md](https://github.com/sofa-framework/SofaPython3/pull/392)
+→ ready
+- [#384 [SceneLoader] Add a special error message handler for DeprecationWarning](https://github.com/sofa-framework/SofaPython3/pull/384)
+Requesting update on it
+→ keep to review
+- [#383 Update readme](https://github.com/sofa-framework/SofaPython3/pull/383)
+Need some clarification on why pip is not working
+→ will probably be closed
+- [#381 [GUIManager] Add SofaGLFW and SofaImgui at runtime](https://github.com/sofa-framework/SofaPython3/pull/381)
+Need to be decided with @alxbilger and @fredroy
+→ keep to review
+- [#380 [GUIManager] Add SofaGLFW and SofaImgui](https://github.com/sofa-framework/SofaPython3/pull/380)
+Need to be decided with @alxbilger and @fredroy
+→ keep to review
+- [#372 [CI] Update ci.yml](https://github.com/sofa-framework/SofaPython3/pull/372)
+PR is neither up to date and nor relevant anymore
+→ closed
+
+
+### PR merged within the week
+- [#4558 [GUI.qt] Set link to tinyxml2 to PRIVATE and fix config file](https://github.com/sofa-framework/sofa/pull/4558)
+- [#4555 [Visual] Fix cmake config ](https://github.com/sofa-framework/sofa/pull/4555)
+- [#4545 [all] Install FindTinyXML2 ](https://github.com/sofa-framework/sofa/pull/4545)
+- [#4542 [Sofa.Testing] Add SimpleApi in Config.cmake.in](https://github.com/sofa-framework/sofa/pull/4542)
+- [#4538 [Config] Add cxxopts cmake find module](https://github.com/sofa-framework/sofa/pull/4538)
+- [#4534 [Config] Add TSAN option](https://github.com/sofa-framework/sofa/pull/4534)
+- [#4526 [SofaSphFluid] Externalize SofaSphFluid](https://github.com/sofa-framework/sofa/pull/4526)
+
+---
 # 21/02/2024
 
 ### News

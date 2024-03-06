@@ -2,7 +2,7 @@
 ## SOFA-in-source plugins :inbox_tray:  
 - MultiThreading
 - SofaCUDA
-- SofaMatrix
+- SofaMatrix*
 - Geomagic*
 - SofaCarving*
 - image*

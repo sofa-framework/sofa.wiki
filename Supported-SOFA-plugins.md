@@ -44,6 +44,7 @@ Less certain:
 - Tearing (InfinyTech3D)
 - InfinyToolkit (InfinyTech3D)
 
+Should we make them all fetchable then?
 
 ## :mag_right: To be decided :mag:
 - Design.Optimization -> reach Tanguy

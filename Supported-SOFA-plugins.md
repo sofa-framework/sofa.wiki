@@ -9,8 +9,8 @@
 - CImgPlugin*
 - DiffusionSolver*
 - ArticulatedSystemPlugin*
-- ExternalBehaviorModel* (less certain) #4565
-- ManualMapping* (less certain) #4565
+- ExternalBehaviorModel* (less certain) [#4565](https://github.com/sofa-framework/sofa/pull/4565)
+- ManualMapping* (less certain) [#4565](https://github.com/sofa-framework/sofa/pull/4565)
 - SofaDistanceGrid*
 - SofaEulerianFluid*
 - SofaImplicitField*

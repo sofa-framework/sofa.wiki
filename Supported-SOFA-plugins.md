@@ -2,18 +2,18 @@
 ## SOFA-in-source plugins :inbox_tray:  
 - MultiThreading
 - SofaCUDA
-- Geomagic
-- SofaMatrix
-- SofaCarving
-- image
-- CImgPlugin
-- DiffusionSolver
-- ArticulatedSystemPlugin
-- ExternalBehaviorModel
-- ManualMapping
-- SofaDistanceGrid
-- SofaEulerianFluid
-- SofaImplicitField
+- Geomagic*
+- SofaMatrix*
+- SofaCarving*
+- image*
+- CImgPlugin*
+- DiffusionSolver*
+- ArticulatedSystemPlugin*
+- ExternalBehaviorModel* (less certain)
+- ManualMapping* (less certain)
+- SofaDistanceGrid*
+- SofaEulerianFluid*
+- SofaImplicitField*
 - SceneChecking (not loadable lib)
 
 ## Consortium official :shield: 

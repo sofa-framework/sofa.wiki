@@ -11,7 +11,7 @@
 - ArticulatedSystemPlugin*
 - ExternalBehaviorModel* (less certain) [#4565](https://github.com/sofa-framework/sofa/pull/4565)
 - ManualMapping* (less certain) [#4565](https://github.com/sofa-framework/sofa/pull/4565)
-- SofaDistanceGrid*
+- SofaDistanceGrid* [#4573](https://github.com/sofa-framework/sofa/pull/4573)
 - SofaEulerianFluid*
 - SofaImplicitField*
 - SceneChecking (not loadable lib)

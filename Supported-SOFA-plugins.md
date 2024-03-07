@@ -15,6 +15,8 @@
 - BulletCollisionDetection*
 - PersistentContact*
 - Haption*
+- Sensable
+- SensableEmulation*
 - LeapMotion*
 - SofaEulerianFluid*
 - SofaImplicitField*

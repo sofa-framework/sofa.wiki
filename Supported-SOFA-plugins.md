@@ -13,11 +13,19 @@
 - ManualMapping* (less certain) [#4565](https://github.com/sofa-framework/sofa/pull/4565)
 - SofaDistanceGrid* [#4573](https://github.com/sofa-framework/sofa/pull/4573)
 - BulletCollisionDetection*
+- SofaAssimp*
+- SofaHAPI* 
 - PersistentContact*
+- SofaNewMat*
+- SofaPardisoSolver*
 - Haption*
-- Sensable
+- Sensable*
 - SensableEmulation*
+- SixenseHydra*
 - LeapMotion*
+- Xitact*
+- SofaSimpleGui*
+- VolumetricRendering*
 - SofaEulerianFluid*
 - SofaImplicitField*
 - SceneChecking (not loadable lib)

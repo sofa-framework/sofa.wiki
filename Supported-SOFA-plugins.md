@@ -14,6 +14,7 @@
 - SofaDistanceGrid* [#4573](https://github.com/sofa-framework/sofa/pull/4573)
 - BulletCollisionDetection*
 - Haption*
+- LeapMotion*
 - SofaEulerianFluid*
 - SofaImplicitField*
 - SceneChecking (not loadable lib)

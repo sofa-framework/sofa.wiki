@@ -3,7 +3,7 @@
 - MultiThreading
 - SofaCUDA
 - SofaMatrix*
-- Geomagic*
+- Geomagic* [#4575](https://github.com/sofa-framework/sofa/pull/4575)
 - SofaCarving*
 - image*
 - CImgPlugin*
@@ -18,12 +18,12 @@
 - PersistentContact*
 - SofaNewMat*
 - SofaPardisoSolver*
-- Haption*
-- Sensable*
-- SensableEmulation*
-- SixenseHydra*
-- LeapMotion*
-- Xitact*
+- Haption* [#4575](https://github.com/sofa-framework/sofa/pull/4575)
+- Sensable* [#4575](https://github.com/sofa-framework/sofa/pull/4575)
+- SensableEmulation* [#4575](https://github.com/sofa-framework/sofa/pull/4575)
+- SixenseHydra* [#4575](https://github.com/sofa-framework/sofa/pull/4575)
+- LeapMotion* [#4575](https://github.com/sofa-framework/sofa/pull/4575)
+- Xitact* [#4575](https://github.com/sofa-framework/sofa/pull/4575)
 - SofaSimpleGui*
 - VolumetricRendering*
 - SofaEulerianFluid*

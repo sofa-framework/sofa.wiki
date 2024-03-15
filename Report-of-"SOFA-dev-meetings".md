@@ -2,6 +2,81 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+
+# 21/02/2024
+
+### News
+- Release 23.12 is out !! --> https://github.com/sofa-framework/sofa/releases/tag/v23.12.00
+- [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/): on 30-31 May in Montreal (Canada)
+    - [Pre-program](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/#Program) is available
+    - [Registration](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/registration) is open!
+- [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France).
+    - [Registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration) is open!
+
+### Technical discussions
+- `cmake_minimum_required` should be updated regarding CMake `FetchContent` (find or fetch mechanism
+→ skip, see [#4586](https://github.com/sofa-framework/sofa/pull/4586)
+- Question on the fusion of SoftRobot and SoftRobot.Inverse and of SofaPython and STLIB plugins
+    - SoftRobot and SoftRobot.Inverse: complex for license reasons (two distinct repositories and conda packages)
+    - SofaPython3 and STLIB for now stay separated for Conda.
+- Discuss supported plugins → https://github.com/sofa-framework/sofa/wiki/Supported-SOFA-plugins
+- Update in ci.yml to be done in order to publish GitHub releases for plugins
+- Plugin naming : our policy should now be: adding `Sofa.` prefix to all plugins and the suffix should be light e.g. `Sofa.Metis`, `Sofa.CGAL`, `Sofa.image`. This allows for extern users to understand that it is a SOFA-related code, which follows the SOFA NG format (no need to keep the `Plugin` keyword). Will require to also update c++ namespace.
+
+### SOFA PR review
+- [#4552 [LinearSystem] Introduce ConstantSparsityProjectionMethod](https://github.com/sofa-framework/sofa/pull/4552)
+This method has a strong interest in the case of a mapping which propagates a sparse K matrix. Performance could even be more improved, looking at the cache management. Adding an example (membrane + volumetric model)
+→ ready
+- [#4547 [LinearAlgebra] Refactor sparse matrix product](https://github.com/sofa-framework/sofa/pull/4547)
+Efficient matrix product exploiting the format of constant matrices: keep the structure and update the values. The configuration of these matrices (row major or column major) changes the matrix product. Instead of manually computing the product (assuming one specific configuration), this PR uses Eigen to be agnostic of the (8-possible) matrix configuration and to become more generic. A new scalar type is introduced which includes the scalar value and its indices in the matrix product.
+→ ready
+- [#4544 [Project] Start dev phase v24.06](https://github.com/sofa-framework/sofa/pull/4544)
+→ ready
+- [#4540 [all] Additional fixes further to v24.06 lifecycle](https://github.com/sofa-framework/sofa/pull/4540)
+→ wait for merge of #4533 then ready
+- [#4533 [all] Lifecycle for v24.06 (2): remove Compat](https://github.com/sofa-framework/sofa/pull/4533)
+Merge all depends-on
+→ ready
+- [#4529 [all] Fix some warnings](https://github.com/sofa-framework/sofa/pull/4529)
+Missing include
+→ wip
+- [#4523 [GUI] Remove the New/Save/SaveAs menu options](https://github.com/sofa-framework/sofa/pull/4523)
+→ to be tested and then ready
+
+### SofaPython3 PR review
+- [#404 fix Versioning to allow patches](https://github.com/sofa-framework/SofaPython3/pull/404)
+→ ready
+- [#384 [SceneLoader] Add a special error message handler for DeprecationWarning](https://github.com/sofa-framework/SofaPython3/pull/384)
+→ ready
+- [#383 Update readme](https://github.com/sofa-framework/SofaPython3/pull/383)
+Not needed because the pip installed package is sufficient, it is just needed to modify the CMAKE_PREFIX_PATH to add the path to the cmake files insite of the installed Pybind11.
+→ close
+- [#381 [GUIManager] Add SofaGLFW and SofaImgui at runtime](https://github.com/sofa-framework/SofaPython3/pull/381)
+→ close
+- [#380 [GUIManager] Add SofaGLFW and SofaImgui](https://github.com/sofa-framework/SofaPython3/pull/380)
+Add issue to externalise Qt gui from SofaPython3 and force to import it as well. The user experience aspects should be kept in mind.
+→ close 
+
+
+### SOFA PR merged within the week
+- [#4562 [README] Update link to Discord](https://github.com/sofa-framework/sofa/pull/4562)
+- [#4560 [script] Stale action: remove temporary layer and activate closing](https://github.com/sofa-framework/sofa/pull/4560)
+- [#4554 [cmake] Remove error in Findcxxopt](https://github.com/sofa-framework/sofa/pull/4554)
+- [#4564 [Config] Fix findcxxopt when version is not specified](https://github.com/sofa-framework/sofa/pull/4564)
+- [#4570 [Config] Fix Findmetis module when using config mode](https://github.com/sofa-framework/sofa/pull/4570)
+- [#4574 [all] Fix tinyxml2 dependency](https://github.com/sofa-framework/sofa/pull/4574)
+- [#4557 [Core] Update NarrowPhaseDetection.cpp use prefix](https://github.com/sofa-framework/sofa/pull/4557)
+- [#4535 [Simulation.Core] Make TSAN pass for caduceus](https://github.com/sofa-framework/sofa/pull/4535)
+
+
+### SofaPython3 PR merged within the week
+- [#402 Update ci.yml](https://github.com/sofa-framework/SofaPython3/pull/402)
+- [#403 Fix out-of-tree compilation of dependencies](https://github.com/sofa-framework/SofaPython3/pull/403)
+- [#398 Add headers to the library so they're visible in IDE](https://github.com/sofa-framework/SofaPython3/pull/398)
+- [#396 Introduce bindings to linear system](https://github.com/sofa-framework/SofaPython3/pull/396)
+- [#392 Minor update of README.md](https://github.com/sofa-framework/SofaPython3/pull/392)
+
+---
 # 21/02/2024
 
 ### News

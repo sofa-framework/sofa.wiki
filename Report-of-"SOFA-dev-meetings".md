@@ -3,7 +3,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
-# 21/02/2024
+# 13/03/2024
 
 ### News
 - Release 23.12 is out !! --> https://github.com/sofa-framework/sofa/releases/tag/v23.12.00
@@ -77,7 +77,7 @@ Add issue to externalise Qt gui from SofaPython3 and force to import it as well.
 - [#392 Minor update of README.md](https://github.com/sofa-framework/SofaPython3/pull/392)
 
 ---
-# 21/02/2024
+# 06/03/2024
 
 ### News
 - Release 23.12 is out !! --> https://github.com/sofa-framework/sofa/releases/tag/v23.12.00
@@ -150,7 +150,7 @@ PR is neither up to date and nor relevant anymore
 - [#4526 [SofaSphFluid] Externalize SofaSphFluid](https://github.com/sofa-framework/sofa/pull/4526)
 
 ---
-# 21/02/2024
+# 28/02/2024
 
 ### News
 - Lifecycle for v24.06 started

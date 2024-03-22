@@ -28,6 +28,7 @@
 - VolumetricRendering* [#4589](https://github.com/sofa-framework/sofa/pull/4589)
 - SofaEulerianFluid* [#4589](https://github.com/sofa-framework/sofa/pull/4589)
 - SofaImplicitField*[#4589](https://github.com/sofa-framework/sofa/pull/4589)
+- CollisionOBBCapsule
 - SceneChecking (not loadable lib)
 
 ## Consortium official :shield: 
@@ -36,7 +37,6 @@
 - PluginExample
 - SofaGLFW
 - Registration
-- CollisionOBBCapsule
 - SofaMJEDFEM
 - SofaSphFluid
 - Regression (*NOT shipped*)

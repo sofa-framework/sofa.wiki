@@ -3,6 +3,82 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 20/03/2024
+
+### News
+- Release 23.12 is out !! --> https://github.com/sofa-framework/sofa/releases/tag/v23.12.00
+- [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/): on 30-31 May in Montreal (Canada)
+    - [Pre-program](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/#Program) is available
+    - [Registration](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/registration) is open!
+- [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France).
+    - [Registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration) is open!
+
+### Technical discussions
+- [#4583 [Collision.Detection] Give current intersection methods as parameter to intersection functions](https://github.com/sofa-framework/sofa/pull/4583)
+This PR is part of a bigger task which aims at enabling multithreaded simulations (launching multiple simulations in parallel). The intersection mechanism allows to add methods for intersection through a factory. At runtime, an intersection object is created for the proximity in use in the simulation. The problem is that this pointer is created at runtime, is global and saved as pointer, creating race conditions. Here instead of refering to this singleton, it is passed through parameter to make it thread safe.
+Question is raised about shall we keep the compatibility layer or not regarding the method lacking the output parameter.
+
+### SOFA PR review
+- [#4603 [HyperElastic] Introduce stable Neo Hookean hyperelastic material](https://github.com/sofa-framework/sofa/pull/4603)
+This pr add tests of the hyperelastic materials (existing one and this new one) and some tests on the existing one are not passing. 
+The code is a good first implementation but might miss some features (clamping). Parts of the implementation are uncertain (even if validated by tests) because of the lack of documentation on the hyperelastic materials.
+Would be great to test high compression with a beam fixed with springs instead of projective constraint.
+Need to have a more profound review.
+→ wait for #4600
+- [#4601 [GUI] Add ConstraintAttachButtonSetting](https://github.com/sofa-framework/sofa/pull/4601)
+An example could be added, remove addAlias
+→ keep to review
+- [#4600 [Type] Clean and test MatSym](https://github.com/sofa-framework/sofa/pull/4600)
+Compilation error in MatSym, storing the dense symmetric matrices.
+→ wip
+- [#4591 [runsofa] Allowing multiple argv](https://github.com/sofa-framework/sofa/pull/4591)
+Wait for CI scene tests 
+→ then ready
+- [#4589 [plugins] Externalize all remaining plugins](https://github.com/sofa-framework/sofa/pull/4589)
+Need to make a PR on the ci project before merging.
+→ keep to review
+- [#4588 [LinearSystem.Direct] Remove metis dependency](https://github.com/sofa-framework/sofa/pull/4588)
+Need to make a PR on the ci project before merging. Add fetchable mechanism (in SOFA and in ci repository)
+→ keep to review
+- [#4586 [CMake] Upgrade cmake_minimum_required to 3.22](https://github.com/sofa-framework/sofa/pull/4586)
+Conflict to be solved and documentation to be added
+→ ready
+- [#4582 [Collision.Response.Contact] Mark contactId pool as thread local storage](https://github.com/sofa-framework/sofa/pull/4582)
+Windows compilation is broken. Might break the parrallel resolution of one single simulation (multithread plugin), to be checked.
+→ wip
+- [#4581 [Constraint.Lagrangian.Solver] Make problemId counter id atomic](https://github.com/sofa-framework/sofa/pull/4581)
+→ ready
+- [#4580 [Simulation] Tests: introduce multiple parallel simulations](https://github.com/sofa-framework/sofa/pull/4580)
+Wait for CI compilation
+→ then ready
+- [#4576 [Geomagic] Update GeomagicDriver.cpp to fire error when hd.h is not found](https://github.com/sofa-framework/sofa/pull/4576)
+→ ready
+- [#4575 [plugins] Externalize haptic/interface plugins](https://github.com/sofa-framework/sofa/pull/4575)
+Need to make a PR on the ci project before merging.
+→ keep to review
+- [#4573 [plugins] Externalize SofaDistanceGrid plugin ](https://github.com/sofa-framework/sofa/pull/4573)
+SofaImplicitField requires this plugin to compile, so we need to update the cmake error to tell user to fetch SofaDistanceGrid to compile SofaImplicitField. Automatization and homogeneity should be ensured on plugins.
+Need to make a PR on the ci project before merging.
+→ keep to review
+
+### SOFA PR merged within the week
+- [#4599 [LinearAlgebra] Remove empty source file](https://github.com/sofa-framework/sofa/pull/4599)
+- [#4572 [plugins] Add SimpleApi as a dependency in SofaCarving_test](https://github.com/sofa-framework/sofa/pull/4572)
+- [#4598 [LinearAlgebra] Fix compilation of assert](https://github.com/sofa-framework/sofa/pull/4598)
+- [#4596 [Core] cmake: Remove last traces of Sofa.Component.Compat](https://github.com/sofa-framework/sofa/pull/4596)
+- [#4590 [Core] Remove unused debug trace](https://github.com/sofa-framework/sofa/pull/4590)
+- [#4552 [LinearSystem] Introduce ConstantSparsityProjectionMethod](https://github.com/sofa-framework/sofa/pull/4552)
+- [#4540 [all] Additional fixes further to v24.06 lifecycle](https://github.com/sofa-framework/sofa/pull/4540)
+- [#4565 [plugins] Remove ExternalBehaviorModel and ManualMapping plugins](https://github.com/sofa-framework/sofa/pull/4565)
+- [#4547 [LinearAlgebra] Refactor sparse matrix product](https://github.com/sofa-framework/sofa/pull/4547)
+- [#4544 [Project] Start dev phase v24.06](https://github.com/sofa-framework/sofa/pull/4544)
+- [#4529 [all] Fix some warnings](https://github.com/sofa-framework/sofa/pull/4529)
+- [#4533 [all] Lifecycle for v24.06 (2): remove Compat](https://github.com/sofa-framework/sofa/pull/4533)
+- [#4523 [GUI] Remove the New/Save/SaveAs menu options](https://github.com/sofa-framework/sofa/pull/4523)
+
+
+---
+
 # 13/03/2024
 
 ### News

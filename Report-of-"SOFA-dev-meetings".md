@@ -3,6 +3,77 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 27/03/2024
+
+### News
+- Release 23.12 patched → [v23.12.01](https://github.com/sofa-framework/sofa/releases/tag/v23.12.01) is available
+- First training session on Soft robotics took place online on Thursday ! You can be part of a next session by [registering here !](https://www.sofa-framework.org/community/sofa-training-sessions/)
+- [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/): on 30-31 May in Montreal (Canada)
+    - [Pre-program](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/#Program) is available
+    - [Registration](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/registration) is open!
+- [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France).
+    - [Registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration) is open!
+- [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 June in Lille (France).
+    - [Registration](https://defrobotics2024.sciencesconf.org/) is open! Don't forget to submit an abstract for a poster contribution after registration! Deadline is April 8th.
+
+### Technical discussions
+- Release 23.12 remaining tasks: last issues are fixed, one remaining in SoftRobots.Inverse. We're on it!
+- Technical skills in CI/CMake: share the associated knowledge among the core-devs
+
+### SOFA PR review
+- [#4608 [plugins] Add fetchable ModelOrderReduction](https://github.com/sofa-framework/sofa/pull/4608)
+Script added on CI and compiles
+→ ready
+- [#4603 [HyperElastic] Introduce stable Neo Hookean hyperelastic material](https://github.com/sofa-framework/sofa/pull/4603)
+Take time to look at maths: Hugo, Rémi and maybe Francois :fire: 
+→ keep to review
+- [#4601 [GUI] Add ConstraintAttachButtonSetting](https://github.com/sofa-framework/sofa/pull/4601)
+Example added and alias removed. Add description of C++ class and example.
+→ keep to review
+- [#4589 [plugins] Externalize all remaining plugins](https://github.com/sofa-framework/sofa/pull/4589)
+→ closed
+- [#4588 [LinearSystem.Direct] Remove metis dependency](https://github.com/sofa-framework/sofa/pull/4588)
+Sofa.Metis plugin not compatible with Sofa version older thant this PR because of multiple target definition. TODO: Create a CI and add readme to the plugin. 
+→ ready
+- [#4583 [Collision.Detection] Give current intersection methods as parameter to intersection functions](https://github.com/sofa-framework/sofa/pull/4583)
+Keep compatibility layer which implies the boiler-plate code. Let's keep it this way until the v24.06 release and the lifecycle tasks further to the release
+→ ready
+- [#4582 [Collision.Response.Contact] Make contactId thread-safe](https://github.com/sofa-framework/sofa/pull/4582)
+Remove the mechanism of `availableId` because its type is uint64. This should not required to have these integers in a list.
+→ ready
+- [#4580 [Simulation] Tests: introduce multiple parallel simulations](https://github.com/sofa-framework/sofa/pull/4580)
+→ ready
+- [#4575 [plugins] Externalize haptic/interface plugins](https://github.com/sofa-framework/sofa/pull/4575)
+→ closed
+- [#4573 [plugins] Externalize SofaDistanceGrid plugin ](https://github.com/sofa-framework/sofa/pull/4573)
+Wait for next release to identify the points to automatize
+→ closed
+- [#4536 Refactor a bit the way runSofa is implementing the scenegraph colors](https://github.com/sofa-framework/sofa/pull/4536)
+Keep only the 2-line change if the full API is not addressed
+→ wip
+
+### SOFAPYTHON3 PR review
+- [#409 Deactivate gui bindings when lib is not found](https://github.com/sofa-framework/SofaPython3/pull/409)
+Change mechanism to fit SOFAExporter
+→ wip
+- [#408 Update cmake minimal version in cmake](https://github.com/sofa-framework/SofaPython3/pull/408)
+→ ready
+- [#383 Update readme](https://github.com/sofa-framework/SofaPython3/pull/383)
+→ closed
+
+### SOFA PR merged within the week
+- [#4600 [Type] Clean and test MatSym](https://github.com/sofa-framework/sofa/pull/4600)
+- [#4586 [CMake] Upgrade cmake_minimum_required to 3.22](https://github.com/sofa-framework/sofa/pull/4586)
+- [#4591 [runsofa] Allowing multiple argv](https://github.com/sofa-framework/sofa/pull/4591)
+- [#4619 [Multithreading] fix multithread packaging](https://github.com/sofa-framework/sofa/pull/4619)
+- [#4607 [tests] Use appropriate gtest macro](https://github.com/sofa-framework/sofa/pull/4607)
+- [#4576 [Geomagic] Update GeomagicDriver.cpp to fire error when hd.h is not found](https://github.com/sofa-framework/sofa/pull/4576)
+
+### SOFAPYTHON3 PR merged within the week
+- [#375 [Environment] Fix test for plugins envvars ](https://github.com/sofa-framework/SofaPython3/pull/375)
+
+---
+
 # 20/03/2024
 
 ### News

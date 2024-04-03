@@ -3,6 +3,57 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 03/04/2024
+
+### News
+- Release 23.12 patched → [v23.12.01](https://github.com/sofa-framework/sofa/releases/tag/v23.12.01) is available
+- [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/): on 30-31 May in Montreal (Canada)
+    - [Pre-program](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/#Program) is available
+    - [Registration](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/registration) is open!
+- [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France).
+    - [Registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration) is open!
+- [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 June in Lille (France).
+    - [Registration](https://defrobotics2024.sciencesconf.org/) is open! Don't forget to submit an abstract for a poster contribution after registration! Deadline is April 8th.
+
+
+### Technical discussions
+- Discussion on J^T M J pre-computation: with a mapped node, we build a node-local matrix which is then projected in the global system. ForceFields and Masses can be concerned. It requires changes in Sofa/Core and in MatrixLinearSystem involving the Observer design pattern.
+This could be extended to stiffness as well but we lack of application cases. A data could also be added to activate or de-activate this feature.
+→ ask other dev teams
+- SOFA release versions
+    - v23.12 for Ubuntu 20.04 → generate unsupported binaries on forum
+    - Soon MacOS release
+
+
+### SOFA PR review
+- [#4603 [HyperElastic] Introduce stable Neo Hookean hyperelastic material](https://github.com/sofa-framework/sofa/pull/4603)
+Get a deeper understanding on Kronecker operator and evaluate how to implement eigenvalues clamping
+→ keep to review
+- [#3928 [Mass] Replace doUpdateInternal by callback: MeshMatrixMass](https://github.com/sofa-framework/sofa/pull/3928)
+same as #3927
+→ wip
+- [#3927 [Mass] Replace doUpdateInternal by callback: UniformMass](https://github.com/sofa-framework/sofa/pull/3927)
+Similar feature is merged for the ConstantForceField in [#3924](https://github.com/sofa-framework/sofa/pull/3924). It adds separate callbacks for each data but a hacky flag allows to avoid data cross-dependency by de-activating all inputs non-set at the initialization. It could be done here as well but a more robust implementation (Data, callback) could be found.
+Add a unit test to make sure that no data cross-dependency is triggered. Manual test as well.
+Note: later, if a callback simply raises a flag change, we could define non-laizy callbacks.
+→ wip
+
+### SOFA PR merged within the week
+- [#4582 [Collision.Response.Contact] Make contactId thread-safe](https://github.com/sofa-framework/sofa/pull/4582)
+- [#4601 [GUI] Add ConstraintAttachButtonSetting](https://github.com/sofa-framework/sofa/pull/4601)
+- [#4620 [LinearSystem] Remove development artifact](https://github.com/sofa-framework/sofa/pull/4620)
+- [#4583 [Collision.Detection] Give current intersection methods as parameter to intersection functions](https://github.com/sofa-framework/sofa/pull/4583)
+- [#4608 [plugins] Add fetchable ModelOrderReduction](https://github.com/sofa-framework/sofa/pull/4608)
+- [#4580 [Simulation] Tests: introduce multiple parallel simulations](https://github.com/sofa-framework/sofa/pull/4580)
+- [#4588 [LinearSystem.Direct] Remove metis dependency](https://github.com/sofa-framework/sofa/pull/4588)
+
+### SOFAPYTHON3 PR merged within the week
+- [#408 Update cmake minimal version in cmake](https://github.com/sofa-framework/SofaPython3/pull/408)
+
+
+---
+
+
 # 27/03/2024
 
 ### News

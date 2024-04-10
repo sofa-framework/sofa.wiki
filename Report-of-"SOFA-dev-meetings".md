@@ -17,7 +17,8 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 
 ### Technical discussions
-- Discussion on J^T M J pre-computation: with a mapped node, we build a node-local matrix which is then projected in the global system. ForceFields and Masses can be concerned. It requires changes in Sofa/Core and in MatrixLinearSystem involving the Observer design pattern.
+- [#4625 [LinearSystem] Cache mapped mass matrix](https://github.com/sofa-framework/sofa/pull/4625) 
+Discussion on J^T M J pre-computation: with a mapped node, we build a node-local matrix which is then projected in the global system. ForceFields and Masses can be concerned. It requires changes in Sofa/Core and in MatrixLinearSystem involving the Observer design pattern.
 This could be extended to stiffness as well but we lack of application cases. A data could also be added to activate or de-activate this feature.
 → ask other dev teams
 - SOFA release versions

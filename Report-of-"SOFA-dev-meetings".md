@@ -3,6 +3,58 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 10/04/2024
+
+### News
+- Release 23.12 patched → [v23.12.01](https://github.com/sofa-framework/sofa/releases/tag/v23.12.01) is available
+- [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/): on 30-31 May in Montreal (Canada)
+    - [Pre-program](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/#Program) is available
+    - [Registration](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/registration) is open!
+- [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France).
+    - [Registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration) is open!
+- [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 June in Lille (France).
+    - [Registration](https://defrobotics2024.sciencesconf.org/) is open! Don't forget to submit an abstract for a poster contribution after registration! Deadline has been extended to the 15th of April (Monday next week !)
+
+
+### Technical discussions
+- minor topic: [measuring projection/distances on a surface #4519](https://github.com/sofa-framework/sofa/discussions/4519)
+Should rely on the RayCollisionModel to take advantage of the collision pipeline (BroadPhase) 
+- [#4625](https://github.com/sofa-framework/sofa/discussions/4625) : interest according to InSimo, no feedback from Mimesis
+
+
+### SOFA PR review
+- [#4625 [LinearSystem] Cache mapped mass matrix](https://github.com/sofa-framework/sofa/pull/4625)
+The feature caching a mapped mass matrix is interesting and it can be added directly in SOFA. Adding a similar mechanism for the stiffness matrix could be implemented (not yet in the PR).
+Use of DDG to update the data value when input data is modified (dt, and mstate.size). However, we do not detect changes in mapping for now (update), tracking the componentState of mapping could be a solution (if callbacks are well implemented in mappings).
+About the stiffness, it usually depends on the current dofs. Therefore, it is often non-constant (apart from stiff springs, constantFF, small deformation elasticity).
+Question on dynamic changes in the DDG : what append when the object owning a data in the graph is deleted ? 
+Investigate a new solution for cache invalidation that would work with the Stiffness.
+→ wip
+- [#4603 [HyperElastic] Introduce stable Neo Hookean hyperelastic material](https://github.com/sofa-framework/sofa/pull/4603)
+→ ready
+- [#4194 [Geometry] Update method intersectionWithEdge signature and redirect all methods to it in EdgeSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4194)
+Add issue on LCPForceFeedback test because it result is random. Update the depreciation versions. 
+→ update then ready
+- [#3927 [Mass] Replace doUpdateInternal by callback: UniformMass](https://github.com/sofa-framework/sofa/pull/3927)
+Question on the usage of 'default value' if some are meant to be set (required). Here the component is invalid if none of the data (total mass or vertexMass) is set although a default value exists. This mechanism is not great but it is the best we can get with the current API. It would require to modify the global initialization mechanism and data framework (input, output, inout, required...) to have something better. Create issue to discuss this API update at the STC.
+Replace `componentState.getValue()` with `isComponentStateValid()`
+→ update then ready
+- [#3368 [Topology] Add function in BaseMeshTopology to compute all topology containers](https://github.com/sofa-framework/sofa/pull/3368)
+Test failing
+→ wip
+
+### SOFAPYTHON3 PR review
+- [#412 [CI] enable tag release](https://github.com/sofa-framework/SofaPython3/pull/412)
+PR applied to all plugins where we need a release of the sources (using both a branch or a tag)
+→ ready
+
+### SOFA PR merged within the week
+- [#4631 [Simulation.Core] Remove useless and annoying timers](https://github.com/sofa-framework/sofa/pull/4631)
+- [#4626 [GitHub] Add timezone info on cron Actions](https://github.com/sofa-framework/sofa/pull/4626)
+- [#4627 [all] Minor last fixes using SimpleApi](https://github.com/sofa-framework/sofa/pull/4627)
+
+--- 
+
 # 03/04/2024
 
 ### News

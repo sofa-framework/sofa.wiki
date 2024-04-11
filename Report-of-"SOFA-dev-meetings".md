@@ -117,7 +117,7 @@ Note: later, if a callback simply raises a flag change, we could define non-laiz
     - [Registration](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/registration) is open!
 - [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France).
     - [Registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration) is open!
-- [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 June in Lille (France).
+- [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 July in Lille (France).
     - [Registration](https://defrobotics2024.sciencesconf.org/) is open! Don't forget to submit an abstract for a poster contribution after registration! Deadline is April 8th.
 
 ### Technical discussions

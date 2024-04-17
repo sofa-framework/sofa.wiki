@@ -37,7 +37,7 @@ Add issue on LCPForceFeedback test because it result is random. Update the depre
 → update then ready
 - [#3927 [Mass] Replace doUpdateInternal by callback: UniformMass](https://github.com/sofa-framework/sofa/pull/3927)
 Question on the usage of 'default value' if some are meant to be set (required). Here the component is invalid if none of the data (total mass or vertexMass) is set although a default value exists. This mechanism is not great but it is the best we can get with the current API. It would require to modify the global initialization mechanism and data framework (input, output, inout, required...) to have something better. Create issue to discuss this API update at the STC.
-Replace `componentState.getValue()` with `isComponentStateValid()`
+Replace `componentState.getValue()` with `isComponentStateValid()` in the `init()` function
 → update then ready
 - [#3368 [Topology] Add function in BaseMeshTopology to compute all topology containers](https://github.com/sofa-framework/sofa/pull/3368)
 Test failing

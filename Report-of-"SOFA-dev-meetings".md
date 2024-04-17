@@ -3,6 +3,76 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# SOFA DEV - Notes
+
+# 17/04/2024
+
+### News
+- Check out and register to our upcoming events!
+    - [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/): on 30-31 May in Montreal (Canada)
+    - [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France)
+    - [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 July in Lille (France)
+- Next SOFA dev meeting will be held online on _**TUESDAY 30th April at 10 a.m. !**_
+
+### Technical discussions
+- What to do with SofaOpenCL ?
+→ Externalize and make it an achive 
+- [#4648 [Gui.Qt] Notice user a new version is available](https://github.com/sofa-framework/sofa/pull/4648)
+→ Use external lib instead of QT to do the http request. To be commonly defined. 
+- SOFA release as conda packages: https://github.com/sofa-framework/conda-ci
+→ Try it out to provide feedback. Conda PR is pushed again with help of core-dev of Conda (through TIRREX)
+- Problem with QWebEngineView pointed in [#4656](https://github.com/sofa-framework/sofa/issues/4656)
+→ Again, might be great not to use a Qt based library for the DocBrowser and instead use the web browser -> will require to have a server on SOFA's side. And maybe think about UX (where and when to put it)
+
+
+### SOFA PR review
+- [#4651 [FEM.HyperElastic] Convert string Data to OptionsGroup](https://github.com/sofa-framework/sofa/pull/4651)
+CI shows errors and test failures
+→ wip
+- [#4650 [GUI.Qt] Add clickable link to online documentation](https://github.com/sofa-framework/sofa/pull/4650)
+An automatic link could be generated from namespace and a check could be added if page exists (list of documented components). A discussion should be planned at STC#17! Damien suggests to reactivate the python script generating the documented components.
+→ closed ?
+- [#4649 [Spring] Merging StiffSpringForceField and its parent](https://github.com/sofa-framework/sofa/pull/4649)
+Further to issue [#248](https://github.com/sofa-framework/sofa/issues/248), this PR merged StiffSpringForceField and SpringForceField, becoming one single SpringForceField. A data could be added in ForceField (Base class) to enforce an explicit-only behavior of the ForceField. Need some time to review
+→ keep to review
+- [#4648 [Gui.Qt] Notice user a new version is available](https://github.com/sofa-framework/sofa/pull/4648)
+See the above technical discussion
+→ wip
+- [#4646 [Constraint.Lagrangian] Add fixed lagrangian constraint](https://github.com/sofa-framework/sofa/pull/4646)
+At init, the SingleStateAccessor already does the check done in the FixedLagrangianConstraint. Remove it then ready.
+→ wip
+- [#4641 [QtGui] Some cleaning in qt RealGui](https://github.com/sofa-framework/sofa/pull/4641)
+→ ready
+- [#4639 [Fem] Small update on container access to avoid unecessary check](https://github.com/sofa-framework/sofa/pull/4639)
+→ ready
+- [#4638 [GUI.Component] Add virtualization for attachment performer](https://github.com/sofa-framework/sofa/pull/4638)
+Add issue to rethink performers api
+→ ready
+- [#4637 [SofaGuiQt] Add PenalityContact vector Data display](https://github.com/sofa-framework/sofa/pull/4637)
+→ ready
+- [#4628 [ODESolver] Explicit link to linear solver](https://github.com/sofa-framework/sofa/pull/4628)
+Add deprecation layer on the function `m_setSystemMBKMatrix()` else perfect!
+→ wip
+- [#4625 [LinearSystem] Cache mapped mass matrix](https://github.com/sofa-framework/sofa/pull/4625)
+Reviews taken into accound for the Mass and change in all linear mapping so that `isLinear()` returns true. Stiffness matrix could be implemented later on. TODO: add an observer on the mapping.
+→ keep to review
+- [#4163 [all] Deprecates the hard coded interactions in components](https://github.com/sofa-framework/sofa/pull/4163)
+Asked reimplementation of controlers was done. Date for deprecation should be added, to do so check other usages of `msg_deprecated()`
+→ keep to review then ready
+
+
+### SOFA PR merged within the week
+- [#4634 [Core] Missing call to super init](https://github.com/sofa-framework/sofa/pull/4634)
+- [#4630 [LinearAlgebra] Trigger error on the Eigen version](https://github.com/sofa-framework/sofa/pull/4630)
+- [#4194 [Geometry] Update method intersectionWithEdge signature and redirect all methods to it in EdgeSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4194)
+- [#4643 [Demos] Fix regression for fallingBeamLagrangianCollision.scn](https://github.com/sofa-framework/sofa/pull/4643)
+- [#4603 [HyperElastic] Introduce stable Neo Hookean hyperelastic material](https://github.com/sofa-framework/sofa/pull/4603)
+
+### SOFAPYTHON3 PR merged within the week
+- [#412 [CI] enable tag release](https://github.com/sofa-framework/SofaPython3/pull/412)
+
+---
+
 # 10/04/2024
 
 ### News

@@ -3,7 +3,58 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
-# SOFA DEV - Notes
+# 30/04/2024
+
+### News
+- Check out and register to our upcoming events!
+    - [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/): on 30-31 May in Montreal (Canada)
+    - [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France)
+    - [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 July in Lille (France)
+- Pre-STC#17 discussions took place with roadmap leaders and consortium members
+- Next SOFA-Dev meeting on **next Tuesday the 7th of may at 10 a.m. !**
+
+
+### Technical discussions
+- Update Qt6 on the Continuous Integration (further to [#4686](https://github.com/sofa-framework/sofa/pull/4686))
+- Alex worked with [Writerside](https://www.jetbrains.com/writerside/), a documentation-focused IDE. Here is an example for SOFA: https://alxbilger.github.io/sofaWriterside/. Unit test failing. Might be a good tool to track errors, and construct the doc locally. 
+
+### SOFA PR review
+- [#4684 [Visual] Rename Data](https://github.com/sofa-framework/sofa/pull/4684)
+Forwarding of default constructor has been added in topologicalData. It could be removed to keep only a regular Data which has the new data as parent.
+→ keep to review
+- [#4678 [Controller+Engine] Rename Data](https://github.com/sofa-framework/sofa/pull/4678)
+→ ready
+- [#4674 [Collision.Detection.Algorithm] Rename Data](https://github.com/sofa-framework/sofa/pull/4674)
+Missing compatibility layer to deprecate the dDraw data
+→ keep to review
+- [#4651 [FEM.HyperElastic] Convert string Data to OptionsGroup](https://github.com/sofa-framework/sofa/pull/4651)
+Wait for tests to re-run, wait for ci-depends-on 
+→ then ready
+- [#4650 [GUI.Qt] Add clickable link to online documentation](https://github.com/sofa-framework/sofa/pull/4650)
+This would work if the associated PR on the documentation is merged: [#108](https://github.com/sofa-framework/doc/pull/108)
+→ ready
+- [#4649 [Spring] Merging StiffSpringForceField and its parent](https://github.com/sofa-framework/sofa/pull/4649)
+Test CUDA compilation
+→ keep to review then ready
+- [#4648 [GUI.Qt] Notice user a new version is available](https://github.com/sofa-framework/sofa/pull/4648)
+Review of existing libraries is ongoing. Question about the ability to dev a server with curl to replace the QWebBrowser. 
+→ keep draft
+- [#4646 [Constraint.Lagrangian] Add fixed lagrangian constraint](https://github.com/sofa-framework/sofa/pull/4646)
+Implement Vec specialization.
+→ wip
+- [#4625 [LinearSystem] Cache mapped mass matrix](https://github.com/sofa-framework/sofa/pull/4625)
+→ ready
+- [#4163 [all] Deprecates the hard coded interactions in components](https://github.com/sofa-framework/sofa/pull/4163)
+→ keep to review
+- [#3368 [Topology] Add function in BaseMeshTopology to compute all topology containers](https://github.com/sofa-framework/sofa/pull/3368)
+Problem with SoftRobots mesh not properly structured because this PR increase the topological constraints on the meshes. All level of element should be consistant even when only the tetra are used. GMesh generated mesh file register only the surface triangles in the file which is inconsistent with all the tetrahedral elements. 
+Erik will test if the example scene work with dynamic topo that recompute the lesser elements. 
+→ to be discussed at STC#17
+
+### PR merged within the week
+- [#4695 [Guidelines] Format cpp code](https://github.com/sofa-framework/sofa/pull/4695)
+
+---
 
 # 17/04/2024
 

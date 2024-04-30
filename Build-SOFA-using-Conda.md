@@ -47,6 +47,8 @@ make install
 ```
 Remarks:
 -  This will install SOFA in the root directory of our conda environment (i.e. `$CONDA_PREFIX` directory, defined by your current active environment) which is recommended to provide a good separation of you install. If you need to compile other sources that will use this SOFA installation, you should use a cmake command with the following base:
+```
 cmake -S <source_dir> -B <build_dir> -DCMAKE_PREFIX_PATH=$CONDA_PREFIX -DCMAKE_INSTALL_PREFIX=$CONDA_PREFIX
+```
 - Specifying the `CMAKE_PREFIX_PATH` is required only here because we want to change the default installation dir with `CMAKE_INSTALL_PREFIX`
 - The tricky `$CONDA_PREFIX/lib/cmake` additionnal value set to `CMAKE_PREFIX_PATH` is due to the `Qt` dependency which install itself with non-standard directories.

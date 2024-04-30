@@ -25,7 +25,9 @@ conda activate sofa-dev-env
 wget https://github.com/sofa-framework/conda-ci/blob/master/.github/workflows/conda/sofa/environment_<platform>.yml
 ```
 
-by replacing `<platform>` by one of the following availables ones (`linux-64`, `osx-64`, `win-64`, `osx-arm64`).
+by replacing `<platform>` by one of the following availables ones (`linux-64`, `osx-64`, `win-64`).
+
+Note that `osx-arm64` platform is currently being added and should be available soon.
 
 2. Update your conda environment 
 

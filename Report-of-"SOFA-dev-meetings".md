@@ -3,6 +3,94 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 07/05/2024
+
+### News
+- Check out and register to our upcoming events!
+    - [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/): on 30-31 May in Montreal (Canada)
+    - [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France)
+    - [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 July in Lille (France)
+- Pre-STC#17 discussions took place with roadmap leaders and consortium members
+- Next SOFA-dev meeting **next Tuesday the 14th of May at 10 a.m.!**
+
+
+### Technical discussions
+- Post-install scripts : why modifying the `plugin_list.conf`? 
+Paul will refactor this removed plugin list and think of removing it completely.
+- Python bindings : Slicer community identified problems of IDE/interpreter auto-completion.
+The Slicer team proposed to show their fox for this same problem on their bindings. Before organizing a meeting, ask Damien about current auto-completion ability of vanilla interpreter on the current python3 bindings. 
+- [Add Qt Wayland plugin installation instructions #109](https://github.com/sofa-framework/doc/pull/109/files)
+Proposes new instruction for qt installation when using wayland. Instead of adding a troubleshoot section, add an item in the installation doc with "if using wayland, then..."
+-  [[Sofa.Http] Introduction of a latest release checker #4702](https://github.com/sofa-framework/sofa/pull/4702)
+OpenSSL is too much of a dependency for such not important. It might be better to make a request on a http adress instead to avoid this dependency. Talk with Fred. 
+- Small discussion on paper [Chen, Anka He, *et al.* **Vertex Block Descent.** ACM Transactions on Graphics (2024)](https://arxiv.org/pdf/2403.06321)
+Results are interesting on either performance or stability. 
+Use an energy formulation with an Euler integration scheme at the dof level which increases parallelism and stability. It would be worth at looking more in details. Lib used for collision detection : [Embree](https://github.com/embree/embree/) which could also be interesting to dig in. Based on SYCL to have a cross-platform 
+- Using the [WriterSide](https://www.jetbrains.com/writerside/) tool, Alex presented a way to generate markdown pages for all SOFA components (see https://alxbilger.github.io/SofaDocGenerator). This could be used in the SOFA GUI to guide users regarding Data etc. We could also envisage to merge such a code-based doc with the user documentation.
+
+### SOFA PR review
+- [#4715 [AnimationLoop] Remove duplicated Constraint Visitors ](https://github.com/sofa-framework/sofa/pull/4715)
+Fwd declaration with using in header to fasten compilation, includes in the cpp.
+→ ready
+- [#4714 [SofaCUDA] extern template instantiations](https://github.com/sofa-framework/sofa/pull/4714)
+Create an issue to solve problem on SOFA_TARGET generation
+→ ready
+- [#4702 [Sofa.Http] Introduction of a latest release checker](https://github.com/sofa-framework/sofa/pull/4702)
+See above technical discussion
+→ wip
+- [#4687 [examples] Use MeshMatrixMass in hyperelastic examples](https://github.com/sofa-framework/sofa/pull/4687)
+→ wip
+- [#4686 [CMake] Start finding Qt6 then Qt5](https://github.com/sofa-framework/sofa/pull/4686)
+→ ready
+- [#4684 [Visual] Rename Data](https://github.com/sofa-framework/sofa/pull/4684)
+Lots of scene test crashing
+→ wip
+- [#4682 [Setting] Rename Data](https://github.com/sofa-framework/sofa/pull/4682)
+Wait for CI
+→ keep to review 
+- [#4681 [Playback] Rename Data](https://github.com/sofa-framework/sofa/pull/4681)
+→ ready
+- [#4680 [ODESolver] Rename Data](https://github.com/sofa-framework/sofa/pull/4680)
+→ ready
+- [#4679 [IO] Rename Data](https://github.com/sofa-framework/sofa/pull/4679)
+Still need some review
+→ keep to review
+- [#4676 [Collision.Geometry+Response] Rename Data](https://github.com/sofa-framework/sofa/pull/4676)
+Still need some review
+→ keep to review
+- [#4673 [Modeler] : WIP : Compatible Modeler project with last version](https://github.com/sofa-framework/sofa/pull/4673)
+Work attempting to revive the Modeler but this based on a very old version of SOFA. The PR should be restarted from a fresh master version and changes should be only focusing on Modeler. As an information, an implementation of a new Modeler are being prepared. To be cleaned (remove reverted changes from master commits) or closed.
+→ wip
+- [#4651 [FEM.HyperElastic] Convert string Data to OptionsGroup](https://github.com/sofa-framework/sofa/pull/4651)
+wait for CI 
+→ then ready
+- [#4648 [GUI.Qt] Notice user a new version is available](https://github.com/sofa-framework/sofa/pull/4648)
+See technical discussions, this PR can be closed
+→ closed
+- [#4646 [Constraint.Lagrangian] Add fixed lagrangian constraint](https://github.com/sofa-framework/sofa/pull/4646)
+→ ready
+- [#4163 [all] Deprecates the hard coded interactions in components](https://github.com/sofa-framework/sofa/pull/4163)
+→ wip
+
+
+
+### SOFA PR merged within the week
+- [#4675 [Collision.Detection.Intersection] Rename Data](https://github.com/sofa-framework/sofa/pull/4675)
+- [#4674 [Collision.Detection.Algorithm] Rename Data](https://github.com/sofa-framework/sofa/pull/4674)
+- [#4721 [SensableEmulation] Fix module name](https://github.com/sofa-framework/sofa/pull/4721)
+- [#4711 [Engine.Analyze] Fix initialization of distance type](https://github.com/sofa-framework/sofa/pull/4711)
+- [#4698 [all] Remove some warnings](https://github.com/sofa-framework/sofa/pull/4698)
+- [#4710 [Contact] Fix crash if collision models are not provided](https://github.com/sofa-framework/sofa/pull/4710)
+- [#4709 [CollisionOBBCapsule] Fix duplicated registration in the factory](https://github.com/sofa-framework/sofa/pull/4709)
+- [#4712 [SceneUtility] Initialize pointer to nullptr](https://github.com/sofa-framework/sofa/pull/4712)
+- [#4708 [examples] Remove examples using DefaultCollisionGroupManager](https://github.com/sofa-framework/sofa/pull/4708)
+- [#4707 [examples] Run PluginFinder on examples](https://github.com/sofa-framework/sofa/pull/4707)
+- [#4678 [Controller+Engine] Rename Data](https://github.com/sofa-framework/sofa/pull/4678)
+- [#4650 [GUI.Qt] Add clickable link to online documentation](https://github.com/sofa-framework/sofa/pull/4650)
+- [#4625 [LinearSystem] Cache mapped mass matrix](https://github.com/sofa-framework/sofa/pull/4625)
+
+---
+
 # 30/04/2024
 
 ### News

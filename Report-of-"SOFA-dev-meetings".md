@@ -3,6 +3,84 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# SOFA DEV - Notes
+
+# 14/05/2024
+
+### News
+- Check out and register to our upcoming events!
+    - [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/): on 30-31 May in Montreal (Canada)
+    - [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France)
+    - [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 July in Lille (France)
+- Next SOFA-dev meetings back on Wednesdays (next meeting: 22/05)
+
+
+### Technical discussions
+- Freeze of v24.06 branch next week
+    - Finish refactoring on modules (related to the doc generation) 
+    - Use milestone
+- Share your interest among the [discussion topics](https://docs.google.com/spreadsheets/d/1o-qW1u_mLh15BRWg-_qQayadk90JlwoH5lDddSdUaLc/edit?usp=sharing)
+    - Maybe not all subject need to be assessed during the STC (e.g. Newton Raphson)
+    - Scene header : global solvers might need some rethinking to ease the integration of a NewtonRaphson
+
+
+### SOFA PR review
+- [#4732 [tests] Add tests on value type string](https://github.com/sofa-framework/sofa/pull/4732)
+Required for ImGUI Widget factory. Three solutions : 1) Create a `topology::Point` as a vector of index of size 1 to generalize, 2) add a specialization for Point to only store one Index or 3) accept that this doesn't make sens and skip it. 
+→ wip
+- [#4725 [Core] Warn when module name is empty](https://github.com/sofa-framework/sofa/pull/4725)
+Launch scene and regression test. Might need to fix the modules of internal plugins in this PR if there is only a few, to provide an example on how to do it. 
+→ keep to review
+- [#4724 [tests] Adapt code to any Eigen version](https://github.com/sofa-framework/sofa/pull/4724)
+More info from Hugo required : new full build ? + Add milestone
+→ keep to review
+- [#4722 [Core,Helper] Prevent to create objects from unloaded plugins](https://github.com/sofa-framework/sofa/pull/4722)
+Explicit registering might solve this issue in a better way. Or a "failsafe" mechanism (such as the one imagines for the macos libSofaPython3 solution). Discussed it again at the STC for the best solution. 
+→ postponed
+- [#4719 [image_gui] Make it a cleaner SOFA module](https://github.com/sofa-framework/sofa/pull/4719)
+Looking at the parameters used in the macro, the include used in the sources is passing through another target include interface. A good solution would be to move all the files inside a sub folder and include this subfolder. 
+→ wip
+- [#4628 [ODESolver] Explicit link to linear solver](https://github.com/sofa-framework/sofa/pull/4628)
+Still need the depreciation layer.
+→ keep to review
+
+### BEAMADAPTER PR review
+- [#147 [Interpolation] Add BaseBeamInterpolation class to gather all methods linked to interpolation](https://github.com/sofa-framework/BeamAdapter/pull/147)
+Add a virtualization layer to factorize internal data used by bot the BeamInterpolation component and the WireInterpolation. More pr with examples will come in the future. Wait for tests results and need to be checked by the reviewer. 
+→ keep to review
+- [#134 Geometric stiffness in BeamLengthMapping](https://github.com/sofa-framework/BeamAdapter/pull/134)
+Marked as 'Do not merge' because we don't have an usage example. Still need to validtae the use of geometric stiffness.
+→ wip
+
+
+### SOFA PR merged within the week
+- [#4726 [image,Mapping.NonLinear] Properly includes config.h before ObjectFactory.h](https://github.com/sofa-framework/sofa/pull/4726)
+- [#4686 [CMake] Start finding Qt6 then Qt5](https://github.com/sofa-framework/sofa/pull/4686)
+- [#4682 [Setting] Rename Data](https://github.com/sofa-framework/sofa/pull/4682)
+- [#4679 [IO] Rename Data](https://github.com/sofa-framework/sofa/pull/4679)
+- [#4676 [Collision.Geometry+Response] Rename Data](https://github.com/sofa-framework/sofa/pull/4676)
+- [#4715 [AnimationLoop] Remove duplicated Constraint Visitors ](https://github.com/sofa-framework/sofa/pull/4715)
+- [#4720 [image] Fix module name](https://github.com/sofa-framework/sofa/pull/4720)
+- [#4714 [SofaCUDA] extern template instantiations](https://github.com/sofa-framework/sofa/pull/4714)
+- [#4681 [Playback] Rename Data](https://github.com/sofa-framework/sofa/pull/4681)
+- [#4680 [ODESolver] Rename Data](https://github.com/sofa-framework/sofa/pull/4680)
+- [#4646 [Constraint.Lagrangian] Add fixed lagrangian constraint](https://github.com/sofa-framework/sofa/pull/4646)
+- [#4651 [FEM.HyperElastic] Convert string Data to OptionsGroup](https://github.com/sofa-framework/sofa/pull/4651)
+
+### SOFAPYTHON3 PR merged within the week
+- [#411 Replace deprecated imp by importlib](https://github.com/sofa-framework/SofaPython3/pull/411)
+
+### BEAMADAPTER PR merged within the week
+- [#124 Example: apply SOFA's fix on TopologicalMapping](https://github.com/sofa-framework/BeamAdapter/pull/124)
+- [#148 Fix empty module name](https://github.com/sofa-framework/BeamAdapter/pull/148)
+- [#146 Remove old deprecation](https://github.com/sofa-framework/BeamAdapter/pull/146)
+- [#145 Fix crash if pointer is null](https://github.com/sofa-framework/BeamAdapter/pull/145)
+
+### DOC PR merged within the week
+- [#112 Qt6 for Windows](https://github.com/sofa-framework/doc/pull/112)
+
+---
+
 # 07/05/2024
 
 ### News

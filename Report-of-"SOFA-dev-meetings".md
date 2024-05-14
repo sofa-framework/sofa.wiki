@@ -3,8 +3,6 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
-# SOFA DEV - Notes
-
 # 14/05/2024
 
 ### News

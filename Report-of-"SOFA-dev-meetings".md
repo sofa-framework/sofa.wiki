@@ -11,7 +11,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
     - [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France)
     - [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 July in Lille (France)
 - Freeze of v24.06 branch **this week**
-
+- No meeting next week  (preparation of the above mentioned SAW :point_up:)
 
 ### Technical discussions
 - Review of the [STC program](https://www.sofa-framework.org/stc17/program)

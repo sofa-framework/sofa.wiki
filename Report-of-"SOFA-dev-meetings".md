@@ -3,6 +3,85 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 22/05/2024
+
+### News
+- Check out and register to our upcoming events!
+    - [SOFA America Workshop](https://www.sofa-framework.org/sofa-events/sofa-america-workshop/): on 30-31 May in Montreal (Canada)
+    - [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France)
+    - [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 July in Lille (France)
+- Freeze of v24.06 branch **this week**
+
+
+### Technical discussions
+- Review of the [STC program](https://www.sofa-framework.org/stc17/program)
+- Let's prepare the STC technical discussions (e.g. preliminary discussions about the documentation, design of prefabs etc.)
+- [#4748 [tools] Factorize and clean plugin list filtering](https://github.com/sofa-framework/sofa/pull/4748)
+    - Add SofaPython3 ?
+    - Keep Sofa.Metis, Multithreading
+    - Create an issue to remove autoload or only autoload the core plugins
+    
+
+
+### SOFA PR review
+- [#4751 [all] Update data comments](https://github.com/sofa-framework/sofa/pull/4751)
+Small compilation error got fixed. Review should be done else ready
+→ keep to review
+- [#4750 [Spring] Add fixed weak constraint and examples](https://github.com/sofa-framework/sofa/pull/4750)
+Add tests and modify the object description. Try to factorize as much as possible the code of spring models -> create an issue.
+→ wip
+- [#4749 [tools] Add new dependency to fix in MacOS post-install-fixup](https://github.com/sofa-framework/sofa/pull/4749)
+Investigate whether the broken symbolic link can be fixed (libzstd.1.5.6.dylib) else the tiff format could be unsupported.
+→ keep to review
+- [#4748 [tools] Factorize and clean plugin list filtering](https://github.com/sofa-framework/sofa/pull/4748)
+→ see technical discussion
+- [#4747 [Topology.Container.Dynamic] Add class TriangleSubdividers to store methods to subdivide a triangle in differents configurations](https://github.com/sofa-framework/sofa/pull/4747)
+Adds new method that will replace the current methods in the TriangleTopology modifier. Need to review the PR as it is enriched. Open to discussion on how the object are istributed in therm of files etc... 
+→ wip
+- [#4746 [Topology.Container] Various clean in TriangleSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4746)
+PR not compiling and comments
+→ wip
+- [#4745 [PlayBack] Update playback scenes to write/read and compare a beam under gravity motion](https://github.com/sofa-framework/sofa/pull/4745)
+→ ready
+- [#4743 [MechanicalLoad] Update TrianglePressureForceField to remove plan selection and add callback on Data pressure and triangleList](https://github.com/sofa-framework/sofa/pull/4743)
+Feature of selection of triangle (using plan and a distance) should not be within TrianglePressureForceField. Unit test failing and regression test to be fixed.
+→ keep to review
+- [#4738 [Core] Add topology subset indices test](https://github.com/sofa-framework/sofa/pull/4738)
+Along the refactoring of springs, it has been noticed that subset of indices does not support the case where it contains several times the same indices (case where several springs are attached to one same point). Fix this before v24.06
+→ keep to review
+- [#4732 [tests] Fix and test value type string of topology primitives](https://github.com/sofa-framework/sofa/pull/4732)
+→ ready
+- [#4628 [ODESolver] Explicit link to linear solver](https://github.com/sofa-framework/sofa/pull/4628)
+Test are rising an issue in MOR. To be fixed before merge.
+→ keep to review
+
+
+### DOC PR review
+- [#114 Introduce a single example of an automatically generated documentation of a component](https://github.com/sofa-framework/doc/pull/114)
+Merge this PR to check how does such a page looks like on the website. Possibly revert it later.
+→ ready
+- [#113 Categories are not plural](https://github.com/sofa-framework/doc/pull/113)
+→ ready
+
+### BEAMADAPTER PR review
+- [#147 [Interpolation] Add BaseBeamInterpolation class to gather all methods linked to interpolation](https://github.com/sofa-framework/BeamAdapter/pull/147)
+Check error on unit tests
+→ then ready
+
+### SOFA PR merged within the week
+- [#4744 [PlayBack] Add option to set period in the WriteStateCreator visitor](https://github.com/sofa-framework/sofa/pull/4744)
+- [#4742 [Analyze] Fix typos](https://github.com/sofa-framework/sofa/pull/4742)
+- [#4741 [image_gui] Fix module name](https://github.com/sofa-framework/sofa/pull/4741)
+- [#4740 [MultiThreading] Fix module name in BeamLinearMapping_mt](https://github.com/sofa-framework/sofa/pull/4740)
+- [#4725 [Core] Warn when module name is empty](https://github.com/sofa-framework/sofa/pull/4725)
+- [#4719 [image_gui] Make it a cleaner SOFA module](https://github.com/sofa-framework/sofa/pull/4719)
+
+### SOFAGLFW PR merged within the week
+- [#109 [SofaImGui] Refactor Windows menu bar methods](https://github.com/sofa-framework/SofaGLFW/pull/109)
+- [#110 Fix forcing OpenGL2 when using macOS](https://github.com/sofa-framework/SofaGLFW/pull/110)
+
+---
+
 # 14/05/2024
 
 ### News

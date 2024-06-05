@@ -3,6 +3,91 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 05/06/2024
+
+### News
+- Check out and register to our upcoming events!
+    - [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/): on 10-12 June in Strasbourg (France)
+    - [Soft Robotic summer school](https://team.inria.fr/defrost/deformation-in-robotics-summer-school/): on 8-12 July in Lille (France)
+- The SOFA America Workshop (SAW) was a success !! Thank you to all the presenters for their amazing work, and all the attendees for their presence ! 
+
+
+### Technical discussions
+- Don't forget to freeze a v24.06 branch on your plugin as the next release is on its way. 
+- Discussion on the new SOFA Doc
+    - Existing doc is merged with generated one : might need to clean the existing one by removing info that are generated
+    - xml/python example are displayed when they exist. The python translation might need some improvement
+    - The merged doc is pushed on a branch and can directly be used on the website
+    - Need to correct example names for some components that have been renamed (constraints)
+- SofaPython3 auto completion
+    - Also need introspection in factory to generate documentation. Those needs are the same as the one of the doc generator: common ground required to export those data from the factory (into json ?)
+    - Difference in type of completion : static (without execution) and dynamic (with the component existing). 
+    - Need `.pyi` file describing the methods and signature of each binfdings : generated automatically using python tools. 
+    - Problem with SOFA bindings: to simplify sometimes we state that the returning type is `object` but this gives no real informaiton. Might need to review cpp binding signaturee to be more specific. 
+    - Last part would be to be able to find all the attribute of the object by changing the addObject signature and passing the type instead of the string. But this requires the automatic generation of the description.
+    - Following STC dicsussion on what features we want. 
+
+### SOFA PR review
+- [#4763 [Lagrangian.Model] Use base class Data instead of protected class member for constraint id](https://github.com/sofa-framework/sofa/pull/4763)
+Remove overriden mechanism of saving the constraint ID. Use the base constraint attribute instead. Maybe fix all the other constraint in this PR or do another one ? 
+→ wip
+- [#4751 [all] Update data comments](https://github.com/sofa-framework/sofa/pull/4751)
+→ ready
+- [#4750 [Spring] Add fixed weak constraint and examples](https://github.com/sofa-framework/sofa/pull/4750)
+→ wip
+- [#4747 [Topology.Container.Dynamic] Add class TriangleSubdividers to store methods to subdivide a triangle in differents configurations](https://github.com/sofa-framework/sofa/pull/4747)
+Need for the review of all devs. Maybe put the base geometric methods in a more generic lib to ease the use. 
+→ keep to review
+- [#4746 [Topology.Container] Various clean in TriangleSetGeometryAlgorithms](https://github.com/sofa-framework/sofa/pull/4746)
+→ ready
+- [#4743 [MechanicalLoad] Update TrianglePressureForceField to remove plan selection and add callback on Data pressure and triangleList](https://github.com/sofa-framework/sofa/pull/4743)
+Regression test failing
+→ wip
+
+### SOFAPYTHON3 PR review
+- [#416 Update python version to 3.10 in doc](https://github.com/sofa-framework/SofaPython3/pull/416)
+Add automatic doc generation on github action for SofaPython3. Complete PR on Doc https://github.com/sofa-framework/SofaPython3/pull/352.
+→ ready
+- [#415 [Core] bindings for topology functions](https://github.com/sofa-framework/SofaPython3/pull/415)
+Rerun MacOS action
+→ then ready
+
+### DOC PR review
+- [#118 Update build instructions](https://github.com/sofa-framework/doc/pull/118)
+→ ready
+- [#116 add empty lines and 4 spaces indentation](https://github.com/sofa-framework/doc/pull/116)
+Can we add specification on the factory description do enable for instance the use of markdown in the description. Enable to display markdown in ImGUI ? Question on having a description string in the cpp file or external file (STC) ? 
+→ ready
+- [#115 Move files according to code structure](https://github.com/sofa-framework/doc/pull/115)
+→ ready
+
+### SOFAGLFW PR review
+
+- [#116 [SofaGLFWBaseGUI] Handle Keyboard events](https://github.com/sofa-framework/SofaGLFW/pull/116)
+Handle keyboard events. Remove the need of pressing `ctrl` to have something that is more logical sending the event only to the active part (gui/rendering/widget). Might be good to take inspiration from existing software. Need to invatigate for better UX strategy (only send event when on play ?).
+→ wip
+- [#115 [ImGUI] Add PIC property when on Fedora](https://github.com/sofa-framework/SofaGLFW/pull/115)
+Remove OS filtering to fix it to all OS. Verify in SOFA if it is already set globaly. Test on compilation, might actually be nfd that needs to be compiled as PIC. 
+→ wip
+- [#111 [SofaImGui] Fix window positioning and state persistence issues](https://github.com/sofa-framework/SofaGLFW/pull/111)
+Enable to have the same window state after closing/repopening the windows. Still need to fix the destructo call to make it work.
+→ keep to review
+
+### SOFA PR merged within the week
+- [#4764 [examples] Rename FixedConstraint example](https://github.com/sofa-framework/sofa/pull/4764)
+- [#4749 [tools] Add new dependency to fix in MacOS post-install-fixup](https://github.com/sofa-framework/sofa/pull/4749)
+- [#4755 [all] Rename  depreciation macros in config.h.in for unique module id…](https://github.com/sofa-framework/sofa/pull/4755)
+- [#4687 [examples] Use MeshMatrixMass in hyperelastic examples](https://github.com/sofa-framework/sofa/pull/4687)
+- [#4738 [Core] Add topology subset indices test](https://github.com/sofa-framework/sofa/pull/4738)
+
+### SOFAGLFW PR merged within the week
+- [#114 Explicit call to destructor as expected by BaseGUI design](https://github.com/sofa-framework/SofaGLFW/pull/114)
+
+### BEAMADAPTER PR merged within the week
+- [#149 [src] Use BaseBeamInterpolation in BeamMapping](https://github.com/sofa-framework/BeamAdapter/pull/149)
+
+---
+
 # 22/05/2024
 
 ### News

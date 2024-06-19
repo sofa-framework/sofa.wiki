@@ -3,6 +3,63 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+
+# 19/06/2024
+### News
+ - The [Soft Robotic Summer School](https://www.sofa-framework.org/about/news/soft-robotics-summer-school-in-lille/) is coming in two weeks! See you on 8-12 July in Lille (France)
+ - The [STC took place last week in Strasbourg]() ! Thank you to all the attendants ! A closing mail containing all the defined roadmaps and pictures of the event is on its way, stay updated !
+ - It will soon time to register to the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) in Lille next November
+
+### Technical discussions
+- [#4766 [All] Intoduce cmake unified configurations](https://github.com/sofa-framework/sofa/pull/4766)
+    - Make converge all plugin configurations (build, release, conda, website)
+    - Presets would be preferred
+    - Name of configurations could be made more clear: e.g. does `FULL` include all possible plugins or only the consortium-supported ones?
+    - Plan various levels of plugins: tested, supported, maintained
+
+### SOFA PR review
+- [#4778 [FEM.Elastic] Start unification of tetra FF and division of tests](https://github.com/sofa-framework/sofa/pull/4778)
+Freshly open PR targeting unit tests (also on Triangle)! Common inheritance, in parent class a scalar Poisson ratio and a Young's modulus vector. Ready for review. Subsequently, create a class similar to TriangleFEMUtils, create callback on data.
+→ keep to review
+- [#4777 [Mapping.NonLinear] Cleaning of DistanceMapping ](https://github.com/sofa-framework/sofa/pull/4777)
+Wait for #4776 the restart CI (MacOS) and then merge
+→ keep to review
+- [#4776 [Core] Deprecate Compliant API in force fields](https://github.com/sofa-framework/sofa/pull/4776)
+→ ready
+- [#4775 [Core] Dump ObjectFactory in json](https://github.com/sofa-framework/sofa/pull/4775)
+Issue with the target (module in which the component is defined) and empty entry due to the absence of template. Overloading of the `int()` operator could conflict with #4429 but mechanism should be close anyway. TODO: waiting for Damien's feedback. Adding the parent class and the category
+→ keep to review
+- [#4771 [Component] Rename Data](https://github.com/sofa-framework/sofa/pull/4771)
+Test failing. Review to be done shortly since it's a large PR. Dates of deprecation should be updated as well (next release is v24.12).
+→ wip
+- [#4766 [All] Introduce cmake unified configurations](https://github.com/sofa-framework/sofa/pull/4766)
+See technical discussions. Use presets else approved by dev community.
+→ wip
+- [#4763 [Lagrangian.Model] Use base class Data instead of protected class member for constraint id](https://github.com/sofa-framework/sofa/pull/4763)
+Proposal: the variable `m_constraintIndex` is set when `buildConstraintMatrix()` is called in the parent class PairInteractionConstraint. TODO: possibly rename with `d_`, make sure that to fix all uses of m_constraintIndex (in BaseConstraintSet, a `m_cid` seems to be used, to be investigated)
+→ wip
+- [#4747 [Topology.Container.Dynamic] Add class TriangleSubdividers to store methods to subdivide a triangle in differents configurations](https://github.com/sofa-framework/sofa/pull/4747)
+→ back to wip
+- [#4429 [All] POC: ObjectFactory: Explicit components registration ](https://github.com/sofa-framework/sofa/pull/4429)
+Further to STC#17 discussions, this PR got reopened. It should be ready, registration has been moved : each module registers itself. Fred is currently working on renaming `loadPlugin()` into `registerPlugin()`. Last review then ready before applying this change to all SOFA.
+→ keep to review
+
+
+### BEAMADAPTER PR review
+- [#150 Fix typos](https://github.com/sofa-framework/BeamAdapter/pull/150)
+→ ready and merged
+
+### SOFAPYTHON3 PR merged within the week
+- [#420 add method to check if node has ode solver](https://github.com/sofa-framework/SofaPython3/pull/420)
+
+
+---
+# 12/06/2024
+
+❌ No meeting due to the [SOFA Technical Committee #17](https://www.sofa-framework.org/sofa-events/technical-committees/)!
+
+---
+
 # 05/06/2024
 
 ### News

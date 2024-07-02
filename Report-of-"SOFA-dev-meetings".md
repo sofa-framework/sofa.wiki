@@ -3,6 +3,87 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 26/06/2024
+### News
+ - Discover the new [release v24.06](https://www.sofa-framework.org/about/sofa-v24-06/)!
+ - Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) in Lille next November are OPEN!
+ - The [Soft Robotic Summer School](https://www.sofa-framework.org/about/news/soft-robotics-summer-school-in-lille/) is coming in two weeks in Lille!
+
+
+### Technical discussions
+- Failing tests on the CI: https://ci.inria.fr/sofa-ci-dev/job/sofa-framework/job/PR-4788/CI_CONFIG=ubuntu_gcc,CI_PLUGINS=options,CI_TYPE=release/2/testReport/
+→ Update pybind version for all python version in builders
+
+
+### SOFA PR review
+- [#4793 [GUI] initialize pointer to nullptr to avoid crash](https://github.com/sofa-framework/sofa/pull/4793)
+→ ready
+- [#4788 [Core] Proposition to reduce the number of alias declarations](https://github.com/sofa-framework/sofa/pull/4788)
+This is a proposal. The use of aliases in the public scope of the class is not desirable. The use of macro is not desirable either. The traits mechanism seems good and is the one selected. A new use case with the yraits will be proposed + an example where the aliases are defined through the traits. The goal is then to apply that to the whole core. 
+→ keep to review
+- [#4787 [Project] Start dev phase v24.12](https://github.com/sofa-framework/sofa/pull/4787)
+Fix collision uses
+→ back to wip
+- [#4786 [Core] Factorize two variables with the same meaning (constraint id)](https://github.com/sofa-framework/sofa/pull/4786)
+Integrate awesome suggestion by Fred then ready
+→ ready
+- [#4781 [FEM.Elastic] Add test of TriangleFEMForceField](https://github.com/sofa-framework/sofa/pull/4781)
+Test made with the "large" elastic formulation. Add testing on ForceFields (on various parameters), the [roadmap](https://www.sofa-framework.org/consortium/roadmap/) has been updated accordingly
+→ ready
+- [#4780 [FEM.Elastic] Fix small deformation in TriangleFEMForceField](https://github.com/sofa-framework/sofa/pull/4780)
+Erik will investigate the reason why the "small" elastic formulation crashes. Add a const attribute to remove all the `getValue()`
+→ keep to review
+- [#4778 [FEM.Elastic] Start unification of tetra FF and division of tests](https://github.com/sofa-framework/sofa/pull/4778)
+→ ready
+- [#4777 [Mapping.NonLinear] Cleaning of DistanceMapping ](https://github.com/sofa-framework/sofa/pull/4777)
+→ ready
+- [#4775 [Core] Dump ObjectFactory in json](https://github.com/sofa-framework/sofa/pull/4775)
+Minor remark: in a test, the typename field of a Class which is not portable (use of type_id). Add the type which is targeted by Links.
+In a later PR, we could introduce a field "status" for data when they are either undefined, input or output (see STC#17 [discussions on update of components](https://docs.google.com/document/d/1Uxw7tJmye3KNVNsDlRpKwVhccFvKuCKq5m-3SVi3hUI/edit?usp=sharing)).
+→ to review
+- [#4771 [Component] Rename Data](https://github.com/sofa-framework/sofa/pull/4771)
+Wait for last Paul's review then ready
+→ ready
+- [#4766 [All] Introduce cmake unified configurations](https://github.com/sofa-framework/sofa/pull/4766)
+Use presets in new PR (essentially update them)
+→ close
+- [#4429 [All] POC: ObjectFactory: Explicit components registration ](https://github.com/sofa-framework/sofa/pull/4429)
+Renaming loadPlugin() into registerPlugin(). Last review then ready before applying this change to all SOFA
+→ back to wip
+
+
+### SOFAPYTHON3 PR review
+- [#409 Add way to deactivate gui bindings](https://github.com/sofa-framework/SofaPython3/pull/409)
+Change the Cmake option comment 
+→ then ready
+
+### BEAMADAPTER PR review
+- [#151 WireRestShape: getBeamSection() must return a const ref in any case](https://github.com/sofa-framework/BeamAdapter/pull/151)
+Make sure default values are zeros
+→ then ready
+
+### SOFAGLFW PR review
+- [#115 [ImGUI] Add PIC property when on Fedora](https://github.com/sofa-framework/SofaGLFW/pull/115)
+→ ready
+
+### SOFA PR merged within the week
+- [#4792 [Simulation.Core] Fix assert due to #4776](https://github.com/sofa-framework/sofa/pull/4792)
+- [#4784 [Core] Introduce category for LinearSystem](https://github.com/sofa-framework/sofa/pull/4784)
+- [#4785 [SofaAssump] Fix shadow variable in SceneColladaLoader](https://github.com/sofa-framework/sofa/pull/4785)
+- [#4776 [Core] Deprecate Compliant API in force fields](https://github.com/sofa-framework/sofa/pull/4776)
+- [#4779 [FEM.Elastic] Remove addKToMatrix override as it is duplicated from base class](https://github.com/sofa-framework/sofa/pull/4779)
+
+### DOC PR merged within the week
+- [#121 attempt to update doc page setup](https://github.com/sofa-framework/doc/pull/121)
+- [#111 various fixes](https://github.com/sofa-framework/doc/pull/111)
+- [#120 Add discreet link to sofa website](https://github.com/sofa-framework/doc/pull/120)
+- [#119 Add details](https://github.com/sofa-framework/doc/pull/119)
+
+### SOFAGLFW PR merged within the week
+- [#111 [SofaImGui] Fix window positioning and state persistence issues](https://github.com/sofa-framework/SofaGLFW/pull/111)
+
+---
+
 
 # 19/06/2024
 ### News

@@ -3,6 +3,67 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+
+## 02/07/2024
+### News
+ - Discover the new [release v24.06](https://www.sofa-framework.org/about/sofa-v24-06/)!
+ - Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) in Lille next November are OPEN!
+ - The [Soft Robotic Summer School](https://www.sofa-framework.org/about/news/soft-robotics-summer-school-in-lille/) is coming in two weeks in Lille!
+
+
+### Technical discussions
+- Caribou plugin status
+    - updates from JNB to fix the compilation with the more recent versions of SOFA
+    - several branches on Fenics (Ask Sidaty)
+    - updating the plugin and possible merges with SOFA need to be rediscussed
+
+
+
+### SOFA PR review
+- [#4804 [SofaTest] Rename deprecated data](https://github.com/sofa-framework/sofa/pull/4804)
+→ ready
+- [#4802 [All] Remove compat layer for Intersection methods](https://github.com/sofa-framework/sofa/pull/4802)
+→ ready
+- [#4795 [All] Plugins: Deprecate entrypoint getModuleComponentList()](https://github.com/sofa-framework/sofa/pull/4795)
+→ ready
+- [#4788 [Core] Proposition to reduce the number of alias declarations](https://github.com/sofa-framework/sofa/pull/4788)
+Defining this as private could not work because nothing prevents from using it elsewhere.
+Example on Multi2Mapping is satisfactory (readibility improved, no public/private scopes) but when a single template is used, the verbosity is not satisfactory `using Real = Real_t<DataTypes>;`.
+SReal is a generic declaration of types (simplify the codebase). To target a specific architecture, all what is needed is to modify this SReal definition. The SofaCUDA plugin prevents from the full usage of SReal.
+→ to be further discussed
+- [#4787 [Project] Start dev phase v24.12](https://github.com/sofa-framework/sofa/pull/4787)
+Depends on #4802
+→ ready
+- [#4780 [FEM.Elastic] Fix small deformation in TriangleFEMForceField](https://github.com/sofa-framework/sofa/pull/4780)
+→ keep to review (Erik)
+- [[FEM.Elastic] Start unification of tetra FF and division of tests #4778](https://github.com/sofa-framework/sofa/pull/4778)
+Fix conflicts then ready (it was ready just before)
+→ wip
+- [#4775 [Core] Dump ObjectFactory in json](https://github.com/sofa-framework/sofa/pull/4775)
+Destination type for links has been added. An executable or a Python binding could be generated from this to automatically dump the file.
+→ ready
+- [#4429 [All] POC: ObjectFactory: Explicit components registration ](https://github.com/sofa-framework/sofa/pull/4429)
+The PR is now ready but it will have a **massive impact on all the code base**. We suggest to merge it but silently (remove temporarily all the warnings: compilation-time and runtime). Another PR will start the cleaning within SOFA and its official plugins.
+→ keep to review
+
+
+### SOFA PR merged within the week
+- [#4786 [Core] Factorize two variables with the same meaning (constraint id)](https://github.com/sofa-framework/sofa/pull/4786)
+- [#4771 [Component] Rename Data](https://github.com/sofa-framework/sofa/pull/4771)
+- [#4797 [GUI] Fix typo in comments](https://github.com/sofa-framework/sofa/pull/4797)
+- [#4781 [FEM.Elastic] Add test of TriangleFEMForceField](https://github.com/sofa-framework/sofa/pull/4781)
+- [#4793 [GUI] initialize pointer to nullptr to avoid crash](https://github.com/sofa-framework/sofa/pull/4793)
+- [#4777 [Mapping.NonLinear] Cleaning of DistanceMapping ](https://github.com/sofa-framework/sofa/pull/4777)
+- [#4792 [Simulation.Core] Fix assert due to #4776](https://github.com/sofa-framework/sofa/pull/4792)
+
+### DOC PR merged within the week
+- [#129 Add action triggering the doc generation](https://github.com/sofa-framework/doc/pull/129)
+- [#128 Update doc.yml](https://github.com/sofa-framework/doc/pull/128)
+- [#123 Move mapping from SOFA/Component to its plugin directory](https://github.com/sofa-framework/doc/pull/123)
+- [#122 Update README](https://github.com/sofa-framework/doc/pull/122)
+
+---
+
 # 26/06/2024
 ### News
  - Discover the new [release v24.06](https://www.sofa-framework.org/about/sofa-v24-06/)!

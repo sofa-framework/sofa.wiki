@@ -2,7 +2,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
-# 10/07/2024
+## 10/07/2024
 
 ❌ No meeting due to the [Soft Robotic Summer School](https://www.sofa-framework.org/about/news/soft-robotics-summer-school-in-lille/) in Lille!
 

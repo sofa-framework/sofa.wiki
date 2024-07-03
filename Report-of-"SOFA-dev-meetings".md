@@ -19,7 +19,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 - [#4793 [GUI] initialize pointer to nullptr to avoid crash](https://github.com/sofa-framework/sofa/pull/4793)
 → ready
 - [#4788 [Core] Proposition to reduce the number of alias declarations](https://github.com/sofa-framework/sofa/pull/4788)
-This is a proposal. The use of aliases in the public scope of the class is not desirable. The use of macro is not desirable either. The traits mechanism seems good and is the one selected. A new use case with the yraits will be proposed + an example where the aliases are defined through the traits. The goal is then to apply that to the whole core. 
+This is a proposal. The use of aliases in the public scope of the class is not desirable. The use of macro is not desirable either. The traits mechanism seems good and is the one selected. A new use case with the traits will be proposed + an example where the aliases are defined through the traits. The goal is then to apply that to the whole core. 
 → keep to review
 - [#4787 [Project] Start dev phase v24.12](https://github.com/sofa-framework/sofa/pull/4787)
 Fix collision uses

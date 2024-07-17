@@ -2,6 +2,106 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+
+## 17/07/2024
+
+### News
+ - The [Soft Robotic Summer School](https://www.sofa-framework.org/about/news/soft-robotics-summer-school-in-lille/) took place in Lille, it was a real success, congratulations to the Defrost Team and every one who helped making this possible!
+ - Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) in Lille next November are OPEN!
+
+
+
+### Technical discussions
+- SofaGym : RL with BeamAdapter (warm restart)
+    - member variables moved as Data
+    - instead of exposing all variables as Data, a cleaner approach would be to make components serializable
+    - test/regression should be done to confirm the warm restart state
+- [#4813 [All] Remove SOFA_ENABLE_LEGACY_HEADERS usage](https://github.com/sofa-framework/sofa/pull/4813)
+    - Karscher cleaning
+    - Still some component to state on : 
+        - **Gravity** : required if we want an API that separate the gravity and the root node, to move in MechanicalLoad
+        - **SleepControler** : to check, might be interesting to bring it back
+        - **SofaValidation** : to archive in external plugins
+        - **SofaExporter** : to import components which have examples
+        - **SofaMiscCollision** : should be fully removed
+    - Check for SimpleAPI compatibility layer
+- [#4801 [GUI.Component] ConstraintAttachBodyPerformer: Add RigidType support](https://github.com/sofa-framework/sofa/pull/4801) 
+    - Many unused parameters in the method addContact(), the API should be updated (simplified) accordingly
+    - Create an issue to rethink the API 
+
+
+
+### SOFA PR review
+- [#4828 [Helper] Added cleanup callback ](https://github.com/sofa-framework/sofa/pull/4828)
+Involve Damien regarding the proposed cleanup mechanism to see if there might be some better way.
+→ keep to review
+- [#4820 [All] Reduce includes to helper/set.h](https://github.com/sofa-framework/sofa/pull/4820)
+In helper/set, an operator string is defined in the namespace std.
+→ ready
+- [#4818 [Core] Test json dump on the main object factory](https://github.com/sofa-framework/sofa/pull/4818)
+→ ready
+- [#4814 [Core] Add RenamedData component for data symbol renaming](https://github.com/sofa-framework/sofa/pull/4814)
+Remove inheritage from Data and use composition, encapsulate data. Then, recreate the data API.
+→ wip
+- [#4813 [All] Remove SOFA_ENABLE_LEGACY_HEADERS usage](https://github.com/sofa-framework/sofa/pull/4813)
+See technical discussion above
+→ wip
+- [#4805 [all] Clean some warnings](https://github.com/sofa-framework/sofa/pull/4805)
+→ ready
+- [#4801 [GUI.Component] ConstraintAttachBodyPerformer: Add RigidType support](https://github.com/sofa-framework/sofa/pull/4801)
+See technical discussion above. Work to do on the orientation of the constraint before merge
+→ wip
+- [#4788 [Core] Proposition to reduce the number of alias declarations](https://github.com/sofa-framework/sofa/pull/4788)
+Keep alias (using traits) on components having only one template. For components with multiple templates, traits can be used directly. Revert changes in TriangleFEMForcefield
+→ minor change then ready
+- [#4780 [FEM.Elastic] Fix small deformation in TriangleFEMForceField](https://github.com/sofa-framework/sofa/pull/4780)
+This part of this code is never tested. Small version of the TriangleFEMForceField is broken and should be updated soon (upcoming task)
+→ ready
+- [#4763 [Lagrangian.Model] Use base class Data instead of protected class member for constraint id](https://github.com/sofa-framework/sofa/pull/4763)
+Might still need to apply it to other constraint components
+→ ready
+- [#4429 [All] POC: ObjectFactory: Explicit components registration ](https://github.com/sofa-framework/sofa/pull/4429)
+→ ready
+
+### SOFAPYTHON3 PR review
+- [#426 Add new env.var to set a build configuration at runtime](https://github.com/sofa-framework/SofaPython3/pull/426)
+Updated pybind version makes the tests pass (2.12.0 instead of 2.11.2). Revert diff on workflow file.
+A new environment variable is added to define the folder name into which looking for the SOFA dynamic libraries. 
+New issue [#427](https://github.com/sofa-framework/SofaPython3/issues/427) to explain why this solution is not good and should be changed. 
+→ ready
+- [#425 Add cleanup to core and ensure that the cleanup happens in runSofa](https://github.com/sofa-framework/SofaPython3/pull/425)
+Merge [#4828](https://github.com/sofa-framework/sofa/pull/4828) and move the output in the lambda function
+→ ready
+- [#423 Follow Sofa change for init/updatevisual](https://github.com/sofa-framework/SofaPython3/pull/423)
+→ Wait for [#4827](https://github.com/sofa-framework/sofa/pull/4827)
+- [#422 Introduce binding to dump the object factory in json format](https://github.com/sofa-framework/SofaPython3/pull/422)
+→ ready
+- [#421  [Slicer-SOFA integration] Add compatibility with GCC](https://github.com/sofa-framework/SofaPython3/pull/421)
+→ ready
+- [#414 [CI] Update workflow to match branch name](https://github.com/sofa-framework/SofaPython3/pull/414)
+→ wip
+
+### BEAMADAPTER PR review
+- [#152 [IRC] Add a Link for the mandatory FixedConstraint](https://github.com/sofa-framework/BeamAdapter/pull/152)
+Remove auto instantiation and only output error and let it crash. Add the componentState flag anyway
+→ wip
+
+### SOFA PR merged within the week
+- [#4831 [FEM.Elastic] Fix dynamic symbols](https://github.com/sofa-framework/sofa/pull/4831)
+- [#4778 [FEM.Elastic] Start unification of tetra FF and division of tests](https://github.com/sofa-framework/sofa/pull/4778)
+- [#4819 [Collision] Secure pointers dereferences](https://github.com/sofa-framework/sofa/pull/4819)
+- [#4817 [Core] Deprecate typeName with parameter](https://github.com/sofa-framework/sofa/pull/4817)
+- [#4816 [Core] Explicit type instead of calling function with side effect](https://github.com/sofa-framework/sofa/pull/4816)
+
+
+### BEAMADAPTER PR merged within the week
+- [#153 [scenes] Fix scene warnings in xml and python](https://github.com/sofa-framework/BeamAdapter/pull/153)
+- [#151 WireRestShape: getBeamSection() must return a const ref in any case](https://github.com/sofa-framework/BeamAdapter/pull/151)
+
+
+---
+
+
 ## 10/07/2024
 
 ❌ No meeting due to the [Soft Robotic Summer School](https://www.sofa-framework.org/about/news/soft-robotics-summer-school-in-lille/) in Lille!

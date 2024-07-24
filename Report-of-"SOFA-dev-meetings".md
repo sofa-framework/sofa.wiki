@@ -3,6 +3,98 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+## 24/07/2024
+
+
+### News
+ - Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) in Lille next November are OPEN!
+- The SOFA Physics engine for Unity asset has been published on the Unity Asset store ! Congrat to InfinyTech3D for this amaysing work ! Go check it out [here](https://assetstore.unity.com/packages/tools/physics/sofa-physics-engine-for-unity-270170) !!
+
+
+### Technical discussions
+- [#4828 [Helper] Added cleanup callback](https://github.com/sofa-framework/sofa/pull/4828) (SOFA) and [#425 Add cleanup to core and ensure that the cleanup happens in runSofa](https://github.com/sofa-framework/SofaPython3/pull/425) (SofaPython3)
+Related also to the issue [#428](https://github.com/sofa-framework/SofaPython3/issues/428) on SofaPython3. Warning due to the missing cleanups appears in a python environment when SofaRuntime is not imported. Cleanup should be handled by the one importing the package (Sofa.Helper should do its own cleanup). 
+We should document ourselves on the pybind mechanism: make sure we cleanup the proper ways
+
+### SOFA PR review
+- [#4838 [All] Reduce use of raw pointers](https://github.com/sofa-framework/sofa/pull/4838)
+Use `std::make_unique` also `thread_local`. Curious to assess again with clang sanitizer
+→ ready
+- [#4835 [FEM.Elastic] Example of using structured binding](https://github.com/sofa-framework/sofa/pull/4835)
+Nice modern way to write C++ with structured binding
+→ ready
+- [#4832 [FEM.Elastic] Hexa FEM inherits from BaseLinearElasticityFEMForceField](https://github.com/sofa-framework/sofa/pull/4832)
+→ ready
+- [#4828 [Helper] Added cleanup callback](https://github.com/sofa-framework/sofa/pull/4828)
+See above technical discussion
+→ keep to review
+- [#4827 [All] VisualModel: implement NVI for init/updateVisual()](https://github.com/sofa-framework/sofa/pull/4827)
+Real nice cleaning of the visual API, now massive use of delegate functions (NVI pattner). Ease a lot the cleaning and readibility
+→ ready
+- [#4822 [Sofa.GL] OglModel: Deprecate/Remove isEnabled Data](https://github.com/sofa-framework/sofa/pull/4822)
+→ ready
+- [#4814 [Core] Add RenamedData component for data symbol renaming](https://github.com/sofa-framework/sofa/pull/4814)
+This feature should be extended to all RENAMED data and `setParent` function should be replaced with `setOriginalData`. See issue [#4845](https://github.com/sofa-framework/sofa/issues/4845)
+→ ready
+- [#4813 [All] Remove SOFA_ENABLE_LEGACY_HEADERS usage](https://github.com/sofa-framework/sofa/pull/4813)
+Remove SleepController and move SofaValidation under the sofa-framework organization
+→ wip
+- [#4801 [GUI.Component] ConstraintAttachBodyPerformer: Add RigidType support](https://github.com/sofa-framework/sofa/pull/4801)
+Suggestion to keep the orientation where the picking took place does not work. This is related to the BilateralLagrangianConstraint API (see [issue #4834](https://github.com/sofa-framework/sofa/issues/4834)). Minor remark: Data is SOFA should always be public
+→ ready
+- [#4788 [Core] Proposition to reduce the number of alias declarations](https://github.com/sofa-framework/sofa/pull/4788)
+Revert changes in TriangleFEMForcefield 
+→ minor change then ready 
+- [#4649 [Spring] Merging StiffSpringForceField and its parent](https://github.com/sofa-framework/sofa/pull/4649)
+Two tests are failing, new review to do as well
+→ wip
+
+
+### SOFAPYTHON3 PR review
+- [#425 Add cleanup to core and ensure that the cleanup happens in runSofa](https://github.com/sofa-framework/SofaPython3/pull/425)
+See above technical discussion
+→ keep to review
+
+
+### BEAMADAPTER PR review
+- [#155 [src] Update RodSection, WireRestShape and All BeamInterpolation to correctly redirect the getters to the Data](https://github.com/sofa-framework/BeamAdapter/pull/155)
+→ ready
+- [#154 [src] Fix AdaptiveBeamMapping mapping at init with none deployed beam](https://github.com/sofa-framework/BeamAdapter/pull/154)
+→ ready
+
+
+### DOC PR review
+- [#137 Last improvement for the doc generation](https://github.com/sofa-framework/doc/pull/137)
+- [#136 Massive cleaning of the documentation in prevision of the new documentation](https://github.com/sofa-framework/doc/pull/136)
+- [#135 Suggest SOFA_ROOT env var when buidling a plugin](https://github.com/sofa-framework/doc/pull/135)
+→ ALL these PRs go towards a new documentation, which will be released very soon this summer!!
+- [#126 Add categories to the generated doc](https://github.com/sofa-framework/doc/pull/126)
+→ ready
+
+
+### SOFA PR merged within the week
+- [#4841 [CMake] Add QGLViewer2 name in FindQGLViewer.cmake](https://github.com/sofa-framework/sofa/pull/4841)
+- [#4824 [FEM.Elastic] Remove unused methods](https://github.com/sofa-framework/sofa/pull/4824)
+- [#4823 [Projective] FixedProjectiveConstraint: Remove draw specializations and compute bbox](https://github.com/sofa-framework/sofa/pull/4823)
+- [#4837 [Helper] Move string utils from Utils to StringUtils](https://github.com/sofa-framework/sofa/pull/4837)
+- [#4820 [All] Reduce includes to helper/set.h](https://github.com/sofa-framework/sofa/pull/4820)
+- [#4818 [Core] Test json dump on the main object factory](https://github.com/sofa-framework/sofa/pull/4818)
+- [#4780 [FEM.Elastic] Fix small deformation in TriangleFEMForceField](https://github.com/sofa-framework/sofa/pull/4780)
+- [#4805 [all] Clean some warnings](https://github.com/sofa-framework/sofa/pull/4805)
+- [#4763 [Lagrangian.Model] Use base class Data instead of protected class member for constraint id](https://github.com/sofa-framework/sofa/pull/4763)
+
+### SOFAPYTHON3 PR merged within the week
+- [#422 Introduce binding to dump the object factory in json format](https://github.com/sofa-framework/SofaPython3/pull/422)
+- [#421  [Slicer-SOFA integration] Add compatibility with GCC](https://github.com/sofa-framework/SofaPython3/pull/421)
+
+
+### DOC PR merged within the week
+- [#134 Make all url lowercase](https://github.com/sofa-framework/doc/pull/134)
+
+
+---
+
+
 ## 17/07/2024
 
 ### News

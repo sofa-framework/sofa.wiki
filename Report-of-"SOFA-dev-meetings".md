@@ -13,7 +13,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ### Technical discussions
 - [#4828 [Helper] Added cleanup callback](https://github.com/sofa-framework/sofa/pull/4828) (SOFA) and [#425 Add cleanup to core and ensure that the cleanup happens in runSofa](https://github.com/sofa-framework/SofaPython3/pull/425) (SofaPython3)
-Related also to the issue [#428](https://github.com/sofa-framework/SofaPython3/issues/428) on SofaPython3. Warning due to the missing cleanups appears in a python environment when SofaRuntime is not imported. Cleanup should be handled by the one importing the package (Sofa.Helper should do its own cleanup). 
+Related also to the issue [#429](https://github.com/sofa-framework/SofaPython3/issues/429) on SofaPython3. Warning due to the missing cleanups appears in a python environment when SofaRuntime is not imported. Cleanup should be handled by the one importing the package (Sofa.Helper should do its own cleanup). 
 We should document ourselves on the pybind mechanism: make sure we cleanup the proper ways
 
 ### SOFA PR review

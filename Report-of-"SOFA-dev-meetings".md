@@ -3,6 +3,109 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+
+## 31/07/2024
+
+
+### News
+- The SOFA Physics engine for Unity asset has been published on the Unity Asset store ! Congrat to InfinyTech3D for this amaysing work ! Go check it out [here](https://assetstore.unity.com/packages/tools/physics/sofa-physics-engine-for-unity-270170) :tada: 
+- Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) in Lille next November are OPEN!
+
+
+
+### Technical discussions
+
+- Live demo from Aimen: work on mouse interactions within the [GLFW-ImGUI plugin](https://github.com/sofa-framework/SofaGLFW/)
+    - Mouse interaction is available with SofaGLFW GUI :clap:
+    - Bugs moving viewport are fixed
+    - Remaining TODOs
+        - [ ] Data should become editable
+        - [ ] Settings should allow for changing interactions (constraint-based)
+        - [ ] OGLSceneFrame to be corrected
+        - [ ] Scaling window should not change the scale of the scene view
+        - [ ] Responsive font
+- Discussion with partners like Anatoscope
+    - Their technical feedback is always interesting to hear
+    - Bringing our technical topics in order to benefit from their experience would be great: created dedicated flag "[expert discussion required](https://github.com/sofa-framework/sofa/labels/expert%20discussion%20required)" to identify topics
+        - [Discussions](https://github.com/sofa-framework/sofa/discussions?discussions_q=label%3A%22expert+discussion+required%22)
+        - [Issue / PR](https://github.com/sofa-framework/sofa/pulls?q=label%3A%22expert+discussion+required%22+)
+- Incompatibility of the MeshVTKLoader with the VTK5+ file format
+    - Find a way to benefit from an easy-to-use library making the coupling with VTK (including the VTK binary format)
+- [[Core,Helper] Prevent to create objects from unloaded plugins](https://github.com/sofa-framework/sofa/pull/4722)
+    - Explicit registering might solve this issue in a better way
+    - PR can be merged but it adds complexity on the PluginManager
+    - Fix failing tests due to the factorization
+- [[ODESOlver] Fix RHS computation of the backward Euler implicit solver](https://github.com/sofa-framework/sofa/pull/4848)
+    - This new computation formula should be expanded on visco-elastic cases to asses the proper assembly
+    - Investigate further Rayleigh damping
+    - Fix regression DistanceMultiMapping scene: examples/Component/Mapping/NonLinear/DistanceMultiMapping.scn
+
+
+### SOFA PR review
+- [#4722 [Core,Helper] Prevent to create objects from unloaded plugins](https://github.com/sofa-framework/sofa/pull/4722)
+see above technical discussions
+→ wip
+
+### SOFAPYTHON3 PR review
+- [#434 Add binding for GUI::centerWindow](https://github.com/sofa-framework/SofaPython3/pull/434)
+wait for GLFW
+→ ready
+- [#432 [Bindings] Remove static SofaInitializer and call unload into each respective module](https://github.com/sofa-framework/SofaPython3/pull/432)
+Would replace [#424](https://github.com/sofa-framework/SofaPython3/pull/424) and add clear cash function from this.
+→ wait for Paul feedback
+- [#431 Add functions to load plugins automatically](https://github.com/sofa-framework/SofaPython3/pull/431)
+This raises the fact that runSofa loads by default the plugins. Else PR which adds a function to have this auto load in Python
+→ ready
+- [#426 Add new env.var to set a build configuration at runtime](https://github.com/sofa-framework/SofaPython3/pull/426)
+→ ready
+- [#425 Add cleanup to core and ensure that the cleanup happens in runSofa](https://github.com/sofa-framework/SofaPython3/pull/425)
+Should be replaced by [#432](https://github.com/sofa-framework/SofaPython3/pull/432)
+→ wait for Paul feedback
+- [#424 Add two testing features](https://github.com/sofa-framework/SofaPython3/pull/424)
+Add function to load a scene from a file. Suggestion made to rename
+→ wait for author feedback then ready
+
+
+### SOFAGLFW PR review
+- [#118 Implement centerWindow()](https://github.com/sofa-framework/SofaGLFW/pull/118)
+This function of BaseGUI is now available in SofaGLFW. Binding for SofaPython3 has been added.
+→ keep to review
+
+### SOFA PR merged within the week
+- [#4866 [SofaCUDA] Apply rename of some Data](https://github.com/sofa-framework/sofa/pull/4866)
+- [#4865 [Constraint.Projective] Fix internal data allocation](https://github.com/sofa-framework/sofa/pull/4865)
+- [#4847 [Config] Add CMake option for memory sanitizer](https://github.com/sofa-framework/sofa/pull/4847)
+- [#4846 [Core] Remove m_cId deprecation warning spam](https://github.com/sofa-framework/sofa/pull/4846)
+- [#4860 [Helper] Fix deprecation warning for BackgroundSetting component](https://github.com/sofa-framework/sofa/pull/4860)
+- [#4827 [All] VisualModel: implement NVI for init/updateVisual()](https://github.com/sofa-framework/sofa/pull/4827)
+- [#4854 [Core] Fix string comparison in factory](https://github.com/sofa-framework/sofa/pull/4854)
+- [#4849 [CMake] Change CMake version in preset](https://github.com/sofa-framework/sofa/pull/4849)
+- [#4788 [Core] Proposition to reduce the number of alias declarations](https://github.com/sofa-framework/sofa/pull/4788)
+- [#4838 [All] Reduce use of raw pointers](https://github.com/sofa-framework/sofa/pull/4838)
+- [#4843 [Topology.Dynamic] Fix wrong deprecation](https://github.com/sofa-framework/sofa/pull/4843)
+- [#4822 [Sofa.GL] OglModel: Deprecate/Remove isEnabled Data](https://github.com/sofa-framework/sofa/pull/4822)
+- [#4801 [GUI.Component] ConstraintAttachBodyPerformer: Add RigidType support](https://github.com/sofa-framework/sofa/pull/4801)
+- [#4835 [FEM.Elastic] Example of using structured binding](https://github.com/sofa-framework/sofa/pull/4835)
+- [#4832 [FEM.Elastic] Hexa FEM inherits from BaseLinearElasticityFEMForceField](https://github.com/sofa-framework/sofa/pull/4832)
+- [#4814 [Core] Add RenamedData component for data symbol renaming](https://github.com/sofa-framework/sofa/pull/4814)
+
+### SOFAPYTHON3 PR merged within the week
+- [#423 Follow SOFA change for init/updatevisual](https://github.com/sofa-framework/SofaPython3/pull/423)
+- [#430 Support for Debug DLLs](https://github.com/sofa-framework/SofaPython3/pull/430)
+
+### BEAMADAPTER PR merged within the week
+- [#155 [src] Update RodSection, WireRestShape and All BeamInterpolation to correctly redirect the getters to the Data](https://github.com/sofa-framework/BeamAdapter/pull/155)
+- [#154 [src] Fix AdaptiveBeamMapping mapping at init with none deployed beam](https://github.com/sofa-framework/BeamAdapter/pull/154)
+
+### DOC PR merged within the week
+- [#137 [workflow] Add contributing from SOFA sources](https://github.com/sofa-framework/doc/pull/137)
+- [#140 Navcase](https://github.com/sofa-framework/doc/pull/140)
+- [#139 Change case](https://github.com/sofa-framework/doc/pull/139)
+- [#125 Introduce page for SquareMapping](https://github.com/sofa-framework/doc/pull/125)
+- [#126 Add categories to the generated doc](https://github.com/sofa-framework/doc/pull/126)
+
+---
+
 ## 24/07/2024
 
 

@@ -4,6 +4,116 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 ----
 
 
+## 07/08/2024
+
+
+### News
+- Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) are open: make sure to save the date and join us next November in Lille!
+- :new: [SOFA Unity asset](https://assetstore.unity.com/packages/tools/physics/sofa-physics-engine-for-unity-270170) has been published on the Unity Asset store ! This amazing work has been released by InfinyTech3D, go [check it out here
+- :information_source: email redirection @sofa-framework.org are broken due to Inria's subcontractor. Our apologies
+
+
+### Technical discussions
+- V&V40 for SOFA
+- Shell plugin should be 
+    - Fetchable by default
+    - Activate by default
+    - Tested on CI
+    - Build-in in the release
+
+### SOFA PR review
+- [#4876 [Core] Allow different gravity vectors in Nodes](https://github.com/sofa-framework/sofa/pull/4876)
+Regression appeared in QuadBendingFEMForceField example scene. Should use the main gravity since it was the default behavior so far. Last test : 2 different gravities and modify the root node one.
+→ ready
+- [#4875 [Helper] Retrieve the current user local configuration directory](https://github.com/sofa-framework/sofa/pull/4875)
+→ ready
+- [#4868 [SofaCUDA] Add constructor based on initializer_list](https://github.com/sofa-framework/sofa/pull/4868)
+→ ready
+- [#4858 [AnimationLoop] Apply new factory registration mechanism](https://github.cready
+- [#4852 [FEM.Elastic] Some FEM inherits from BaseLinearElasticityFEMForceField](https://github.com/sofa-framework/sofa/pull/4852)
+Wait for [#4868](https://github.com/sofa-framework/sofa/pull/4868)
+ and solve conflicts
+→ keep to review
+- [#4848 [ODESOlver] Fix RHS computation of the backward Euler implicit solver](https://github.com/sofa-framework/sofa/pull/4848)
+Add associated test
+→ wip
+- [#4840 [GUI.Qt] Add find or fetch for qgl viewer](https://github.com/sofa-framework/sofa/pull/4840)
+Reviews to take into account (backport todo) and conflict to solve
+→ wip
+- [#4839 [Component.Engine.Select] Refactoring of ROI classes](https://github.com/sofa-framework/sofa/pull/4839)
+Reviews taken into account. Create function : check type when taking position data field as input (get inspiration on mappings)
+→ ready
+
+
+### SOFAPYTHON3 PR review
+- [#437 [SofaRuntime] Check if numpy and/or scipy (optional) are available](https://github.com/sofa-framework/SofaPython3/pull/437)
+Ideally we would need to enforce numpy but this PR makes a simple and clean check
+→ ready
+- [#432 [Bindings] Remove static SofaInitializer and call unload into each respective module](https://github.com/sofa-framework/SofaPython3/pull/432)
+→ wait for Paul then ready
+- [#425 Add cleanup to core and ensure that the cleanup happens in runSofa](https://github.com/sofa-framework/SofaPython3/pull/425)
+→ wait for Paul
+
+
+### DOC PR review
+- [#141 Update 45_Lifecycle_mechanisms.md](https://github.com/sofa-framework/doc/pull/141)
+Linked to [#4882](https://github.com/sofa-framework/sofa/pull/4882)
+→ to review
+- [#138 Introduce Python script to generate automatically the doc](https://github.com/sofa-framework/doc/pull/138)
+GitHub Action fails to generate the doc while it's running locally
+→ wip
+ 
+
+### SOFAGLFW PR review
+- [#123 Implement Mouse Interaction Handling](https://github.com/sofa-framework/SofaGLFW/pull/123)
+Use local variables. Camera should use the vparams. 
+→ wip
+- [#121 [ImGui] Put config files into a folder](https://github.com/sofa-framework/SofaGLFW/pull/121)
+Config files were dropped at the location of the executable loose. Now a dedicated ImGui config folder is generated. Linked to [#4875](https://github.com/sofa-framework/sofa/pull/4875) in SOFA
+→ ready
+
+### SOFA PR merged within the week
+- [#4889 [Core] Fix compilation warnings with addClambda](https://github.com/sofa-framework/sofa/pull/4889)
+- [#4885 [Core] Add filtering for unloaded plugins in ObjectFactory::getAllEntries](https://github.com/sofa-framework/sofa/pull/4885)
+- [#4884 [Visual] BaseCamera: Fix return value when saving a view file](https://github.com/sofa-framework/sofa/pull/4884)
+- [#4863 [Helper, AnimationLoop] ComponentChange: add Dealiased state](https://github.com/sofa-framework/sofa/pull/4863)
+- [#4883 [FEM.Elastic] remove static variable](https://github.com/sofa-framework/sofa/pull/4883)
+- [#4872 [Qt] Register objects when loading from Qt](https://github.com/sofa-framework/sofa/pull/4872)
+- [#4813 [All] Remove SOFA_ENABLE_LEGACY_HEADERS usage](https://github.com/sofa-framework/sofa/pull/4813)
+- [#4859 [Plugin] Add Cosserat as a fetchable plugin](https://github.com/sofa-framework/sofa/pull/4859)
+- [#4880 [GUI] Improve Error Handling in createPerformer](https://github.com/sofa-framework/sofa/pull/4880)
+- [#4879 [VolumetricRendering.CUDA] Fix compilation after SOFA changes](https://github.com/sofa-framework/sofa/pull/4879)
+- [#4842 [All] Add way to disable windeppack](https://github.com/sofa-framework/sofa/pull/4842)
+- [#4844 [CMake] Allow the out-of-tree for  Sofa.GL Gui.Qt and runSofa](https://github.com/sofa-framework/sofa/pull/4844)
+- [#4877 [GitHub] Update sofa-dev action to check timezone](https://github.com/sofa-framework/sofa/pull/4877)
+- [#4881 [Mapping] Fix draw in DistanceMultiMapping](https://github.com/sofa-framework/sofa/pull/4881)
+- [#4722 [Core,Helper] Prevent to create objects from unloaded plugins](https://github.com/sofa-framework/sofa/pull/4722)
+- [#4869 [all] Fix type of renamed Data](https://github.com/sofa-framework/sofa/pull/4869)
+- [#4864 [SofaCUDA] Simplify definition of CudaVector type](https://github.com/sofa-framework/sofa/pull/4864)
+
+### SOFAPYTHON3 PR merged within the week
+- [#436 [Bindings.Gui] Add binding on BaseGui::setConfigDirectoryPath](https://github.com/sofa-framework/SofaPython3/pull/436)
+- [#435 Update README.md](https://github.com/sofa-framework/SofaPython3/pull/435)
+- [#431 Add functions to load plugins automatically](https://github.com/sofa-framework/SofaPython3/pull/431)
+- [#426 Add new env.var to set a build configuration at runtime](https://github.com/sofa-framework/SofaPython3/pull/426)
+- [#434 Add binding for GUI::centerWindow](https://github.com/sofa-framework/SofaPython3/pull/434)
+
+### BEAMADAPTER PR merged within the week
+
+### DOC PR merged within the week
+- [#135 Suggest SOFA_ROOT env var when buidling a plugin](https://github.com/sofa-framework/doc/pull/135)
+- [#117 Update 20_Build_a_plugin_from_sources.md](https://github.com/sofa-framework/doc/pull/117)
+
+### SOFAGLFW PR merged within the week
+- [#125 [ImGui] Add "Reset View" Option to Restore Default Windows Positions](https://github.com/sofa-framework/SofaGLFW/pull/125)
+- [#124 [GLFW, ImGui] Automatically restore camera at startup if a view file is present](https://github.com/sofa-framework/SofaGLFW/pull/124)
+- [#122 Save global scale in Settings](https://github.com/sofa-framework/SofaGLFW/pull/122)
+- [#119 Fix triggered assert](https://github.com/sofa-framework/SofaGLFW/pull/119)
+- [#118 Implement centerWindow()](https://github.com/sofa-framework/SofaGLFW/pull/118)
+- [#120 Replace deprecated Data](https://github.com/sofa-framework/SofaGLFW/pull/120)
+
+---
+
 ## 31/07/2024
 
 

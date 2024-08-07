@@ -26,7 +26,8 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 Regression appeared in QuadBendingFEMForceField example scene. Should use the main gravity since it was the default behavior so far. Last test : 2 different gravities and modify the root node one.
 → ready
 - [#4875 [Helper] Retrieve the current user local configuration directory](https://github.com/sofa-framework/sofa/pull/4875)
-→ ready
+Test failing
+→ wip
 - [#4868 [SofaCUDA] Add constructor based on initializer_list](https://github.com/sofa-framework/sofa/pull/4868)
 → ready
 - [#4858 [AnimationLoop] Apply new factory registration mechanism](https://github.cready

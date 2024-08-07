@@ -98,8 +98,6 @@ Config files were dropped at the location of the executable loose. Now a dedicat
 - [#426 Add new env.var to set a build configuration at runtime](https://github.com/sofa-framework/SofaPython3/pull/426)
 - [#434 Add binding for GUI::centerWindow](https://github.com/sofa-framework/SofaPython3/pull/434)
 
-### BEAMADAPTER PR merged within the week
-
 ### DOC PR merged within the week
 - [#135 Suggest SOFA_ROOT env var when buidling a plugin](https://github.com/sofa-framework/doc/pull/135)
 - [#117 Update 20_Build_a_plugin_from_sources.md](https://github.com/sofa-framework/doc/pull/117)

@@ -30,7 +30,9 @@ Test failing
 → wip
 - [#4868 [SofaCUDA] Add constructor based on initializer_list](https://github.com/sofa-framework/sofa/pull/4868)
 → ready
-- [#4858 [AnimationLoop] Apply new factory registration mechanism](https://github.cready
+- [#4858 [AnimationLoop] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4858)
+Good example on how to apply the new ObjectFactory API. For more see the wiki : [New explicit registration method of component in the ObjectFactory
+](https://github.com/sofa-framework/sofa/wiki/New-explicit-registration-method-of-component-in-the-ObjectFactory)→ ready
 - [#4852 [FEM.Elastic] Some FEM inherits from BaseLinearElasticityFEMForceField](https://github.com/sofa-framework/sofa/pull/4852)
 Wait for [#4868](https://github.com/sofa-framework/sofa/pull/4868)
  and solve conflicts

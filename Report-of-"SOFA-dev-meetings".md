@@ -4,6 +4,125 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 ----
 
 
+## 14/08/2024
+
+
+### News
+- New SOFA documentation released: https://sofa-framework.github.io/doc/
+- Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) are open: make sure to save the date and join us next November in Lille!
+- :new: [SOFA Unity asset](https://assetstore.unity.com/packages/tools/physics/sofa-physics-engine-for-unity-270170) has been published on the Unity Asset store ! This amazing work has been released by InfinyTech3D, check it out
+
+
+### Technical discussions
+- [Test failing in #4901](https://www.sofa-framework.org/dash/?branch=origin/PR-4901) before merge: we often have doubts on the reports from the CI. The migration from Jenkins to GitHub Actions will be very beneficial on this aspect.
+- Qt Wayland on the doc, [Aimen's PR](https://github.com/sofa-framework/doc/pull/109) should provide information in Linux cases: X11 being the old display protocol, it happens that recent Linux distributions rely on a new protocol/server named Wayland.
+    - Share the command to check which protocol is used on your distribution `echo $XDG_SESSION_TYPE`
+    - Share the command to install it if Wayland is used
+- An issue has been created about the SimpleAPI which does not define data isSet. This may affect also SofaPython3. This isSet feature is important and the issue should therefore be fixed soon
+
+
+### SOFA PR review
+- [#4920 [MechanicalLoad] Factorize damping forcefields](https://github.com/sofa-framework/sofa/pull/4920)
+Factorize the PR. We need to choose which can of input we want. Then fix the tests and spread new name in scenes.
+→ wip
+- [#4917  [Core] Fix check and use of componentState in SingleStateAccessor ](https://github.com/sofa-framework/sofa/pull/4917)
+Make it independent from [#3928] and add a test
+→ wip
+- [#4897 [Test] Add generic test on buildGeometricStiffnessMatrix for mappings](https://github.com/sofa-framework/sofa/pull/4897)
+SquareDistanceMapping test fails with the introduced test
+→ wip
+- [#4891 [Mapping.NonLinear] Fix rigid types in SquareDistanceMapping](https://github.com/sofa-framework/sofa/pull/4891)
+→ ready
+- [#4876 [Core] Allow different gravity vectors in Nodes](https://github.com/sofa-framework/sofa/pull/4876)
+If [#4911](https://github.com/sofa-framework/sofa/pull/4911) is solved, then [#4910](https://github.com/sofa-framework/sofa/pull/4910) could replace this PR.
+→ keep to review + postponed
+- [#4875 [Helper] Retrieve the current user local configuration directory](https://github.com/sofa-framework/sofa/pull/4875)
+Test fixed (very CI specific)
+→ ready
+- [#4852 [FEM.Elastic] Some FEM inherits from BaseLinearElasticityFEMForceField](https://github.com/sofa-framework/sofa/pull/4852)
+Conflict solved during the meeting.
+→ Wait for CI then ready
+- [#4848 [ODESOlver] Fix RHS computation of the backward Euler implicit solver](https://github.com/sofa-framework/sofa/pull/4848)
+The `auto` introduced in comment does not work. Commit to revert then ready
+→ ready
+- [#3928 [Mass] Replace doUpdateInternal by callback: MeshMatrixMass](https://github.com/sofa-framework/sofa/pull/3928)
+A lot of faling tests
+→ wip
+- [#3927 [Mass] Replace doUpdateInternal by callback: UniformMass](https://github.com/sofa-framework/sofa/pull/3927)
+Fix the tests and force-full-build
+→ wip
+- [#3912 [Mass] Deprecate and make DiagonalMass inherit from MeshMatrixMass](https://github.com/sofa-framework/sofa/pull/3912)
+Revert the DiagonalMass.cpp to be able to instantiate it. Changing all scenes has not been done yet to keep the PR readable.
+→ wip
+
+### SOFAPYTHON3 PR review
+- [#441 Display attribute_error with msg_error](https://github.com/sofa-framework/SofaPython3/pull/441)
+attribute_error was considered as a deprecation warning by the pybind API.  Now we differentiate `AttributeError` from `DeprecationError`
+→ ready
+
+
+### REGRESSION PR review
+- [#68 Add option to set period (nb of steps)](https://github.com/sofa-framework/Regression/pull/68)
+Need more insight since it affects Regression
+→ keep to review
+- [#67 Update regression further to #4848](https://github.com/sofa-framework/Regression/pull/67)
+→ wait for [#4848](https://github.com/sofa-framework/sofa/pull/4848)
+- [#62 Fix warnings](https://github.com/sofa-framework/Regression/pull/62)
+→ ready
+- [#46 Generate an error instead of warning when a reference is missing enhancement](https://github.com/sofa-framework/Regression/pull/46)
+→ ready
+
+
+### SOFA PR merged within the week
+- [#4909 [all] Fix various summer warnings](https://github.com/sofa-framework/sofa/pull/4909)
+- [#4901 [image] convert unsigned char to int when streaming](https://github.com/sofa-framework/sofa/pull/4901)
+- [#4649 [Spring] Merging StiffSpringForceField and its parent](https://github.com/sofa-framework/sofa/pull/4649)
+- [#4908 [Core] ObjectFactory: fix typo when an object is not found](https://github.com/sofa-framework/sofa/pull/4908)
+- [#4882 [all] Rename lifecycle names for HEADER](https://github.com/sofa-framework/sofa/pull/4882)
+- [#4902 [Core] Revert thread local changes on exec params](https://github.com/sofa-framework/sofa/pull/4902)
+- [#4904 [Core] pointer checking](https://github.com/sofa-framework/sofa/pull/4904)
+- [#4900 [Core] Replace non-utf8 chars by special char with error message](https://github.com/sofa-framework/sofa/pull/4900)
+- [#4899 [SolidMechanics.FEM.Elastic] Fix compilation on clang{12, 13}](https://github.com/sofa-framework/sofa/pull/4899)
+- [#4903 [Type] Fix wrong use of std::empty](https://github.com/sofa-framework/sofa/pull/4903)
+- [#4886 [CMake] Update all cmake_minimum_required in plugins](https://github.com/sofa-framework/sofa/pull/4886)
+- [#4893 [VolumetricRendering] Fix target name in OglTetrahedralModel](https://github.com/sofa-framework/sofa/pull/4893)
+- [#4888 [Visual] Camera: do not export/import lookat info](https://github.com/sofa-framework/sofa/pull/4888)
+- [#4887 [Topology.Dynamic] GeometryAlgoritims: disable lighting when drawing topologies](https://github.com/sofa-framework/sofa/pull/4887)
+- [#4858 [AnimationLoop] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4858)
+
+### SOFAPYTHON3 PR merged within the week
+- [#439 add binding to unload a plugin](https://github.com/sofa-framework/SofaPython3/pull/439)
+- [#440 Update PythonEnvironment regarding GIL deprecation](https://github.com/sofa-framework/SofaPython3/pull/440)
+- [#438 Fix wrong doc string for dump_json](https://github.com/sofa-framework/SofaPython3/pull/438)
+
+### BEAMADAPTER PR merged within the week
+- [#156 Score pointer access](https://github.com/sofa-framework/BeamAdapter/pull/156)
+
+### DOC PR merged within the week
+- [#151 Final cleaning for the doc](https://github.com/sofa-framework/doc/pull/151)
+- [#150 Fix Latex equations to fit MathJax format ](https://github.com/sofa-framework/doc/pull/150)
+- [#149 Try MathJax](https://github.com/sofa-framework/doc/pull/149)
+- [#148 Latex: add Katex to mkdocs ](https://github.com/sofa-framework/doc/pull/148)
+- [#147 Suggestion to make light mode simpler](https://github.com/sofa-framework/doc/pull/147)
+- [#146 Fix merge of folders with similar names](https://github.com/sofa-framework/doc/pull/146)
+- [#145 A few more cleanings](https://github.com/sofa-framework/doc/pull/145)
+- [#144 Add contributing file](https://github.com/sofa-framework/doc/pull/144)
+- [#143 Attempt to fix relative url](https://github.com/sofa-framework/doc/pull/143)
+- [#138 Introduce Python script to generate automatically the doc](https://github.com/sofa-framework/doc/pull/138)
+- [#136 Massive cleaning of the documentation in prevision of the new documentation](https://github.com/sofa-framework/doc/pull/136)
+- [#141 Update 45_Lifecycle_mechanisms.md](https://github.com/sofa-framework/doc/pull/141)
+
+### SOFAGLFW PR merged within the week
+- [#130 [Imgui] Fix Display Flags](https://github.com/sofa-framework/SofaGLFW/pull/130)
+- [#128 Fix not existing folder](https://github.com/sofa-framework/SofaGLFW/pull/128)
+- [#126 Logs: Add option for autoscroll](https://github.com/sofa-framework/SofaGLFW/pull/126)
+- [#127 Logs: Always show options](https://github.com/sofa-framework/SofaGLFW/pull/127)
+- [#123 Implement Mouse Interaction Handling](https://github.com/sofa-framework/SofaGLFW/pull/123)
+
+
+---
+
+
 ## 07/08/2024
 
 

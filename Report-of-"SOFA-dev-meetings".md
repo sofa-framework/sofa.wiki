@@ -14,8 +14,8 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 ### Technical discussions
 - SofaPython3 cleanup ([#4828](https://github.com/sofa-framework/sofa/pull/4828), [#432](https://github.com/sofa-framework/SofaPython3/pull/432), [#425](https://github.com/sofa-framework/SofaPython3/pull/425)), what are the next steps ?
 No better solution arised for RAII mechanism. So the one proposed will be the one merged. Fuse the two SofaPython3's PRs, merge SOFA's PR then merge SofaPython ones. 
-- A refactoring of the Regression plugins passing everything in python scripts was proposed in [PR #69](https://github.com/sofa-framework/Regression/pull/69). Feedbacks are needed ! 
-- Status `to review` might have two meanings : 1) we want a point of view but we don't think it is ready and 2) we think it is ready and we want to merge it. Might be usefull to add a status : `merge candidate` that is the only one that can be transformed to `ready`. So for a PR to be merged it will need to first have `to review` and `merge candidate` in the same time and to then be accepeted and transformed to `ready`. 
+- A refactoring of the Regression plugin passing everything in python scripts was proposed in [PR #69](https://github.com/sofa-framework/Regression/pull/69). Feedbacks are needed ! 
+- Status `to review` might have two meanings : 1) we want a point of view but we don't think it is ready and 2) we think it is ready and we want to merge it. Might be useful to add a status : `merge candidate` that is the only one that can be transformed to `ready`. So for a PR to be merged it will need to first have `to review` and `merge candidate` in the same time and to then be accepted and transformed to `ready`. 
 
 ### SOFA PR review
 - [#4926 [runSofa] Centralize configuration into the user local directory](https://github.com/sofa-framework/sofa/pull/4926)

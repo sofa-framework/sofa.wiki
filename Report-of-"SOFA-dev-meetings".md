@@ -3,6 +3,97 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+## 14/08/2024
+
+### News
+- New SOFA documentation released: https://sofa-framework.github.io/doc/
+- Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) are open: make sure to save the date and join us next November in Lille!
+- :new: [SOFA Unity asset](https://assetstore.unity.com/packages/tools/physics/sofa-physics-engine-for-unity-270170) has been published on the Unity Asset store ! This amazing work has been released by InfinyTech3D, check it out
+
+
+### Technical discussions
+- SofaPython3 cleanup ([#4828](https://github.com/sofa-framework/sofa/pull/4828), [#432](https://github.com/sofa-framework/SofaPython3/pull/432), [#425](https://github.com/sofa-framework/SofaPython3/pull/425)), what are the next steps ?
+No better solution arised for RAII mechanism. So the one proposed will be the one merged. Fuse the two SofaPython3's PRs, merge SOFA's PR then merge SofaPython ones. 
+- A refactoring of the Regression plugins passing everything in python scripts was proposed in [PR #69](https://github.com/sofa-framework/Regression/pull/69). Feedbacks are needed ! 
+- Status `to review` might have two meanings : 1) we want a point of view but we don't think it is ready and 2) we think it is ready and we want to merge it. Might be usefull to add a status : `merge candidate` that is the only one that can be transformed to `ready`. So for a PR to be merged it will need to first have `to review` and `merge candidate` in the same time and to then be accepeted and transformed to `ready`. 
+
+### SOFA PR review
+- [#4926 [runSofa] Centralize configuration into the user local directory](https://github.com/sofa-framework/sofa/pull/4926)
+Might be better to have a mechanism where, if local config exists then we use it, otherwise we use the "global" one in the config directory of the user. But this PR in its state is not what we want.  
+→ close
+- [#4925 [runSofa] Removed obsolete options](https://github.com/sofa-framework/sofa/pull/4925)
+Some parameters might be used somewhere else (See RealGUI). Must check that all parameters are really unused.
+→ wip
+- [#4921 [all] Spread API isComponentValid](https://github.com/sofa-framework/sofa/pull/4921)
+Keep comments into account
+→ wip
+- [#4918 [Mass,MechanicalLoad] Use enumeration to clarify the code ](https://github.com/sofa-framework/sofa/pull/4918)
+Clean class declaration. Wait for previous PR then ready.
+→ keep to review
+- [#4916 [Collision.Detection.Intersection] Delete compat layer for intersection](https://github.com/sofa-framework/sofa/pull/4916)
+Add PR number to the comment then ready
+→ ready
+- [#4910 [Core,Simulation] Inherit and link gravity from parent context if not set](https://github.com/sofa-framework/sofa/pull/4910)
+The idea is good but some situation might break this mechanism (is the node changes the parent context, the link will not be changed for instance). This is due to the link that is added. The question is more if this mechanism is ok for us ? Or if we want to be able to modify this link when the node is moved. Maybe remove this link ? Wait for #4911 to be fixed and verify that is solves the test.
+→ wip
+- [#4906 [Mapping.NonLinear] Introduce VolumeMapping ](https://github.com/sofa-framework/sofa/pull/4906)
+Integrate comments (comments #4898 one can also be applied on this one). Missing the 'math' file --> the review is therfore harder. Does this file exist ?
+→ wip
+- [#4898 [Mapping.NonLinear] Introduce AreaMapping](https://github.com/sofa-framework/sofa/pull/4898)
+Integrate comments. Maybe add the python script to the sofa documentation. 
+→ wip
+- [#4852 [FEM.Elastic] Some FEM inherits from BaseLinearElasticityFEMForceField](https://github.com/sofa-framework/sofa/pull/4852)
+Fix compile
+→ wip
+- [#4848 [ODESOlver] Fix RHS computation of the backward Euler implicit solver](https://github.com/sofa-framework/sofa/pull/4848)
+→ ready
+- [#4828 [Helper] Added cleanup callback](https://github.com/sofa-framework/sofa/pull/4828)
+See technical discussion. Remove CI depends on that was there to test the effect but is not mendatory for it to compile and work. 
+→ ready
+- [#3928 [Mass] Replace doUpdateInternal by callback: MeshMatrixMass](https://github.com/sofa-framework/sofa/pull/3928)
+Fix tests.
+→ wip
+- [#3927 [Mass] Replace doUpdateInternal by callback: UniformMass](https://github.com/sofa-framework/sofa/pull/3927)
+Wait for test. Make sure the mass changing is tested somewhere then ready.
+→ keept to review
+
+### SOFAPYTHON3 PR review
+- [#432 [Bindings] Remove static SofaInitializer and call unload into each respective module](https://github.com/sofa-framework/SofaPython3/pull/432)
+Wait for fusion with 425
+→ then ready
+- [#425 Add cleanup to core and ensure that the cleanup happens in runSofa](https://github.com/sofa-framework/SofaPython3/pull/425)
+fuse with 432 then close
+→ close
+- [#424 Add two testing features. ](https://github.com/sofa-framework/SofaPython3/pull/424)
+→ wip
+
+### BEAMADAPTER PR review
+- [#152 [IRC] Add a Link for the mandatory FixedConstraint](https://github.com/sofa-framework/BeamAdapter/pull/152)
+→ ready
+
+### REGRESSION PR review
+- [#68 Add option to set period (nb of steps)](https://github.com/sofa-framework/Regression/pull/68)
+Test it on a SOFA pr with a `ci-depends-on` to make sure ot doesn't break the regression tests
+→ keep to review
+- [#67 Update regression further to #4848](https://github.com/sofa-framework/Regression/pull/67)
+→ ready
+
+### SOFA PR merged within the week
+- [#4922 [examples] Change rendering option in the TetrahedronFEMForceField.scn](https://github.com/sofa-framework/sofa/pull/4922)
+- [#4917  [Core] Fix check and use of componentState in SingleStateAccessor ](https://github.com/sofa-framework/sofa/pull/4917)
+- [#4919 [Playback] Fix WriteStateCreator to pass period only if it has a value. Because WriteState use isSet value...](https://github.com/sofa-framework/sofa/pull/4919)
+- [#4891 [Mapping.NonLinear] Fix rigid types in SquareDistanceMapping](https://github.com/sofa-framework/sofa/pull/4891)
+- [#4875 [Helper] Retrieve the current user local configuration directory](https://github.com/sofa-framework/sofa/pull/4875)
+
+### SOFAPYTHON3 PR merged within the week
+- [#443 [examples] Fix warnings](https://github.com/sofa-framework/SofaPython3/pull/443)
+- [#441 Display attribute_error with msg_error](https://github.com/sofa-framework/SofaPython3/pull/441)
+
+### DOC PR merged within the week
+- [#152 Mention qtwayland support](https://github.com/sofa-framework/doc/pull/152)
+
+---
+
 
 ## 14/08/2024
 

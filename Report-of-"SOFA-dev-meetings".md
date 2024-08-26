@@ -3,7 +3,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
-## 14/08/2024
+## 21/08/2024
 
 ### News
 - New SOFA documentation released: https://sofa-framework.github.io/doc/

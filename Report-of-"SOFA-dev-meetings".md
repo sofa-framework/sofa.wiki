@@ -3,6 +3,82 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+
+## 28/08/2024
+
+### News
+- New SOFA documentation released: https://sofa-framework.github.io/doc/
+- Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) are open: make sure to save the date and join us next November in Lille!
+- :new: [SOFA Unity asset](https://assetstore.unity.com/packages/tools/physics/sofa-physics-engine-for-unity-270170) has been published on the Unity Asset store ! This amazing work has been released by InfinyTech3D, check it out
+
+
+### Technical discussions
+- Issue with rigids dynamic : [PR #4935](https://github.com/sofa-framework/sofa/pull/4935) and [Issue 4936](https://github.com/sofa-framework/sofa/issues/4936). A try into fixing it --> [PR #4939](https://github.com/sofa-framework/sofa/pull/4939)
+→ Unit test not testing centrifugal forces that are still wrongly computed. Need to add this unit test and make it pass. Take a look at other rigid simulation framework for meaningfull unit tests. 
+- [PR #4878](https://github.com/sofa-framework/sofa/pull/4878), moves cuda implementation of SofaDistanceGrid inside the SofaDistanceGrid plugin. 
+→ Two problem arised : a cmake configuration on the CI and NVCC compilation error locally. Alex will fix the cmake error and we will need to investigate the compilaiton error. 
+
+
+### SOFA PR review
+- [#4927 [All] Apply renamed data on codebase](https://github.com/sofa-framework/sofa/pull/4927)
+This compat layer only works for `Data<T>` every types that inherits from it, will only see the original `Data<T>` methods. This lead to adopting the old mechanism for `DataFilename` and only allowing to use the data methods for every topological datas. 
+→ ready
+- [#4925 [runSofa] Removed obsolete options](https://github.com/sofa-framework/sofa/pull/4925)
+→ ready
+- [#4918  [Mass,MechanicalLoad] Use enumeration to clarify the code ](https://github.com/sofa-framework/sofa/pull/4918)
+Unit tests are still failing even after the merge of [#4917](https://github.com/sofa-framework/sofa/pull/4917)
+→ wip 
+- [#4916 [Collision.Detection.Intersection] Delete compat layer for intersection](https://github.com/sofa-framework/sofa/pull/4916)
+→ ready
+- [#4906 [Mapping.NonLinear] Introduce VolumeMapping](https://github.com/sofa-framework/sofa/pull/4906)
+Same python script descibing the math is on its way. It is needed to review the PR. Maths are way simplier so it will be quick to check. The comments on [#4898](https://github.com/sofa-framework/sofa/pull/4898) can also be applie don this one.
+→ wip
+- [#4898 [Mapping.NonLinear] Introduce AreaMapping](https://github.com/sofa-framework/sofa/pull/4898)
+Prefix missing on attribute name is intentionnal du to a planned refactoring of all the mappings, using the same old name will ease the refactoring. An error and not a warning should be thrown when usign quads. Quads will be supported in the future, some questions arised on the validity of the strategy of dividing the quad into triangles and applying the same method. Quesiton on the support of heterogeneous mesh (including triangles and quad). It is difficult to differentiate between the two types in the code so it should not be authorized. 
+Add comments.
+→ then ready
+- [#4876 [Core] Allow different gravity vectors in Nodes](https://github.com/sofa-framework/sofa/pull/4876)
+The mechanism of 4876 is prefered because of possibility of moving a node around. The mechanism need to be modified silghtly to ensure that we continue to inherit from the parent when we did once, because isSet will be set to true after the first pass inside the if statement. The unit test added in [#4910](https://github.com/sofa-framework/sofa/pull/4910) should be added here, and the isSet mechanism in the SimpleAPI should be corrected. 
+- [#3927 [Mass] Replace doUpdateInternal by callback: UniformMass](https://github.com/sofa-framework/sofa/pull/3927)
+Unit tests are still failing
+→ wip
+
+### SOFAPYTHON3 PR review
+- [#445 [Sofa.Gui] Add dependant option to not bind qt/qglviewer to Sofa.Gui (even if present)](https://github.com/sofa-framework/SofaPython3/pull/445)
+This pr aims at allowing to deactivate parts of the bindings (e.g. Qt based gui) when not wanted. It keeps the old behavior to not disturb the users. A better solution would be to divide the binding into specified modules for every GUI.
+→ ready
+- [#432 [Bindings] Remove static SofaInitializer, call unload into each respective module and clear cache](https://github.com/sofa-framework/SofaPython3/pull/432)
+Fix meany issues regarding SofaPython3 using cleaning strategies recommanded by pybind11. 1. Cleanups, 2. Clearing the cache, 3. Testing (loading of SofaPython3 by the plugin manager).
+→ ready
+- [#424 Add two testing features. ](https://github.com/sofa-framework/SofaPython3/pull/424)
+add an example 
+→ then ready
+- [#409 Add way to deactivate gui bindings ](https://github.com/sofa-framework/SofaPython3/pull/409)
+→ ready
+
+### REGRESSION PR review
+- [#69 New regression in python](https://github.com/sofa-framework/Regression/pull/69)
+Think about the right metrics to use to evaluate the regression : infinit norm, norm 2, normalize error by the bbox size... 
+→ keep to review
+- [#68 Add option to set period (nb of steps)](https://github.com/sofa-framework/Regression/pull/68)
+Test it with a ci-depends-on
+→ keep to review
+
+### SOFA PR merged within the week
+- [#4840 [GUI.Qt] Add find or fetch for qgl viewer](https://github.com/sofa-framework/sofa/pull/4840)
+- [#4897 [Test] Add generic test on buildGeometricStiffnessMatrix for mappings](https://github.com/sofa-framework/sofa/pull/4897)
+- [#4848 [ODESOlver] Fix RHS computation of the backward Euler implicit solver](https://github.com/sofa-framework/sofa/pull/4848)
+- [#4828 [Helper] Added cleanup callback](https://github.com/sofa-framework/sofa/pull/4828)
+
+### BEAMADAPTER PR merged within the week
+- [#152 [IRC] Add a Link for the mandatory FixedConstraint](https://github.com/sofa-framework/BeamAdapter/pull/152)
+
+### REGRESSION PR merged within the week
+- [#67 Update regression further to #4848](https://github.com/sofa-framework/Regression/pull/67)
+
+---
+
+
 ## 21/08/2024
 
 ### News

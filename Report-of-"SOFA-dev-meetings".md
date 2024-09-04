@@ -2,7 +2,110 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+## 04/09/2024
 
+### News
+- New SOFA documentation released: https://sofa-framework.github.io/doc/
+- Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) are open: make sure to save the date and join us next November in Lille!
+- :new: [SOFA Unity asset](https://assetstore.unity.com/packages/tools/physics/sofa-physics-engine-for-unity-270170) has been published on the Unity Asset store ! This amazing work has been released by InfinyTech3D, check it out
+
+
+
+### Technical discussions
+- Merge the GitHub security advisory PR on all repositories: "Bump actions/download-artifact from 2 to 4.1.7 in /.github/workflows dependencies"
+- [#4943 [Core] Clean public API of components](https://github.com/sofa-framework/sofa/pull/4943): proposal to define base class functions as final and override these functions, templated in child classes, as a protected  function -> this is breaking. Tests compilation would fail because of change of accessor. We should then change the tests to use the public virtual class (access protected functions). What does this PR is:
+    1. set the function of the abstract class to final
+    2. fix the components which were overriding this function
+    3. set the functions overriding the templated one as protected
+    4. TODO: fix/update the associated tests
+    5. add the check on the component state:
+        - first check non-invalidity
+        - then, check the validity
+Conclusion : keep two first points on the PR then open new PR to test the point 5. Open draft PR with points 3&4 to get feedback from @sofa-reviewers
+- [#4939 [Mass] Fix rigid uniform mass](https://github.com/sofa-framework/sofa/pull/4939): issue with rigid mass matrices when the inertia matrix is not an homothety. This PR fixes this with tests but it seems that centrifugal forces are not properly computed.
+- [Issue 4954](https://github.com/sofa-framework/sofa/issues/4954) : Mass for hexahedra and quads is wrong. Distribution of the mass is wrongly computed on the element. Take a look at Caribou and what other soft does and try to compute mass matrix chape regarding the hexa shape funciton.
+- Make sure that each PR belongs to a roadmap objective (Project)
+
+
+
+### SOFA PR review
+- [#4967 [GUI] Minor cleaning in GUIManager](https://github.com/sofa-framework/sofa/pull/4967)
+→ ready
+- [#4958 [Engine.Select] Clean, extend and test MeshSubsetEngine](https://github.com/sofa-framework/sofa/pull/4958)
+→ ready
+- [#4957 [All] Add scoped timers for tracy profiler](https://github.com/sofa-framework/sofa/pull/4957)
+Change name MBKBuild to be more explicit and fit also for unbuilt scenarios. Then ready
+→ ready
+- [#4945 [FEM] Add method computeVonMisesStress in TetrahedralCorotationalForceField and option to draw them](https://github.com/sofa-framework/sofa/pull/4945)
+Need to factorise TetrahedonFEMForceField and TetrahedralCorotationalForceField at some point to remove this copy-paste. Take suggestions into account then ready 
+→ keep to review
+- [#4944 [Engine] Add draw method in NearestPointROI](https://github.com/sofa-framework/sofa/pull/4944)
+Take suggestions into account then ready 
+→ keep to review
+- [#4943 [Core] Clean public API of components](https://github.com/sofa-framework/sofa/pull/4943)
+→ see technical note
+- [#4939 [Mass] Fix rigid uniform mass](https://github.com/sofa-framework/sofa/pull/4939)
+Changeis_same with is_rigid and check dimension instead
+→ keep to review
+- [#4935 [Mass] Add unit test to test rotation of inertia matrix for rigid objects](https://github.com/sofa-framework/sofa/pull/4935)
+→ Check meaningfulness of tests
+- [#4933 [Playback] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4933)
+→ ready
+- [#4932  [SceneUtility] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4932)
+→ ready
+- [#4928 [Sofa.GUI, Plugins] Pluginize HeadlessRecorder](https://github.com/sofa-framework/sofa/pull/4928)
+→ ready
+- [#4898 [Mapping.NonLinear] Introduce AreaMapping](https://github.com/sofa-framework/sofa/pull/4898)
+→ ready
+
+
+### SOFAPYTHON3 PR review
+- [#424 Add two testing features. ](https://github.com/sofa-framework/SofaPython3/pull/424)
+Example has been added.
+→ ready
+
+
+### DOC PR review
+- [#154 doc for AreaMapping](https://github.com/sofa-framework/doc/pull/154)
+Minor suggestions
+→ ready
+- [#153 Describe src attribute](https://github.com/sofa-framework/doc/pull/153)
+Minor suggestions
+→ ready
+
+
+### Regression PR review
+- [#69 New regression in python](https://github.com/sofa-framework/Regression/pull/69)
+Regression application has been reimplemented in python. Some question resides, like which norm to use to compute errors. Discuss it in the technical discussion of the next SOFA-dev meeting.
+→ keep to review
+- [#68 Add option to set period (nb of steps)](https://github.com/sofa-framework/Regression/pull/68) 
+→ ready
+
+
+### SphFluid PR review
+- [#5 [doc] Update readme](https://github.com/sofa-framework/SofaSphFluid/pull/5)
+Remove modifications to ci.yml then ready
+→ keep to review
+- [#4 [ci] Add regression tests](https://github.com/sofa-framework/SofaSphFluid/pull/4)
+→ ready
+
+
+### SOFA PR merged within the week
+- [#4931 [Setting] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4931)
+- [#4930 [Visual] Apply new factory registration mechanism ](https://github.com/sofa-framework/sofa/pull/4930)
+- [#4946 [Spring] Enable spring by default if Data enabled is not set](https://github.com/sofa-framework/sofa/pull/4946)
+- [#4947 [GUI.Common] ArgumentParser: catch exceptions when same options are added](https://github.com/sofa-framework/sofa/pull/4947)
+- [#4927 [All] Apply renamed data on codebase](https://github.com/sofa-framework/sofa/pull/4927)
+- [#4925 [runSofa] Removed obsolete options](https://github.com/sofa-framework/sofa/pull/4925)
+- [#4916 [Collision.Detection.Intersection] Delete compat layer for intersection](https://github.com/sofa-framework/sofa/pull/4916)
+
+
+### SOFAPYTHON3 PR merged within the week
+- [#445 [Sofa.Gui] Add dependant option to not bind qt/qglviewer to Sofa.Gui (even if present)](https://github.com/sofa-framework/SofaPython3/pull/445)
+- [#432 [Bindings] Remove static SofaInitializer, call unload into each respective module and clear cache](https://github.com/sofa-framework/SofaPython3/pull/432)
+- [#409 Add way to deactivate gui bindings ](https://github.com/sofa-framework/SofaPython3/pull/409)
+
+---
 
 ## 28/08/2024
 

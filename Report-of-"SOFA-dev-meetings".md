@@ -21,6 +21,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
     5. add the check on the component state:
         - first check non-invalidity
         - then, check the validity
+
 Conclusion : keep two first points on the PR then open new PR to test the point 5. Open draft PR with points 3&4 to get feedback from @sofa-reviewers
 - [#4939 [Mass] Fix rigid uniform mass](https://github.com/sofa-framework/sofa/pull/4939): issue with rigid mass matrices when the inertia matrix is not an homothety. This PR fixes this with tests but it seems that centrifugal forces are not properly computed.
 - [Issue 4954](https://github.com/sofa-framework/sofa/issues/4954) : Mass for hexahedra and quads is wrong. Distribution of the mass is wrongly computed on the element. Take a look at Caribou and what other soft does and try to compute mass matrix chape regarding the hexa shape funciton.

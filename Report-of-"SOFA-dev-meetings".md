@@ -8,7 +8,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ### News
 
-- the [IRE project](https://ire4health.eu/about/) will save 36 months of engineering dedicated on SOFA: differentiability of SOFA will be investigated (collision)
+- The [IRE project](https://ire4health.eu/about/) will save 36 months of engineering dedicated on SOFA: differentiability of SOFA will be investigated (collision)
 - Jury for the [SOFA Awards 2024](https://www.sofa-framework.org/sofa-events/sofa-week-2024/#Awards) is being defined!
 - Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) are open: make sure to save the date and join us next November in Lille!
 

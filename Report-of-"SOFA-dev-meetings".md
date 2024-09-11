@@ -2,6 +2,83 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+
+
+## 11/09/2024
+
+### News
+
+- the [IRE project](https://ire4health.eu/about/) will save 36 months of engineering dedicated on SOFA: differentiability of SOFA will be investigated (collision)
+- Jury for the [SOFA Awards 2024](https://www.sofa-framework.org/sofa-events/sofa-week-2024/#Awards) is being defined!
+- Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) are open: make sure to save the date and join us next November in Lille!
+
+### Technical discussions
+- Implementation of [_**A Surface-to-Surface Finite Element Algorithm for Large Deformation Frictional Contact**_](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6056201/pdf/bio-17-1579_081013.pdf) --> interesting results but might be more useful in a Newton Raphson algorithm.
+Interesting to integrate it to SOFA : Open a PR to include this and try to implement the variable epsilon per element. 
+- Reimplementation of regression tests in python in [PR #69](https://github.com/sofa-framework/Regression/pull/69) : need feeback and ideas on metrics
+    - comparison of each dofs at the specified end time
+        - infinity norm
+        - mean value
+    - over several time steps
+        - compute the 75% of the infinity norm to allow some tolerance
+- Deprecation of HexahedralFEMForceFieldAndMass
+
+
+### SOFA PR review
+
+- [#4982 [FEM] Components override the template API instead of the generic one](https://github.com/sofa-framework/sofa/pull/4982)
+Missing some changes: it should include Masses from [#4982](https://github.com/sofa-framework/sofa/pull/4943).
+→ wip
+- [#4945 [FEM] Add method computeVonMisesStress in TetrahedralCorotationalForceField and option to draw them](https://github.com/sofa-framework/sofa/pull/4945)
+Conflicts and take reviews
+→ wip
+- [#4943 [Core] Clean public API of components](https://github.com/sofa-framework/sofa/pull/4943)
+A first PR [#4982](https://github.com/sofa-framework/sofa/pull/4982) has been open to introduce the two first points. Comment has been made on adding a prefix on delegates `doFunctionName()`. A PR with compat layer should be done to add this to the Core. Maybe wait the next release cycle to give enought delay for those changes --> add v25.06 milestone for this breaking PR
+→ keep to review
+- [#4906 [Mapping.NonLinear] Introduce VolumeMapping ](https://github.com/sofa-framework/sofa/pull/4906)
+Wait for maths
+→ keep to review
+- [#4878 [SofaCUDA,SofaDistanceGrid] Move DistanceGrid CUDA files in a SofaDistanceGrid extension](https://github.com/sofa-framework/sofa/pull/4878)
+Compilation issue on Windows. Modernize the CUDA Cmake before this PR. This plugin adds C source file, making it harder than other reordering done before. Problem arise from the fact that CMake passes compile option to NVCC that the compiler doesn't understand. 
+→ wip
+
+### SOFAPYTHON3 PR review
+- [#446 Bump actions/download-artifact from 2 to 4.1.7 in /.github/workflows](https://github.com/sofa-framework/SofaPython3/pull/446)
+TODO : apply patch by Alex
+→ keep to review
+- [#424 Add two testing features ](https://github.com/sofa-framework/SofaPython3/pull/424)
+Rebase ongoing
+→ ready
+
+
+### SOFA PR merged within the week
+- [#4980 [FEM.Elastic] missing override keyword](https://github.com/sofa-framework/sofa/pull/4980)
+- [#4944 [Engine] Add draw method in NearestPointROI](https://github.com/sofa-framework/sofa/pull/4944)
+- [#4852 [FEM.Elastic] Some FEM inherits from BaseLinearElasticityFEMForceField](https://github.com/sofa-framework/sofa/pull/4852)
+- [#4933 [Playback] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4933)
+- [#4971 [all] Cleanings on debug symbols](https://github.com/sofa-framework/sofa/pull/4971)
+- [#4967 [GUI] Minor cleaning in GUIManager](https://github.com/sofa-framework/sofa/pull/4967)
+- [#4957 [All] Add scoped timers for tracy profiler](https://github.com/sofa-framework/sofa/pull/4957)
+- [#4958 [Engine.Select] Clean, extend and test MeshSubsetEngine](https://github.com/sofa-framework/sofa/pull/4958)
+- [#4932  [SceneUtility] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4932)
+- [#4928 [Sofa.GUI, Plugins] Pluginize HeadlessRecorder](https://github.com/sofa-framework/sofa/pull/4928)
+
+### SOFAPYTHON3 PR merged within the week
+- [#447 Use PyMem_RawFree when resetting PythonEnvironmentData](https://github.com/sofa-framework/SofaPython3/pull/447)
+
+
+### SOFAGLFW PR merged within the week
+- [#131 Bump actions/download-artifact from 2 to 4.1.7 ](https://github.com/sofa-framework/SofaGLFW/pull/131)
+
+### DOC PR merged within the week
+- [#153 Describe src attribute](https://github.com/sofa-framework/doc/pull/153)
+- [#154 doc for AreaMapping](https://github.com/sofa-framework/doc/pull/154)
+
+### REGRESSION PR merged within the week
+- [#68 Add option to set period (nb of steps)](https://github.com/sofa-framework/Regression/pull/68)
+
+---
+
 ## 04/09/2024
 
 ### News

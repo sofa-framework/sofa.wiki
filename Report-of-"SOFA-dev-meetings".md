@@ -2,7 +2,41 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+## 18/09/2024
 
+### News
+
+- Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week/) are open: make sure to save the date and join us next November in Lille!
+
+### Technical discussions
+- List hot topics to prepare [SOFA Technical Committee](https://www.sofa-framework.org/sofa-events/sofa-week-2024/#STC)
+- Presentation of the Slicer-SOFA extension by Rafael Palomar -> [github project](https://github.com/Slicer/SlicerSOFA)
+
+
+
+### PR review
+#### SOFA PR review
+No PR review has been done due to external presentation. 
+
+### PR merged within the week
+#### SOFA PR merged
+- [#4999 [LinearSolver.Direct] Fix packaging](https://github.com/sofa-framework/sofa/pull/4999)
+- [#4975 [ODESolver] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4975)
+- [#4906 [Mapping.NonLinear] Introduce VolumeMapping ](https://github.com/sofa-framework/sofa/pull/4906)
+
+#### SOFAPYTHON3 PR merged
+- [#452 Update __init__.py](https://github.com/sofa-framework/SofaPython3/pull/452)
+- [#448 CI upload artifact version update](https://github.com/sofa-framework/SofaPython3/pull/448)
+- [#451 Update __init__.py](https://github.com/sofa-framework/SofaPython3/pull/451)
+- [#424 Add two testing features ](https://github.com/sofa-framework/SofaPython3/pull/424)
+
+#### BEAMADAPTER PR merged
+- [#157 [ci] Sanitize the github workflow](https://github.com/sofa-framework/BeamAdapter/pull/157)
+
+#### REGRESSION PR merged
+- [#70 Sanitize the github workflow](https://github.com/sofa-framework/Regression/pull/70)
+
+---
 
 ## 11/09/2024
 

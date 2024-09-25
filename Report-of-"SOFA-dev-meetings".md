@@ -2,6 +2,102 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+
+
+## 25/09/2024
+
+### News
+
+- Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week-2024/) are open. Meet the first [registered participants and industrial demos](https://www.sofa-framework.org/sofa-events/sofa-week-2024/#Participants)!
+- New paper from NTNU with SOFA [Haptic Rendering of Arthroscopic Meniscus Examination in SOFA](https://ieeexplore.ieee.org/abstract/document/10670937)
+- Meeting about differentiable simulation coming soon
+- Update BGFX
+    - Done : CMake, integration within SOFA
+    - no repository yet but branches in GLFW and a BGFX plugin
+    - remaining work: implementation of the DrawTools
+- PhD defense of Tanguy Naver on October 4th at 2pm
+
+
+### Technical discussions
+- List hot topics to prepare [SOFA Technical Committee](https://www.sofa-framework.org/sofa-events/sofa-week-2024/#STC)
+- We could remove the folder: [examples/Tutorials/OldTutorials/](https://github.com/sofa-framework/sofa/blob/master/examples/Tutorials/OldTutorials) using old files, formats etc.
+- Prototype of a static ObjectFactory: this would reqiure an ObjectFactory per SOFA module
+
+
+### PR review
+#### SOFA PR review
+- [#5016 [LinearAlgebra] Rename class MatrixSubstraction to MatrixSubtraction](https://github.com/sofa-framework/sofa/pull/5016)
+Does not compile yet, then probably fast merge
+→ wip
+- [#5015 [DefaultType] Fix RigidDeriv name](https://github.com/sofa-framework/sofa/pull/5015)
+→ ready
+- [#5012 [Topology] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5012) 
+[#5011 [LinearSolver] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5011) 
+[#5010 [Engine] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5010) 
+All these PR use the new factory. It removes the aliases, missing licenses, fixing associated scenes (also in plugins).
+→ ALL PR to review
+- [#5006 [Mapping.NonLinear] A base class for (almost) all non linear mappings](https://github.com/sofa-framework/sofa/pull/5006)
+Private variables could be renamed with `K`  would become `m_geometricStiffnessMatrix`
+→ wip
+- [#5003 [Constraint.Lagrangian] Add augmented lagrangians](https://github.com/sofa-framework/sofa/pull/5003)
+Seems to be ready for review, we should take some time. CI somplains on MacOS about linking, check restarting the compilation
+→ keep to review
+- [#5002 [FrameSpringForceField] Fix invalid data field's name](https://github.com/sofa-framework/sofa/pull/5002)
+→ ready
+- [#4991 [Collision] ADD optional viscous friction at sliding  contact points](https://github.com/sofa-framework/sofa/pull/4991)
+MOR need to be fixed (we will take care of it) and take reviews into account regarding the object registration. Later, the contact API should be refactored
+→ wip
+- [#4985 [Core] Deprecate the class DevBaseMonitor](https://github.com/sofa-framework/sofa/pull/4985)
+Ongoing work
+→ keep to review
+- [#4945 [FEM] Add method computeVonMisesStress in TetrahedralCorotationalForceField and option to draw them](https://github.com/sofa-framework/sofa/pull/4945)
+Take suggestions into account then ready
+→ wip
+- [#4943 [Core] Clean pu blic API of components](https://github.com/sofa-framework/sofa/pull/4943)
+Create an associated issue listing all steps
+→ postponed
+- [#4878 [SofaCUDA,SofaDistanceGrid] Move DistanceGrid CUDA files in a SofaDistanceGrid extension](https://github.com/sofa-framework/sofa/pull/4878)
+Rebase after having merge [#4990](https://github.com/sofa-framework/sofa/pull/4990) and change back CudaDistanceGrid to OFF and do a PR in CI repository.
+→ keep to review
+- [#3928 [Mass] Replace doUpdateInternal by callback: MeshMatrixMass](https://github.com/sofa-framework/sofa/pull/3928)
+PR is ready for review after a long time. Just a scene is failing (regression) but it is completely instable. Investigate why.
+→ keep to review
+
+
+#### SOFAPYTHON3 PR review
+- [#458 Fix missing plugins](https://github.com/sofa-framework/SofaPython3/pull/458)
+→ ready
+
+#### SOFAGLFW PR review
+- [#132 MacOS: dont change workding directory when glfwinit()](https://github.com/sofa-framework/SofaGLFW/pull/132)
+MacOS, glfwInit change the current working directory. Giving this hint avoids doing the change
+→ ready
+
+
+#### REGRESSION PR review
+- [#69 New regression in python](https://github.com/sofa-framework/Regression/pull/69)
+Export done in json which is not that satisfactory for Erik, why not using csv. Change format, regenerate all references and test the CI with these new references. Hopefully before [STC#18](https://www.sofa-framework.org/sofa-events/sofa-week-2024/#STC)
+→ wip
+
+### PR merged within the week
+#### SOFA PR merged
+- [#4983 [MechanicalLoad] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4983)
+- [#4976 [IO] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4976)
+- [#4977  [Controller, Haptics, Diffusion] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4977)
+- [#4981 [LinearSystem] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/4981)
+- [#4996 [Mapping.Linear] Use links instead of raw pointers](https://github.com/sofa-framework/sofa/pull/4996)
+- [#4982 [FEM] Components override the template API instead of the generic one](https://github.com/sofa-framework/sofa/pull/4982)
+- [#4995 [all] Use isComponentStateValid](https://github.com/sofa-framework/sofa/pull/4995)
+
+#### SOFAPYTHON3 PR merged
+- [#455 Fix missing name in ClassEntry Binding_ObjectFactory.cpp](https://github.com/sofa-framework/SofaPython3/pull/455)
+- [#454 Fix missing plugin and deprecation](https://github.com/sofa-framework/SofaPython3/pull/454)
+
+
+---
+
+
+
 ## 18/09/2024
 
 ### News

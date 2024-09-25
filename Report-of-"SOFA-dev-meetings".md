@@ -49,7 +49,7 @@ No PR review has been done due to external presentation.
 ### Technical discussions
 - Implementation of [_**A Surface-to-Surface Finite Element Algorithm for Large Deformation Frictional Contact**_](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6056201/pdf/bio-17-1579_081013.pdf) --> interesting results but might be more useful in a Newton Raphson algorithm.
 Interesting to integrate it to SOFA : Open a PR to include this and try to implement the variable epsilon per element. 
-- Reimplementation of regression tests in python in [PR #69](https://github.com/sofa-framework/Regression/pull/69) : need feeback and ideas on metrics
+- Reimplementation of regression tests in python in [PR #69](https://github.com/sofa-framework/Regression/pull/69) : need feedback and ideas on metrics
     - comparison of each dofs at the specified end time
         - infinity norm
         - mean value

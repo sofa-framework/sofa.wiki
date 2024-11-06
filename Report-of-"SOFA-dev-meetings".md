@@ -3,6 +3,63 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+
+
+## 06/11/2024
+
+### News
+
+- Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week-2024/) are open. It's now time for all developers to register: https://www.sofa-framework.org/sofa-events/sofa-week-2024/registration/
+→ Meet the first [registered participants and industrial demos](https://www.sofa-framework.org/sofa-events/sofa-week-2024/#Participants)! 
+- Feedback from the "Reseaux Thématiques" Inria: summary to be done later this week
+- Intership topics to come
+
+
+### Technical discussions
+- Update from STC with consortium members
+    - Cosserat plugin will be added in the CI
+    - InvertibleFVM, SensableEmulation, SofaSimpleGui plugins will be archived
+- Information further to the development of the [RigidBodyDynamics plugin ](https://github.com/olivier-roussel/Sofa.RigidBodyDynamics)
+    - URDF models can be loaded in SOFA
+    - Built-in Pinocchio feature: geometry, Jacobian (and transpose)
+    - Example being developed with an haptic hand grasping a sponge
+    - To be done: autocollision, parse SRDF format, CI integration
+- Nix integration [#5059](https://github.com/sofa-framework/sofa/pull/5059)
+- Migration of the Conda recipe using `rattler-build` 
+    - Tool to generate conda packages from conda recipe
+    - Faster to generate, less verbosity (avoid overlinking/overdepending)
+    - Improved feature (experimental): multi-output. Looking forward to it!
+- [#5087 [LinearAlgebra] CompressedRowSparseMatrixConstraint: make consistent the serialization/deserialization process](https://github.com/sofa-framework/sofa/pull/5087)
+    - Infinite loop due to inconsistent format
+    - Serialization can be used to save and to visualize in GUI
+    - We could implement a new "pretty" print function, used in Widget or in Python
+
+
+
+### PR review
+#### SOFAPYTHON3 PR review
+- [#461 Proposal for code helper to fix the binding docstring to make code documentation and completion happy](https://github.com/sofa-framework/SofaPython3/pull/461)
+Same 
+→ keep to review
+- [#457 Example on how fix type forward declaration in the binding](https://github.com/sofa-framework/SofaPython3/pull/457)
+PR looks clean :+1:  but I would need some insight (the link with #456)
+→ keep to review
+- [#453 Add stubgen autogeneration](https://github.com/sofa-framework/SofaPython3/pull/453)
+Why not using python script instead of bash. It might also need #456 and #461 Let's rediscuss it.
+→ keep to review
+- [#449 Updated version of documentation](https://github.com/sofa-framework/SofaPython3/pull/449)
+Deep review to be done
+→ keep to review
+
+
+### PR merged within the week
+- [#5085 [CUDA] Update CudaHexahedronTLEDForceField.cpp](https://github.com/sofa-framework/sofa/pull/5085)
+- [#5037 [LinearAlgebra] Add CompressedRowSparseMatrixConstraint tests](https://github.com/sofa-framework/sofa/pull/5037)
+- [#5070 [Mapping] Deprecate module Sofa.Component.Mapping.MappedMatrix](https://github.com/sofa-framework/sofa/pull/5070)
+
+
+
+---
 ## 02/10/2024
 
 ### News

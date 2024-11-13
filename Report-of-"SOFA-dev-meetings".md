@@ -3,6 +3,79 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+## 13/11/2024
+
+### News
+
+- Registrations for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week-2024/) are open. It's now time for all developers to register: https://www.sofa-framework.org/sofa-events/sofa-week-2024/registration/
+→ Meet the first [registered participants and industrial demos](https://www.sofa-framework.org/sofa-events/sofa-week-2024/#Participants)! 
+- Student project: presented on Dec 5th
+- SOFA Symposium 2024: [final conference program](https://www.sofa-framework.org/sw24/program)
+
+### Technical discussions
+- [#5081 [Core] Fix isSet flag when setting a link to a not-yet created data](https://github.com/sofa-framework/sofa/pull/5081)
+Suggestion to add a test with a wrong link. Creation of the object with a wrong link does not send an error/warning. Link can therefore be set bu invalid if the parent is invalid.
+Ideas: 
+    - add an additional checker when data isLinked and getParent is null
+    - Remove lazy link (might be braking for XML) and use strong link
+- New PR [#57](https://github.com/sofa-framework/ci/pull/57) including the Cosserat plugin in the CI. Let's make a PR including it in SOFA, thus allowing to fix errors and problems in the PR before updating the CI config.
+- Find solution for RAM shortage on Ubuntu compilation (due to CGAL plugin compilation)
+    - Use more swap
+    - Use zram
+    - Skip the file
+    - Use more efficient linker
+
+### PR review
+#### SOFA PR review
+- [#5082 [Core] Constexprification of VecId](https://github.com/sofa-framework/sofa/pull/5082)
+Each time we were accessing a state vector, a new instance of the VecId class was created. This is not the case anymore with this PR. A compatibility layer could be added with a namespace (named with the class name VecCoordId/VecDerivId) including free functions.
+→ wip
+- [#5081 [Core] Fix isSet flag when setting a link to a not-yet created data](https://github.com/sofa-framework/sofa/pull/5081)
+See technical discussions
+→ ready
+- [#5079 [Test] Refactor Mapping_test](https://github.com/sofa-framework/sofa/pull/5079)
+Make class easier to read.
+→ keep to review
+- [#5075 [Core] Test for nullptr in force field creation](https://github.com/sofa-framework/sofa/pull/5075)
+→ ready
+- [#5062 [Helper] A static alternative to OptionsGroup: SelectableItem](https://github.com/sofa-framework/sofa/pull/5062)
+Still an issue : difficult to have an imgui widget for each new option group. Might be fixed by modifying the behavior of `Data::getValueTypeString`. Wait for fix in GLFW and possibly add a ci-depends on
+→ keep to review 
+- [#5059 [workflow][Nix] initial packaging & flake](https://github.com/sofa-framework/sofa/pull/5059)
+Test it more and try to fix the ubuntu runtime
+→ keet to review
+- [#5056 [Config] Upgrade to C++20](https://github.com/sofa-framework/sofa/pull/5056)
+Make the current code compatible with C++20 and update the compile flag. Separate in two PR so that the compile flag is modified separately.
+→ ready
+- [#5042 [All] Clean collision detection in FreeMotionAnimationLoop](https://github.com/sofa-framework/sofa/pull/5042)
+→ ready
+- [#3928 [Mass] Replace doUpdateInternal by callback: MeshMatrixMass](https://github.com/sofa-framework/sofa/pull/3928)
+Share a scene with access to the mass matrix, highlighting the issue.
+→ wip
+
+
+#### SOFAPYTHON3 PR review
+- [#461 Proposal for code helper to fix the binding docstring to make code documentation and completion happy](https://github.com/sofa-framework/SofaPython3/pull/461)
+Hard to read the diff since it includes the commits from #457. The changes allow to improve the doc string in stubgen.
+→ wip (wait for #457)
+- [#457 Example on how fix type forward declaration in the binding](https://github.com/sofa-framework/SofaPython3/pull/457)
+To be able to deploy it we will need to have an extensive documentation on why and how to do this. 
+→ wip
+- [#453 Add stubgen autogeneration](https://github.com/sofa-framework/SofaPython3/pull/453)
+Take comment into account
+→ wip
+- [#449 Updated version of documentation](https://github.com/sofa-framework/SofaPython3/pull/449)
+Since the entire PR is fine and the GitHub action should be assessed, we would suggest to remove the action from the PR and merge. It would allow to test the action separately.
+→ wip
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5107 [GitHub] Remove dev meeting action](https://github.com/sofa-framework/sofa/pull/5107)
+- [#5094 [Mapping.Linear] Test IdentityMapping](https://github.com/sofa-framework/sofa/pull/5094)
+- [#5077 [Mapping.NonLinear] Add tests for DistanceMultiMapping](https://github.com/sofa-framework/sofa/pull/5077
+
+---
 
 
 ## 06/11/2024

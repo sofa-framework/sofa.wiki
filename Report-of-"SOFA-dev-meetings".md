@@ -3,6 +3,101 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 20/11/2024
+
+### News
+
+- Last week to register for the [SOFA Week 2024](https://www.sofa-framework.org/sofa-events/sofa-week-2024/)!
+→ Meet the first [registered participants and industrial demos](https://www.sofa-framework.org/sofa-events/sofa-week-2024/#Participants)! 
+- SOFA Symposium 2024: [final conference program](https://www.sofa-framework.org/sw24/program)
+- SOFA Technical Comitee #18: [final program available](https://www.sofa-framework.org/stc18/program)
+
+
+### Technical discussions
+- [#5126 [Core] Modern visitor creation](https://github.com/sofa-framework/sofa/pull/5126)
+While working on the visitor definition, Alex proposes two alternative methods: the creation of classical SOFA visitors or a new implementation of the original visitor design pattern. It is a known pattern, slightly more verbous but the implementation follows modern C++ format (accept combined with lambda). A second version of these modern visitors is presented (see MechanicalOperations.cpp) with a function e.g. `makeMechanicalVisitor`. This might lead to code duplication.
+Objective is to improve the visitor readability at first sight. This work is done with the objective to apply visitors on a "mapping-based graph".
+→ draft
+
+
+### PR review
+#### SOFA PR review
+
+- [#5104 [Core] Introduction of strong types](https://github.com/sofa-framework/sofa/pull/5104)
+Introduce strong types to explicit the role of some variables. Avoid the use of implicit casts and force hte user to know what he is using. Use `sreal`  then ready
+→ ready
+- [#5102 [Mapping.Linear] Introduce CellAveragingMapping](https://github.com/sofa-framework/sofa/pull/5102)
+Ongoing work: averaging the volume of surrounding tetra on a node so that it reduces the number of constraints. But for now, it is not yet working.
+→ wip
+- [#5098 [Simulation.Core] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5098)
+Add registerObjects method to fit the rest of the plugins to be able to register them in another factory
+→ then ready
+- [#5097 [GL, GUI] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5097)
+→ ready
+- [#5096 [runSofa,Helper] Changes screenshots and config directories location](https://github.com/sofa-framework/sofa/pull/5096)
+This links with [#4926](https://github.com/sofa-framework/sofa/pull/4926) from @fredroy, wait for Damien's feedback
+→ wip
+- [#5087 [LinearAlgebra] CompressedRowSparseMatrixConstraint: make consistent the serialization/deserialization process](https://github.com/sofa-framework/sofa/pull/5087)
+→ ready
+- [#5082 [Core] Constexprification of VecId #5082](https://github.com/sofa-framework/sofa/pull/5082)
+Deprecation has been added to the API, few conflicts to solve then ready
+→ keep to review then ready
+- [#5062 [Helper] A static alternative to OptionsGroup: SelectableItem](https://github.com/sofa-framework/sofa/pull/5062)
+DataSelectableItem do not get dynamically cast as a SelectableItem. The Widget mechanism relies on this BaseData cast on a templated Data<>. Might be fixed by introducing a DataCast method in the Data class. 
+→ wip
+- [#5059 [workflow][Nix] initial packaging & flake](https://github.com/sofa-framework/sofa/pull/5059)
+The issue with Wayland has been fixed. To be tested !!!!
+→ keep to review then ready
+- [#5025 [Constraint.Projective] Make LinearVelocityProjectiveConstraint work with FreeMotionAL](https://github.com/sofa-framework/sofa/pull/5025) 
+Add regression and in another PR rename the variable `finished`
+→ keep to review then ready
+- [#5003 [Constraint.Lagrangian] Add augmented lagrangians](https://github.com/sofa-framework/sofa/pull/5003)
+→ last review then ready
+
+
+#### SOFAPYTHON3 PR review
+- [#468 Python packaging automation](https://github.com/sofa-framework/SofaPython3/pull/468)
+→ close and rediscuss (Paul and Damien)
+- [#465 Nix: initial packaging & flake](https://github.com/sofa-framework/SofaPython3/pull/465)
+→ wait for [#5059](https://github.com/sofa-framework/sofa/pull/5059)
+- [#461 Proposal for code helper to fix the binding docstring to make code documentation and completion happy](https://github.com/sofa-framework/SofaPython3/pull/461)
+→ wip
+- [#457 Example on how fix type forward declaration in the binding](https://github.com/sofa-framework/SofaPython3/pull/457)
+→ wip
+- [#453 Add stubgen autogeneration](https://github.com/sofa-framework/SofaPython3/pull/453)
+Fusion with 468 is needed + translation in python. Make it modularizable to specify the modules names
+→ wip
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5129 [all] Minor esthetic changes](https://github.com/sofa-framework/sofa/pull/5129)
+- [#5109 [Constraint] Clean BilateralLagrangianConstraint](https://github.com/sofa-framework/sofa/pull/5109)
+- [#5103 [Config] Minor cleaning of config.h](https://github.com/sofa-framework/sofa/pull/5103)
+- [#5079 [Test] Refactor Mapping_test](https://github.com/sofa-framework/sofa/pull/5079)
+- [#5122 [example] Update scene to display colors representing triangle areas](https://github.com/sofa-framework/sofa/pull/5122)
+- [#5121 [Type] Consistent string to color conversion](https://github.com/sofa-framework/sofa/pull/5121)
+- [#5120 [GL.Component] Fix min max computation in DataDisplay](https://github.com/sofa-framework/sofa/pull/5120)
+- [#5119 [test] Add test on Data link between 1d vectors](https://github.com/sofa-framework/sofa/pull/5119)
+- [#5081 [Core] Fix isSet flag when setting a link to a not-yet created data](https://github.com/sofa-framework/sofa/pull/5081)
+- [#5118 [Gl.Component] Swap data description in OglColorMap](https://github.com/sofa-framework/sofa/pull/5118)
+- [#5075 [Core] Test for nullptr in force field creation](https://github.com/sofa-framework/sofa/pull/5075)
+- [#5056 [all] Compatibility with C++20](https://github.com/sofa-framework/sofa/pull/5056)
+- [#5042 [All] Clean collision detection in FreeMotionAnimationLoop](https://github.com/sofa-framework/sofa/pull/5042)
+
+#### SOFAPYTHON3 PR merged
+- [#449 Updated version of documentation](https://github.com/sofa-framework/SofaPython3/pull/449)
+
+
+#### DOC PR merged
+- [#160 Fix parameter inputs in NeoHookean](https://github.com/sofa-framework/doc/pull/160)
+- [#158 Add section on mappings nomenclature](https://github.com/sofa-framework/doc/pull/158)
+- [#159 Line break to fix markdown rendering](https://github.com/sofa-framework/doc/pull/159)
+
+---
+
 ## 13/11/2024
 
 ### News

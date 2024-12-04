@@ -24,7 +24,7 @@ Objective is to improve the visitor readability at first sight. This work is don
 #### SOFA PR review
 
 - [#5104 [Core] Introduction of strong types](https://github.com/sofa-framework/sofa/pull/5104)
-Introduce strong types to explicit the role of some variables. Avoid the use of implicit casts and force hte user to know what he is using. Use `sreal`  then ready
+Introduce strong types to explicit the role of some variables. Avoid the use of implicit casts and force the user to know what he/she is using. Use `sreal` then ready
 → ready
 - [#5102 [Mapping.Linear] Introduce CellAveragingMapping](https://github.com/sofa-framework/sofa/pull/5102)
 Ongoing work: averaging the volume of surrounding tetra on a node so that it reduces the number of constraints. But for now, it is not yet working.

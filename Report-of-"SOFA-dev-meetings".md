@@ -43,7 +43,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 ### PR review
 #### SOFA PR review
 - [#5133 [Helper] PluginManager: support loading from Non-MSVC Multi-Configuration Build](https://github.com/sofa-framework/sofa/pull/5133)
-See technical discussions
+See technical discussions. Wait for v24.12 branch creation then merge
 → ready
 - [#5114 [Helper] Add Accessors for Array types](https://github.com/sofa-framework/sofa/pull/5114)
 → ready

@@ -3,6 +3,102 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+
+# 04/12/2024
+
+### News
+- Last week our annual event, the [SOFA Week 2024](https://www.sofa-framework.org/about/news/the-sofa-week-2024-experience/), gathered more than 70 participants on site in Lille! It was a pleasure to meet the community, listen to the high quality presentations and test the demos during the symposium day. 
+→ The quality of this event is down to you, your involvement in the project makes it possible. A big thank you to you all!
+- The 18th SOFA Technical Committee took place during the three last days of the week. Stay tuned for the roadmap to the v25.06 release!
+- As 2024 is coming to its end, christmas bells are ringing to remind us that it is the moment to publish the second minor release of the year: the v24.12. In this process the branch v24.12 will soon be created. 
+→ If you've got some changes you need in this release **it is now time to make a PR and milestone it for v24.12**
+    - Dec 11th: next dev meeting, all PR are milestoned and only v24.12 PR will be reviews and merged (by 13th)
+    - Dec 20th: release objective date
+    
+
+
+### Technical discussions
+- Slicer-SOFA: Boost seems to be an issue. boost is header only in SOFA. It is still used in:
+    - Topology : dependency to boot for graph structure 
+    - Shared pointers: `intrusive_ptr` some programming work to be done to replace it
+    - Maybe put boost as a `find_or_fetch`
+- [#5148 [Config] Introduce SOFA modules data structure](https://github.com/sofa-framework/sofa/pull/5148)
+    - Interesting feature to bring autocompletion and explicit dependency
+    - Autocompletion for SofaPython3 is similar
+    - CMake could automatically generate this Modules.h (used both for the SOFA and SofaPython3 uses)
+    - A test could be added from CMake checking all Sofa.Component.* modules and comparing with the Modules.h
+- [#5133 [Helper] PluginManager: support loading from Non-MSVC Multi-Configuration Build](https://github.com/sofa-framework/sofa/pull/5133)
+    - XCode does like MSVC and create folders in multi-configuration build
+    - When loading libraries at compilation time, we need to know whether we are in debug or release
+    - PluginManager encapsulate the knowledge of the config
+    - Milestoned v25.06 and then could be merged as is
+    - For later, symbols could even be made `PUBLIC`, we would just need to check other plugins (SofaCUDA, SofaPython3)
+- Reactivate warnings for deprecated registration mechanism
+- Further to the v24.12 release, SofaGLFW will be made the default GUI
+    - Activate and auto-fetch it by default
+    - Remove the Qt dependency and make the old GUI as a plugin
+    - Merge the SofaGLFW plugin in the SOFA source code
+
+
+### PR review
+#### SOFA PR review
+- [#5133 [Helper] PluginManager: support loading from Non-MSVC Multi-Configuration Build](https://github.com/sofa-framework/sofa/pull/5133)
+See technical discussions
+→ ready
+- [#5114 [Helper] Add Accessors for Array types](https://github.com/sofa-framework/sofa/pull/5114)
+→ ready
+- [#5111 [Config] Upgrade to C++20](https://github.com/sofa-framework/sofa/pull/5111)
+Wait for v24.12 branch creation then merge
+→ ready
+- [#5106 [Mapping] Implement tetrahedral-topological changes in SubsetTopologicalMapping](https://github.com/sofa-framework/sofa/pull/5106)
+Take time to dig that matter
+→ keep to review
+- [#5104 [Core] Introduction of strong types](https://github.com/sofa-framework/sofa/pull/5104)
+→ ready
+- [#5098 [Simulation.Core] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5098)
+wait for Hugo's last review
+→ then ready
+- [#5097 [GL, GUI] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5097)
+wait for Hugo's last review
+→ then ready
+- [#5096 [runSofa,Helper] Changes screenshots and config directories location](https://github.com/sofa-framework/sofa/pull/5096)
+Wait for damien's ffeedback
+→ keep to review
+- [#5087 [LinearAlgebra] CompressedRowSparseMatrixConstraint: make consistent the serialization/deserialization process](https://github.com/sofa-framework/sofa/pull/5087)
+→ ready
+- [#5082 [Core] Constexprification of VecId](https://github.com/sofa-framework/sofa/pull/5082)
+→ wait for CI then ready
+- [#5062 [Helper] A static alternative to OptionsGroup: SelectableItem](https://github.com/sofa-framework/sofa/pull/5062)
+Merge PR in SofaGLFW first
+→ ready
+- [#5059 [workflow][Nix] initial packaging & flake](https://github.com/sofa-framework/sofa/pull/5059)
+Filter the GitHub Action for sofa-framework / branch master / v\*\*
+→ then ready
+- [#5025 [Constraint.Projective] Make LinearVelocityProjectiveConstraint work with FreeMotionAL](https://github.com/sofa-framework/sofa/pull/5025)
+Changes to take into account + change `finished` name.
+→ keep to review
+- [#5003 [Constraint.Lagrangian] Add augmented lagrangians](https://github.com/sofa-framework/sofa/pull/5003)
+Changes to take into account
+→ keep to review
+
+
+
+
+#### SOFAGLFW PR review
+- [#139 Set global scale from the settings at startup](https://github.com/sofa-framework/SofaGLFW/pull/139)
+→ ready
+
+#### REGRESSION PR review
+- [#72 Add references for new exemples](https://github.com/sofa-framework/Regression/pull/72)
+→ wait for [#5025](https://github.com/sofa-framework/sofa/pull/5025)
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5146 [Backward] Fix typo](https://github.com/sofa-framework/sofa/pull/5146)
+
+
+---
+
 # 20/11/2024
 
 ### News

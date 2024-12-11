@@ -3,6 +3,78 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 11/12/2024
+
+### News
+
+- The open source SOFA project has been awarded by the Jury's Prize of the French OpenSource Software Committee (COSO): https://www.sofa-framework.org/about/news/coso-award-2024/
+- As 2024 is coming to its end, christmas bells are ringing to remind us that it is the moment to publish the second minor release of the year: the v24.12. In this process the branch v24.12 will soon be created. 
+→ If you've got some changes you need in this release **it is now time to make a PR and milestone it for v24.12**
+    - Dec 11th: next dev meeting, all PR are milestoned and only v24.12 PR will be reviews and merged (by 13th)
+    - Dec 20th: release objective date
+
+### Technical discussions
+
+- SOFA-dev mailing list: create a short survey to evaluate its interest
+- [#5155 [Core, Simulation.Core] Registration: (re)enable deprecation warnings](https://github.com/sofa-framework/sofa/pull/5155)
+    - Messages could be addressed to developer only (using `dmsg` based on the CMake flag `SOFA_WITH_DEVTOOLS`)
+- [#5152 [All] Fix visualisation](https://github.com/sofa-framework/sofa/pull/5152)
+    - Test to remove the inheritance of VisualStyle from VisualModel
+    - VisualParams are a kind of singleton
+    - This topic is very similar to the gravity
+    - Need to create an issue detailing the steps for a future refactoring project
+- We should make sure that the CMake flag `SOFA_WITH_DEVTOOLS` should be set to FALSE in the Release
+
+
+### PR review
+#### SOFA PR review
+- [#5156 [All] Remove spam warnings](https://github.com/sofa-framework/sofa/pull/5156)
+Ready for merge just need a rebase
+→ ready
+- [#5155 [Core, Simulation.Core] Registration: (re)enable deprecation warnings](https://github.com/sofa-framework/sofa/pull/5155)
+→ see technical discussions
+- [#5152 [All] Fix visualisation](https://github.com/sofa-framework/sofa/pull/5152)
+→ see technical discussions
+- [#5124 [Visual] Move, rename and clean OglCylinderModel](https://github.com/sofa-framework/sofa/pull/5124)
+Take into account the review about the cache and fix conflicts
+→ wip
+- [#5025 [Constraint.Projective] Make LinearVelocityProjectiveConstraint work with FreeMotionAL](https://github.com/sofa-framework/sofa/pull/5025)
+Tests were added, checks of the flag are not cleaned. Last thing to be done: factorize the check of flags as one function `bool isConstraintActive()`
+→ then ready
+- [#5003 [Constraint.Lagrangian] Add augmented lagrangians](https://github.com/sofa-framework/sofa/pull/5003)
+→ ready
+- [#4991 [Collision] ADD optional viscous friction at sliding  contact points](https://github.com/sofa-framework/sofa/pull/4991)
+→ Moved to the v25.06 milestone
+- [#4750 [Spring] Add fixed weak constraint and examples](https://github.com/sofa-framework/sofa/pull/4750)
+Compilation is failing, now a clean inheritance is added. The data `point` defining the indices of the points selected for the springs. It has been renamed `indices` which makes this PR breaking.
+→ to review
+
+
+#### SOFAPYTHON3 PR review
+- [#472 [Simulation] Add initRoot binding](https://github.com/sofa-framework/SofaPython3/pull/472)
+The fact that the user need to perform this init is somewhat a flaw of the API. We should find a better way to handle the initialization.
+→ ready 
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5097 [GL, GUI] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5097)
+- [#5098 [Simulation.Core] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5098)
+- [#5147 [CollisionOBBCapsule] Fix Capsule destructor](https://github.com/sofa-framework/sofa/pull/5147)
+- [#5136 [Spring] Add warning when user tries to override MeshSpringForcefield indices](https://github.com/sofa-framework/sofa/pull/5136)
+- [#5082 [Core] Constexprification of VecId](https://github.com/sofa-framework/sofa/pull/5082)
+- [#5114 [Helper] Add Accessors for Array types](https://github.com/sofa-framework/sofa/pull/5114)
+- [#5115 [Mapping.Linear] Cleaning of SubsetMultiMapping](https://github.com/sofa-framework/sofa/pull/5115)
+- [#5104 [Core] Introduction of strong types](https://github.com/sofa-framework/sofa/pull/5104)
+- [#5087 [LinearAlgebra] CompressedRowSparseMatrixConstraint: make consistent the serialization/deserialization process](https://github.com/sofa-framework/sofa/pull/5087)
+- [#5062 [Helper] A static alternative to OptionsGroup: SelectableItem](https://github.com/sofa-framework/sofa/pull/5062)
+- [#5059 [workflow][Nix] initial packaging & flake](https://github.com/sofa-framework/sofa/pull/5059)
+
+#### SOFAGLFW PR merged
+- [#139 Set global scale from the settings at startup](https://github.com/sofa-framework/SofaGLFW/pull/139)
+
+
+---
 
 # 04/12/2024
 

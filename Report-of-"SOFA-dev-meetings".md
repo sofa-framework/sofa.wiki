@@ -3,6 +3,81 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 18/12/2024
+
+### News
+
+- The open source SOFA project has been [awarded by the Jury's Prize](https://www.sofa-framework.org/about/news/coso-award-2024/) of the French OpenSource Software Committee (COSO)
+- Read our article about the [SOFA Week 2024 experience](https://www.sofa-framework.org/about/news/the-sofa-week-2024-experience/)!
+- [v24.12 branch](https://github.com/sofa-framework/sofa/tree/v24.12) is now created. Don't hesitate to test it!
+
+### Technical discussions
+- SOFA scene Python
+    - Without controllers: runSofa and Python are the same with all OS
+    - Linux and windows : no difference performance between runSofa and python3 
+    - On MacOS : controller induces a signficant lag when using runSofa instead of Python3 directly. Having a controller with an handleEvent in python kills the perf: this might be linked to the Trampoline bindings
+    - Loading of libraries in MacOS might also slow down the process
+- Remove CGAL from Ubuntu CI?
+    - PR on the CGALPlugin enforcing the job pull equals to one (`JOB_POOL_COMPILE`)
+    - Injecting this CMake property only for the CI would be cleaner, using [CMAKE_PROJECT_PROJECT-NAME_INCLUDE](https://cmake.org/cmake/help/latest/variable/CMAKE_PROJECT_PROJECT-NAME_INCLUDE.html) (later PR)
+
+### PR review
+#### SOFA PR review
+- [#5155 [Core, Simulation.Core] Registration: (re)enable deprecation warnings](https://github.com/sofa-framework/sofa/pull/5155)
+To be backported, this PR should also the fix related to the AugmentedLagrangian (regitration). Wait for CI then ready
+→ ready
+- [#5154 [Simulation] In-place creation of mechanical visitors](https://github.com/sofa-framework/sofa/pull/5154)
+Wait for Christian's feedback
+→ wip
+- [#5133 [Helper] PluginManager: support loading from Non-MSVC Multi-Configuration Build](https://github.com/sofa-framework/sofa/pull/5133)
+→ ready
+- [#5126 [Core] Modern visitor creation](https://github.com/sofa-framework/sofa/pull/5126)
+Need to chose between this new mechanism and a refactoring of the existing SOFA visitor proposed here in [#5154](https://github.com/sofa-framework/sofa/pull/5154). This new mechanism is however possibly slightly too simple for some visitor applications (e.g. prune a part of the graph to work on a part of the DoFs).
+→ wip
+- [#5116 [Engine.Select] Automatically find topology in MeshBoundaryROI](https://github.com/sofa-framework/sofa/pull/5116)
+Apply same mechanism as what is currently done in SOFA: keep the automatic search. Need to check if pointer is not null. Add warning at the end of Init if no topology is found and not data is set (as in BaseROI). Later remove all implicit search and only use input data and rely on user to input the data correctly.
+→ wip
+- [#5111 [Config] Upgrade to C++20](https://github.com/sofa-framework/sofa/pull/5111)
+→ ready
+- [#5106 [Mapping] Implement tetrahedral-topological changes in SubsetTopologicalMapping](https://github.com/sofa-framework/sofa/pull/5106)
+PR is pending and an associated issue has been created. Catch up with Paul, Erik will take a look at it
+→ wip
+- [#5096 [runSofa,Helper] Changes screenshots and config directories location](https://github.com/sofa-framework/sofa/pull/5096)
+Default folder could be the first one proposed by Eulalie. Config path on MacOS seems undefined (some in App some others in .config). Although the config folder is OS dependent and quite straightforward, we need to be able to modify the screenshot folder -> configuration of this path in the GUI. 
+→ wip
+- [#4750 [Spring] Add fixed weak constraint and examples](https://github.com/sofa-framework/sofa/pull/4750)
+Too many failing tests to target the milestone v24.12. Take the time to fix them.
+→ wip
+
+#### SOFAPYTHON3 PR review
+- [#476 Update actions/cache version to 4.0](https://github.com/sofa-framework/SofaPython3/pull/473)
+→ ready
+- [#465 Nix: initial packaging & flake](https://github.com/sofa-framework/SofaPython3/pull/465)
+Test before merge
+→ keep to review
+- [#453 Add stubgen autogeneration](https://github.com/sofa-framework/SofaPython3/pull/453)
+Error at linking : `libSofa.Simulation.Graph.so.24.12.99: cannot open shared object file: No such file or directory` or possibly a path issue. We aim at having it for the release
+→ wip
+
+#### SOFAGLFW PR review
+- [#137 Selectableitem](https://github.com/sofa-framework/SofaGLFW/pull/137)
+Actions restarted now that the SOFA PR has been merged
+→ keep to review
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5124 [Visual] Move, rename and clean OglCylinderModel](https://github.com/sofa-framework/sofa/pull/5124)
+- [#5152 [All] Fix visualisation](https://github.com/sofa-framework/sofa/pull/5152)
+- [#5003 [Constraint.Lagrangian] Add augmented lagrangians](https://github.com/sofa-framework/sofa/pull/5003)
+- [#5159 [examples] Make symplectic option explicit](https://github.com/sofa-framework/sofa/pull/5159)
+- [#5025 [Constraint.Projective] Make LinearVelocityProjectiveConstraint work with FreeMotionAL](https://github.com/sofa-framework/sofa/pull/5025)
+- [#5156 [All] Remove spam warnings](https://github.com/sofa-framework/sofa/pull/5156)
+
+#### REGRESSION PR merged
+- [#72 Add references for new exemples](https://github.com/sofa-framework/Regression/pull/72)
+
+---
+
 # 11/12/2024
 
 ### News

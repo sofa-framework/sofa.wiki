@@ -39,7 +39,7 @@ Steps to follow for a bi-annual SOFA release (here v23.06):
   - [ ] update list of supported plugins
   - [ ] update doc Linux / Win / MacOS
   - [ ] check validity of WinDepPack
-  - [ ] update doc SofaPython3
+  - [ ] update doc SofaPython3 (version of the Python library used for compilation)
 - [ ] Publish release
   - [ ] GitHub [new release note](https://github.com/sofa-framework/sofa/releases/new)
   - [ ] Close milestone and open a new one

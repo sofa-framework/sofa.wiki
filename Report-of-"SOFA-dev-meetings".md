@@ -2,7 +2,107 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 08/01/2025
 
+### News
+
+- [Happy New Year 2025 to you all](https://www.linkedin.com/posts/sofa-framework_community-activity-7277353598697570304-bqLn?utm_source=share&utm_medium=member_desktop)!!
+- Read our article about the [SOFA Week 2024 experience](https://www.sofa-framework.org/about/news/the-sofa-week-2024-experience/)!
+- [v24.12 branch](https://github.com/sofa-framework/sofa/tree/v24.12) is created and the release is almost ready. Stay tuned for the official binary release!
+    - version for x86-64  should be ready by Friday (v24.12.00)
+    - version for arm architecture will be targeted but could come in a second minor release (v24.12.01)
+
+### Technical discussions
+- Signature of binary release should be done through a Inria-GitLab pipeline (picking up the SOFA binaries). A dedicated runner is available on the Inria infrastructure. We will contact the first developers / admin using it. Possibly to integrate within the new GitHub CI (action-driven)
+- Plugin namespace organization
+    - all namepsaces should be prefixed with the plugin name (e.g. `cosserat::...{}`)
+    - all register methods should be done within the namespace with the plugin name, e.g. `namepace cosserat{}`
+- New GUI using GLFW ([roadmap topic](https://www.sofa-framework.org/consortium/roadmap/))
+    - [#5177 [runSofa] Change default scene](https://github.com/sofa-framework/sofa/pull/5177)
+    --> modify this PR to remove the set to default and include the scene in the Demo folder. 
+        - the rendering of SOFA should be improved
+        - should the default scene be that complex?
+        - use the config to define whether or nor to use a default scene
+        - Problem: BeamAdapter being fetched and activated by default 
+            - Not a real problem because it can be deactivated with CMake 
+(`-DPLUGIN_BEAMADAPTER=OFF`)
+    - [#5176 [GUI] Remove Qt and make SofaImGUI as default viewer](https://github.com/sofa-framework/sofa/pull/5176)
+        - Merge first to see how dev goes with an auto-fetched 
+        - Agreement has been met to get SofaImGUI as default so that we can improve/clean it for the next release v25.06
+
+
+### PR review
+#### SOFA PR review
+- [#5149 [Core] Isolate the intrusive reference counting](https://github.com/sofa-framework/sofa/pull/5149)
+To use boost instrusive pointer, an object must have two functions (`intrusive_ptr_add_ref` and `intrusive_ptr_release`). An additional level of inheritance has been added  to clarifies what is `Base` and an `IntrusiveObject`
+→ ready
+- [#5148 [Config] Introduce SOFA modules data structure](https://github.com/sofa-framework/sofa/pull/5148)
+→ ready
+- [#5106 [Mapping] Implement tetrahedral-topological changes in SubsetTopologicalMapping](https://github.com/sofa-framework/sofa/pull/5106)
+Take a look at the [associated issue](https://github.com/sofa-framework/sofa/issues/5127) and then come back on the PR
+→ keep to review
+- [#5096 [runSofa,Helper] Changes screenshots and config directories location](https://github.com/sofa-framework/sofa/pull/5096)
+Reviews merged. The default proposal meets an agreement. The only things to be added would be the possibility to redefine the screenshot folder through the config file and a documentation page should be added about it. This could be done in a separate PR.
+→ keep to review
+- [#4991 [Collision] ADD optional viscous friction at sliding  contact points](https://github.com/sofa-framework/sofa/pull/4991)
+This PR has to be rebased/merged with the AugmentedLagrangian method.
+→ wip
+- [#4939 [Mass] Fix rigid uniform mass](https://github.com/sofa-framework/sofa/pull/4939)
+→ wip
+- [#4935 [Mass] Add unit test to test rotation of inertia matrix for rigid objects](https://github.com/sofa-framework/sofa/pull/4935)
+→ wip
+- [#4747 [Topology.Container.Dynamic] Add class TriangleSubdividers to store methods to subdivide a triangle in differents configurations](https://github.com/sofa-framework/sofa/pull/4747)
+Add comment to notify that the methods only works when the number of point is smaller than 1000000
+→ wip and then ready
+- [#3368 [Topology] Add function in BaseMeshTopology to compute all topology containers](https://github.com/sofa-framework/sofa/pull/3368)
+The computation of all topological structures is not added by default in the `init()` method from MeshTopology. This could be made as an option by adding boolean Data to activate the computation in init.
+→ wip and then ready
+
+#### SOFAPYTHON3 PR review
+- [#476 [examples] Use initRoot instead of init](https://github.com/sofa-framework/SofaPython3/pull/476)
+→ ready
+- [#465 Nix: initial packaging & flake](https://github.com/sofa-framework/SofaPython3/pull/465)
+Not yet tested, to do asap.
+→ keep to review
+- [#461 Proposal for code helper to fix the binding docstring to make code documentation and completion happy](https://github.com/sofa-framework/SofaPython3/pull/461)
+Wait for Damien's update
+→ keep to reivew
+- [#457 Fix type forward declaration in the bindings](https://github.com/sofa-framework/SofaPython3/pull/457)
+Wait for Damien to solve conflicts + backport
+→ ready
+- [#453 Add stubgen autogeneration](https://github.com/sofa-framework/SofaPython3/pull/453)
+→ ready
+
+#### BEAMADAPTER PR review
+- [#162 Apply new factory registration mechanism + refresh](https://github.com/sofa-framework/BeamAdapter/pull/162)
+→ ready
+
+#### DOC PR review
+- [#162 Remove deprecated section](https://github.com/sofa-framework/doc/pull/162)
+→ ready
+
+#### SOFAGLFW PR review
+- [#141 Set compilation of plugins by default](https://github.com/sofa-framework/SofaGLFW/pull/141)
+This might have an impact on the GitHub Actions (compilation SofaGLFW alone and compilation with ImGui). Actions should be updated to hard-impose the `SofaImGui OFF`. Do we want to have separate repositories? 
+→ wait for [#5176](https://github.com/sofa-framework/sofa/pull/5176)
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5190 [GUI.Qt] Fix invalid color of the warning sign on object](https://github.com/sofa-framework/sofa/pull/5190)
+
+#### SOFAPYTHON3 PR merged
+- [#475 [doc] Update Installation.rst](https://github.com/sofa-framework/SofaPython3/pull/475)
+
+#### BEAMADAPTER PR merged
+- [#163 Use constexpr VecIds](https://github.com/sofa-framework/BeamAdapter/pull/163)
+
+
+#### SOFAGLFW PR merged
+- [#142 [ImGui, GLFW] Fix crash when quitting](https://github.com/sofa-framework/SofaGLFW/pull/142)
+
+
+---
 # 18/12/2024
 
 ### News

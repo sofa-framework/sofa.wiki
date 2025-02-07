@@ -2,6 +2,109 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 05/02/2025
+
+### News
+- We did move from Twitter to Reddit, discover [our new Reddit account](https://www.reddit.com/user/SOFAFramework/)!
+- 2025 Executive Committee of SOFA took place on January 28th with Strategic Partners
+
+### Technical discussion
+- Scene explosion: how to detect/avoid this by pausing SOFA.
+    - The Animation loop could inspect the mstates : 
+        - Might be good to try to detect when a NaN appears. 
+        - Energy based detection ? 
+    - Or the ODE
+        - Newton Raphson has a residue that might also be good to tak einto account
+    - Look at Bordas's work on how to detect when the FEM model is not precise enough
+
+### PR review
+#### SOFA PR review
+- [#5259 [Geometry] Fix edge-edge intersection method avoiding decimal precission error](https://github.com/sofa-framework/sofa/pull/5259)
+→ keep to review
+- [#5258 [visual] Adds features to LineAxis and DrawTools](https://github.com/sofa-framework/sofa/pull/5258)
+Take comment into account.
+→ wip
+- [#5253 [StateContainer] Allow coord difference in vOp for rigids](https://github.com/sofa-framework/sofa/pull/5253)
+Issue 5256 has been opened because this difference doesn't exist in Cuda -> need to add the method for it to work in another pr. 
+→ ready
+- [#5252 [Pixi][CI] Add pixi support](https://github.com/sofa-framework/sofa/pull/5252)
+Need to change configurations to use the ones from the Conda CI to replace this. We will have a meeting on this.
+→ wip
+- [#5250  [examples] Add new example showcasing how to attach two bodies ](https://github.com/sofa-framework/sofa/pull/5250)
+Simplify scene. Use real dynamics for rigid body. 
+Add a post on github discussion to present it. 
+→ wip
+- [#5246 [Tests] Factorize code and add new tests on adding/removing triangles in TriangleSetTopology_test](https://github.com/sofa-framework/sofa/pull/5246)
+Need to add an issue regarding comment
+→ ready
+- [#5245 [all] Lifecycle in preparation of v25.06 release](https://github.com/sofa-framework/sofa/pull/5245)
+See lifecycle discussion on renamed data. Update maniforld topology
+→ wip
+- [#5241 [SceneUtility] Remove *AliasComponent](https://github.com/sofa-framework/sofa/pull/5241)
+→ wip
+- [#5238 [Core] Warn when input/output of mapping is deduced automatically](https://github.com/sofa-framework/sofa/pull/5238)
+Segfaults appear -> need to investigate
+→ wip
+- [#5188 [Topology.Container] Add new method computeSegmentTriangleIntersectionInPlane in TriangleSetGeometryAlgorithm](https://github.com/sofa-framework/sofa/pull/5188)
+→ ready
+- [#5176 [GUI] Remove Qt and make SofaImGUI as default viewer](https://github.com/sofa-framework/sofa/pull/5176)
+Currently the default GUI is SofaGLFW because it appears before SofaImGUI in order, this should be modified.
+→ keep to review
+- [#5106 [Mapping] Implement tetrahedral-topological changes in SubsetTopologicalMapping](https://github.com/sofa-framework/sofa/pull/5106)
+This component is somewhat broken and will require a lot of refactoring to make it work properly -> open issue.
+Anyway this PR can be merged if it works for him, because in any cases we need to fix this component.
+→ keep to review
+
+#### SOFAPYTHON3 PR review
+- [#479 Fix bindings cmake config for missing simpleApi](https://github.com/sofa-framework/SofaPython3/pull/479)
+Might be good to automatise the find_package part of the cmake.config.in files regarding dependencies of the lib
+→ ready
+- [#465 Nix: initial packaging & flake](https://github.com/sofa-framework/SofaPython3/pull/465)
+→ ready
+
+#### BEAMADAPTER PR review
+- [#167 Fix compilation further to lifecycle v25.06](https://github.com/sofa-framework/BeamAdapter/pull/167)
+→ ready
+- [#164 [WIP/POC] Use new regression](https://github.com/sofa-framework/BeamAdapter/pull/164)
+→ wip
+
+#### DOC PR review
+- [#168 Update 45_Lifecycle_mechanisms.md](https://github.com/sofa-framework/doc/pull/168)
+Discussion on whether it might be better to guide the compilation error instead of removing the symbol directly. Normally we should use DeprecatedAndRemoved. 
+It is necessary to unify the lifecycle API -> make a clear difference between C++ symbol and factory datas. 
+→ keep to review
+
+#### SOFAGLFW PR review
+- [#147  Fix compilation further to lifecycle v25.06 ](https://github.com/sofa-framework/SofaGLFW/pull/147)
+→ ready
+- [#141 Set compilation of plugins by default](https://github.com/sofa-framework/SofaGLFW/pull/141)
+Might be good in near future to split this repo
+→ wait for 5176
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5237 [StateContainer] Extend the possible vector operations in vOp](https://github.com/sofa-framework/sofa/pull/5237)
+- [#5212 [Simulation] Trigger warning when Node already contains component](https://github.com/sofa-framework/sofa/pull/5212)
+- [#5166 [SofaCUDA] Print CUDA standard at init of the module](https://github.com/sofa-framework/sofa/pull/5166)
+- [#5249 Bump version of Tracy from v0.9.1 to v0.11.1](https://github.com/sofa-framework/sofa/pull/5249)
+- [#5239 [Core] Remove some static functions create](https://github.com/sofa-framework/sofa/pull/5239)
+- [#5233 [StateContainer] Extensive tests of MechanicalObject::vOp](https://github.com/sofa-framework/sofa/pull/5233)
+- [#5231 [Playback] Remove deprecated macro](https://github.com/sofa-framework/sofa/pull/5231)
+- [#5230 [CMake] Add possibility to remove auto installing of resource files](https://github.com/sofa-framework/sofa/pull/5230)
+
+#### SOFAPYTHON3 PR merged
+- [#480 Update macos builder for arm support](https://github.com/sofa-framework/SofaPython3/pull/480)
+
+#### BEAMADAPTER PR merged
+- [#166 Update macos builder for arm support](https://github.com/sofa-framework/BeamAdapter/pull/166)
+
+#### DOC PR merged
+- [#170 fix typo CMakeList.txt to CMakeLists.txt](https://github.com/sofa-framework/doc/pull/170)
+- [#167 Move static solver from forward to backward](https://github.com/sofa-framework/doc/pull/167)
+
+---
+
 # 29/01/2025
 
 ### News
@@ -7376,102 +7479,4 @@ Ask for more modern C++ changes
 PR looks really nice, wait for devs to take a look
 → keep to review (to be merged next week)
 - [#3175 [Spring] RestSpringsForceField: Unify Vec/Rigid implementation](https://github.com/sofa-framework/sofa/pull/3175)
-Code for Rigid was in cpp, therefore when instantiating in CUDA you need to include the cpp. Factorization was needed. It would also ensure a better coherency of the code.
-The check for the DataType isRigid could be moved in sofa::defaulttype (in another PR)
-→ ready
-- [#3164 [SofaCUDA] Make CudaConstantForceField compatible with CudaRigid types](https://github.com/sofa-framework/sofa/pull/3164)
-→ ready
-- [#3155 [linearsolver] Create data links for preconditioners and ShewchukPCGLinearSolver](https://github.com/sofa-framework/sofa/pull/3155)
-→ ready
-- [#3152 [constraint.lagrangian] Create data links in ConstraintCorrection for linear solver](https://github.com/sofa-framework/sofa/pull/3152)
-→ ready
-
-### SofaPython3 PR review
-- [#296 [Plugin][CMake] Explicit RELOCATABLE parameter](https://github.com/sofa-framework/SofaPython3/pull/296)
-→ ready and merged
-- [#294 Get info to try to fix the failing test](https://github.com/sofa-framework/SofaPython3/pull/294)
-It is a PR for debug
-→ wip
-- [#293 Fixed Memory Leak in DataContainer.array() and DataContainer.writeable()](https://github.com/sofa-framework/SofaPython3/pull/293)
-Need review of @damienmarchal
-→ keep to review
-
-### PR merged within the week
-- [#3220 [GUI.Qt] Fix MSAA sampling setup](https://github.com/sofa-framework/sofa/pull/3220)
-- [#3218 [Project] Start v22.12 dev phase](https://github.com/sofa-framework/sofa/pull/3218)
-- [#3214 [Sofa.Config] Rename ide folder for libraries](https://github.com/sofa-framework/sofa/pull/3214)
-- [#3212 [core] remove shadow variables](https://github.com/sofa-framework/sofa/pull/3212)
-- [#3209 [Plugins] Fix Cmake configuration w/o compat](https://github.com/sofa-framework/sofa/pull/3209)
-- [#3200 [tutorials] Fix CMakeLists targets](https://github.com/sofa-framework/sofa/pull/3200)
-- [#3196 [collections] Install collections in their own directory](https://github.com/sofa-framework/sofa/pull/3196)
-- [#3190 [objectmodel] Remove redefinition of initData](https://github.com/sofa-framework/sofa/pull/3190)
-- [#3173 [MappedMatrix] MechanicalMatrixMapper: adds option](https://github.com/sofa-framework/sofa/pull/3173)
-- [#3163 [all] Remove code disabled in v21.06](https://github.com/sofa-framework/sofa/pull/3163)
-- [#3053 [Constraint.Lagrangian] Add the NNCG as NLCP solver in GenericCS](https://github.com/sofa-framework/sofa/pull/3053)
-- [#3004 [SofaCUDA] Add ConstraintCorrection instantiation in CudaVec3f/CudaVec3f1](https://github.com/sofa-framework/sofa/pull/3004)
-
-----
-# 10/08/2022
-### News
-- [SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/): preparation started and[ registration is open](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration)!
-- Release will be out by Friday, [stay tuned](https://www.sofa-framework.org/download/)!
-
-### Technical discussions
-- Check dashboard: strange macOS problem with access to matrices with SofaPython3. Apparently a binding to LCPConstraintSolver is needed while the binding to ConstraintSolverImpl does not suffice. To be further investigated
-- [#3203 Topology changes for SphereCollisionModel on EdgeSetTopologyContainer](https://github.com/sofa-framework/sofa/pull/3203)
-The SphereCollisionModel works historically without a topology (relying on the mstate). Tests are failing due to the absence of a PointSetTopology, an alternative could be to change the warning into an info message that  without a topology, no topological change will be supported. Another change in order to make the component topologically robust would be to make the data radius as a PointData
-
-### SOFA PR review
-- [#3190 [objectmodel] Remove redefinition of initData](https://github.com/sofa-framework/sofa/pull/3190)
-→ ready
-- [#3188 [objectmodel] Avoid extra copy in DataFileNameVector](https://github.com/sofa-framework/sofa/pull/3188)
-Conflict on PR, when fixed PR is ready
-→ keep to review
-- [#3183 [objectmodel] Remove memory leaks](https://github.com/sofa-framework/sofa/pull/3183)
-PR looks really nice, wait for devs to take a look
-→ keep to review
-- [#3176 [objectmodel] Minor cleaning](https://github.com/sofa-framework/sofa/pull/3176)
-Test failing
-→ wip
-- [#3173 [MappedMatrix] MechanicalMatrixMapper: adds option](https://github.com/sofa-framework/sofa/pull/3173)
-→ ready
-- [#3164 [SofaCUDA] Make CudaConstantForceField compatible with CudaRigid types](https://github.com/sofa-framework/sofa/pull/3164)
-Restart CI
-[#3163 [all] Remove code disabled in v21.06](https://github.com/sofa-framework/sofa/pull/3163)
-→ ready
-- [#3162 [Component.Setting] Introduce PrintLog component to set printLog to all the graph components](https://github.com/sofa-framework/sofa/pull/3162)
-Agreed for a Node based behavior even if this would mean to pollute Node.h
-→ suggestion to close
-- [#3155 [linearsolver] Create data links for preconditioners and ShewchukPCGLinearSolver](https://github.com/sofa-framework/sofa/pull/3155)
-Use links directly instead of internal point variable
-→ wip
-- [#3152 [constraint.lagrangian] Create data links in ConstraintCorrection for linear solver](https://github.com/sofa-framework/sofa/pull/3152)
-Use links directly instead of internal point variable
-→ wip
-- [#3124 [Sofa.Type] Deprecate unsafe Vec constructor from pointer](https://github.com/sofa-framework/sofa/pull/3124)
-Crash on Image::getCorners. Check if related to the PR
-→ wip
-- [#3053 [Constraint.Lagrangian] Add the NNCG as NLCP solver in GenericCS](https://github.com/sofa-framework/sofa/pull/3053)
-Wait for CI to compile and then merge
-→ keep to review
-- [#3004 [SofaCUDA] Add ConstraintCorrection instantiation in CudaVec3f/CudaVec3f1](https://github.com/sofa-framework/sofa/pull/3004)
-→ ready
-
-### SofaPython3 PR review
-- [#293 Fixed Memory Leak in DataContainer.array() and DataContainer.writeable()](https://github.com/sofa-framework/SofaPython3/pull/293)
-Need review of @damienmarchal
-→ stay to review
-- [#291 Fix minor warning](https://github.com/sofa-framework/SofaPython3/pull/291)
-→ ready
-
-### PR merged within the week
-- [#3199 [GUI] Fix toolTip for button reload](https://github.com/sofa-framework/sofa/pull/3199)
-- [#3198 [examples] FIX scenes with old CollisionGroupManager component](https://github.com/sofa-framework/sofa/pull/3198)
-- [#3197 [CMake] Clean packaging for v22.06](https://github.com/sofa-framework/sofa/pull/3197)
-- [#3182 [Controller] Fix specialization issue in inline file](https://github.com/sofa-framework/sofa/pull/3182)
-- [#3177 [All] Fix minor warnings](https://github.com/sofa-framework/sofa/pull/3177)
-- [#3174 [Sofa.DefaultType] Name() should be compile-time evaluable](https://github.com/sofa-framework/sofa/pull/3174)
-- [#3172 [Config] Remove unused option SOFA_WITH_DEPRECATED_COMPONENTS](https://github.com/sofa-framework/sofa/pull/3172)
-- [#3143 [Topology.Container] Fix save/restoreLastState in draw method were missing](https://github.com/sofa-framework/sofa/pull/3143)
-- [#3142 [Core.Topology] Fix info message when Topology given to topologyHandler is not dynamic](https://github.com/sofa-framework/sofa/pull/3142)
-- [#3141 [SolidMechanics.FEM.HyperElastic] Reformat and clean Tetrahed
+Code for Rigid was in cpp, therefore when instantiating in CUDA you need to include the cpp. Factorization was n

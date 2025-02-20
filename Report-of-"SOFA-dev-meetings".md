@@ -2,6 +2,117 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+
+# 19/02/2025
+
+### News
+- Recruitment Gaetan Desrue (Epione) to work on electrophysiology simulations for 6 months
+- Themis just arrived at [InfinyTech3D](https://infinytech3d.com/) as software engineer on SOFA
+
+### Technical discussions
+- [#5272 [CMake] Modify presets to generalize its use](https://github.com/sofa-framework/sofa/pull/5272)
+    - Explicit and centrelize the various SOFA configuration used for the CI, the release generation etc. This PR should help significantly in the lifecycle on plugins and the technical steering of plugins by SOFA consortium members
+    - Fine by Olivier (for pixi) might be changed slightly in the future
+    - Add hidden configuration named 'core' that would not integrate the applications
+- Dump a newer version of ImGUI 
+    - Related to the issue [#152](https://github.com/sofa-framework/sofaglfw/issues/152)
+    - The plugin uses some ImGUI options : ImGUI has no packaging, two branches in parallel (docking-branch & master). We rely on docking-branch but no conda packaging exists about it. Discussions ongoing with the ImGUI devs
+    - We'll continue to fetch the docking-branch, deliver the binary version, link statically and not shipping symbols to avoid inconsistency with users ImGUI versions
+- All SOFA repository officially supported now have the proper PR-related flags. Note that flags on Defrost plugins: SoftRobots, SoftRobots.Inverse and ModelOrderReduction do not have PR-related flags
+- Plugins
+    - [ManualMapping plugin](https://github.com/sofa-framework/ManualMapping)
+    - [ExternalBehaviorModel plugin](https://github.com/sofa-framework/ExternalBehaviorModel)
+- [#5245 [all] Lifecycle in preparation of v25.06 release](https://github.com/sofa-framework/sofa/pull/5245)
+- Update on SofaPython3 documentation incoming (see [#481](https://github.com/sofa-framework/SofaPython3/pull/481), [#482](https://github.com/sofa-framework/SofaPython3/pull/482) and [#483](https://github.com/sofa-framework/SofaPython3/pull/483))
+
+
+### PR review
+#### SOFA PR review
+- [#5272 [CMake] Modify presets to generalize its use](https://github.com/sofa-framework/sofa/pull/5272)
+→ see technical discussions
+- [#5270 [Nix] Fix Nix CI](https://github.com/sofa-framework/sofa/pull/5270)
+Not actually fixing it, a CMake error is still there with SofaGLFW
+→ wip
+- [#5269 [All] Fix compilation with FLOATING_POINT_TYPE=float](https://github.com/sofa-framework/sofa/pull/5269)
+→ ready
+- [#5264 [Helper] Deprecate findOrCreateAValidPath and introduce clearer functions](https://github.com/sofa-framework/sofa/pull/5264)
+→ ready
+- [#5263 [ODESolver] Add option to compute residual at the end of the solving](https://github.com/sofa-framework/sofa/pull/5263)
+→ ready
+- [#5259 [Geometry] Fix edge-edge intersection method avoiding decimal precission error](https://github.com/sofa-framework/sofa/pull/5259)
+Erik will take a look at it
+→ keep to review
+- [#5250  [examples] Add new example showcasing how to attach two bodies](https://github.com/sofa-framework/sofa/pull/5250)
+Why not use LinearVelocityProjectiveConstraint to be able to use its feature 'continueAfterEnd'
+→ keep to review 
+- [#5246 [Tests] Factorize code and add new tests on adding/removing triangles in TriangleSetTopology_test](https://github.com/sofa-framework/sofa/pull/5246)
+→ closed
+- [#5245 [all] Lifecycle in preparation of v25.06 release](https://github.com/sofa-framework/sofa/pull/5245)
+Tests are failing (due to some last errors) and the compilation of the plugin SofaCUDA needs to be fixed too
+→ keep to review (quick merge will be needed as soon as it is ready)
+- [#5238 [Core] Warn when input/output of mapping is deduced automatically](https://github.com/sofa-framework/sofa/pull/5238)
+Scenes are still failing
+→ wip
+
+
+#### SOFAPYTHON3 PR review
+- [#483 [doc] Update Python version 3.10 -> 3.12](https://github.com/sofa-framework/SofaPython3/pull/483)
+Updating the version of SOFA suggested for each OS.
+→ ready
+- [#482 [doc] Towards automatic documentation generation for SofaPython3](https://github.com/sofa-framework/SofaPython3/pull/482)
+Actual automation of the doc generation
+→ keep to review
+- [#481 [doc] Update conf.py](https://github.com/sofa-framework/SofaPython3/pull/481)
+Add right link to github repository
+→ ready
+
+#### BEAMADAPTER PR review
+- [#169 [BeamInterpolation] Generalizes parameters per egde](https://github.com/sofa-framework/BeamAdapter/pull/169)
+To be properly reviewed (tests are not passing)
+→ keep to review
+- [#168 Fix compilation with FLOATING_POINT_TYPE=float](https://github.com/sofa-framework/BeamAdapter/pull/168)
+→ ready
+
+
+#### SOFAGLFW PR review
+- [#151 Imgui: Support (macOS) HiDPI font scaling](https://github.com/sofa-framework/SofaGLFW/pull/151)
+Compatibility with retina/non-retina screens. Tested on MacOS only. Might not be relevant on other OS.
+→ test PR on Ubuntu/Win beforehands
+
+
+#### SOFA.QT PR review
+- [#3 Add Action (Build & Install)](https://github.com/sofa-framework/Sofa.Qt/pull/3)
+CI which is Ubuntu only. A later PR could add MacOS and Windows using the sofa-setup-action
+→ ready
+- [#2 Remove GUI from target name](https://github.com/sofa-framework/Sofa.Qt/pull/2)
+Make sure that all CMake variable are properly updated `SOFA_GUI_QT_XXX` becomes `SOFA_QT_XXX`
+→ keep to review
+
+#### REGISTRATION PR review
+- [#22 Minor clean ICPRegistrationFF](https://github.com/sofa-framework/Registration/pull/22)
+Replace the error message by `msg_info()`
+→ keep to review
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5276 [SceneChecking] Check if a Node has an empty name](https://github.com/sofa-framework/sofa/pull/5276)
+- [#5258 [visual] Adds features to LineAxis and DrawTools](https://github.com/sofa-framework/sofa/pull/5258)
+- [#5176 [GUI] Remove Qt and make SofaImGUI as default viewer](https://github.com/sofa-framework/sofa/pull/5176)
+- [#5261 [Contact] Clean FrictionContact](https://github.com/sofa-framework/sofa/pull/5261)
+
+
+#### BEAMADAPTER PR merged
+- [#167 Fix compilation further to lifecycle v25.06](https://github.com/sofa-framework/BeamAdapter/pull/167)
+
+
+#### SOFAGLFW PR merged
+- [#153 Use external dependencies](https://github.com/sofa-framework/SofaGLFW/pull/153)
+- [#147  Fix compilation further to lifecycle v25.06 ](https://github.com/sofa-framework/SofaGLFW/pull/147)
+- [#149 Set priority to force Imgui as the default GUI](https://github.com/sofa-framework/SofaGLFW/pull/149)
+
+---- 
 # 12/02/2025
 
 ### News
@@ -7398,87 +7509,4 @@ Let's test to define it constexpr while defining it in the inl file (including i
 → keep to review
 - [#3216 [Topology] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216)
 Rebuild taking into account regression PR and then ready if CI is ok
-→ keep to review
-- [#3126 [Lagrangian.Model] Remove use of LateSpecialization pattern](https://github.com/sofa-framework/sofa/pull/3126)
-Try to find a design pattern to properly treat the specialization cases in SOFA. Vec3Type and Rigid3Type are working so far (but not taking CudaType). Check if the proposed pattern does suit a sfinae design.
-→ keep to review
-
-### SofaPython3 PR review
-- [#301 [all] Fix memory leak](https://github.com/sofa-framework/SofaPython3/pull/301)
-More see [#293](https://github.com/sofa-framework/SofaPython3/pull/293)
-→ will be closed after investigation
-- [#293 Fixed Memory Leak in DataContainer.array() and DataContainer.writeable()](https://github.com/sofa-framework/SofaPython3/pull/293)
-The PR #301 opened suggests a new solution. Should be merged into #293. Remain todo: solve the new case (solved by the std::make_unique) to have something generic whatever the version of pybind. Damien will have a look at it
-→ keep to review
-
-### PR merged within the week
-- [#3272 [SofaSphFluid] Fix required plugin in scenes](https://github.com/sofa-framework/sofa/pull/3272)
-- [#3264 [Core] Reduce calls to getValue in collisions](https://github.com/sofa-framework/sofa/pull/3264)
-- [#3260 [DrawToolGL] Fix ill-formed drawLines with multiple colors](https://github.com/sofa-framework/sofa/pull/3260)
-- [#3176 [Core] Minor cleaning](https://github.com/sofa-framework/sofa/pull/3176)
-- [#3059 [Sofa.Core] Linear time getRoot() method in BaseNode and Node](https://github.com/sofa-framework/sofa/pull/3059)
-
-
-----
-# 31/08/2022
-### News
-- Save your seat for the 14-18th November: [SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/#Symposium%20)
-- SOFA v22.06 is out!
-  - Discover [all features online](https://www.sofa-framework.org/about/sofa-v22-06)
-  - Give us feedback and share [your enthusiasm](https://github.com/sofa-framework/sofa/discussions/3215%20)
-- End of Stephane’s internship :
-  - CUDA code incoming in a dedicated plugin
-  - Benchmarking code remains to do on several PR
-
-### Technical discussions
-- Update about the [SofaMatrix project](https://github.com/sofa-framework/sofa/projects/15)
-  - Refactoring is over
-  - 10% last percent (which are taking 90% of the time)
-  - A doc has been written
-  - New feature: able to check column and row value given when filling the matrix (data in the matrix assembler): no check, check system size, check submatrix, topology-aware check
-  - Maybe looking at a compatibility layer
-  - Later (after merge in master)
-      - Modify all components with the new API
-        (ongoing) Geometric stiffness : non-linear mapping which is itself non-mapped
-        → need to differentiate linear and nonlinear mappings
-      - Speed up of matrix mapping
-      - Python bindings
-      - Multithreading
-      - CUDA compat
-      - Test
-- PRs to be backported in v22.06 have been sorted, ready for backport v22.06.01
-
-### SOFA PR review
-- [#3216 [Topology] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216)
-Test to fix
-→ wip
-- [#3176 [Core] Minor cleaning](https://github.com/sofa-framework/sofa/pull/3176)
-→ ready
-- [#3151 [Core] Make src an explicit link and support late update](https://github.com/sofa-framework/sofa/pull/3151)
-Still tests failing
-→ wip
-- [#3126 [Lagrangian.Model] Remove use of LateSpecialization pattern](https://github.com/sofa-framework/sofa/pull/3126)
-Try to find a design pattern to treat properly the specialization cases in SOFA. Vec3Type and Rigid3Type are working so far (but not taking CudaType).
-→ keep to review
-- [#3059 [Sofa.Core] Linear time getRoot() method in BaseNode and Node](https://github.com/sofa-framework/sofa/pull/3059)
-Test with a SPtr but not convincing and no way to guarantee the fact that there is no circular dependency
-→ ready
-
-### SofaPython3 PR review
-- [#293 Fixed Memory Leak in DataContainer.array() and DataContainer.writeable()](https://github.com/sofa-framework/SofaPython3/pull/293)
-Not sure about the fix, we may need to find another design avoid the new, discussion ongoing
-→ keep to review
-
-### PR merged within the week
-- [#3251 [linearalgebra] Remove deprecated code](https://github.com/sofa-framework/sofa/pull/3251)
-- [#3250 [Topology] Remove Disabled and Deprecated method <= 22.06](https://github.com/sofa-framework/sofa/pull/3250)
-- [#3243 [Sofa.Core] Remove compilation warning because of un-used argument in BaseClass.h](https://github.com/sofa-framework/sofa/pull/3243)
-- [#3240 [Constraint.Lagrangian] Make class abstract and add key function](https://github.com/sofa-framework/sofa/pull/3240)
-- [#3236 [All] Remove deprecation warnings while building the deprecated thing itself](https://github.com/sofa-framework/sofa/pull/3236)
-- [#3233 [Geometry] Make global variables constexpr](https://github.com/sofa-framework/sofa/pull/3233)
-- [#3232 [constraint.lagrangian.solver] fixes verbose GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/3232)
-- [#3227 [all] Set of warning fixes](https://github.com/sofa-framework/sofa/pull/3227)
-- [#3226 [LinearSolver.Direct] BTDLinearSolver: Clean debug informations and rename data](https://github.com/sofa-framework/sofa/pull/3226)
-- [#3225 [CMake] FIX parent modules library consistency](https://github.com/sofa-framework/sofa/pull/3225)
-- [#3188 [objectmodel] Avoid extra copy in DataFileNameVector](https://github.com/sofa-framework/sofa/pull/3188)
-- [#3183 [objectmodel] Remove memory leaks](https://github.com/sofa-framework/sofa
+→ keep

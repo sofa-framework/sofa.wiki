@@ -3,6 +3,131 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+
+# 26/02/2025
+
+### News
+- New engineering forces coming in!
+- [PerformanceRegression plugin](https://github.com/sofa-framework/PerformanceRegression) is out and running! A dedicated presentation will be done later this week and at the STC#19
+    - Each new commit in master branch of SOFA now triggers performance testing
+    - It does not trigger an error on GitHub CI if performances decrease
+    - Can be run locally
+
+
+### Technical discussions
+
+- [#5245 [all] Lifecycle in preparation of v25.06 release](https://github.com/sofa-framework/sofa/pull/5245)
+    - possibly coming from an issue with vec_id changes
+- [#1618 Plastic beams](https://github.com/sofa-framework/sofa/pull/1618)
+    - old PR from Camille Krewcun
+    - updated and compiling again
+    - we could pluginize it
+    - firstly ask Camille about what he wants / is allowed to do with the PR
+
+
+### PR review
+#### SOFA PR review
+- [#5293 [Mapping] Add distance to plane mapping](https://github.com/sofa-framework/sofa/pull/5293)
+Investigation on mappings to compute a plane mapping. Can be used to model contact but not with a Coulomb friction law. Use ::spatial_dimension instead for the plane data and use constexpr CPos to access positional data indepently on the DataTypes. PenalityContactForceField could be investigated in the scene
+→ keep to review
+- [#5284 [Core] Add 2 new categories (Exporter and OrderingMethod)](https://github.com/sofa-framework/sofa/pull/5284)
+Mechanism of arbitrary filtering on super class. Else the PR is fine
+→ ready
+- [#5280 [Visual] Replace string by SelectableItem in VisualGrid](https://github.com/sofa-framework/sofa/pull/5280)
+→ ready
+- [#5277 [Helper] Readability in ComponentChange](https://github.com/sofa-framework/sofa/pull/5277)
+→ ready
+- [#5272 [CMake] Modify presets to generalize its use](https://github.com/sofa-framework/sofa/pull/5272)
+→ ready
+- [#5271 [Core] ObjectFactory: remove message when a plugin has already registered its components](https://github.com/sofa-framework/sofa/pull/5271)
+Comment the warning and add a comment explaining for posterity
+→ ready
+- [#5259 [Geometry] Fix edge-edge intersection method avoiding decimal precision error](https://github.com/sofa-framework/sofa/pull/5259)
+Intersection with edge test failing on Ubuntu
+→ keep to review
+- [#5250  [examples] Add new example showcasing how to attach two bodies ](https://github.com/sofa-framework/sofa/pull/5250)
+→ ready
+- [#5245 [all] Lifecycle in preparation of v25.06 release](https://github.com/sofa-framework/sofa/pull/5245)
+→ see technical discussions
+
+
+#### BEAMADAPTER PR review
+- [#169 [BeamInterpolation] Generalize parameters per edge](https://github.com/sofa-framework/BeamAdapter/pull/169)
+Tests on CI are failing and Erik did not have time to review
+→ keep to review
+
+
+#### SOFAGLFW PR review
+- [#151 Imgui: Support (macOS) HiDPI font scaling](https://github.com/sofa-framework/SofaGLFW/pull/151)
+Compatibility with retina/non-retina screens. Tested on MacOS only. Might not be relevant on other OS. → test PR on Ubuntu/Win beforehands
+→ will be merged within the day
+
+
+#### SOFA.QT PR review
+- [#2 Remove GUI from target name](https://github.com/sofa-framework/Sofa.Qt/pull/2)
+→ keep to review
+
+
+
+#### REGISTRATION PR review
+- [#22 Minor clean ICPRegistrationFF](https://github.com/sofa-framework/Registration/pull/22)
+→ keep to review
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5287 [github] Use token for performance regression launching](https://github.com/sofa-framework/sofa/pull/5287)
+- [#5282 [ODESolver] Update data comment in EulerImplicit](https://github.com/sofa-framework/sofa/pull/5282)
+- [#5286 [github] Add workflow for performance testing launch](https://github.com/sofa-framework/sofa/pull/5286)
+- [#5279 [IO.Mesh] Fix missing `iomanip` header in tests](https://github.com/sofa-framework/sofa/pull/5279)
+- [#5263 [ODESolver] Add option to compute residual at the end of the solving](https://github.com/sofa-framework/sofa/pull/5263)
+- [#5264 [Helper] Deprecate findOrCreateAValidPath and introduce clearer functions](https://github.com/sofa-framework/sofa/pull/5264)
+- [#5269 [All] Fix compilation with FLOATING_POINT_TYPE=float](https://github.com/sofa-framework/sofa/pull/5269)
+- [#5241 [SceneUtility] Remove *AliasComponent](https://github.com/sofa-framework/sofa/pull/5241)
+
+#### SOFAPYTHON3 PR merged
+- [#484 [doc] Update .readthedocs.yml](https://github.com/sofa-framework/SofaPython3/pull/484)
+- [#482 [doc] Towards automatic documentation generation for SofaPython3](https://github.com/sofa-framework/SofaPython3/pull/482)
+- [#483 [doc] Update Python version 3.10 -> 3.12](https://github.com/sofa-framework/SofaPython3/pull/483)
+- [#481 [doc] Update conf.py](https://github.com/sofa-framework/SofaPython3/pull/481)
+
+#### BEAMADAPTER PR merged
+- [#168 Fix compilation with FLOATING_POINT_TYPE=float](https://github.com/sofa-framework/BeamAdapter/pull/168)
+
+
+#### SOFAGLFW PR merged
+- [#154 use ensureFolderForFileExists instead](https://github.com/sofa-framework/SofaGLFW/pull/154)
+- [#157 Color picker](https://github.com/sofa-framework/SofaGLFW/pull/157)
+- [#160 Bump version of simpleini](https://github.com/sofa-framework/SofaGLFW/pull/160)
+- [#159 Fix call to EndChild](https://github.com/sofa-framework/SofaGLFW/pull/159)
+- [#158 Bump imgui version](https://github.com/sofa-framework/SofaGLFW/pull/158)
+- [#156 Set dirty outputs when changing a SelectableItem](https://github.com/sofa-framework/SofaGLFW/pull/156)
+- [#155 Open component window with auto-resize according to its content](https://github.com/sofa-framework/SofaGLFW/pull/155)
+
+
+#### SOFA.QT PR merged
+- [#4 Fix compilation further to lifecycle v25.06](https://github.com/sofa-framework/Sofa.Qt/pull/4)
+- [#3 Add Action (Build & Install)](https://github.com/sofa-framework/Sofa.Qt/pull/3)
+
+#### SOFAMJEDFEM PR merged
+- [#8 Fix compilation further to Lifecycle v25.06](https://github.com/sofa-framework/SofaMJEDFEM/pull/8)
+
+#### CGALPLUGIN PR merged
+- [#25 Refresh ci action](https://github.com/sofa-framework/CGALPlugin/pull/25)
+- [#24 Fix compilation further to lifecycle v25.06](https://github.com/sofa-framework/CGALPlugin/pull/24)
+
+#### REGISTRATION PR merged
+- [#21 Fix compilation further to lifecycle v25.06](https://github.com/sofa-framework/Registration/pull/21)
+- [#20 Update macos builder for arm support](https://github.com/sofa-framework/Registration/pull/20)
+
+#### PLUGINEXAMPLE PR merged
+- [#12 Fix compilation further to lifecycle v25.06](https://github.com/sofa-framework/PluginExample/pull/12)
+
+
+
+---
+
 # 19/02/2025
 
 ### News
@@ -11,12 +136,12 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ### Technical discussions
 - [#5272 [CMake] Modify presets to generalize its use](https://github.com/sofa-framework/sofa/pull/5272)
-    - Explicit and centrelize the various SOFA configuration used for the CI, the release generation etc. This PR should help significantly in the lifecycle on plugins and the technical steering of plugins by SOFA consortium members
+    - Explicit and centralize the various SOFA configuration used for the CI, the release generation etc. This PR should help significantly in the lifecycle on plugins and the technical steering of plugins by SOFA consortium members
     - Fine by Olivier (for pixi) might be changed slightly in the future
     - Add hidden configuration named 'core' that would not integrate the applications
 - Dump a newer version of ImGUI 
     - Related to the issue [#152](https://github.com/sofa-framework/sofaglfw/issues/152)
-    - The plugin uses some ImGUI options : ImGUI has no packaging, two branches in parallel (docking-branch & master). We rely on docking-branch but no conda packaging exists about it. Discussions ongoing with the ImGUI devs
+    - The plugin uses some ImGUI options : ImGUI has no packaging, two branches in parallel (docking-branch & master). We rely on docking-branch but no Conda packaging exists about it. Discussions ongoing with the ImGUI devs
     - We'll continue to fetch the docking-branch, deliver the binary version, link statically and not shipping symbols to avoid inconsistency with users ImGUI versions
 - All SOFA repository officially supported now have the proper PR-related flags. Note that flags on Defrost plugins: SoftRobots, SoftRobots.Inverse and ModelOrderReduction do not have PR-related flags
 - Plugins
@@ -77,7 +202,7 @@ To be properly reviewed (tests are not passing)
 #### SOFAGLFW PR review
 - [#151 Imgui: Support (macOS) HiDPI font scaling](https://github.com/sofa-framework/SofaGLFW/pull/151)
 Compatibility with retina/non-retina screens. Tested on MacOS only. Might not be relevant on other OS.
-→ test PR on Ubuntu/Win beforehands
+→ test PR on Ubuntu/Win beforehand
 
 
 #### SOFA.QT PR review
@@ -142,7 +267,7 @@ It seems that the call to `computeForce()` could be avoided for the seek of perf
 → keep to review
 - [#5261 [Contact] Clean FrictionContact](https://github.com/sofa-framework/sofa/pull/5261)
 → ready and merged
-- [#5259 [Geometry] Fix edge-edge intersection method avoiding decimal precission error](https://github.com/sofa-framework/sofa/pull/5259)
+- [#5259 [Geometry] Fix edge-edge intersection method avoiding decimal precision error](https://github.com/sofa-framework/sofa/pull/5259)
 → ready
 - [#5258 [visual] Adds features to LineAxis and DrawTools](https://github.com/sofa-framework/sofa/pull/5258)
 → ready
@@ -7440,73 +7565,4 @@ Tests remain to be added, the work will then be widely presented
 ----
 # 14/09/2022
 ### News
-- Due to new malicious act on Inria Lille infrastructure, our website [http://sofa-framework.org](https://www.sofa-framework.org) is down for now. We'll keep you posted when to register again for the [#SOFAWeek2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration/)
-- The CI is down, investigation shows this is related to a problem in the Inria infrastructure a ticket was open
-- Presentation of the work to be done by Leo Hunout
-- Work on parallel linear solver performed by Stephane & Alex is now public:  https://github.com/SofaDefrost/SofaCUDALinearSolver
-- SOFA recruits, find out more about [these opportunities](https://www.sofa-framework.org/about/jobs/)
-- Guillaume Paran as guest star in the SOFA dev meeting!
-
-
-### SOFA PR review
-- [#3216 [Topology] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216) (ready, postpone... ) 
-- [#3221 [Type] Constexpr Quaternion](https://github.com/sofa-framework/sofa/pull/3221) (ready, a future PR will come to implement constexpr validation in unittest)
-- [#3231 [Constraint.Lagrangian.Correction] LinearSolverCC: use FullVector API if detected](https://github.com/sofa-framework/sofa/pull/3231) (ready, future discussion planned on more general refactoring to have dynamic_cast less architecture if possible)
-- [#3239 [GUI.performer] Add remove elements function for LineCollisionModel](https://github.com/sofa-framework/sofa/pull/3239) (ready, wait the CI is back)
-- [#3249 [SolidMechanics.Spring] RestShapeSpringForceField: Fix addKToMatrix](https://github.com/sofa-framework/sofa/pull/3249) (ready, opened a discussion about how we should handle the "conditionale" sizing of the array)
-- [#3283 [Core][Type] Minor warning fixes](https://github.com/sofa-framework/sofa/pull/3283) (ready)
-- [#3284 [StateContainer] Optimize vector operations](https://github.com/sofa-framework/sofa/pull/3284) (ready)
-- [#3265 [Config] Remove deprecated macros](https://github.com/sofa-framework/sofa/pull/3265) (back to wip to only handle the case with Quat, BaseData will be in #3279)
-
-
-### SofaPython3 PR review
-- [#302 [bindings.SofaTypes] Follow changes in Mat](https://github.com/sofa-framework/SofaPython3/pull/302) (ready, wait the CI)
-- [#301 [all] Fix memory leak](https://github.com/sofa-framework/SofaPython3/pull/301) (validated by Paul, ready wait the CI)
-- [#300 [examples] Update all plugins and remove DefaultVisualManagerLoop](https://github.com/sofa-framework/SofaPython3/pull/300) (back to wip)
-- [#298 [Core] Improve some tests related to the binding of getClassName()](https://github.com/sofa-framework/SofaPython3/pull/298) (ready, wait the CI)
-- [#293 Fixed Memory Leak in DataContainer.array() and DataContainer.writeable()](https://github.com/sofa-framework/SofaPython3/pull/293) (closed integrated in #301)
-
-### PR merged within the week
-- [#3285 [Test] Remove the output of a test from file versioning](https://github.com/sofa-framework/sofa/pull/3285)
-- [#3284 [StateContainer] Optimize vector operations](https://github.com/sofa-framework/sofa/pull/3284)
-- [#3283 [Core][Type] Minor warning fixes](https://github.com/sofa-framework/sofa/pull/3283)
-- [#3277 [all] Split Tag & TagSet into separated files and fix missing includes.](https://github.com/sofa-framework/sofa/pull/3277)
-- [#3276 [SofaCarving] Fix bug in CarvingManager when searching for target collision model](https://github.com/sofa-framework/sofa/pull/3276)
-- [#3264 [Core] Reduce calls to getValue in collisions](https://github.com/sofa-framework/sofa/pull/3264)
-- [#3260 [DrawToolGL] Fix ill-formed drawLines with multiple colors](https://github.com/sofa-framework/sofa/pull/3260)
-- [#3249 [SolidMechanics.Spring] RestShapeSpringForceField: Fix addKToMatrix](https://github.com/sofa-framework/sofa/pull/3249)
-- [#3239 [GUI.performer] Add remove elements function for LineCollisionModel](https://github.com/sofa-framework/sofa/pull/3239)
-- [#3234 [Helper] Reorganize accessors files and add tests](https://github.com/sofa-framework/sofa/pull/3234)
-- [#3216 [Topology] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216)
-
-----
-# 07/09/2022
-### News
-- SOFA recruits, find out[ more about these job opportunities](https://www.sofa-framework.org/about/jobs/)
-- Do not miss the annual conference for SOFA: [Symposium day on 15th November](https://www.sofa-framework.org/sofa-events/sofa-week-2022/#Symposium)
-- SOFA v22.06 is out, get it here: https://www.sofa-framework.org/download/
-
-### Technical discussions
-- [SofaCUDALinearSolver](https://github.com/SofaDefrost/SofaCUDALinearSolver%20) : GPU-based direct linear solver: further to Stephane’s work, a direct GPU linear solver based on cusolver library (available in CUDA toolkit). However, inveistation and limitations remain :
-  - the library is opaque (API does not provide access to factors/submatrices, and therefore it does not allow a CPU-GPU hybrid factorization-resolution)
-  - a limitation is that it cannot take advantage of the constant pattern of the system matrix: another matrix is available for this.cusolver_rf (only a LU factorization) → an investigation to do
-- [Type] Constexpr Quaternion #3221
-  - Constexpr requires to define all in the header file (making compilation time higher)
-  - Let's test to define it constexpr while defining it in the inl file (including it in the header) and see if it works as constexpr
-
-### SOFA PR review
-- [#3239 [GUI.performer] Add remove elements function for LineCollisionModel](https://github.com/sofa-framework/sofa/pull/3239)
-A comment to be added. Missing a check on the found topology.
-→ wip
-- [#3237 [Sofa.DefaultType] Constexpr VecTypes and RigidTypes](https://github.com/sofa-framework/sofa/pull/3237)
-Wait for #3221
-→ keep to review
-- [#3231 [Constraint.Lagrangian.Correction] LinearSolverCC: use FullVector API if detected](https://github.com/sofa-framework/sofa/pull/3231)
-Loss of genericity and complexity with the lambda function. Todo: make the lambda include the two for loops.
-→ wip
-- [#3221 [Type] Constexpr Quaternion](https://github.com/sofa-framework/sofa/pull/3221)
-Let's test to define it constexpr while defining it in the inl file (including it in the header) and see if it works as constexpr
-→ keep to review
-- [#3216 [Topology] Fix initTopology call chains for mesh without topology](https://github.com/sofa-framework/sofa/pull/3216)
-Rebuild taking into account regression PR and then ready if CI is ok
-→ keep
+- Due to new malicious act on Inria Lille infrastructure, our website [http://sofa

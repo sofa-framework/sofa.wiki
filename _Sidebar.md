@@ -6,5 +6,6 @@
   - [new explicit registration in ObjectFactory](https://github.com/sofa-framework/sofa/wiki/New-explicit-registration-method-of-component-in-the-ObjectFactory)
 - Devs
   - [How to release SOFA](https://github.com/sofa-framework/sofa/wiki/Release-management-for-SOFA)
+  - [LifeCycle process](https://github.com/sofa-framework/sofa/wiki/Lifecycle-Process)
   - [Supported SOFA plugins](https://github.com/sofa-framework/sofa/wiki/Supported-SOFA-plugins)
   - [Pull Request Keywords](https://github.com/sofa-framework/sofa/wiki/Pull-Request-Keywords)

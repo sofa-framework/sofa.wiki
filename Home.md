@@ -11,5 +11,6 @@ You will find here various documents:
   - the [new explicit registration method of component in the ObjectFactory](https://github.com/sofa-framework/sofa/wiki/New-explicit-registration-method-of-component-in-the-ObjectFactory)
 - Docs for devs
   - a page on [How to release SOFA](https://github.com/sofa-framework/sofa/wiki/Release-management-for-SOFA)
+  - [Lifecycle process](https://github.com/sofa-framework/sofa/wiki/Lifecycle-Process)
   - List of [supported plugins](https://github.com/sofa-framework/sofa/wiki/Supported-SOFA-plugins)
   - [Pull Request Keywords](https://github.com/sofa-framework/sofa/wiki/Pull-Request-Keywords)

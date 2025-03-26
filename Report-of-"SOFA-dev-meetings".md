@@ -2,6 +2,132 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 26/03/2025
+
+### News
+- Registration to the [19th SOFA Technical Committee](https://www.sofa-framework.org/sofa-events/technical-committees/) is open (and still free): [online registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration/)
+
+
+### Technical discussions
+
+- Binary signature process: shall we start the discussion ?
+:arrow_right: [Info here](https://notes.inria.fr/Lo9EpScLQxi0tZcn3gx_JQ#)
+    - that might be good, but maybe not the higher priority. We need to prioritize. Jenkins 2 Github migration has higher priority : start after this. 
+- CMake : generate dependency graph and edit it to make it simpler
+    - Currently the tree is generated using CMake : but a svg is directly produced
+    - Alex has an option it its IDE (jetbrain) to generate such graph using [yFiles](https://www.yworks.com/yfiles-overview) for visualization. --> Very difficult to read
+- Node editor librairies for SofaGLFW (ImGui) to draw simulation/mapping/data tree
+    - Tried 'imgui-node-editor' from themd and ImNodeFlow. --> Problem: imgui-node-editor is the best but is not developped anymore (them main branch is not even building with ImGui master)
+    - We need to decide wether visualization is a priority -> need to be discussed at **next STC**. If it is, we need to either decide if maintaining imgui-node-editor is worth the time, find an active fork or find another library upon which we can rely. 
+- [#5356 [All] Move fetched guis folders into dedicated folder](https://github.com/sofa-framework/sofa/pull/5356)
+    - Problem: Python bindings in GUI will never be compiled. 
+    - Quick and dirty solution : add SofaPython3 before anything else. (transfer adding of application subfolders in a CMakeLists.txt)
+    - Better solution: add all plugins directly in a main CMakeLists file in application (directly adding plugin/SofaPython3 for instance). Could be simplified byt segmenting inclus with subfiled (e.g. plugins.cmake)
+
+
+### PR review
+#### SOFA PR review
+- [#5355 [Type] Fix cmake warning for boost](https://github.com/sofa-framework/sofa/pull/5355)
+Fix windows and fedora and update the minimal versio of Boost required. 
+→ WIP
+- [#5349 [CMake] Remove compatibility layer in macro](https://github.com/sofa-framework/sofa/pull/5349)
+This has been introduced 5 years ago. It can be removed now.
+→ ready
+- [#5341 [All] Spring cleaning 5: reduce size of ressources](https://github.com/sofa-framework/sofa/pull/5341)
+→ ready
+- [#5339 [Tutorials] Spring cleaning 3: remove old c++ tutorials](https://github.com/sofa-framework/sofa/pull/5339)
+It would be great to have all the python bindings using the simplAPI. This would ensure that the pythons bindings are mirrored in SimpleAPI. Currently the GUIs are dealt with python but not SimpleAPI, but it could be shared. It might exists some automation tool that synchronize bindings ? Add an issue on enriching SimpleAPI to discuss it at the next STC. ConstraintAttachButtonSetting was not being added. This might be tranformed as an issue.
+→ ready
+- [#5336 [GUI.Common] Clean and fix MouseOperation](https://github.com/sofa-framework/sofa/pull/5336)
+investigate the compilation error
+→ keep to review
+- [#5325 [All] Spring cleaning 1: clean main & tools directories](https://github.com/sofa-framework/sofa/pull/5325)
+→ ready
+- [#5324 [examples] Propose a new default scene](https://github.com/sofa-framework/sofa/pull/5324)
+→ ready
+- [#5313 [CMake] Remove cmake ignore path install prefix](https://github.com/sofa-framework/sofa/pull/5313)
+Try it with the install folder in build and try to put the install folder outside the build folder. 
+→ Then ready 
+
+
+#### SOFAPYTHON3 PR review
+- [#489 [SofaGui] Remove Sofa.Gui.Qt references](https://github.com/sofa-framework/SofaPython3/pull/489)
+Update the scenes (import SofaQt) 
+→ then ready
+- [#488 [Test] Fix test_dump_json test](https://github.com/sofa-framework/SofaPython3/pull/488)
+→ already merged
+
+#### BEAMADAPTER PR review
+- [#172 Remove SteerableCatheter](https://github.com/sofa-framework/BeamAdapter/pull/172)
+Not working anymore, very old.
+→ ready
+- [#169 [BeamInterpolation] Generalize parameters per edge](https://github.com/sofa-framework/BeamAdapter/pull/169)
+→ ready
+
+#### DOC PR review
+- [#173 [Linux] installation of GUIs](https://github.com/sofa-framework/doc/pull/173)
+→ wip
+
+#### CI PR review
+- [#60 Update macos install script used during macos builder update](https://github.com/sofa-framework/ci/pull/60)
+→ ready
+- [#57 Configure plugin Cosserat](https://github.com/sofa-framework/ci/pull/57)
+Use preset in the PR on SOFA
+→ closed
+
+
+
+#### SOFA.QT PR review
+- [#7 Add bindings for SofaPython3](https://github.com/sofa-framework/Sofa.Qt/pull/7)
+Wait for SofaPython3/pull/489 to be ready, then merge both in the same time
+→ ready
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5338 [GUI.Common] Change inheritance of ConstraintAttachOperation](https://github.com/sofa-framework/sofa/pull/5338)
+- [#5334 [IO.Mesh.BlenderExporter] Inherit from BaseSimulationExporter](https://github.com/sofa-framework/sofa/pull/5334)
+- [#5353 [examples] Fix SofaScene not launched during scene tests](https://github.com/sofa-framework/sofa/pull/5353)
+- [#5346 [all] Lifecycle : Remove SOFA_ATTRIBUTE_DEPRECATED (part 1)](https://github.com/sofa-framework/sofa/pull/5346)
+- [#5315 [Lagrangian] Add loading capability for bilateral constraints](https://github.com/sofa-framework/sofa/pull/5315)
+- [#5340 [projects] Spring cleaning 4: Remove forgotten projects](https://github.com/sofa-framework/sofa/pull/5340)
+- [#5335 [scripts] Spring cleaning 2: Move old scripts in deprecated folder](https://github.com/sofa-framework/sofa/pull/5335)
+- [#5352 [LinearSystem] Fix mass access on macos](https://github.com/sofa-framework/sofa/pull/5352)
+- [#5321 [IO.Mesh.VTKExporter] Inherit from BaseSimulationExporter](https://github.com/sofa-framework/sofa/pull/5321)
+- [#5342 [Type] Add tests on Vec default constructor](https://github.com/sofa-framework/sofa/pull/5342)
+- [#5317 [Core] SingleStateAccessor: add explicit instantiations](https://github.com/sofa-framework/sofa/pull/5317)
+- [#5344 [tests] Prevent test leaks when loading plugins](https://github.com/sofa-framework/sofa/pull/5344)
+
+#### SOFAPYTHON3 PR merged
+- [#487 [examples] Remove data applyPermutation](https://github.com/sofa-framework/SofaPython3/pull/487)
+
+#### BEAMADAPTER PR merged
+- [#170 [Tentative] Uniformize namespace](https://github.com/sofa-framework/BeamAdapter/pull/170)
+
+
+
+#### SOFAGLFW PR merged
+- [#167 support all buttons in cursor callback](https://github.com/sofa-framework/SofaGLFW/pull/167)
+
+
+#### SOFA.QT PR merged
+- [#6 Remove unused 'config/object' mechanism](https://github.com/sofa-framework/Sofa.Qt/pull/6)
+- [#5 Auto activate NODEGRAPH if NodeEditor is found](https://github.com/sofa-framework/Sofa.Qt/pull/5)
+- [#2 Remove GUI from target name](https://github.com/sofa-framework/Sofa.Qt/pull/2)
+
+
+
+
+
+
+#### SOFA.METIS PR merged
+- [#8 Add function to specify API version](https://github.com/sofa-framework/Sofa.Metis/pull/8)
+
+
+---
+
 # 19/03/2025
 
 ### News
@@ -7576,104 +7702,4 @@ merge master and rebuild
 
 
 ### SOFA PR review
-- [#3386 [all] Implement getModuleComponentList for most modules](https://github.com/sofa-framework/sofa/pull/3386)
-→ ready
-- [#3376 [Simulation] Change LoadFromMemory signature to remove unused parameter Size](https://github.com/sofa-framework/sofa/pull/3376)
-→ ready
-- [#3373 [Helper] Deprecate error-prone resize and add emplace_back](https://github.com/sofa-framework/sofa/pull/3373)
-→ ready
-- [#3369 [Topology] Fix topologyHandler removal](https://github.com/sofa-framework/sofa/pull/3369)
-Test are failing 
-→ back to wip
-- [#3368 [Topology] Add fonction in BaseMeshTopology to compute all topology containers](https://github.com/sofa-framework/sofa/pull/3368)
-Scene test is failing and function naming to be improved
-→ back to wip
-- [#3360 [DefaultType] fix rigidcoord compilation](https://github.com/sofa-framework/sofa/pull/3360)
-Changes requested
-→ back to wip
-- [#3358 [Core] STL parallelism support](https://github.com/sofa-framework/sofa/pull/3358)
-Postponed until support of Ubuntu 20.04 is dropped
-→ postponed
-- [#3356 [All] Reduce calls to getValue](https://github.com/sofa-framework/sofa/pull/3356)
-Conflicts to solve
-→ If conflicts are solve: ready
-- [#3345 [Config] Option to enable interprocedural optimization](https://github.com/sofa-framework/sofa/pull/3345)
-→ ready
-- [#3335 [LinearAlgebra] Remove unused operations on BaseMatrix](https://github.com/sofa-framework/sofa/pull/3335)
-Postponed because code could be used in private plugins
-→ postponed
-- [#3329 [Constraint.Lagrangian] Update BilateralInteractionConstraint to support topological changes](https://github.com/sofa-framework/sofa/pull/3329)
-one last tiny change and ready
-→ to review
-- [#3299 [all] Replace all Vector2, Vector3, Vector4 by their short name alias Vec2, Vec3](https://github.com/sofa-framework/sofa/pull/3299)
-A unit test to fix and conflicts to solve. Otherwise ready
-→ to review
-- [#3294 [Constraint.Lagrangian.Solver] Add GetConstraintForce component](https://github.com/sofa-framework/sofa/pull/3294)
-Support of multiple objects is validated. Force norm is validated. Unit test is required.
-→ wip
-- [#3271 [Topology] Improve TopologyHandler registration](https://github.com/sofa-framework/sofa/pull/3271)
-→ ready
-- [#3242 [Core] Make some functions non-virtual](https://github.com/sofa-framework/sofa/pull/3242)
-wait more PR related to unit testing to validate. One unit test fails
-→ wip
-
-### PR merged within the week
-- [#3400 [SofaDistanceGrid] Set invalid state if cannot load mesh](https://github.com/sofa-framework/sofa/pull/3400)
-- [#3399 [SofaDistanceGrid] Clean examples](https://github.com/sofa-framework/sofa/pull/3399)
-- [#3396 [Lagrangian.Solver] Move GenericConstraintProblem in its own files](https://github.com/sofa-framework/sofa/pull/3396)
-- [#3391 [Lagrangian.Solver] Move MechanicalGetConstraintViolationVisitor in its own files](https://github.com/sofa-framework/sofa/pull/3391)
-- [#3390 [Lagrangian.Solver] Move MechanicalGetConstraintResolutionVisitor in its own files](https://github.com/sofa-framework/sofa/pull/3390)
-- [#3383 [BarycentricMappers] Fix potential division by 0](https://github.com/sofa-framework/sofa/pull/3383)
-- [#3382 [CMake] Speed-up Configuration (again)](https://github.com/sofa-framework/sofa/pull/3382)
-- [#3381 [Config] Change type of CMake message when adding a module](https://github.com/sofa-framework/sofa/pull/3381)
-- [#3380 [all] Unit tests for getTemplateName in some components](https://github.com/sofa-framework/sofa/pull/3380)
-- [#3367 [Regression] Add HexahedronFEMForceFieldAndMass to regression tests](https://github.com/sofa-framework/sofa/pull/3367)
-- [#3365 [CImgPlugin] Replace new keyword with creating unique pointers to properly clean up allocated ](https://github.com/sofa-framework/sofa/pul/3365)#3359 [[image] Fix CMake warning from deprecated function](https://github.com/sofa-framework/sofa/pull/3359)
-- [#3351 [examples] Another pass of plugin finder](https://github.com/sofa-framework/sofa/pull/3351)
-- [#3345 [Config] Option to enable interprocedural optimization](https://github.com/sofa-framework/sofa/pull/3345)
-- [#3344 [git] Add various temporary files to .gitignore](https://github.com/sofa-framework/sofa/pull/3344)
-- [#3328 [Constraint.Lagrangian] Remove merge option from BilateralInteractionConstraint](https://github.com/sofa-framework/sofa/pull/3328)
-- [#3327 [Constraint.lagrangian] Fix BilateralInteractionConstraint double init and clean some Data](https://github.com/sofa-framework/sofa/pull/3327)
-- [#3315 [S.C.MechanicalLoad] PlaneForcefield: Fix "potential divide by zero" warnings in msvc](https://github.com/sofa-framework/sofa/pull/3315)
-- [#3301 [SofaSimpleGUI] Without compatibility layer](https://github.com/sofa-framework/sofa/pull/3301)
-
-----
-# 12/10/2022
-### News
-- SOFA recruits, find out more about these opportunities
-- [[SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/)] More than 95 participants registered already, spread the word!
-- Test the Matrix branch : [#2777](https://github.com/sofa-framework/sofa/pull/2777) waiting your reviews!
-- Another SOFA Training session occurred on Monday!
-
-### Technical discussions
-- CI issues on MacOS, machines rebooted
-- Upcoming discussion about the progress of the Matrix project and objectives: naming, blocking points, specific cases
-- STC #14: [add the topics](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0) you would like to address in discussions
-- [#3299 [all] Replace all Vector2, Vector3, Vector4 by their short name alias Vec2, Vec3](https://github.com/sofa-framework/sofa/pull/3299)
-This change should not have a strong impact on regression. Only issues should come when compiling in float. This raises a question: do we really want to support float (required for several API, CUDA, OpenGL) and how to keep the simplest and most readable code.
-In many codes, the member types are generic while in fact the implementation only works for a specific template (eg. Vec3).
-Now: check compilation and regression. Then ready!
-- [Good first issues](https://github.com/sofa-framework/sofa/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are available, give it a try!
-
-### SOFA PR review
-- [#3365 [CImgPlugin] Replace new keyword with creating unique pointers to properly clean up allocated memory.](https://github.com/sofa-framework/sofa/pull/3365)
-→ ready
-- [#3353 [sceneutility] Deprecate MakeAlias and MakeDataAlias](https://github.com/sofa-framework/sofa/pull/3353)
-→ closed
-- [#3351 [examples] Another pass of plugin finder](https://github.com/sofa-framework/sofa/pull/3351)
-One crash on scene test (error 139).
-Name of some classes are really not good : see issue [#3320](https://github.com/sofa-framework/sofa/issues/3320) https://github.com/sofa-framework/sofa/issues/3320 
-→ back to wip
-- [#3345 [Config] Option to enable interprocedural optimization](https://github.com/sofa-framework/sofa/pull/3345)
-New test to be conducted to check whether it activates properly the interprocedural optimization on Windows
-→ back to wip
-- [#3344 [git] Add various temporary files to .gitignore](https://github.com/sofa-framework/sofa/pull/3344)
-Other folder should be also ignored (extlibs, license, include)
-→ ready
-- [#3329 [Constraint.Lagrangian] Update BilateralInteractionConstraint to support topological changes](https://github.com/sofa-framework/sofa/pull/3329)
-Test failing and review comments to take into account
-→ back to wip
-- [#3328 [Constraint.Lagrangian] Remove merge option from BilateralInteractionConstraint](https://github.com/sofa-framework/sofa/pull/3328)
-→ ready
-- [#3327 [Constraint.lagrangian] Fix BilateralInteractionConstraint double init and clean some Data](https://github.com/sofa-framework/sofa/pull/3327)
-Activa
+- [#3386 [all] Implement getModuleComponentList for most modules](https:/

@@ -2,6 +2,125 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+
+
+# 02/04/2025
+
+### News
+- :loudspeaker: STC#19 registration is open: [register online now](https://www.sofa-framework.org/sofa-events/technical-committees/registration/) :exclamation: 
+- Welcome to Lucas Burel ! He is a new intern at the DEFROST team who will xork on the shel models.
+
+
+### Technical discussions
+- Presentation the new visitors by Alex (3rd edition)
+    - Current visitors are based on the scene graph, it therefore depends on how it has been built by the user (e.g. ordering influences the execution order)
+    - Working on visitors based on the mapping graph : would guarantee a desired execution order
+    - Mapping graph does not exist yet
+    - The header-only [TaskFlow](https://github.com/taskflow/taskflow) library is used to define and order the tasks
+    - Questions arise:
+        - how/when to do conversion from the scene graph to mapping graph (convert/recompute it or cache it)
+        - how to make sure to detect all changes affecting the mapping  : cache invalidation is the complex part
+        - would it be possible to handle that by introducing callbacks on mappings links to invalidate the cache whe a change modifies the graph?
+        - we should work on a scene stress-case (rigidification, topological change, node removal/addition, dynamic contacts)
+        - might be possible to have an intermediate version where we could activate the recomputation of the graph
+- Status of the BeamPlastic plugin ([#1618](https://github.com/sofa-framework/sofa/pull/1618))
+    - The plugin will be open-sourcely released with a LGPL license
+    - We should think merging the various beam models though
+- Add a documentation page about SOFA environment variables that are used explicitly or as fallback (e.g. SOFA_ROOT, SOFA_PLUGIN_PATH, and more !)
+    - Make a troubleshooting page whith all the env variables and other stuff pointing as much as possible to already existing doc pages. 
+- Possible participation of InfinyTech3D at the SOFA-Slicer workshop
+- Interesting PR to keep in mind using precompiled headers on GitHub Actions: [#2627 Fix PCH and ccache build](https://github.com/stack-of-tasks/pinocchio/pull/2627)
+
+
+### PR review
+#### SOFA PR review
+- [#5376 [ODESolver.Backward] BDFOdeSolver: Fix assertions ](https://github.com/sofa-framework/sofa/pull/5375)
+Alex is going to take a look at it
+→ keep to review
+- [#5375 [Mass,MechanicalLoad] Use enumeration to clarify the code](https://github.com/sofa-framework/sofa/pull/5375)
+Fix the tests
+→ wip
+- [#5374 [Mapping] Remove warning in DistanceToPlaneMapping_test.cpp](https://github.com/sofa-framework/sofa/pull/5374)
+→ ready
+- [#5373 [examples] Minor update default scene](https://github.com/sofa-framework/sofa/pull/5373)
+To be tested before merge
+→ keep to review
+- [#5372 [Lagrangian] Remove multigrid support in LCPConstraintSolver](https://github.com/sofa-framework/sofa/pull/5372)
+Request of a compatibility layer for the `getConstraintInfo` function. Tests failing to be fixed too.
+→ wip
+- [#5332 [CMake] Fetch in build dir instead of source to avoid lots of cmake errors](https://github.com/sofa-framework/sofa/pull/5332)
+Merge CI - PR and ci-depends-on in the right order. Update the CMakeLists in plugins so that it lists the fetchable plugins without empty folders. List in the documentation the supported plugins. Then ready
+→ ready
+- [#5313 [CMake] Remove cmake ignore path install prefix](https://github.com/sofa-framework/sofa/pull/5313)
+Paul did check this contribution. A risk is that a cmake after installation might point to the install dir instead of the build dir. Try an install out from SOFA, comment and merge
+→ keep to review
+- [#5096 [runSofa,Helper] Changes screenshots and config directories location](https://github.com/sofa-framework/sofa/pull/5096)
+Failure may come from the fact that Ubuntu is using docker. To be investigated. Tests should also not fail on local computer. Scene tests have still to be fixed. 
+→ keep to review
+- [#1618 [plugins] Beam plastic](https://github.com/sofa-framework/sofa/pull/1618)
+→ see technical discussions
+
+#### SOFAPYTHON3 PR review
+- [#489 [SofaGui] Remove Sofa.Gui.Qt references](https://github.com/sofa-framework/SofaPython3/pull/489)
+→ ready
+
+
+#### DOC PR review
+- [#175 Update 40_Create_your_scene_in_Cpp.md](https://github.com/sofa-framework/doc/pull/175)
+→ ready
+- [#173 [Linux] installation of GUIs](https://github.com/sofa-framework/doc/pull/173)
+→ wip
+
+
+#### SOFA.QT PR review
+- [#7 Add bindings for SofaPython3](https://github.com/sofa-framework/Sofa.Qt/pull/7)
+→ ready
+
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5362 [Examples] Add an option to (not) build SimpleAPI examples](https://github.com/sofa-framework/sofa/pull/5362)
+- [#5369 [All] Fix warnings](https://github.com/sofa-framework/sofa/pull/5369)
+- [#5361 [CMake] Remove references to deleted projects/option](https://github.com/sofa-framework/sofa/pull/5361)
+- [#5360 [all] Lifecycle : Disable SOFA_ATTRIBUTE_DEPRECATED ](https://github.com/sofa-framework/sofa/pull/5360)
+- [#5336 [GUI.Common] Clean and fix MouseOperation](https://github.com/sofa-framework/sofa/pull/5336)
+- [#5367 [examples] Fix wrong topology Data arrays on the surface mesh in HexahedralFEMForceField.scn ](https://github.com/sofa-framework/sofa/pull/5367)
+- [#5363 [CMake] Fix install process with default option SOFA_INSTALL_RESOURCES_FILES](https://github.com/sofa-framework/sofa/pull/5363)
+- [#5359 [all] Lifecycle : Remove SOFA_ATTRIBUTE_DISABLED, forgotten files](https://github.com/sofa-framework/sofa/pull/5359)
+- [#5349 [CMake] Remove compatibility layer in macro](https://github.com/sofa-framework/sofa/pull/5349)
+- [#5341 [All] Spring cleaning 5: reduce size of ressources](https://github.com/sofa-framework/sofa/pull/5341)
+- [#5339 [Tutorials] Spring cleaning 3: remove old c++ tutorials](https://github.com/sofa-framework/sofa/pull/5339)
+- [#5325 [All] Spring cleaning 1: clean main & tools directories](https://github.com/sofa-framework/sofa/pull/5325)
+- [#5324 [examples] Propose a new default scene](https://github.com/sofa-framework/sofa/pull/5324)
+- [#5173 [ODESolver] Introduction of generic Newton-Raphson algorithm](https://github.com/sofa-framework/sofa/pull/5173)
+- [#5347 [all] Lifecycle : Remove SOFA_ATTRIBUTE_DEPRECATED (part 2)](https://github.com/sofa-framework/sofa/pull/5347)
+
+#### SOFAPYTHON3 PR merged
+- [#488 [Test] Fix test_dump_json test](https://github.com/sofa-framework/SofaPython3/pull/488)
+- [#465 Nix: initial packaging & flake](https://github.com/sofa-framework/SofaPython3/pull/465)
+
+#### BEAMADAPTER PR merged
+- [#174 Fix warnings](https://github.com/sofa-framework/BeamAdapter/pull/174)
+- [#173 Fix compilation BeamInterpolation_test.cpp](https://github.com/sofa-framework/BeamAdapter/pull/173)
+- [#172 Remove SteerableCatheter](https://github.com/sofa-framework/BeamAdapter/pull/172)
+- [#169 [BeamInterpolation] Generalize parameters per edge](https://github.com/sofa-framework/BeamAdapter/pull/169)
+
+
+#### CI PR merged
+- [#60 Update macos install script used during macos builder update](https://github.com/sofa-framework/ci/pull/60)
+
+#### SOFAGLFW PR merged
+- [#170 [CMake, GLFW, NFD] Upgrade glfw, nfd version](https://github.com/sofa-framework/SofaGLFW/pull/170)
+
+#### REGRESSION PR merged
+- [#77 Add reference file for faillingSofa.scn](https://github.com/sofa-framework/Regression/pull/77)
+
+
+---
+
 # 26/03/2025
 
 ### News
@@ -7598,108 +7717,3 @@ Test has been fixed. New force full build (QuaterAngle test strangely failing).
 - [#3393 [Lagrangian.Solver] Deprecate MechanicalAccumulateConstraint](https://github.com/sofa-framework/sofa/pull/3393)
 - [#3369 [Topology] Fix topologyHandler removal](https://github.com/sofa-framework/sofa/pull/3369)
 - [#3299 [all] Replace all Vector2, Vector3, Vector4 by their short name alias Vec2, Vec3](https://github.com/sofa-framework/sofa/pull/3299)
-- [#3242 [Core] Make some functions non-virtual](https://github.com/sofa-framework/sofa/pull/3242)
-
-----
-# 26/10/2022
-### News
-- SOFA Week 2022: [20 days to register](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration/)! 14-18th November
-- Jobs: our community [recruits massively](https://www.sofa-framework.org/about/jobs/%20)
-- We should take part in [NAFEMS 2022](https://www.nafems.org/events/nafems/2022/nafems-france-conference/%20) on November 24th
-
-### Technical discussions
-- [Topics of discussion](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0) must be added in preparation of the STC\#14
-
-### SOFA PR review
-- [#3427 [SofaNewmat] Fix modules](https://github.com/sofa-framework/sofa/pull/3427)
-→ ready
-- [#3426 [helper.accessor] Support more std vector methods in WriteAccessorVector](https://github.com/sofa-framework/sofa/pull/3426)
-→ ready
-- [#3423 [SofaMatrix] Update plugin CMakeLists to avoid strong dependency on Qt](https://github.com/sofa-framework/sofa/pull/3423)
-→ ready
-- [#3421 [image] Remove example scenes requiring Flexible plugin](https://github.com/sofa-framework/sofa/pull/3421)
-→ ready
-- [#3420 [FEM.Elastic] Speedup hexa drawing in force field](https://github.com/sofa-framework/sofa/pull/3420)
-→ ready
-- [#3418 [Lagrangian.Solver] Add events in the constraint solver pipeline](https://github.com/sofa-framework/sofa/pull/3418)
-Code in ConstraintSolver should really be separated between core code (in a renamed BaseConstraintSolver class) and the implementation ConstraintSolver.
-→ ready
-- [#3413 [solidmechanics.fem] Clean and optimise TriangularFEMForceField draw method](https://github.com/sofa-framework/sofa/pull/3413)
-Review : maybe to create a dedicated function called in addForce. To be discussed in PR.
-→ keep to review
-- [#3412 [TriangularFEMForceField] Avoid double write access to the TriangleInfo Data in](https://github.com/sofa-framework/sofa/pull/3412)
-Review done, but not 7 day old.
-→ ready
-- [#3408 [Topology.mapping] Types cleaning in Edge2QuadTopologicalMapping](https://github.com/sofa-framework/sofa/pull/3408)
-→ ready
-- [#3407 [SofaCarving] Update and add more tests in SofaCarving_test](https://github.com/sofa-framework/sofa/pull/3407)
-→ ready
-- [#3404 [Core] Convert warning to error in object factory](https://github.com/sofa-framework/sofa/pull/3404)
-Scenes to be ignored : error is due to the fact that now CI detects the not-compiled templates. However, the compilation time with these templates increases significantly.
-→ wip
-- [#3401 [Sofa.Core] VecId: move definition of VecTypeLabels in its own Translation Unit](https://github.com/sofa-framework/sofa/pull/3401)
-→ ready
-- [#3398 [Engine.Analyze] ClusteringEngine: set correct values in load()](https://github.com/sofa-framework/sofa/pull/3398)
-→ ready
-- [#3393 [Lagrangian.Solver] Deprecate MechanicalAccumulateConstraint](https://github.com/sofa-framework/sofa/pull/3393)
-Restart force full build
-→ wait for CI
-- [#3369 [Topology] Fix topologyHandler removal](https://github.com/sofa-framework/sofa/pull/3369)
-→ wip
-- [#3368 [Topology] Add fonction in BaseMeshTopology to compute all topology containers](https://github.com/sofa-framework/sofa/pull/3368)
-Scene test is failing and function naming to be improved
-→ back to wip
-- [#3339 [Mapping] Add checks at init in TopologicalMapping](https://github.com/sofa-framework/sofa/pull/3339)
-New approach proposed in the TopologicalMapping to make the checks on input/output topologies. Some missing implementation and find a solution to get the topological element name from enum class. New review needed
-→ wip
-- [#3329 [Constraint.Lagrangian] Update BilateralInteractionConstraint to support topological changes](https://github.com/sofa-framework/sofa/pull/3329)
-Test on MacOS failing
-→ back to wip, must be
-- [#3299 [all] Replace all Vector2, Vector3, Vector4 by their short name alias Vec2, Vec3](https://github.com/sofa-framework/sofa/pull/3299)
-branch is protected. Please open it so that we can update and your PR
-→ wip
-- [#3242 [Core] Make some functions non-virtual](https://github.com/sofa-framework/sofa/pull/3242)
-Await for regression PR to be merged
-→ keep to review
-
-### Registration PR review
-- [#2 [CMake] Fix NG compil without compat](https://github.com/sofa-framework/Registration/pull/2)
-→ closed
-- [#4 getTemplateName is no longer virtual](https://github.com/sofa-framework/Registration/pull/4)
-merge master and rebuild
-→ keep to review
-- [#5 Restore tests and add test on getTemplateName](https://github.com/sofa-framework/Registration/pull/5)
-→ merged
-- [#7 Remove example scenes requiring Flexible plugin](https://github.com/sofa-framework/Registration/pull/7)
-→ merged
-
-### PR merged within the week
-- [#3417 [GL.Rendering3D] OglModel: Minor cleanups](https://github.com/sofa-framework/sofa/pull/3417)
-- [#3406 [Tests] Update tests to new modules](https://github.com/sofa-framework/sofa/pull/3406)
-- [#3403 [Sofa.Core] TagSet: move method definitions in cpp](https://github.com/sofa-framework/sofa/pull/3403)
-- [#3401 [Sofa.Core] VecId: move definition of VecTypeLabels in its own Translation Unit](https://github.com/sofa-framework/sofa/pull/3401)
-- [#3398 [Engine.Analyze] ClusteringEngine: set correct values in load()](https://github.com/sofa-framework/sofa/pull/3398)
-- [#3392 [Lagrangian.Solver] Move ConstraintStoreLambdaVisitor in visitors folder](https://github.com/sofa-framework/sofa/pull/3392)
-- [#3386 [all] Implement getModuleComponentList for most modules](https://github.com/sofa-framework/sofa/pull/3386)
-- [#3376 [Simulation] Change LoadFromMemory signature to remove unused parameter Size](https://github.com/sofa-framework/sofa/pull/3346)
-- [#3373 [Helper] Deprecate error-prone resize and add emplace_back](https://github.com/sofa-framework/sofa/pull/3373)
-- [#3356 [All] Reduce calls to getValue](https://github.com/sofa-framework/sofa/pull/3356)
-- [#3345 [Config] Option to enable interprocedural optimization](https://github.com/sofa-framework/sofa/pull/3345)
-- [#3301 [SofaSimpleGUI] Without compatibility layer](https://github.com/sofa-framework/sofa/pull/3301)
-- [#3271 [Topology] Improve TopologyHandler registration](https://github.com/sofa-framework/sofa/pull/3271)
-
-----
-# 19/10/2022
-### News
-- [[SOFA Week 2022](https://www.sofa-framework.org/sofa-events/sofa-week-2022/)] More than 130 participants registered already, spread the word!
-- First PR from Leo Hunout on the SofaGym project!
-
-### Technical discussions
-- CI issues on MacOS, solved by reboot
-- STC #14: [add the topics you would like to address](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0) in discussions
-- [#3288 [all] Removal of datatype info from Data.h (step 2)](https://github.com/sofa-framework/sofa/pull/3288)
-→  Damien presented the PR and no objection was raised, only a few minor suggestions. Need to keep working on it to complete the PR.
-
-
-### SOFA PR review
-- [#3386 [all] Implement getModuleComponentList for most modules](https:/

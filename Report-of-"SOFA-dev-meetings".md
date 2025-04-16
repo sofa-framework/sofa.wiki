@@ -2,6 +2,67 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 16/04/2025
+
+### News
+- :one: :zero: :zero: :zero:  :star2:  on the SOFA GitHub repository!!!!!
+- :loudspeaker: STC#19 registration is open: [register online now](https://www.sofa-framework.org/sofa-events/technical-committees/registration/) :exclamation: 
+- SOFA release branch v25.06 will be created early May
+- Nice InfinyTech3D booth at Laval Virtual: see the [LinkedIn post here](https://www.linkedin.com/posts/infinytech3d_lavalvirtual-surgiviz4d-simulation-activity-7315687457520328704-M_wi?utm_source=share&utm_medium=member_android&rcm=ACoAAASQLHMBTuxJ4hupnz7AR4ACPSjHW4L_1X4)
+- InfinyTech3D will take part in the SOFA-Slicer workshop organized at Universidad Carlos III de Madrid in Spain
+
+### Technical discussions
+- Continuous integration was down for two days due to an "update" on Inria servers. Now back up and running!
+- Prefabs project still ongoing, we might be discussing about it at the STC#19!
+
+### PR review
+#### SOFA PR review
+- [#5383 [MechanicalLoad] Factorize damping forcefields](https://github.com/sofa-framework/sofa/pull/5383)
+Wait for the CI
+→ keep to review
+- [#5382 [ODESolver.Backward] Refactor StaticSolver to use NewtonRaphsonSolver](https://github.com/sofa-framework/sofa/pull/5382)
+The polar decomposition does not seem to converge using 100 Newton iterations, which is highly suspicious (see [#5400](https://github.com/sofa-framework/sofa/issues/5400)). Explicit link added.
+→ ready
+- [#5375 [Mass,MechanicalLoad] Use enumeration to clarify the code](https://github.com/sofa-framework/sofa/pull/5375)
+→ keep to review
+- [#5313 [CMake] Remove cmake ignore path install prefix](https://github.com/sofa-framework/sofa/pull/5313)
+We need to add information in the documentation on good practice on how to set the install dir (or where not to put it, aka the build dir...)
+→ ready
+- [#5096 [runSofa,Helper] Changes screenshots and config directories location](https://github.com/sofa-framework/sofa/pull/5096)
+Just wait for the CI
+→ ready
+
+#### DOC PR review
+- [#179 Add headers for auto generated plugin list](https://github.com/sofa-framework/doc/pull/179)
+→ keep to review
+- [#178 Add scripts for auto generation.](https://github.com/sofa-framework/doc/pull/178)
+→ keep to review
+- [#177 Introduction of BDFOdeSolver](https://github.com/sofa-framework/doc/pull/177)
+→ ready
+- [#176 Introduction of NewtonRaphsonSolver](https://github.com/sofa-framework/doc/pull/176)
+→ ready
+
+#### PLUGINEXAMPLE PR review
+- [#14 Apply new factory registration mechanism](https://github.com/sofa-framework/PluginExample/pull/14)
+CI needs to be restarted
+→ keep to review
+
+#### SOFASPHFLUID PR review
+- [#11 Apply new factory registration mechanism](https://github.com/sofa-framework/SofaSphFluid/pull/11)
+→ ready
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5385 [Type] Template deduction guide for fixed_array and Vec](https://github.com/sofa-framework/sofa/pull/5385)
+- [#5401 [CI] Nix: Fix CI](https://github.com/sofa-framework/sofa/pull/5401)
+- [#5356 [All] Move fetched guis folders into dedicated folder](https://github.com/sofa-framework/sofa/pull/5356)
+
+#### PLUGINEXAMPLE PR merged
+- [#13 Fix warnings when Qt is not found](https://github.com/sofa-framework/PluginExample/pull/13)
+
+
+---
+
 
 # 09/04/2025
 
@@ -7651,101 +7712,4 @@ Update of pybind11 required, to be done but not urgent (no time currently, sorry
   - Training working smoothly
   - Symposium
     - Hard to motivate people to contribute → does not produce a real contribution
-    - Consortium : could present the community activity worldwide
-    - Nice event showing the activity of international partners, mostly users
-    - Inria : would be nice to have general presentation of the team
-  - STC
-    - No real dynamics, hard to embark new people
-    - Coding-sprints : should we skip it or make it separated?
-    - Coding-sprints : onsite event should help
-    - Coding-sprints : STC tasks too large / complicated – coding sprint more focused !
-    - Coding-sprints : e.g. a week with a scrum organization
-- Preparation of the 2023 agenda: make your 2023 events known!
-- Accompany new users and make them become developers
-  - Weekly meetings : open to all (including Inria teams)
-  - Support + companionship till the contribution
-  - At the SOFA dev → presentation of technical topics, one topic per month, upvoted by the students/engineers
-
-### SOFA PR review
-- [#3476 [MultiThreading] Clean file format](https://github.com/sofa-framework/sofa/pull/3476)
-→ ready
-- [#3474 [Lagrangian.Solver] Merge duplicated code into small but expressive functions](https://github.com/sofa-framework/sofa/pull/3474)
-→ ready
-- [#3471 [Visual] Introduce TrailRenderer](https://github.com/sofa-framework/sofa/pull/3471)
-→ ready
-- [#3465 [Sofa.Helper] Use DataTypeInfo in NameDecoder](https://github.com/sofa-framework/sofa/pull/3465)
-Unit and scene tests are failing due to Ogl 
-→ wip
-- [#3357 [all] Remove in-class typedefs pointing to common sofa::type](https://github.com/sofa-framework/sofa/pull/3357)
-Test is failing. GItHub diff is unclear. [ci-build][force-full-build] to see if the test is related to the PR.
-→ keep to review
-
-### PR merged within the week
-- [#3488 [applications] remove shadow variable](https://github.com/sofa-framework/sofa/pull/3488)
-- [#3475 [Topology.container] Fix missing TopologyElementType setting in SparseGridTopology init](https://github.com/sofa-framework/sofa/pull/3475)
-- [#3468 [Constraint.lagrangian] Update BilateralInteractionConstraint namespace](https://github.com/sofa-framework/sofa/pull/3468)
-- [#3466 [Sofa.Core, SofaSphFluid] Fix compilation with MSVC 2022, v17.4](https://github.com/sofa-framework/sofa/pull/3466)
-- [#3464 Revert "[Sofa.Core] Linear time getRoot() method in BaseNode and Node"](https://github.com/sofa-framework/sofa/pull/3464)
-- [#3462 [DefaultType] fix rigidcoord compilation](https://github.com/sofa-framework/sofa/pull/3462)
-- [#3456 [GUI.Qt] Restore Stats (Charts) and DocBrowser for Qt6](https://github.com/sofa-framework/sofa/pull/3456)
-- [#3454 [GUI.Qt] Restore QGLViewer for Qt6](https://github.com/sofa-framework/sofa/pull/3454)
-- [#3452 [image, FEM, LinearSolver] fix Eigen3 assertion with SVD](https://github.com/sofa-framework/sofa/pull/3452)
-- [#3422 [Helper] Portable thread local storage duration](https://github.com/sofa-framework/sofa/pull/3422)
-- [#3404 [Core] Convert warning to error in object factory](https://github.com/sofa-framework/sofa/pull/3404)
-- [#3042 [Core, Helper] Add spelling suggestion in ObjectFactory](https://github.com/sofa-framework/sofa/pull/3042)
-
-----
-# 09/11/2022
-### News
-- [SOFA Week 2022 : next week!!!](https://www.sofa-framework.org/sofa-events/sofa-week-2022/registration/%20) Already +185 registered participants and program all available online
-- Release manager needed! Share all [our job offers](https://www.sofa-framework.org/about/jobs/%20)
-- STC #14: [add the topics you would like to address in discussions](https://docs.google.com/spreadsheets/d/1yh8aylS2zYfDfpMW-y6XEtKqUw_HctzjHMWmj58pgwo/edit#gid=0%20)
-
-### Technical discussions
-- Timer for debug only has been increased by Fred
-- A new test is failing : RemovingBilateralInteractionConstraint.scn on MacOS
-
-
-### SOFA PR review
-- [#3465 Use DataTypeInfo in NameDecoder](https://github.com/sofa-framework/sofa/pull/3465)
-Refactoring could be done in NameDecoder to keep only string resolution from the compiler, but for class template, the code could be moved in BaseClass using defaulttype. Damien will work on it
-→ wip
-- [#3464 Revert "[Sofa.Core] Linear time getRoot() method in BaseNode and Node"](https://github.com/sofa-framework/sofa/pull/3464)
-Breaks some scenes with a diamond (node with multiple parents). Issue reported in #3469 https://github.com/sofa-framework/sofa/issues/3469
-→ ready
-- [#3462 [DefaultType] fix rigidcoord compilation](https://github.com/sofa-framework/sofa/pull/3462)
-Follows #3424
-→ ready
-- [#3461 [DefaultType] Remove template aliases](https://github.com/sofa-framework/sofa/pull/3461)
-Might be closed since #3465 has been opened.
-→ closed
-- [#3456 [GUI.Qt] Restore Stats (Charts) and DocBrowser for Qt6](https://github.com/sofa-framework/sofa/pull/3456)
-We know fully support Qt6, we should update the doc accordingly.
-→ ready
-- [#3454 [GUI.Qt] Restore QGLViewer for Qt6](https://github.com/sofa-framework/sofa/pull/3454)
-→ ready
-- [#3452 [image, Component.FEM, Component.LinearSolver] fix Eigen3 assertion with SVD](https://github.com/sofa-framework/sofa/pull/3452)
-→ ready
-- [#3424 [Helper] Add mutex in IdFactory](https://github.com/sofa-framework/sofa/pull/3424)
-Not sure it solves any problem and it might degrade performances. A full refactoring of AdvancedTimer should be the objective to make it simple, thread-safe and shiny!
-→ close
-- [#3422 [Helper] Portable thread local storage duration](https://github.com/sofa-framework/sofa/pull/3422)
-Go for it! AdvancedTimer may not itself be thread-safe (and a pretty complex class)
-→ ready
-- [#3360 [DefaultType] fix rigidcoord compilation](https://github.com/sofa-framework/sofa/pull/3360)
-It would be nice to have an associated test. Translation in 3,3 case is not supported (toMatrix gives only a rotation matrix). This PR fixes the compilation
-→ ready
-- [#3357 [all] Remove in-class typedefs to Vector3](https://github.com/sofa-framework/sofa/pull/3357)
-Types with new naming are proposed. Should be moved in another PR
-→ wip
-- [#3042 [Core, Helper] Add spelling suggestion in ObjectFactory](https://github.com/sofa-framework/sofa/pull/3042)
-Checking spelling is nice, a single header only lib has been added. A test is added as well.
-→ ready
-
-
-### PR merged within the week
-- [#3460 [SofaCuda] Add method in CudaVector Accessor and CudaBilateralInteractionConstraint](https://github.com/sofa-framework/sofa/pull/3460)
-- [#3453 [Examples] Fix & Clean ProjectToPlaneConstraint and RegularGridTopology_dimension scenes](https://github.com/sofa-framework/sofa/pull/3453)
-- [#3448 [Simulation.Core] Clean Multithreading code](https://github.com/sofa-framework/sofa/pull/3448)
-- [#3439 [plugins] Fix warnings in SofaSphFluid and image](https://github.com/sofa-framework/sofa/pull/3439)
-- [#3436 [Sofa.Config] CM
+    - Consortium : could present the community activity world

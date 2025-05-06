@@ -3,6 +3,98 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 30/04/2025
+
+### News
+- :loudspeaker: STC#19 registration is open: [register online now](https://www.sofa-framework.org/sofa-events/technical-committees/registration/) :exclamation:
+- SOFA release branch v25.06 will be created early May
+- Autogeneration of [activable](https://sofa-framework.github.io/doc/getting-started/build/activate-plugins/) and [supported plugins](https://sofa-framework.github.io/doc/plugins/suported-plugins-list/) has been added to the doc
+- SOFA consortium will take part to the [Slicer Week #43](https://projectweek.na-mic.org/PW43_2025_Montreal/) in Montreal from June 23rd to June 27th
+
+
+### Technical discussions
+- Scene errors: ```[ERROR]   [FileSystem::createdirectory()] /home/runner/.config/SOFA: File exists``` further to [#5096](https://github.com/sofa-framework/sofa/pull/5096)
+    - Linux error only since when the folder is existing, an error is thrown. We should either use `std::filesystem` instead of `sofa::helper::system::FileSystem` (see [Fred's comment](https://github.com/sofa-framework/sofa/pull/5096#issuecomment-2785039809))
+    - Decision : use `std::filesystem` directly in the SOFA `FileSystem`
+- [#5411 [SofaDistanceGrid] New scenes and regression tests for the plugin](https://github.com/sofa-framework/sofa/pull/5411)
+    - Problem with Regression tests: not the same tests are failing on all OS because of numerical precision discrepencies. Investigation should be performed in VM + on ubuntu use gcc and clang to see compiler differencies.
+
+
+### PR review####
+#### SOFA PR review
+- [#5426 [SofaDistance Grid] Substitute pointer-sharing and ref-counting mechanism of the DistanceGrid class with std smart pointers](https://github.com/sofa-framework/sofa/pull/5426)
+Add ci-depends Erik
+→ keep to review
+- [#5425 [SOFADistanceGrid] Replace pointer to the mstate with a link in the collision models of the plugin](https://github.com/sofa-framework/sofa/pull/5425)
+Wait for [#5411](https://github.com/sofa-framework/sofa/pull/5411). Possibly rely on the SingleStateAccessor instead to take advantage of init mechanism
+→ keep to review
+- [#5423 [Core] Rename BaseConstraint to BaseLagrangianConstraint](https://github.com/sofa-framework/sofa/pull/5423)
+Plugins need to be updated (e.g. MOR)
+→ keep to review
+- [#5419 [SofaImplicitField] A bit of cleaning in the plugin](https://github.com/sofa-framework/sofa/pull/5419)
+→ ready
+- [#5411 New scenes and regression tests for the SofaDistanceGrid plugin](https://github.com/sofa-framework/sofa/pull/5411)
+See technical discussions
+→ keep to review
+- [#5406 [VolumetricRendering] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5406)
+Errors where thrown when using namespace `volumetricrendering::cuda` because of the explicit instanciation. Either put it in the right namespage or use absolute namespace when instanciating it.
+→ wip
+- [#25383 [_MechanicalLoad] Factorize damping forcefields](https://github.com/sofa-framework/sofa/pull/5383)
+Get back to regular C++ loops
+→ back to wip
+
+#### SOFAPYTHON3 PR review
+- [#494 [doc] Fix examples given in the First Steps](https://github.com/sofa-framework/SofaPython3/pull/494)
+It has been fixed and tested. But they will be outdated for next release (Use of QGL instead of IMGUI) --> need to update it.
+Tests should be added in SofaPython3 to test scenes ran within a Python environment.
+→ ready
+
+
+#### BEAMADAPTER PR review
+- [#181 [IRC] Fix things about xTips](https://github.com/sofa-framework/BeamAdapter/pull/181)
+→ ready
+- [#180 Add more regression tests](https://github.com/sofa-framework/BeamAdapter/pull/180)
+Related to #179
+→ keep to review
+- [#179 [Scenes] Fix runtime warnings, and consistent behavior between python and xml](https://github.com/sofa-framework/BeamAdapter/pull/179)
+Investigation has still to be performed. Wait for discussion wi27th Christian (STC)→ keep to review
+
+#### DOC PR review
+- [#188 Documentation for FixedLagrangianConstraint](https://github.com/sofa-framework/doc/pull/188)
+Paul wants to suggest some additional doc text
+→ keep to review
+
+
+#### REGRESSION PR review
+- [#80 Update regreision_test.py](https://github.som/sofa-framework/Regression/pcll/80)
+Need to be at least reviewed to make sure it has not been generated using a DEBUG configuration. → wip
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5394 [ArticulatedSystemPlugin] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5394)
+- [#5392 [SofaImplicitField] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5392)
+- [#5391 [SofaDistanceGrid] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5391)
+- [#5421 [Lagrangian.Model] Remove extra endEdit](https://github.com/sofa-framework/sofa/pull/5421)
+- [#5404 [CollisionOBBCapsule] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5404)
+- [#5096 [runSofa,Helper] Changes screenshots and config directories location](https://github.com/sofa-framework/sofa/pull/5096)
+- [#5415 [examples] Run PluginFinder](https://github.com/sofa-framework/sofa/pull/5415)
+
+
+#### BEAMADAPTER PR merged
+- [#178 [IRC] Add checks/warnings at init stage](https://github.com/sofa-framework/BeamAdapter/pull/178)
+- [#177 [Wire Shape] Fix the confusion between the nbEdgesCollision and the number of mechanical Beams](https://github.com/sofa-framework/BeamAdapter/pull/177)
+- [#176 [InterventionalRadiologyController] Remove remnant of the "broken" feature ](https://github.com/sofa-framework/BeamAdapter/pull/176)
+- [#175 [All] Clean types](https://github.com/sofa-framework/BeamAdapter/pull/175)
+
+
+#### REGRESSION PR merged
+- [#79 Make the scene test name to include extension](https://github.com/sofa-framework/Regression/pull/79)
+
+---
+
 # 23/04/2025
 
 ### News

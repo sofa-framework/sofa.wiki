@@ -2,6 +2,86 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 07/05/2025
+
+### News
+- :loudspeaker: STC#19 registration is open: [register online now](https://www.sofa-framework.org/sofa-events/technical-committees/registration/) :exclamation: 
+- SOFA [release branch v25.06](https://github.com/sofa-framework/sofa/tree/v25.06) has just been created, ready for stabilization and release
+- SOFA consortium will take part to the [Slicer Week #43](https://projectweek.na-mic.org/PW43_2025_Montreal/) in Montreal from June 23rd to June 27th
+
+
+### Technical discussions
+- SOFA GFLW - new GUI : [missing features & bugs to solve](https://github.com/sofa-framework/SofaGLFW/issues?q=is%3Aissue%20state%3Aopen%20project%3Asofa-framework%2F11), development effort
+    - Depending on the advancement on fixing these bugs, we might have to distribute Qt GUI and set by default in the v25.06 release
+    - Consortium staff focuses on GitHub Actions until mid-June
+- Migration Jenkins to GitHub Actions : Linux and MacOS is done, only Windows remains. One compilation issue with Cuda + one alst unknown remains: the tests, there might be issues with the paths (length). 
+- Template method pattern : why not only check the component state in visitors ?
+    - Do not target the componentState process in the sprint
+    - [#3317](https://github.com/sofa-framework/sofa/pull/3904/files), [#3904](https://github.com/sofa-framework/sofa/pull/3904/files), [#4943](https://github.com/sofa-framework/sofa/pull/4943/files) already started this work
+    - [Discussion](https://github.com/sofa-framework/sofa/pull/4943#issuecomment-2340099920) on naming
+    - [Issue](https://github.com/sofa-framework/sofa/issues/5020) describing a recipe to apply such changes
+    - Performance is a real concern with this mechanism: e.g.`addDForce` for iterative solvers -> We will need 'less lazy' update mechanism of the component state to avoid checking the graph each call of those simple methods. 
+        - A good thing is that now we have the performance regression scripts : we will need to test the PR with this before merging them 
+
+
+### PR review
+#### SOFA PR review
+- [#5431 [Topology.Container.Dynamic] Missing call to super init](https://github.com/sofa-framework/sofa/pull/5431)
+Let's wait for the tests then ready
+→ ready
+- [#5430 [LinearSolver] Fix usage of a wrong pointer](https://github.com/sofa-framework/sofa/pull/5430)
+→ ready
+- [#5427 [Type] Mat: Fix unsafe methods (constructor and assignement) from ptr](https://github.com/sofa-framework/sofa/pull/5427)
+Fred will do a new PR to depreciate those unesafe methods
+→ ready
+- [#5426 [SofaDistanceGrid] Substitute pointer-sharing and ref-counting mechanism of the DistanceGrid class with std smart pointers](https://github.com/sofa-framework/sofa/pull/5426)
+Same, waiting for the [#5411](https://github.com/sofa-framework/sofa/pull/5411) and add ci-depends
+→ keep to review
+- [#5425 [SOFADistanceGrid] Replace pointer to the mstate with a link in the collision models of the plugin](https://github.com/sofa-framework/sofa/pull/5425)
+Rebase will be needed, waiting for the [#5411](https://github.com/sofa-framework/sofa/pull/5411)
+→ keep to review
+- [#5423 [Core] Rename BaseConstraint to BaseLagrangianConstraint](https://github.com/sofa-framework/sofa/pull/5423)
+Merge PRs on plugin (warning: create the release branches before those commits)
+→ ready
+- [#5411 [SofaDistanceGrid] New scenes and regression tests for the plugin](https://github.com/sofa-framework/sofa/pull/5411)
+No time to investigate the problematic scenes so far, only two scenes added. Windows tests will be re-run, but it should not be related to the PR. See le results of the tests 
+→ then ready
+- [#5116 [Engine.Select] Automatically find topology in MeshBoundaryROI](https://github.com/sofa-framework/sofa/pull/5116)
+Might neet to update clang versions on ubuntu/fedora to be able to use std::view. Need to wait for a rebuild on fedora. Milestone updated: v25.12
+→ keep to review
+
+
+#### BEAMADAPTER PR review
+- [#185 [Interpolations] Remove raw ptr for mstate and topology](https://github.com/sofa-framework/BeamAdapter/pull/185)
+Add inheritance to SingleStateAccessor. 
+→ keep to review
+- [#184 [Interpolations] Fix init stage](https://github.com/sofa-framework/BeamAdapter/pull/184)
+Very young PR, replacing the `bwdInit` function.
+→ ready
+
+
+
+### PR merged within the week
+
+#### BEAMADAPTER PR merged
+- [#183 IRC: Fix compilation for clang](https://github.com/sofa-framework/BeamAdapter/pull/183)
+- [#181 [IRC] Fix things about xTips](https://github.com/sofa-framework/BeamAdapter/pull/181)
+- [#180 Add more regression tests](https://github.com/sofa-framework/BeamAdapter/pull/180)
+- [#179 [Scenes] Fix runtime warnings, and consistent behavior between python and xml](https://github.com/sofa-framework/BeamAdapter/pull/179)
+
+#### DOC PR merged
+- [#188 Documentation for FixedLagrangianConstraint](https://github.com/sofa-framework/doc/pull/188)
+
+#### CI PR merged
+- [#67 changes pybind11 version to 2.12.0 for all OS](https://github.com/sofa-framework/ci/pull/67)
+
+#### SOFAGLFW PR merged
+- [#174 [SofaGLFW] Force using x11 platform on Linux](https://github.com/sofa-framework/SofaGLFW/pull/174)
+
+#### REGRESSION PR merged
+- [#80 Update regression_test.py](https://github.com/sofa-framework/Regression/pull/80)
+
+---
 
 # 30/04/2025
 
@@ -7653,6 +7733,4 @@ Failing tests to be investigated.
 - [MultiThreading] Implement domain decomposition for a lock-free parallelism ([#3566](https://github.com/sofa-framework/sofa/pull/3566))
 Make a ForceField parallel using domain decomposition (it is therefore only useful in an unbuilt CG): within one domain we cannot have twice on the same node. The decomposition is done at init. After fixing a bug in the benchmark, the performance gain is not as good as expected …
 The investigation led to an PR improving the naive version.
-- Doc SofaPython3: a new way to generate the doc with sphinx and send it to readthedoc, using GitHub has to be investigated ([#329](https://github.com/sofa-framework/SofaPython3/pull/329/files))
-
-### SOFA PR review
+- Doc SofaPython3: a new way to generat

@@ -2,6 +2,72 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 14/05/2025
+
+### News
+- :loudspeaker: STC#19 registration is open: [register online now](https://www.sofa-framework.org/sofa-events/technical-committees/registration/) :exclamation: 
+- [Release branch v25.06](https://github.com/sofa-framework/sofa/tree/v25.06) has just been created on the SOFA repository as well as on every [supported plugins](https://sofa-framework.github.io/doc/plugins/suported-plugins-list/)
+- Ongoing sprint with SED Nancy on the application of the [template method pattern](https://github.com/orgs/sofa-framework/projects/18) on the base API
+
+
+
+### Technical discussions
+- `ODESolver::solve(params,dt)` used in AnimateVisitor and MechanicalIntegrationVisitor (only used in CollisionAnimationLoop and its MT version)
+    - keep only one makes sense (full signature with VecIds)
+    - issue created about this [#5467](https://github.com/sofa-framework/sofa/issues/5467)
+- [#5466 [Framework] Apply template method design pattern to BaseMapping](https://github.com/sofa-framework/sofa/pull/5466)
+    - each function should have a dedicated / different name
+    - alternative: focus on the level 2 (Mapping, ForceField, Mass classes). Not preferred regarding the consistency
+    - does not prevent/block this PR (and similar ones) anyone
+- Resurrection of SOFA dev repository: TriangleSubdivisionTopologicalMapping. Could be brought back to SOFA or Shell plugin
+    - This code can be brought in SOFA since it has interest beyond the Shell plugin
+- SOFA GL is not checked using GLFW GUI: error at first configuration
+    - should remove GLFW active by default
+    - set a log that says that SOFA_OPENGL is needed
+
+
+
+#### DOC PR review
+- [#189 Fix some wrong variable names in SofaCUDA](https://github.com/sofa-framework/doc/pull/189)
+→ ready
+
+
+#### SOFAGLFW PR review
+- [#187 [CI] Fix deployment](https://github.com/sofa-framework/SofaGLFW/pull/187)
+→ ready
+- [#186 [GLFW] macOS/cocoa: do not set icon on window](https://github.com/sofa-framework/SofaGLFW/pull/186)
+→ ready
+- [#185 [ImGui] QoL: Remember last window position/size](https://github.com/sofa-framework/SofaGLFW/pull/185)
+Last check to be done
+→ keep to review
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5438 [IO.Mesh] Add check on VTK format version](https://github.com/sofa-framework/sofa/pull/5438)
+- [#5440 [Core] isComponentStateInvalid function](https://github.com/sofa-framework/sofa/pull/5440)
+- [#5423 [Core] Rename BaseConstraint to BaseLagrangianConstraint](https://github.com/sofa-framework/sofa/pull/5423)
+- [#5116 [Engine.Select] Automatically find topology in MeshBoundaryROI](https://github.com/sofa-framework/sofa/pull/5116)
+- [#5430 [LinearSolver] Fix usage of a wrong pointer](https://github.com/sofa-framework/sofa/pull/5430)
+
+#### SOFAPYTHON3 PR merged
+- [#494 [doc] Fix examples given in the First Steps](https://github.com/sofa-framework/SofaPython3/pull/494)
+
+#### BEAMADAPTER PR merged
+- [#186 [CI] Update workflow to match branch name](https://github.com/sofa-framework/BeamAdapter/pull/186)
+- [#184 [Interpolations] Fix init stage](https://github.com/sofa-framework/BeamAdapter/pull/184)
+
+
+
+#### SOFAGLFW PR merged
+- [#182 Add CMake flag to optionnaly deactivate x11](https://github.com/sofa-framework/SofaGLFW/pull/182)
+- [#181 Refactor window closing logic](https://github.com/sofa-framework/SofaGLFW/pull/181)
+- [#184 increase precision when displaying a scalar](https://github.com/sofa-framework/SofaGLFW/pull/184)
+- [#183 Show jacobian matrix using prettyPrint function](https://github.com/sofa-framework/SofaGLFW/pull/183)
+
+
+---
 # 07/05/2025
 
 ### News
@@ -7659,78 +7725,4 @@ Iteration process of the loop updated
 ----
 # 18/01/2023
 ### News
-- [SOFA v22.12 is out](https://www.sofa-framework.org/about/sofa-v22-12/%20), experience it and share your [feedback](https://github.com/sofa-framework/sofa/discussions/3583)!
-- Tutorial on how to [contribute a bug fix in SOFA](https://www.youtube.com/watch?v=ZpNQeDl1pXI)?
-
-### Technical discussions
-- STLIB SPLIT: a discussion could take place to evaluate the need to bring it back into SofaPython3 and discuss its format
-- Interest of having SOFA installer with conda
-
-### SOFA PR review
-- [#3590 [Collision.Detection] Rename DefaultPipeline into CollisionPipeline](https://github.com/sofa-framework/sofa/pull/3590)
-Additional c++ error when using the old class and new namespace
-→ wip
-- [#3588 [examples] Apply Sofa/Component structure for all examples](https://github.com/sofa-framework/sofa/pull/3588)
-Scene tests are failing / crashing
-→ wip
-- [#3586 [LinearAlgebra] Factorize rotateMatrix in RotationMatrix](https://github.com/sofa-framework/sofa/pull/3586)
-We could find a way to explicit the type and the iteration process of the loop. Comment upcoming
-→ keep to review then ready
-- [#3581 [plugins] rename shadow variable](https://github.com/sofa-framework/sofa/pull/3581)
-→ ready
-- [#3575 [Core] Display flags spelling suggestion](https://github.com/sofa-framework/sofa/pull/3575)
-→ ready
-- [#3574 [MultiThreading] ParallelBruteForceBroadPhase: Fix assertion error](https://github.com/sofa-framework/sofa/pull/3574)
-Could be replaced by the parallelForEach in another PR
-→ ready
-- [#3572 [Multithreading] 2 steps to maximize coalescing memory access](https://github.com/sofa-framework/sofa/pull/3572)
-Conflicts. ParallelHexa had a naive approach (each thread with its own memory then serially assembles the result). Loop is now done over the nodes then requesting the surrounding elements.
-Implementation could be extended to the addForce (even if not the computational bottleneck)
-→ wip
-- [#3570 [all] Fix some warnings further v22.12](https://github.com/sofa-framework/sofa/pull/3570)
-→ ready
-- [#3556 [LinearAlgebra, LinearSolver.Direct] make getSubMatrixDim() compile-time constant](https://github.com/sofa-framework/sofa/pull/3556)
-Parse function should warn when using the removed Data `blockSize` :pray:
-Then, without additional feedback, will be merged
-→ wip
-- [#3550 [GUI] GUI libraries as plugins](https://github.com/sofa-framework/sofa/pull/3550)
-→ ready
-- [#3526 [All] Fix example scenes showing warnings or errors](https://github.com/sofa-framework/sofa/pull/3526)
-Error opening file particleGravity.data
-→ wip
-- [#3465 [Helper] Use DataTypeInfo in NameDecoder](https://github.com/sofa-framework/sofa/pull/3465)
-CI started, seems ok
-→ ready
-
-### SofaPython3 PR review
-- [#329 [doc] Update SofaPython3 plugin documentation](https://github.com/sofa-framework/SofaPython3/pull/329)
-
-### PR merged within the week
-- [#3585 [LinearAlgebra] Unit tests for RotationMatrix](https://github.com/sofa-framework/sofa/pull/3585)
-- [#3584 [Type] Construct matrices based on initializer-lists](https://github.com/sofa-framework/sofa/pull/3584)
-- [#3582 [LinearAlgebra] Remove wrong comment](https://github.com/sofa-framework/sofa/pull/3582)
-- [#3576 [CollisionOBBCapsule] Fix generation of configuration file for installation](https://github.com/sofa-framework/sofa/pull/3576)
-- [#3565 [Config] Remove unused SOFA_WITH_THREADING option](https://github.com/sofa-framework/sofa/pull/3565)
-- [#3563 [FEM.Elastic] Consistent default values for poisson's ratio and Young's modulus](https://github.com/sofa-framework/sofa/pull/3563)
-- [#3561 [SofaEulerianFluid] Fix: rename shadow variable in Fluid2D](https://github.com/sofa-framework/sofa/pull/3561)
-- [#3559 [Type] Quat: small optimization for axisToQuat()](https://github.com/sofa-framework/sofa/pull/3559)
-- [#3552 [MultiThreading] Introduce ParallelTetrahedronFEMForceField](https://github.com/sofa-framework/sofa/pull/3552)
-- [#3550 [GUI] GUI libraries as plugins](https://github.com/sofa-framework/sofa/pull/3550)
-- [#3548 [Core] Introduce parallel for each](https://github.com/sofa-framework/sofa/pull/3548)
-- [#3541 [StateContainer] Avoid code duplication in MechanicalObject](https://github.com/sofa-framework/sofa/pull/3541)
-- [#3534 [all] Lifecycle v22.12](https://github.com/sofa-framework/sofa/pull/3534)
-
-----
-# 11/01/2023
-### News
-- SOFA v22.12 upcoming this week
-- SOFA Week 2022 - [Symposium and STC#14 recordings available on YouTube](https://www.youtube.com/playlist?list=PLL2-UDGHPj0h6x0pkP66Pz8yHjGpvUOW6)
-
-### Technical discussions
-- [Sofa.LinearAlgebra] Pull Insimo's CompressedRowSparseMatrix into the main branch ([#3515](https://github.com/sofa-framework/sofa/pull/3515))
-Working branch only two tests were giving different results on non-zero values in CRS (python test check_matrix). Else useful and improving performance!
-Failing tests to be investigated.
-- [MultiThreading] Implement domain decomposition for a lock-free parallelism ([#3566](https://github.com/sofa-framework/sofa/pull/3566))
-Make a ForceField parallel using domain decomposition (it is therefore only useful in an unbuilt CG): within one domain we cannot have twice on the same node. The decomposition is done at init. After fixing a bug in the benchmark, the performance gain is not as good as expected …
-The investigation led to an PR improving the naive version.
-- Doc SofaPython3: a new way to generat
+- [SOFA v22.12 is out](https://www.sofa-framework.org/about/sofa-v22-12/%20), experience it and share 

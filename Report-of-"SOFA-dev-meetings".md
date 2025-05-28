@@ -3,6 +3,129 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 28/05/2025
+
+### News
+- :loudspeaker: SOFA Technical Committee
+    - [Last minute registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration/):exclamation: 
+    - Program online: [sofa-framework.org/stc19/program](https://www.sofa-framework.org/stc19/program)
+
+
+### Technical discussions
+- On the support of the [CGAL plugin](https://www.sofa-framework.org/applications/plugins/cgal-mesh-generation/)
+    - Attempt to provide a maximum of resources (space and memory) for the CGAL plugin, but we reached the point where the plugin can not be decently compiled on VM
+    - Suggestion :
+        - avoid compiling it on the Ubuntu CI
+        - test to remove the optimization (o0 or o1)
+- Template method pattern: Shall we disable polymorphism by simply removing the virtual keyword (risking shadowing) or lock it by using final keyword ? 
+Related PRs:
+    -  [#5487 [Core] Unvirtualize drawVisual](https://github.com/sofa-framework/sofa/pull/5487) 
+    -  [#5456 [Framework] Apply template method design pattern to Contact](https://github.com/sofa-framework/sofa/pull/5456)
+    -  [#5466 [Framework] Apply template method design pattern to BaseMapping](https://github.com/sofa-framework/sofa/pull/5466)
+→ It is agreed to use the final keyword to give strong guarantee that the deactivaiton of object will work. But we need to keep in mind that this might not be always wanted, blocking overriding is somehow a bad C++ habit. 
+
+### PR review
+#### SOFA PR review
+- [#5509 [SofaCUDA] Reorder inclusion of SofaCUDA plugin and fix name of Sofa.Qt target](https://github.com/sofa-framework/sofa/pull/5509)
+GUIs are included before the plugins but not the case when they are used in external directories. CUDA extension in Sofa.Qt.
+→ ready
+- [#5508 [Collision.Geometry] Contribute to the BoundingBox only if drawn](https://github.com/sofa-framework/sofa/pull/5508)
+Removing the `!` operator on `onlyVisible` seems strange. 
+→ keep to review
+- [#5507 [Lagrangian.Model] Redundant reading of free position](https://github.com/sofa-framework/sofa/pull/5507)
+→ ready
+- [#5506 [Core] The Jacobian matrix of the constraints must be evaluated at the previous state](https://github.com/sofa-framework/sofa/pull/5506)
+This wasn't breaking until now because codes using the API where either not using the passed data, patching their implementation or the constraint directions where constant during the simulation. 
+→ ready
+- [#5505 [Core] Deprecate unused method rebuildSystem](https://github.com/sofa-framework/sofa/pull/5505)
+Fix mis-definition of the DEPRECATED compatibility layer
+→ keep to review then ready
+- [#5504 [Constraint] replace bwdInit by init](https://github.com/sofa-framework/sofa/pull/5504)
+Avoid uses of the `bwdInit()` function in favor of `init()` and Data dependencies should manage the update
+→ ready
+- [#5503 [Constraint] Introduce correctionFactor function for factorization](https://github.com/sofa-framework/sofa/pull/5503)
+Remove duplicated code by introducing a static method. 
+→ ready
+- All following PRs need the [#5509](https://github.com/sofa-framework/sofa/pull/5509). Filter to be done in the CI scripts on all plugins names XXX.CUDA (possibly not just based on the name SofaCUDA)
+    - [#5494 [CMake] Add SofaSphFluid.CUDA to the presets](https://github.com/sofa-framework/sofa/pull/5494)
+    - [#5493 [CMake] Add SofaDistanceGrid.CUDA to the presets](https://github.com/sofa-framework/sofa/pull/5493)
+    - [#5492 [CMake] Add SoftRobots.CUDA to the presets](https://github.com/sofa-framework/sofa/pull/5492)
+    - [#5491 [CMake] Add BeamAdapter.CUDA to the presets](https://github.com/sofa-framework/sofa/pull/5491)
+- [#5490 [Core] Apply template method design pattern to CollisionModel::draw](https://github.com/sofa-framework/sofa/pull/5490)
+Reviews taken into account
+→ ready
+- [#5487 [Core] Unvirtualize drawVisual](https://github.com/sofa-framework/sofa/pull/5487)
+See technical discussions. Keep the removal of comment
+→ keep to review
+- [#5480 [SofaCUDA] Modernize cmake](https://github.com/sofa-framework/sofa/pull/5480)
+→ ready
+- [#5372 [Lagrangian] Remove multigrid support in LCPConstraintSolver](https://github.com/sofa-framework/sofa/pull/5372)
+Removing un-used codes and variables. Use deprecation before removal.
+→ ready
+
+
+#### SOFAPYTHON3 PR review
+- [#499 [Bindings.Helper] Add bindings to retrieve config directories](https://github.com/sofa-framework/SofaPython3/pull/499)
+Mirror the API introduced by Eulalie adding `getSofaUserLocalDirectory` to the `setConfigDirectoryPath`
+→ ready
+
+
+#### DOC PR review
+- [#190 Fix for which matrix is diagonal](https://github.com/sofa-framework/doc/pull/190)
+Add sentence to state that the final W matrix is also diagonal. 
+→ keep to review then ready
+
+#### CI PR review
+- [#71 Exit build when ci-depends-on is broken and notify user](https://github.com/sofa-framework/ci/pull/71)
+Message is now added when a PR (i.e. branch) in a plugin cannot be merged with the master branch of the plugin.
+→ ready
+- [#70 Apply changes introduced by modernization of SofaCUDA cmake](https://github.com/sofa-framework/ci/pull/70)
+Requires SOFA PR [#5480](https://github.com/sofa-framework/sofa/pull/5480)
+→ ready
+- [#69 Add option to limit number of job pool for CGAL](https://github.com/sofa-framework/ci/pull/69)
+→ ready
+
+
+#### CGALPLUGIN PR review
+- [#30 Fix mesh_criteria_3 parameters name change in CGAL >= v3.8](https://github.com/sofa-framework/CGALPlugin/pull/30)
+Fix the compilation with the newer version of CGAL
+→ ready
+- [#29 Add option allows to activate JOB pool limitation](https://github.com/sofa-framework/CGALPlugin/pull/29)
+Allow to deactivate the limiting pool mechanism during the plugin compilation. 
+Needs the PR [#69](https://github.com/sofa-framework/ci/pull/69) on CI
+→ ready
+
+
+#### SOFASPHFLUID PR review
+- [#15 Fix cuda compilation with revamped SofaCUDA](https://github.com/sofa-framework/SofaSphFluid/pull/15)
+SofaCUDA there is a core (`sofa/gpu/`) and the components (`src/SofaCUDA/`). 
+→ ready
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5500 [Core,Lagrangian] Add some useful comments](https://github.com/sofa-framework/sofa/pull/5500)
+- [#5499 [Core] Replace raw pointer by SingleStateAccessor](https://github.com/sofa-framework/sofa/pull/5499)
+- [#5427 [Type] Mat: Fix unsafe methods (constructor and assignement) from ptr](https://github.com/sofa-framework/sofa/pull/5427)
+- [#5498 [Core] Simplify constraint force computation](https://github.com/sofa-framework/sofa/pull/5498)
+- [#5472 [Core] Rename Constraint to LagrangianConstraint](https://github.com/sofa-framework/sofa/pull/5472)
+
+
+
+
+
+#### SOFAGLFW PR merged
+- [#190 Spring widget](https://github.com/sofa-framework/SofaGLFW/pull/190)
+
+
+#### SOFA.QT PR merged
+- [#9 Use right method for margin set](https://github.com/sofa-framework/Sofa.Qt/pull/9)
+
+
+
+
+
+---
 # 21/05/2025
 
 ### News
@@ -7673,154 +7796,4 @@ Will be rebased and tested in the next days
 - [#3628 [Sofa.framework] Compile and run tests when SReal is float](https://github.com/sofa-framework/sofa/pull/3628)
 - [#3626 [Collision.Response.Contact] Implement addKToMatrix for PenalityContactForceField](https://github.com/sofa-framework/sofa/pull/3626)
 - [#3625 [Contributing] Update file to mention good first issue](https://github.com/sofa-framework/sofa/pull/3625)
-- [#3624 [Tutorials] Fix CMake with Sofa.GUI](https://github.com/sofa-framework/sofa/pull/3624)
-- [#3620 [Simulation.Graph] SimpleAPI: Remove reference to Node argument in createChild()](https://github.com/sofa-framework/sofa/pull/3620)
-- [#3607 [MultiThreading] Factorize task scheduler user](https://github.com/sofa-framework/sofa/pull/3607)
-- [#3605 [SofaCUDA] Reorganize following SOFA structure (2/n)](https://github.com/sofa-framework/sofa/pull/3605)
-- [#3601 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/3601)
-
-
-
-----
-# 08/02/2023
-### News
-- 2-week Jessy's internship on SOFA with investigations on pip install / conda install (SOFA deployment for python environment)
-- Training material getting updated (continuum mechanics with Caribou)
-- Soon, Inria Days on HPC : topic of resolution of linear systems could be of interest. We'll keep you updated!
-- Events: SOFA has the opportunity to attend Vivatech & SoFraSimS 2023
-
-### Technical discussions
-- CI slaves : validity date extended
-Strange behavior using PenalityContactForceField with flashing contact point
-Update on the Caribou plugin
-Several repositories where CMake macros needed changed
-  - [https://github.com/remibessard/sofa/tree/for_Caribou_with_SOFA_CMake ](https://github.com/remibessard/sofa/tree/for_Caribou_with_SOFA_CMake)
-  - [https://github.com/remibessard/SofaPython3/tree/for_Caribou_with_SOFA_CMake ](https://github.com/remibessard/SofaPython3/tree/for_Caribou_with_SOFA_CMake)
-  - [https://github.com/remibessard/caribou/tree/CMake_refactoring_with_SOFA_Macros ](https://github.com/remibessard/caribou/tree/CMake_refactoring_with_SOFA_Macros)
-- Several questions risen
-  - On Windows, why dlls are not copied in bin/ in when installing (unless, executing runSofa is impossible)
-  - On Windows, why keeping the folders Release/Debug/...
-  - Why the rules sofa/cmake/Module/windeployqt.cmake specify specific rules for the folders "resources" et "location"?
-- What has been tested
-  - In-tree compilation (Windows / Linux(wsl/debian))
-  - Use of Python bindings (Windows / Linux(wsl/debian))
-- Remains to be tested
-  - MacOs
-  - Out-of-tree compilation
-
-### SOFA PR review
-- [#3629 [Component.Engine] Replace some explicit instanciations on double with SReal](https://github.com/sofa-framework/sofa/pull/3629)
-→ ready
-- [#3628 [Sofa.framework] Compile and run tests when SReal is float](https://github.com/sofa-framework/sofa/pull/3628)
-→ ready
-- [#3627 [Sofa] Remove warnings](https://github.com/sofa-framework/sofa/pull/3627)
-Suggestion made
-→ keep to review
-- [#3626 [Collision.Response.Contact] Implement addKToMatrix for PenalityContactForceField](https://github.com/sofa-framework/sofa/pull/3626)
-Check force derivation but impossible to test in a simulation since the feature is not available before #2777
-→ keep to review
-- [#3625 [Contributing] Update file to mention good first issue](https://github.com/sofa-framework/sofa/pull/3625)
-→ ready
-- [#3624 [Tutorials] Fix CMake with Sofa.GUI](https://github.com/sofa-framework/sofa/pull/3624)
-Compilation error due to missing updates includes
-→ wip
-- [#3620 [Simulation.Graph] SimpleAPI: Remove reference to Node argument in createChild()](https://github.com/sofa-framework/sofa/pull/3620)
-→ ready
-- [#3607 [MultiThreading] Factorize task scheduler user](https://github.com/sofa-framework/sofa/pull/3607)
-Compilation has been fixed (decoration with deprecation was creating the error)
-→ ready
-- [#3605 [SofaCUDA] Reorganize following SOFA structure (2/n)](https://github.com/sofa-framework/sofa/pull/3605)
-Merged first #3601
-→ keep to review
-- [#3601 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/3601)
-Discussion on namespace (for code *.cu) will be updated later
-→ ready
-- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
-PR is getting cleaned and updated (reason why the #3626 has been created).
-Before merging it, Alex would like to make sure that mapped non-linear mappings.
-InteractionForceFields are now working with the new API. However, performance and pattern-constance awareness are now paused. This could be done later.
-→ keep to review
-
-### PR merged within the week
-- [#3622 [all] Update totalmass to totalMass](https://github.com/sofa-framework/sofa/pull/3622)
-- [#3612 [SofaPhysicsAPI] Fix compilation by replacing use of SofaGUI by sofa::GUI::common](https://github.com/sofa-framework/sofa/pull/3612)
-- [#3611 [Cmake] Update warning replacement message for deprecated macro sofa_add_XX](https://github.com/sofa-framework/sofa/pull/3611)
-- [#3596 [MultiThreading] Parallel springs](https://github.com/sofa-framework/sofa/pull/3596)
-- [#3590 [Collision.Detection] Rename DefaultPipeline into CollisionPipeline](https://github.com/sofa-framework/sofa/pull/3590)
-
-----
-# 01/02/2023
-### News
-- New consortium member! University Clermont Auvergne interested in stent simulation, thanks for their support
-- New opensource plugin coupling [SOFA - Unreal Engine released by InfinyTech3D](https://github.com/InfinyTech3D/SofaUE5-Renderer)
-- New [tutorial on parallelism in SOFA](https://www.youtube.com/watch?v=MwvRX-1ouRk) from Alexandre
-- Training sessions going on! [Check online for next dates](https://www.sofa-framework.org/sofa-events/sofa-training-sessions/
-)
-- Work on Caribou get restarted!
-
-### Technical discussions
-- [BeamAdapter] Change of behaviour in InterventionalRadiologyController [#87](https://github.com/sofa-framework/BeamAdapter/issues/87)
-Bug has been identified for beams that are not visible, the computation using the curvilinear abscissa fails
-→ a PR will be submitted by Camille with his python script possibly fixing the issue
-
-### SOFA PR review
-- [#3612 [SofaPhysicsAPI] Fix compilation by replacing use of SofaGUI by sofa::GUI::common](https://github.com/sofa-framework/sofa/pull/3612)
-    → ready
-- [#3611 [Cmake] Update warning replacement message for deprecated macro sofa_add_XX](https://github.com/sofa-framework/sofa/pull/3611)
-    → ready
-- [#3607 [MultiThreading] Factorize task scheduler user](https://github.com/sofa-framework/sofa/pull/3607)
-    Work factorizing and cleaning the code but compilation fails
-    → wip
-- [#3605 [SofaCUDA] Reorganize following SOFA structure (2/n)](https://github.com/sofa-framework/sofa/pull/3605)
-    Wait for #3596, apply the new architecture using SofaCUDA
-    → let it to review waiting for Alex feedback
-- [#3601 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/3601)
-    New architecture validated: SofaCUDA/component/…
-    namespace sofa::gpu::cuda remains for utility code, to be discussed if we want to keep it
-    → to review
-- [#3596 [MultiThreading] Parallel springs](https://github.com/sofa-framework/sofa/pull/3596)
-    Reviews taken into account
-    → ready
-- [#3590 [Collision.Detection] Rename DefaultPipeline into CollisionPipeline](https://github.com/sofa-framework/sofa/pull/3590)
-    Use SOFA_DEPRECATED_ATTRIBUTE instead
-    → wip
-
-### SofaPython3 PR review
-- [#332 Update cmake.in to fix configuration step](https://github.com/sofa-framework/SofaPython3/pull/332)
-→ ready and merged
-
-### PR merged within the week
-- [#3606 [Components] rename shadow variable](https://github.com/sofa-framework/sofa/pull/3606)
-- [#3603 [SofaCUDA] Missing support for double precision floating-points](https://github.com/sofa-framework/sofa/pull/3603)
-- [#3599 [MultiThreading] Prepare data for rendering in parallel](https://github.com/sofa-framework/sofa/pull/3599)
-- [#3598 [MultiThreading] Reorganize following SOFA structure](https://github.com/sofa-framework/sofa/pull/3598)
-- [#3597 [Simulation] SceneCheck can be added in plugins](https://github.com/sofa-framework/sofa/pull/3597)
-- [#3595 [GUI] Fix CMake Packaging](https://github.com/sofa-framework/sofa/pull/3595)
-- [#3594 [Spring] Remove duplicated code](https://github.com/sofa-framework/sofa/pull/3594)
-- [#3592 [defaulttype] Template aliases for CRS matrices](https://github.com/sofa-framework/sofa/pull/3592)
-- [#3588 [examples] Apply Sofa/Component structure for all examples](https://github.com/sofa-framework/sofa/pull/3588)
-- [#3586 [LinearAlgebra] Factorize rotateMatrix in RotationMatrix](https://github.com/sofa-framework/sofa/pull/3586)
-
-
-----
-
-# 25/01/2023
-### News
-- SOFA v22.12 is out, [experience it](https://www.sofa-framework.org/about/sofa-v22-12/)!
-- Community recruits!
-
-### Technical discussions
-- Coupling of SOFA and Unreal Engine is coming soon!
-- Caribou plugin: new investigation on CMake and FEM
-- Soon a tutorial video on coding with Multithreading plugin in SOFA
-- Float compilation: all scenes are usually using `template=Vec3d` we should use the SReal version `template=Vec3` allowing us to test the float cases. Is float really useful?
-Remark added in [#3451](https://github.com/sofa-framework/sofa/issues/3451)
-
-### SOFA PR review
-- [#3601 [SofaCUDA] Reorganize following SOFA structure (1/n)](https://github.com/sofa-framework/sofa/pull/3601)
-This PR does not change the namespaces, it only moves the files into the SOFA architecture and it adds a compatibility layer. `SOFA_ENABLE_LEGACY_HEADERS` variable is used to activate the compatibility layer.
-→ approved but let open for further review (<7 days)
-- [#3599 [MultiThreading] Prepare data for rendering in parallel](https://github.com/sofa-framework/sofa/pull/3599)
-→ ready
-- [#3598 [MultiThreading] Reorganize following SOFA structure](https://github.com/sofa-framework/sofa/pull/3598)
-Plugin proposing code is now following the architecture of SOFA. `SOFA_ENABLE_LEGACY_HEAD
+- [#3624 [Tutori

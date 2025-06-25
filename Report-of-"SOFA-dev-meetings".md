@@ -44,7 +44,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ### PR review
 #### SOFAPYTHON3 PR review
-- [#504 Add a function to get the kinetic and potential energy of a node from a python script](https://github.com/sofa-framework/SofaPython3/pull/504
+- [#504 Add a function to get the kinetic and potential energy of a node from a python script](https://github.com/sofa-framework/SofaPython3/pull/504)
 Some functions of the SOFA Forcefields do not implement the getPotentialEnergy, thus returning 0. The PR is fine as is.
 → ready
 
@@ -7779,81 +7779,4 @@ Only remaining a regression on BeamForceFieldTest. Maybe due to the improvement 
 → still to review until the end of next week (April, 7th)
 
 ### SofaPython3 PR review
-- [#336 Support dev environments on Windows](https://github.com/sofa-framework/SofaPython3/pull/336)
-→ ready
-
-### PR merged within the week
-- [#3742 [example] Introduce an example for DistanceMultiMapping](https://github.com/sofa-framework/sofa/pull/3742)
-- [#3738 [applications] rename shadow variable](https://github.com/sofa-framework/sofa/pull/3738)
-- [#3737 [Helper] Improve OptionsGroup](https://github.com/sofa-framework/sofa/pull/3737)
-- [#3714 [Core] TLink: Fix warnings about comparisons between unnamed enums](https://github.com/sofa-framework/sofa/pull/3714)
-
-----
-# 22/03/2023
-
-### SOFA PR review
-- [#3740 [Mapping.NonLinear] Geometric stiffness method in an OptionsGroup](https://github.com/sofa-framework/sofa/pull/3740)
-    Unit tests are failing
-    → wip
-- [#3738 [applications] rename shadow variable](https://github.com/sofa-framework/sofa/pull/3738)
-    → ready
-- [#3737 [Helper] Improve OptionsGroup](https://github.com/sofa-framework/sofa/pull/3737)
-    Unit tests are failing
-    → wip then ready if fixed within the week
-- [#3680 [Mapping] Adds template to RigidMapping](https://github.com/sofa-framework/sofa/pull/3680)
-    PR does not compile. Need thorough review. But the idea of the PR is accepted
-    → keep to review
-- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
-    Todo: highlight the most important code
-    → keep to review
-
-### PR merged within the week
-- [#3727 [SofaCUDA] Fix includes pointing to compatibility layer](https://github.com/sofa-framework/sofa/pull/3727)
-- [#3713 [GUI.Qt] Clean and fix in the "inspector" panel](https://github.com/sofa-framework/sofa/pull/3713)
-- [#3711 [all] Remove a bunch of warnings](https://github.com/sofa-framework/sofa/pull/3711)
-- [#3707 [Mapping.NonLinear] Move DistanceMultiMapping in its own files](https://github.com/sofa-framework/sofa/pull/3707)
-- [#3706 [LinearSolver.Direct] Make sure the matrix is factorized in SparseCholeskySolver](https://github.com/sofa-framework/sofa/pull/3706)
-- [#3693 [Helper] Fix FileRepository::relativeToPath](https://github.com/sofa-framework/sofa/pull/3693)
-- [#3691 [Spring] Check for nullptr in RestShapeSpringsForceField](https://github.com/sofa-framework/sofa/pull/3691)
-- [#3687 [Collision] Make the (CubeModel) BoundingTree deterministic](https://github.com/sofa-framework/sofa/pull/3687)
-
-----
-# 15/03/2023
-
-### SOFA PR review
-- [#3714 [Core] TLink: Fix warnings about comparisons between unnamed enums](https://github.com/sofa-framework/sofa/pull/3714)
-→ ready
-- [#3713 [GUI.Qt] Clean and fix in the "inspector" panel](https://github.com/sofa-framework/sofa/pull/3713)
-→ ready
-- [#3711  [all] Remove a bunch of warnings](https://github.com/sofa-framework/sofa/pull/3711)
-→ ready
-- [#3706 [LinearSolver.Direct] Make sure the matrix is factorized in SparseCholeskySolver](https://github.com/sofa-framework/sofa/pull/3706)
-→ ready
-- [#3703 [Collision.Geometry] Replace comparison operator for deterministic sort](https://github.com/sofa-framework/sofa/pull/3703)
-→ closed
-- [#3693 [Helper] Fix FileRepository::relativeToPath](https://github.com/sofa-framework/sofa/pull/3693)
-→ ready
-- [#3691 [Spring] Check for nullptr in RestShapeSpringsForceField](https://github.com/sofa-framework/sofa/pull/3691)
-Reviews taken into account
-→ ready
-- [#3687 [Collision] Make the (CubeModel) BoundingTree deterministic](https://github.com/sofa-framework/sofa/pull/3687)
-No more regression
-→ ready, but [PR #39 in Regression](https://github.com/sofa-framework/Regression/pull/39) must be merged first
-- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
-→ keep to review
-
-
-### PR merged within the week
-- [#3702 [IO.Mesh] Fix mesh creation if load called multiple times](https://github.com/sofa-framework/sofa/pull/3702)
-- [#3701 [SofaCUDA] Reorganize following SOFA structure (4/n)](https://github.com/sofa-framework/sofa/pull/3701)
-- [#3700 [LinearAlgebra] Fix crash when matrix has no nonzero values](https://github.com/sofa-framework/sofa/pull/3700)
-
-
-----
-# 08/03/2023
-
-### Technical discussions
-- [[Collision] Make the (CubeModel) BoundingTree deterministic](https://github.com/sofa-framework/sofa/pull/3687)
-  - https://github.com/sofa-framework/sofa/pull/3703
-  - [#3687](https://github.com/sofa-framework/sofa/pull/3687) is selected to be merged (code is cleaner, easier to understand and performances difference are probably negligible. Remains to be done: re-generate the regression results.
-- 
+- [#336 Support dev environments on 

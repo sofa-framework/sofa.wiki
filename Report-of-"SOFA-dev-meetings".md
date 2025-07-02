@@ -3,6 +3,107 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+
+# 02/07/2025
+
+### News
+- Get ready for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/)
+- [Roadmap v25.12](https://www.sofa-framework.org/consortium/roadmap/) is out
+
+
+### Technical discussions
+
+- Feedback from Slicer Week
+    - Many people interested in SOFA (medical, soft-robotics)
+    - SOFA launchable on any server using rpyc
+    - Several fixes on CMake
+- Interest in Gaussian Splatting
+    - CNRS call is an opportunity
+    - Create easily 3D environment, use for collision detection (LDI)
+    - e.g. method [Nerf](https://github.com/graphdeco-inria/nerfshop)
+- Roadmap topics
+    - Create GitHub projects
+    - Notify persons in charge
+- PoC about the DataTypes
+    - Plugin SOFA to test the creation of a new DataType: https://github.com/alxbilger/DataTypes
+    - Understand what was needed to create a new DataType
+        - it depends on how you use it, and which class is using it
+        - here : case where it is used by a MechanicalObject
+        - :warning: this work has only been done until the build of a templated MechanicalObject passed. No runtime tests has been performed
+    - Observations
+        - Heavy to implement : [500 lines](https://github.com/alxbilger/DataTypes/blob/master/src/DataTypes/CustomDataType.h) just to decribe a new DataType
+        - VecCoord, Real etc. are cumbersome to redefine but using std::vector it can be shorten
+        - Important underlying dependency on MatrixDeriv: a function was introduced in MechanicalObject when working on the new matrix type for constraints (note that MatrixDeriv looks very much like a CompressedRawSparseMatrix which makes it not generic at all)
+        - Link between Data (relying on AbstractDataTypeInfo) might need to be refactored too
+        - All this is a large project, not urgent to rush in
+    - Strategy
+        - A reasonable strategy could be to work on a more generic refactoring of MatrixDeriv in MechanicalObject
+        - It could be design as a `C++` concept
+- Windows remarks
+    - Execution of Python unit tests on Windows should be re-activated
+    - Slow configuration on CMake since some weeks (generation takes +180s)
+
+
+
+### PR review
+#### SOFA PR review
+- [#5580 [StateContainer] More efficient draw](https://github.com/sofa-framework/sofa/pull/5580)
+Might soon be closed and a new component will be introduced later to extact all drawing features from the MechanicalObject.
+→ closed
+- [#5576 [Core,StateContainer] Remove unused aliases](https://github.com/sofa-framework/sofa/pull/5576)
+→ ready
+- [#5571 [Sofa.Core] Add a registerToFactory template function in ObjectFactory](https://github.com/sofa-framework/sofa/pull/5571)
+Discussion ongoing
+→ keep to review
+- [#5569 [Core] Visitor to have the same logic for backward and forward](https://github.com/sofa-framework/sofa/pull/5569)
+`testTags` is already implemented `runVisitorTask` the code is therefore simplified and homogeneized
+→ ready
+- [#5568 [SceneChecking] Introduce check on mappings and states in a Node](https://github.com/sofa-framework/sofa/pull/5568)
+Check that when a mapping is defined, a state should be defined in the same node. This is a strong condition on the design for visitors to execute properly. Make it an error.
+→ keep to review
+- [#5562 [CMake] Add way to parametrize globally where to relocate plugins, projects and applications](https://github.com/sofa-framework/sofa/pull/5562)
+Trigger the scene-tests and then ready
+→ keep to review
+- [#5559 [SofaImplicitField] Add python binding to ScalarField](https://github.com/sofa-framework/sofa/pull/5559)
+Trigger the scene-tests and then ready
+→ keep to review
+- [#5558 [CMake] Clean CMake lists to be able to enfore global configuration of output folders](https://github.com/sofa-framework/sofa/pull/5558)
+CMake properties could be defined in Config. Could be done as a macro.
+→ keep to review
+- [#5550 [Config] Add new macro for fetching dependencies](https://github.com/sofa-framework/sofa/pull/5550)
+Add as many comments as possible. Homogeneize the macro used in SOFA and in plugins
+→ keep to review
+- [#5539 [Type] Replace fixed_array with std::array](https://github.com/sofa-framework/sofa/pull/5539)
+Require more changes (fix in plugins)
+→ wip
+- [#5528 [SlidingLagrangianConstraint] Fix SlidingLagrangianConstraint and make it compatible with Rigids](https://github.com/sofa-framework/sofa/pull/5528)
+Math have been checked and geometrically validated. Simplification is done due to the missing Hessian information. This would require an API evolution
+→ ready
+- [#5525 [Engine.Generate] New components to compute volume from meshes](https://github.com/sofa-framework/sofa/pull/5525)
+This PR transfers code from plugin. The code contains some little mistakes (e.g. cosmetic changes, raw pointers instead of links, semantic consistency). But this should not be fixed in this PR but in a future one. To rebase then merge.
+→ ready
+- [#5518 [CollisionModel] Rename proximity data to contactDistance](https://github.com/sofa-framework/sofa/pull/5518)
+Reviews taken into account
+→ ready
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5552 [GitHub] Add dependabot for monthly update of github-actions](https://github.com/sofa-framework/sofa/pull/5552)
+- [#5564 [Lagrangian.Model] BilateralLagrangianConstraint: enforce disabled state in getConstraintResolution](https://github.com/sofa-framework/sofa/pull/5564)
+- [#5527 [Visual] Add a new component drawing an AABB](https://github.com/sofa-framework/sofa/pull/5527)
+
+
+#### SOFAPYTHON3 PR merged
+- [#504 Add a function to get the kinetic and potential energy of a node from a python script](https://github.com/sofa-framework/SofaPython3/pull/504)
+
+
+#### SOFAGLFW PR merged
+- [#204 Add support of custom GUIs](https://github.com/sofa-framework/SofaGLFW/pull/204)
+- [#192 Add option to Draw the scene Bounding Box](https://github.com/sofa-framework/SofaGLFW/pull/192)
+
+
+---
 # 25/06/2025
 
 ### News
@@ -7779,4 +7880,4 @@ Only remaining a regression on BeamForceFieldTest. Maybe due to the improvement 
 → still to review until the end of next week (April, 7th)
 
 ### SofaPython3 PR review
-- [#336 Support dev environments on 
+- [#336 Support dev environments on

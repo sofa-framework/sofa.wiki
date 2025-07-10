@@ -2,7 +2,70 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 09/07/2025
 
+### News
+- Get ready for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/)
+- [Roadmap v25.12](https://www.sofa-framework.org/consortium/roadmap/) is out
+
+
+### Technical discussions
+
+- Check needed features for GLFW
+    - Fred is in the process of improving the node searching behavior
+    - Maybe the most important one listed in issue and still missing are the keyboard shortcut
+    - We are also missing the ability to create a video of the exection in the GUI (e.g. save automatically a screenshot by frame)
+- Refactoring of the SofaPython [Bindings/Modules](https://github.com/sofa-framework/SofaPython3/tree/master/bindings/Modules/src/SofaPython3)
+    - To ease the use of modules/bindings, we should rename them to match the one in SOFA since SOFA NG
+    - It would require a compatibility layer which doesn't seem trivial
+    - Maybe a coding sprint would be good for this task
+- [#5571 [Sofa.Core] Add a registerToFactory template function in ObjectFactory](https://github.com/sofa-framework/sofa/pull/5571)
+    - TrailRenderer is the only component that is templated here. But it is the case of most of the ocmponents in SOFA. So we would like to see how it works with such a component to decide whether we want this in the core or not.
+- [#4991 [Collision] ADD optional viscous friction at sliding  contact points](https://github.com/sofa-framework/sofa/pull/4991)
+    - Paul will do the work on adding it into SOFA, the feature is interesting.
+
+
+### PR review
+#### SOFAPYTHON3 PR review
+- [#511 Use real copy instead of converting to string for when calling addObject or addChild](https://github.com/sofa-framework/SofaPython3/pull/511)
+This PR fix the issue with numpy 2. But it icreases the stricness of data list formating. Seems dangerous for a release. But it seems important to be compatible with numpy 2. Let's push it to enable this for the release. 
+→ keep to review
+- [#509 Add explicit getter and setter for datas](https://github.com/sofa-framework/SofaPython3/pull/509)
+→ ready
+- [#508 Introduce bindings for SceneCheck](https://github.com/sofa-framework/SofaPython3/pull/508)
+→ ready
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5577 [IO] Clean VTKExporter](https://github.com/sofa-framework/sofa/pull/5577)
+- [#5576 [Core,StateContainer] Remove unused aliases](https://github.com/sofa-framework/sofa/pull/5576)
+- [#5569 [Core] Visitor to have the same logic for backward and forward](https://github.com/sofa-framework/sofa/pull/5569)
+- [#5525 [Engine.Generate] New components to compute volume from meshes](https://github.com/sofa-framework/sofa/pull/5525)
+- [#5589 [Collision.Geometry] SphereModel: remove duplicated return statement](https://github.com/sofa-framework/sofa/pull/5589)
+- [#5518 [CollisionModel] Rename proximity data to contactDistance](https://github.com/sofa-framework/sofa/pull/5518)
+- [#5586 [Rendering3D] Minor cleaning of DataDisplay](https://github.com/sofa-framework/sofa/pull/5586)
+- [#5528 [SlidingLagrangianConstraint] Fix SlidingLagrangianConstraint and make it compatible with Rigids](https://github.com/sofa-framework/sofa/pull/5528)
+
+
+#### BEAMADAPTER PR merged
+- [#195 Apply modification from SOFA PR 5518](https://github.com/sofa-framework/BeamAdapter/pull/195)
+
+
+#### CI PR merged
+- [#73 Activate imgui on fedora](https://github.com/sofa-framework/ci/pull/73)
+
+#### SOFAGLFW PR merged
+- [#209 Backport all fix commits and new widgets](https://github.com/sofa-framework/SofaGLFW/pull/209)
+- [#208 Inform vparams OpenGL is supported](https://github.com/sofa-framework/SofaGLFW/pull/208)
+- [#207 Adapt to 5539](https://github.com/sofa-framework/SofaGLFW/pull/207)
+
+#### REGRESSION PR merged
+- [#82 Apply modification from SOFA PR 5518](https://github.com/sofa-framework/Regression/pull/82)
+
+#### SOFA.QT PR merged
+- [#15 Set the least priority to the deprecated GUIs](https://github.com/sofa-framework/Sofa.Qt/pull/15)
+
+----
 
 # 02/07/2025
 
@@ -7786,98 +7849,4 @@ A last discussion takes place today before the merge
 → keep to review
 
 ### PR merged within the week
-- [#3775 [LinearAlgebra] Restore insertion operator for BaseVector](https://github.com/sofa-framework/sofa/pull/3775)
-- [#3763 [Core] Fix MSVC warning in Link](https://github.com/sofa-framework/sofa/pull/3763)
-- [#3761 [Mapping.NonLinear] Fix SquareMapping applyDJT](https://github.com/sofa-framework/sofa/pull/3761)
-- [#3760 [SofaCUDA] Reorganize following SOFA structure (6/n)](https://github.com/sofa-framework/sofa/pull/3760)
-- [#3757 [examples] Apply rest position in mappings](https://github.com/sofa-framework/sofa/pull/3757)
-- [#3756 [examples] Introduce examples for DistanceMapping and SquareDistanceMapping](https://github.com/sofa-framework/sofa/pull/3756)
-- [#3751 [plugins] ArticulatedSystemMapping : adds size check & fixes typo](https://github.com/sofa-framework/sofa/pull/3751)
-
-----
-# 05/04/2023
-### News
-- [SOFA Technical Committee in Paris from May 23th to 26th](https://www.sofa-framework.org/sofa-events/technical-committees/) - Organization
-  - Email will be sent by next week (with registration link)
-  - Questions to members / EPIs: which dev topics to tackle
-  - [Sprint topics are being listed here](https://github.com/sofa-framework/sofa/issues?q=is%3Aopen+is%3Aissue+label%3ASTC%2315+)
-  - Dedicated page will be created and updated with all STC#15 information
-- Defrost team is willing to increase the training materials to level up!
-
-### Technical discussions
-- Freeze the release branch v23.06 at the **beginning of May**
-
-### SOFA PR review
-- [#3761 [Mapping.NonLinear] Fix SquareMapping applyDJT](https://github.com/sofa-framework/sofa/pull/3761)
-Test added which was failing due to a misimplementation in the SquareMapping when a K cached matrix was not stored
-→ ready
-- [#3757 [examples] Apply rest position in mappings](https://github.com/sofa-framework/sofa/pull/3757)
-Could be nice to see the impact of applyRestPosition=True as a default value
-→ ready
-- [#3756 [examples] Introduce examples for DistanceMapping and SquareDistanceMapping](https://github.com/sofa-framework/sofa/pull/3756)
-→ ready
-- [#3751 [plugins] ArticulatedSystemMapping : adds size check & fixes typo](https://github.com/sofa-framework/sofa/pull/3751)
-Callback has been properly added
-→ ready
-- [#3680 [Mapping] Adds template to RigidMapping](https://github.com/sofa-framework/sofa/pull/3680)
-Looks good! Last reviews are being done
-→ keep to review
-- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
-Two tasks ongoing:
-on geometric stiffness: combination of non-linear mappings is not working for now (to be done in a next PR)
-on geometric stiffness: take constraint forces into account
-generate the references for the regressions
-→ wip
-
-### PR merged within the week
-- [#3763 [Core] Fix MSVC warning in Link](https://github.com/sofa-framework/sofa/pull/3763)
-- [#3760 [SofaCUDA] Reorganize following SOFA structure (6/n)](https://github.com/sofa-framework/sofa/pull/3760)
-- [#3758 [SofaCUDA] Reorganize following SOFA structure (5/n)](https://github.com/sofa-framework/sofa/pull/3758)
-- [#3755 [Tests]  S.Components tests compiles with SReal=float](https://github.com/sofa-framework/sofa/pull/3755)
-- [#3754 [Spring] Remove variable redefinitions](https://github.com/sofa-framework/sofa/pull/3754)
-- [#3753 [Type] Support structured binding for type::fixed_array](https://github.com/sofa-framework/sofa/pull/3753)
-- [#3749 [GUI.Qt] Register meta type to fix asynchronous Qt call](https://github.com/sofa-framework/sofa/pull/3749)
-- [#3741 [Helper] Deprecate constructor of OptionsGroup](https://github.com/sofa-framework/sofa/pull/3741)
-- [#3740 [Mapping.NonLinear] Geometric stiffness method in an OptionsGroup](https://github.com/sofa-framework/sofa/pull/3740)
-- [#3714 [Core] TLink: Fix warnings about comparisons between unnamed enums](https://github.com/sofa-framework/sofa/pull/3714)
-
-----
-# 29/03/2023
-### News
-- New developers incoming in the community
-- Organization of the STC : topics of the coding sprint will be discussed next week
-- Next events:
-  - CMBBE SOFA workshop in Paris
-  - STC#15 in Paris
-  - SoFraSimS in Nice
-  - VivaTech in Paris
-
-### Technical discussions
-- Merge [#2777](https://github.com/sofa-framework/sofa/pull/2777) is imminent: test next week
-
-### SOFA PR review
-- [#3755 [Tests] S.Components tests compiles with SReal=float](https://github.com/sofa-framework/sofa/pull/3755)
-→ wait the CI, ready
-- [#3754 [Spring] Remove variable redefinitions](https://github.com/sofa-framework/sofa/pull/3754)
-→ ready
-- [#3753 [Type] Support structured binding for type::fixed_array](https://github.com/sofa-framework/sofa/pull/3753)
-Only supported by MSVC
-→ wait CR then ready
-- [#3751 [plugins] ArticulatedSystemMapping : adds size check & fixes typo](https://github.com/sofa-framework/sofa/pull/3751)
-we discussed about a solution: a callback including the validity check could be added on the data so that we are sure about the validity anytime
-→ wip
-- [#3749 [GUI.Qt] Register meta type to fix asynchronous Qt call](https://github.com/sofa-framework/sofa/pull/3749)
-Highlight the low quality of the GUI, looking forward to new work on GUI!
-→ ready
-- [#3741 [Helper] Deprecate constructor of OptionsGroup](https://github.com/sofa-framework/sofa/pull/3741)
-Conflicts to solve and to be rebased.
-→ keep to review
-- [#3740 [Mapping.NonLinear] Geometric stiffness method in an OptionsGroup](https://github.com/sofa-framework/sofa/pull/3740)
-For non-linear mappings, the option group becomes a data. A new PR will be done to create an intermediate class (NonLinearMapping and NonLinearMultiMapping) from which all non-linear classes must inherit.
-→ ready
-- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
-Only remaining a regression on BeamForceFieldTest. Maybe due to the improvement of penalty forces taken into account with a direct (assembled) linear solver.
-→ still to review until the end of next week (April, 7th)
-
-### SofaPython3 PR review
-- [#336 Support dev environments on
+- [#3775 [LinearAlgebra] Restore insertion operator for BaseVector](https://github.com/sofa-framework/sofa/pu

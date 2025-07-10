@@ -14,13 +14,13 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 - Check needed features for GLFW
     - Fred is in the process of improving the node searching behavior
     - Maybe the most important one listed in issue and still missing are the keyboard shortcut
-    - We are also missing the ability to create a video of the exection in the GUI (e.g. save automatically a screenshot by frame)
+    - We are also missing the ability to create a video of the execution in the GUI (e.g. save automatically a screenshot by frame)
 - Refactoring of the SofaPython [Bindings/Modules](https://github.com/sofa-framework/SofaPython3/tree/master/bindings/Modules/src/SofaPython3)
     - To ease the use of modules/bindings, we should rename them to match the one in SOFA since SOFA NG
     - It would require a compatibility layer which doesn't seem trivial
     - Maybe a coding sprint would be good for this task
 - [#5571 [Sofa.Core] Add a registerToFactory template function in ObjectFactory](https://github.com/sofa-framework/sofa/pull/5571)
-    - TrailRenderer is the only component that is templated here. But it is the case of most of the ocmponents in SOFA. So we would like to see how it works with such a component to decide whether we want this in the core or not.
+    - TrailRenderer is the only component that is templated here. But it is the case of most of the components in SOFA. So we would like to see how it works with such a component to decide whether we want this in the core or not.
 - [#4991 [Collision] ADD optional viscous friction at sliding  contact points](https://github.com/sofa-framework/sofa/pull/4991)
     - Paul will do the work on adding it into SOFA, the feature is interesting.
 
@@ -28,7 +28,7 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 ### PR review
 #### SOFAPYTHON3 PR review
 - [#511 Use real copy instead of converting to string for when calling addObject or addChild](https://github.com/sofa-framework/SofaPython3/pull/511)
-This PR fix the issue with numpy 2. But it icreases the stricness of data list formating. Seems dangerous for a release. But it seems important to be compatible with numpy 2. Let's push it to enable this for the release. 
+This PR fix the issue with numpy 2. But it increases the strictness of data list formatting. Seems dangerous for a release. But it seems important to be compatible with numpy 2. Let's push it to enable this for the release. 
 → keep to review
 - [#509 Add explicit getter and setter for datas](https://github.com/sofa-framework/SofaPython3/pull/509)
 → ready
@@ -94,7 +94,7 @@ This PR fix the issue with numpy 2. But it icreases the stricness of data list f
         - here : case where it is used by a MechanicalObject
         - :warning: this work has only been done until the build of a templated MechanicalObject passed. No runtime tests has been performed
     - Observations
-        - Heavy to implement : [500 lines](https://github.com/alxbilger/DataTypes/blob/master/src/DataTypes/CustomDataType.h) just to decribe a new DataType
+        - Heavy to implement : [500 lines](https://github.com/alxbilger/DataTypes/blob/master/src/DataTypes/CustomDataType.h) just to describe a new DataType
         - VecCoord, Real etc. are cumbersome to redefine but using std::vector it can be shorten
         - Important underlying dependency on MatrixDeriv: a function was introduced in MechanicalObject when working on the new matrix type for constraints (note that MatrixDeriv looks very much like a CompressedRawSparseMatrix which makes it not generic at all)
         - Link between Data (relying on AbstractDataTypeInfo) might need to be refactored too
@@ -7792,61 +7792,4 @@ Changes suggested, waiting for feedback
 Work on full-floating visualization is paused, let’s merge it as is.
 → ready
 - [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
-Last week, a discussion took place about some plugin compatibility. Now compilation is fixed for all plugins.
-The discussion also led to the conclusion that GPU codes should be opened
-Some issues remain about geometric stiffness to manage both forces and constraint forces. Even if no solution is implemented yet on this very specific case, the PR should be merged.
-A last clean will be done, then un-draft the PR and force-full-build.
-→ to be merged
-
-### PR merged within the week
-- [#3795 [SofaCUDA] Reorganize following SOFA structure (8/n)](https://github.com/sofa-framework/sofa/pull/3795)
-- [#3791 [AnimationLoop] Call super init in FreeMotionAnimationLoop](https://github.com/sofa-framework/sofa/pull/3791)
-- [#3785 [SofaCUDA] Reorganize following SOFA structure (7/n)](https://github.com/sofa-framework/sofa/pull/3785)
-- [#3784 [Rendering3D] Missing StateLifeCycle](https://github.com/sofa-framework/sofa/pull/3784)
-- [#3780 [Config] Remove suspicious Eigen macro preventing vectorization](https://github.com/sofa-framework/sofa/pull/3780)
-- [#3776 [Mapping.NonLinear] Implement missing applyJT](https://github.com/sofa-framework/sofa/pull/3776)
-- [#3774 Update CONTRIBUTING.md](https://github.com/sofa-framework/sofa/pull/3774)
-- [#3771 [SofaPhysicsAPI] Remove unreachable code](https://github.com/sofa-framework/sofa/pull/3771)
-- [#3768 [examples] Introduce example and tests for SquareMapping](https://github.com/sofa-framework/sofa/pull/3768)
-- [#3680 [Mapping] Adds template to RigidMapping](https://github.com/sofa-framework/sofa/pull/3680)
-
-----
-# 12/04/2023
-### News
-- SOFA Technical Committee [in Paris from May 23th to 26th - SAVE THE DATE](https://www.sofa-framework.org/sofa-events/technical-committees/)
-Announcement email incoming!!!
-  - Registration will be compulsory
-  - Sprint topics are being listed https://github.com/sofa-framework/sofa/issues?q=is%3Aopen+is%3Aissue+label%3ASTC%2315+
-
-### Technical discussions
-- Freeze the release branch v23.06 at the beginning of May
-- Documentation for SofaCUDA should be updated : at least mentioning that CUDA12 is not supported so far (could be updated for the v23.06)
-
-### SOFA PR review
-- [#3782 [Core.Visual, Component.Visual] Create VisualState (formerly Vec3State)](https://github.com/sofa-framework/sofa/pull/3782)
-In the objective to have an Ogl model fully in float for performances, this is a first step towards templating the OglModelImpl. Evaluation of performance gain on Fred’s plugin is ongoing.
-→ keep to review
-- [#3780 [Config] Remove suspicious Eigen macro preventing vectorization](https://github.com/sofa-framework/sofa/pull/3780)
-→ ready
-- [#3776 [Mapping.NonLinear] Implement missing applyJT](https://github.com/sofa-framework/sofa/pull/3776)
-→ ready
-- [#3774 Update CONTRIBUTING.md](https://github.com/sofa-framework/sofa/pull/3774)
-→ ready
-- [#3771 [SofaPhysicsAPI] Remove unreachable code](https://github.com/sofa-framework/sofa/pull/3771)
-Issue pointed by maddin. The return could simply be removed, as well as all GUI related code.
-Revert and just remove the return
-→ wip
-- [#3768 [examples] Introduce example and tests for SquareMapping](https://github.com/sofa-framework/sofa/pull/3768)
-Related to the comment in #2777, this scene and regression is testing the non-linear mappings in series
-→ wait for the CI and then ready (regression)
-- [#3680 [Mapping] Adds template to RigidMapping](https://github.com/sofa-framework/sofa/pull/3680)
-Review done
-→ ready
-- [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
-Non-linear mappings in series are now supported. Regressions have been updated.
-Last todo : check that constraints are taken into account in non-linear mappings.
-A last discussion takes place today before the merge
-→ keep to review
-
-### PR merged within the week
-- [#3775 [LinearAlgebra] Restore insertion operator for BaseVector](https://github.com/sofa-framework/sofa/pu
+Last 

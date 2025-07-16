@@ -2,6 +2,113 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 16/07/2025
+
+### News
+- Get ready for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/)
+- The team wishes you a nice summer 2025 :beach_with_umbrella: 
+
+### Technical discussions
+
+- [#518 Use built in method numpy.set_printoptions in addObject/addChild methods to enable numpy 2](https://github.com/sofa-framework/SofaPython3/pull/518)
+Enforce numpy to use the legacy representation in order to support string conversion for Data. Using the RAII mechanism. PR is ready
+- AdaptiveBeamMapping in BeamAdapter: this component allows to map a 3D  model onto a beam model and thus calculate forces on the mesh (pneumatic, elastic) and project them onto the beam. API changed since Paul Chaillou's PhD thesis. Await Quentin's feedback regarding the BeamInterpolation object
+- SofaGLFW / ImgGui : some features are still missing
+    - :leftwards_arrow_with_hook: button ImGui is doing `reset()`
+    - Other features: align on axis, changing the focus point, recently opened files; mouse incision, select in Logs
+- [#5611 [All] CMake: an other round of speedup (configure stage)](https://github.com/sofa-framework/sofa/pull/5611)
+    - This PR exploits the optimization available in `sofa_find_packages()`. Applying it to all \*Config.in, it avoids re-finding packages that are already found. This is already enough to gain time on configure on windows. PR seems ready, just awaits for Alex's feedback
+- [#5610 [Sofa.Simulation.Graph] Remove DAGSimulation and DAGNode](https://github.com/sofa-framework/sofa/pull/5610)
+    - Follow-up of a DAG-related discussion with Alex. All DAG-XXX is meaningless since we support nothing else than DAG (before Tree was existing). All could be simply Node, Context and Simulation. This PR is based on [#5566](https://github.com/sofa-framework/sofa/pull/5566). See below
+- [#5566 [Sofa.Core] Merge DAGNode in Node](https://github.com/sofa-framework/sofa/pull/5566)
+    - This PR merges both DAGNode and Node. Some part of the code where DAG used the desing pattern 'call super' has been refactored in a quick way (just changed the call to super to a call to self method). But it might be better to refactore it completely because there is no purpose of having this call to another method anymore.
+- [#5608 [Sofa.Core] Merge BaseContext and Context](https://github.com/sofa-framework/sofa/pull/5608)
+    - Node implementation is inheriting from BaseNode and BaseContext. Merging the two is a complex move. Damien is looking for Context and BaseContext: again no clear explanation why we keep two layers. Context would be merged into BaseContext since it requires less code change (testing purpose). See diff in [this commit](https://github.com/sofa-framework/sofa/pull/5608/commits/94fc28d54f0a1322db9bd491b1d3139808444355). The question that arised is:
+        - why keeping DAGSimulation → [#5610](https://github.com/sofa-framework/sofa/pull/5610)
+        - why does the Node class inherits from both BaseNode and BaseContext. We must clarify why we want to differ a Node and a Context (*architecture questioning*)
+- [#5571 [Sofa.Core] Add a registerToFactory template function in ObjectFactory](https://github.com/sofa-framework/sofa/pull/5571)
+    - This removes the class name from the method symbol, using templates to pass the class name. This eases the process of refactoring using IDE.  
+    - The specialization of the `registerToFactory<template class T>` could be done automatically by providing a default templated implementatin. But in that case we would need a static argument in all classes containing the help string of the factory along with a SFINAE-like mechanism to enable this default implementation when this help string is available.  
+- Data in components for rendering : two purposes are supported. 1) Live introspecting (debug) 2) actual expected visualization of Data in a scene. For the 1) we should have options in ImGui that is supporting the user in its scene development
+
+
+### PR review
+#### SOFA PR review
+- [#5614 [CMake] Use cmake and fetch mechanism for windeppack](https://github.com/sofa-framework/sofa/pull/5614)
+Relying on #5550. We need to merge it before this one.
+→ ready
+- [#5611 [All] CMake: an other round of speedup (configure stage)](https://github.com/sofa-framework/sofa/pull/5611)
+→ approved, await Alex's review
+- [#5610 [Sofa.Simulation.Graph] Remove DAGSimulation and DAGNode](https://github.com/sofa-framework/sofa/pull/5610)
+→ discussed in technical discussions
+- [#5608 [Sofa.Core] Merge BaseContext and Context](https://github.com/sofa-framework/sofa/pull/5608)
+→ discussed in technical discussions
+- [#5605  [Helper] Remove default value on OptionGroup ](https://github.com/sofa-framework/sofa/pull/5605)
+It might be better to keep track of the fact that this OptionGroup has been set or not. And if it hasn't been set when calling the 'get' method, then throw a warning. 
+→ wip
+- [#5604 [Response] Clean init of CollisionResponse](https://github.com/sofa-framework/sofa/pull/5604)
+Missing scene tests
+→ Wait for the CI
+- [#5603 [SceneChecking] Add checks for PenalityContactForceField](https://github.com/sofa-framework/sofa/pull/5603)
+Missing scene tests, it may trigger massive warnings in scene which do not define the contactStiffness data in the case of PenalityContactForceField
+→ wait the CI
+- [#5601 [Sofa.Core] Refactor extern template to minimize code duplication](https://github.com/sofa-framework/sofa/pull/5601)
+This PR avoids having to write multiple times the extern explicit instantiation. But it is currently failing on some OS. It might be because it is in the header and the inclusion order doesn't allow the compilator to have access to all templated instantiations when needed.
+→ wip
+- [#5595 [Engine.Generate] Cleaning volume engines](https://github.com/sofa-framework/sofa/pull/5595)
+Implements changes expected in [#5525](https://github.com/sofa-framework/sofa/pull/5525). Missing changes asked for links.
+→ keep to review
+- [#5591 [StateContainer] Deprecated visualization Data](https://github.com/sofa-framework/sofa/pull/5591)
+CI says no. Tests on scenes might massively fail (since the `showObject` Data will disappear). What about the ability to show indices ? HAs it been moved to a new component ? 
+→ wip
+- [#5590 [Visual] introduce component to visualize a vector field](https://github.com/sofa-framework/sofa/pull/5590)
+→ ready & merged
+- [#5571 [Sofa.Core] Add a registerToFactory template function in ObjectFactory](https://github.com/sofa-framework/sofa/pull/5571)
+→ See technical discussions
+- [#5568 [SceneChecking] Introduce check on mappings and states in a Node](https://github.com/sofa-framework/sofa/pull/5568)
+Scene tests need ot be fixed
+→ keep to review
+- [#5566 [Sofa.Core] Merge DAGNode in Node](https://github.com/sofa-framework/sofa/pull/5566)
+Clean the refactoring regarding the call super, else seems fine
+→ wip
+- [#5562 [CMake] Add way to parametrize globally where to relocate plugins, projects and applications](https://github.com/sofa-framework/sofa/pull/5562)
+Wait for the scene tests then ready
+→ keep to review
+- [#5539 [Type] Replace fixed_array with std::array](https://github.com/sofa-framework/sofa/pull/5539)
+Unit tests are just timeouting, PR is fine
+→ ready
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5613 [CMake] Bump SOFA version v25.06.00](https://github.com/sofa-framework/sofa/pull/5613)
+- [#5222 [tools] generate stubfiles during packaging](https://github.com/sofa-framework/sofa/pull/5222)
+- [#5602 [Helper] Add check in OptionGroup](https://github.com/sofa-framework/sofa/pull/5602)
+- [#5588 [Visual] Introduce component to visualize a point cloud](https://github.com/sofa-framework/sofa/pull/5588)
+- [#5587 [Scene] Modernize DataDisplay scene](https://github.com/sofa-framework/sofa/pull/5587)
+- [#5559 [SofaImplicitField] Add python binding to ScalarField](https://github.com/sofa-framework/sofa/pull/5559)
+- [#5585 [Rendering2d] Support change of color scheme with callback](https://github.com/sofa-framework/sofa/pull/5585)
+- [#5584 [Mapping.Linear] DistanceFromTargetMapping: Build indices list if not defined by user](https://github.com/sofa-framework/sofa/pull/5584)
+- [#5583 [Spring] Fix empty stiffness container](https://github.com/sofa-framework/sofa/pull/5583)
+- [#5598 [Core] Fix DisplayFlags with showCollision](https://github.com/sofa-framework/sofa/pull/5598)
+
+#### SOFAPYTHON3 PR merged
+- [#515 Update notify dash](https://github.com/sofa-framework/SofaPython3/pull/515)
+- [#509 Add explicit getter and setter for datas](https://github.com/sofa-framework/SofaPython3/pull/509)
+- [#508 Introduce bindings for SceneCheck](https://github.com/sofa-framework/SofaPython3/pull/508)
+
+
+#### SOFAGLFW PR merged
+- [#211 Shortcut to reload, plus cleaning](https://github.com/sofa-framework/SofaGLFW/pull/211)
+- [#212 Install dependencies libraries glfw and nfd on Windows](https://github.com/sofa-framework/SofaGLFW/pull/212)
+
+
+#### SOFA.QT PR merged
+- [#13 Fix relocation of Sofa.Qt](https://github.com/sofa-framework/Sofa.Qt/pull/13)
+- [#16 Add find module for QGLViewer](https://github.com/sofa-framework/Sofa.Qt/pull/16)
+
+
+---
 # 09/07/2025
 
 ### News
@@ -7792,4 +7899,3 @@ Changes suggested, waiting for feedback
 Work on full-floating visualization is paused, let’s merge it as is.
 → ready
 - [#2777 [LinearSystem] Refactor matrix assembly](https://github.com/sofa-framework/sofa/pull/2777)
-Last 

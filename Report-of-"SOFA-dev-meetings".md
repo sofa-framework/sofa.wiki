@@ -2,6 +2,169 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+
+
+# 23/07/2025
+
+### News
+- Get ready for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/)
+- The team wishes you a nice summer 2025 :beach_with_umbrella: 
+
+
+
+### Technical discussions
+
+- Info: [Revert "[Type] Replace fixed_array with std::array"](https://github.com/sofa-framework/sofa/pull/5620)
+    - TypeInfo for std::array was missing, leading to 2700 + scene test errors
+    - a PR will be reopen to implement it
+- [Viser](https://github.com/nerfstudio-project/viser): a library for interactive 3D visualization in Python
+- CGAL plugin: responsible for recurrent CI compilation fails. The CGAL or Gmsh projects already providing Python bindings, it sounds reasonable. Let's discuss the reason why we shall keep SOFA components using CGAL
+    - Tough template meta programming
+    - Attempt using explicit instantiation which did not succceed
+    - Could be removed from the CI and still compiled on GitHub
+    - Examples using the CGAL codes could be rewritten in Python
+    - See issue [#37](https://github.com/sofa-framework/CGALPlugin/issues/37)
+- SofaGLFW plugin
+    - many [PRs](https://github.com/sofa-framework/SofaGLFW/pulls/) to fix/improve it
+    - [Inconsistency with other GUIs #70](https://github.com/sofa-framework/SofaGLFW/issues/70) → closed
+    - Keyboard event are layout dependent in ImGui
+- Two plugins added as decided by the SOFA Technical Members
+    - [#5626 [CMake] Add SofaViscoElastic as a supported plugin](https://github.com/sofa-framework/sofa/pull/5626)
+        - Might be some implementation issue. We will wait before supporting it. Request Quentin's feedback
+    - [#5625 [CMake] Add SoftRobots.Inverse as supported plugin](https://github.com/sofa-framework/sofa/pull/5625)
+        - Already distributed in the release through the CI
+
+### PR review
+#### SOFA PR review
+- [#5630 [Mapping.Linear] BarycentricMappingTopologyContainerMapper: Various cleanups](https://github.com/sofa-framework/sofa/pull/5630)
+Based on 5628. It adds some small cleanups. 
+→ keep to review
+- [#5628 [Mapping.Linear] BarycentricMappingTopologyContainerMapper: use array for barycentric coefficients](https://github.com/sofa-framework/sofa/pull/5628)
+Further to some profiling on the BarycentricMapping, barycentric coefficient are passed by pointers and vectors are allocated and deallocated continuously. This PR optimizes it by creating arrays, which makes it a bit faster. Need more extensive review.
+→ keep to review
+- [#5624 [examples] Update new default scene with LineAxis](https://github.com/sofa-framework/sofa/pull/5624)
+Share a screenshots displaying the change
+→ keep to review
+- [#5614 [CMake] Use cmake and fetch mechanism for windeppack](https://github.com/sofa-framework/sofa/pull/5614)
+Looks good for conda. Documentation page describing how to setup the WinDepPack
+→ keep to review
+- [#5611 [All] CMake: an other round of speedup (configure stage)](https://github.com/sofa-framework/sofa/pull/5611)
+→ ready & merged
+- [#5603 [SceneChecking] Add checks for PenalityContactForceField](https://github.com/sofa-framework/sofa/pull/5603)
+→ ready
+- [#5595 [Engine.Generate] Cleaning volume engines](https://github.com/sofa-framework/sofa/pull/5595)
+Both components are computing the volume from a mesh (volumetric or surface mesh). Rename might be necessary. We could merge both components. All this could be done in another PR. Let's wait for Eulalie's feedback regarding the error message
+→ keep to review
+- [#5571 [Sofa.Core] Add a registerToFactory template function in ObjectFactory](https://github.com/sofa-framework/sofa/pull/5571)
+An example was expected on TrailRenderer since it was templated. But the suggested approach works only for a single template, will need to use a template parameter pack to solve it.
+→ to be rediscussed
+- [#5566 [Sofa.Core] Merge DAGNode in Node](https://github.com/sofa-framework/sofa/pull/5566)
+Expected changes were done, another pass of review is required. To be noted, a lot of comments involving TODOs are present.
+→ keep to review
+- [#5562 [CMake] Add way to parametrize globally where to relocate plugins, projects and applications](https://github.com/sofa-framework/sofa/pull/5562)
+Just need to check if the scene tests are passing. Wait for the CI
+→ keep to review
+- [#5558 [CMake] Clean CMake lists to be able to enforce global configuration of output folders](https://github.com/sofa-framework/sofa/pull/5558)
+Errors, the PR needs to be refreshed
+→ wip
+- [#5557 [Simulation] Introduce function to visit mappings according to the mapping graph](https://github.com/sofa-framework/sofa/pull/5557)
+This is a first brute force version. This replicates the scene graph behavior onto the mapping graph. Not the most optimized one, but a working one taking dynamic changes into account. Performances could be kept in mind for future optimization
+→ to be rediscussed with Christian
+
+#### SOFAPYTHON3 PR review
+- [#524 Update version in package.nix](https://github.com/sofa-framework/SofaPython3/pull/524)
+→ ready
+- [#522  Update documentation: ImGui, Qt, and Python env](https://github.com/sofa-framework/SofaPython3/pull/522)
+Possibly remove the mention to SofaRuntime to load ImGui and use `import SofaImGui` instead
+→ keep to review
+- [#520 Add Node constructor with kwargs](https://github.com/sofa-framework/SofaPython3/pull/520)
+CI is failing due to the setup environment. Harmless for SofaPython3 but useful for the Prefab (or later, e.g. to handle transformation). Relaunch CI
+→ keep to review
+- [#517 CMake: avoid searching Python files multiple times](https://github.com/sofa-framework/SofaPython3/pull/517)
+Speed up the CMake process of SofaPython3. Especially for `CMake > 3.24.0`
+→ ready & merged
+- [#514 [Examples] Add a script to access contact forces](https://github.com/sofa-framework/SofaPython3/pull/514)
+Update the example using the VisualVectorField component recently introduced
+→ wip
+- [#513 register objects from auto-loaded plugins](https://github.com/sofa-framework/SofaPython3/pull/513)
+Register all objects from the default plugin list, as done in runSofa
+→ ready
+- [#511 Use real copy instead of converting to string for when calling addObject or addChild](https://github.com/sofa-framework/SofaPython3/pull/511)
+This PR was meant for adding numpy 2 compatibility. But it is too heavy just for the compatibility. Another fix has been introduced. Now this PR is more on avoiding passing through a string representation of the input data and instead use a copy. But this is not possible with the current state of the factory. A roadmap on the refactoring of the factory needs to be defined by Damien and Paul.
+→ wip
+- [#505 Add python binding for Mappings](https://github.com/sofa-framework/SofaPython3/pull/505)
+Feature already successfully tested. Examples might be too simple, more advanced should be showcased. This could be done in another PR
+→ ready
+
+#### DOC PR review
+- [Many PRs are open](https://github.com/sofa-framework/doc/labels/pr%3A%20status%20to%20review), including several on the documentation generation for plugins. It will be reviewed in the coming days
+
+#### CI PR review
+- [#74 Update numpy version for python over 3.10](https://github.com/sofa-framework/ci/pull/74)
+→ ready
+
+
+#### CGALPLUGIN PR review
+- [#36 Try reducing object file creation ram requirement](https://github.com/sofa-framework/CGALPlugin/pull/36)
+See technical discussions
+→ closed
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5623 [Plugins] Fix compilation regarding qt code now activated](https://github.com/sofa-framework/sofa/pull/5623)
+- [#5629 [Helper] Add path to icons to fix release error not finding icons](https://github.com/sofa-framework/sofa/pull/5629)
+- [#5627 [image] Deactivate image gui by default](https://github.com/sofa-framework/sofa/pull/5627)
+- [#5619 [GitHub] Add new label in label-checker.yml](https://github.com/sofa-framework/sofa/pull/5619)
+- [#5618 [Project] Start dev phase v25.12](https://github.com/sofa-framework/sofa/pull/5618)
+- [#5622 [Helper] Add path to icons to fix release error not finding icons](https://github.com/sofa-framework/sofa/pull/5622)
+- [#5621 [All] Fix last use of Sofa.GUI.Qt](https://github.com/sofa-framework/sofa/pull/5621)
+- [#5620 Revert "[Type] Replace fixed_array with std::array"](https://github.com/sofa-framework/sofa/pull/5620)
+- [#5617 [CHANGELOG] Update for v25.06](https://github.com/sofa-framework/sofa/pull/5617)
+
+#### SOFAPYTHON3 PR merged
+- [#521 [examples] Update examples using imgui as default](https://github.com/sofa-framework/SofaPython3/pull/521)
+- [#503 [STLIB] Add the unified "add" in Sofa.Core.Node](https://github.com/sofa-framework/SofaPython3/pull/503)
+- [#523 Fix legacy version in RAII mechanism for numpy compatibility ](https://github.com/sofa-framework/SofaPython3/pull/523)
+- [#518 Use built in method numpy.set_printoptions in addObject/addChild methods to enable numpy 2 ](https://github.com/sofa-framework/SofaPython3/pull/518)
+
+#### BEAMADAPTER PR merged
+- [#198 Change notify step according to changes made to REST API of server](https://github.com/sofa-framework/BeamAdapter/pull/198)
+
+
+
+#### SOFAGLFW PR merged
+- [#220 Fix signature loadFile in ImGuiGUIEngine](https://github.com/sofa-framework/SofaGLFW/pull/220)
+- [#219 Fix lights when reloading the scene](https://github.com/sofa-framework/SofaGLFW/pull/219)
+- [#218 Remove reset function and call load instead](https://github.com/sofa-framework/SofaGLFW/pull/218)
+- [#217 Allow selection in Log window](https://github.com/sofa-framework/SofaGLFW/pull/217)
+- [#216 Fix scale of the repeated background image](https://github.com/sofa-framework/SofaGLFW/pull/216)
+- [#215 Add F11 for usual full screen](https://github.com/sofa-framework/SofaGLFW/pull/215)
+
+
+#### SOFA.QT PR merged
+- [#14 adapt to #5539](https://github.com/sofa-framework/Sofa.Qt/pull/14)
+- [#17 Change notify step according to changes made to REST API of server](https://github.com/sofa-framework/Sofa.Qt/pull/17)
+
+
+#### CGALPLUGIN PR merged
+- [#34 adapt to #5539](https://github.com/sofa-framework/CGALPlugin/pull/34)
+- [#35 Change notify step according to changes made to REST API of server](https://github.com/sofa-framework/CGALPlugin/pull/35)
+
+#### REGISTRATION PR merged
+- [#28 Change notify step according to changes made to REST API of server](https://github.com/sofa-framework/Registration/pull/28)
+
+#### PLUGINEXAMPLE PR merged
+- [#20 Change notify step according to changes made to REST API of server](https://github.com/sofa-framework/PluginExample/pull/20)
+
+
+
+#### SOFA.METIS PR merged
+- [#15 Change notify step according to changes made to REST API of server](https://github.com/sofa-framework/Sofa.Metis/pull/15)
+
+
+---
+
 # 16/07/2025
 
 ### News

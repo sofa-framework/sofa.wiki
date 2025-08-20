@@ -3,6 +3,94 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+# 20/08/2025
+
+### News
+- Get ready for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/)
+- The SOFA team is back, ready to rock for the second 2025 semester! :guitar: 
+- Darmstadt paper promoting paper *[An Open-Source User-Friendly Interface for Simulating Magnetic Soft Robots using Simulation Open Framework Architecture (SOFA)](https://arxiv.org/pdf/2508.10686)*
+- CNRS call for projects
+
+
+### Technical discussions
+
+- Lifecycle for v25.12 ongoing
+- LN Robotics attempts to replace SOFA matrices with Eigen ones
+- New plugins officially supported on the CI
+    - [#5626 [CMake] Add SofaViscoElastic as a supported plugin](https://github.com/sofa-framework/sofa/pull/5626)
+    - [#5625 [CMake]  Add SoftRobots.Inverse as supported plugin](https://github.com/sofa-framework/sofa/pull/5625)
+
+
+### PR review
+#### SOFA PR review
+- [#5636 [Sofa.GUI.Common] Handle object selection in BaseViewer](https://github.com/sofa-framework/sofa/pull/5636)
+This PR adds draw mechanism to Base viewer to draw selected object on the scene graph. It is related to [#222](https://github.com/sofa-framework/SofaGLFW/pull/222) on GLFW and [#18](https://github.com/sofa-framework/Sofa.Qt/pull/18) on Qt. It unify the drawing methods, not using the ones in the objects. It is a new step to remove debug drawing from objects. It is important for the dev team to take a look at this PR more extensively to give feedback on implementation choices to Damien. Missing CI depends-on.
+→ keep to review
+- [#5626 [CMake] Add SofaViscoElastic as a supported plugin](https://github.com/sofa-framework/sofa/pull/5626)
+To be discussed with the dev team again on weather
+→ keep to review
+- [#5625 [CMake]  Add SoftRobots.Inverse as supported plugin](https://github.com/sofa-framework/sofa/pull/5625)
+Wait for ci to try the fix on SoftRobots.Inverse
+→ keep to review
+- [#5624 [examples] Update new default scene with LineAxis](https://github.com/sofa-framework/sofa/pull/5624)
+Remove the LineAxis but keep recentering
+→ wip
+- [#5614 [CMake] Use cmake and fetch mechanism for windeppack](https://github.com/sofa-framework/sofa/pull/5614)
+Requires the update of the windeppack documentation [examples] Update new default scene with LineAxis #5624 
+→ keep to review
+- [#5591 [StateContainer] Deprecated visualization Data](https://github.com/sofa-framework/sofa/pull/5591)
+Wait for CI. Add link to documentaiton page (or github wiki page) on how to add the visualization component to replace this mechanism. 
+→ keep to review
+- [#5571 [Sofa.Core] Add a registerToFactory template function in ObjectFactory](https://github.com/sofa-framework/sofa/pull/5571)
+Applying to SOFA would be too expensive. This would assume to keep two mechanisms in SOFA.
+→ close
+- [#5568 [SceneChecking] Introduce check on mappings and states in a Node](https://github.com/sofa-framework/sofa/pull/5568)
+Still 3 errors in the CI scene tests, some are timeouts but an error comes from applications/plugins/image/examples/loadVolume.scn
+→ keep to review
+- [#5566 [Sofa.Core] Merge DAGNode in Node](https://github.com/sofa-framework/sofa/pull/5566)
+→ keep to review
+- [#5562 [CMake] Add way to parametrize globally where to relocate plugins, projects and applications](https://github.com/sofa-framework/sofa/pull/5562)
+Add comment on parts that where necessary for SofaPython3
+→ keep to review
+- [#5550 [Config] Add new macro for fetching dependencies](https://github.com/sofa-framework/sofa/pull/5550)
+→ ready
+
+
+#### SOFAPYTHON3 PR review
+- [#529 Add RPyC server/client API](https://github.com/sofa-framework/SofaPython3/pull/529)
+Trigger remote SOFA simulations using RPyC. Can be useful even on the same machine to share large data
+→ keep to review
+- [#527 Get timer as a floating-point type instead of an integer](https://github.com/sofa-framework/SofaPython3/pull/527)
+→ ready
+- [#520 Add Node constructor with kwargs](https://github.com/sofa-framework/SofaPython3/pull/520)
+It would be nice to have a test added
+→ keep to review
+- [#514 [Examples] Add a script to access contact forces](https://github.com/sofa-framework/SofaPython3/pull/514)
+→ ready
+
+
+#### SOFAGLFW PR review
+- [#222 [GLFW] Add version requirement while find_package()-ing](https://github.com/sofa-framework/SofaGLFW/pull/222)
+→ ready
+- [#221 Add minimal support for drawSelection in imGui](https://github.com/sofa-framework/SofaGLFW/pull/221)
+Window menu should be added to be consistent with the Qt proposal. Needs to be tested using ci-depends-on.
+→ keep to review
+
+
+
+#### SOFA.QT PR review
+- [#20 Fix color/styling problems](https://github.com/sofa-framework/Sofa.Qt/pull/20)
+Needs tests
+→ keep to review
+- [#19 Refactor RadioDataWidget ](https://github.com/sofa-framework/Sofa.Qt/pull/19)
+Remove the double behavior between list of 4 item or less and longer lists. It always uses a combo now. Wait for CI to be green then ready.
+→ keep to review
+- [#18 Use of BaseViewer selection mechanism to add live selection feedback in the 3D view](https://github.com/sofa-framework/Sofa.Qt/pull/18)
+See PR description. Two usecases for soon-deprecated `show` visualization data. This relates to PR [#5636](https://github.com/sofa-framework/sofa/pull/5636) in SOFA on BaseViewer. A similar PR has been implemented for SofaGLFW, but it misses the new tab with viewer options. Needs to be tested using ci-depends-on.
+→ keep to review
+
+
+---
 
 # 23/07/2025
 
@@ -7763,162 +7851,4 @@ Now SoftRobots plugin have a repository `examples/`. Force full build triggered,
 
 ### Technical discussions
 - [#3903 [Spring] Rename RestShapeSpringsForceField to a more user-oriented name](https://github.com/sofa-framework/sofa/pull/3903)
-A common use of RestShapeSpringsForceField is to fix some points using forces and sometimes fixing points to another object. In general this raises the question of: defining a naming convention on such components to distinguish:
-  - projective constraints (physicless, forceless)
-  - weak force constraints (physicless with forces)
-  - Lagrange-based constraints (taking into account the physics and applying forces)
-- Process for the v23.06 release will start soon
-
-### SOFA PR review
-- [#3888 [Constraint] Add tag to classify constraints](https://github.com/sofa-framework/sofa/pull/3888)
-Proof of concept further to STC#15 discussions but so far, no use of this mechanism. Feedback from the community requested. A usecase could be to warn the user in LCPConstraintSolver when adding BilateralInteractionConstraint while this constraint solver does not support it.
-→ keep to review
-- [#3887 [SolidMechanics] Use accessors & make geometrical data required in BFF](https://github.com/sofa-framework/sofa/pull/3887)
-→  ready
-- [#3884 [contact] Add missing call to super init](https://github.com/sofa-framework/sofa/pull/3884)
-→  ready
-- [#3882 [plugin] Add fetchable SoftRobots](https://github.com/sofa-framework/sofa/pull/3882)
-An `examples/` folder should be at the root in SoftRobots for the CI to find it. It would be nice to have SoftRobots following this format. Possibly we should add STLIB.
-If this does not work, we will ignore the scenes.
-→  wip
-- [#3871  [all] Deprecate unused verbose data](https://github.com/sofa-framework/sofa/pull/3871)
-→ ready
-- [#3870 [Config] Fix cross-compilation for embedded external libs](https://github.com/sofa-framework/sofa/pull/3870)
-→ ready
-- [#3868 [SofaCUDA] No longer use deprecated texture references in HexaTLED](https://github.com/sofa-framework/sofa/pull/3868)
-The added scene is failing because CUDA scene are not tested on the CI. Add the scene to the ignore list, then rebase, then ready
-→ keep to review
-- [#3850 [Spring] Limit spring force to some axis](https://github.com/sofa-framework/sofa/pull/3850)
-An idea to avoid this new data was to use a mapping but it has been concluded that it would complexify too much the scene and no one is available for the implementation.
-→ wip
-- [#3821 [Components] Add functions to visualization of TetrahedronFemForceField](https://github.com/sofa-framework/sofa/pull/3821)
-PR still to review, data renaming using d_ should be done in another PR
-→ keep to review
-
-
-### PR merged within the last 2 weeks
-- [#3902 [SofaCUDA] Replace deprecated vector types](https://github.com/sofa-framework/sofa/pull/3902)
-- [#3886 [examples] Fix unstable scene constantMomentum.scn](https://github.com/sofa-framework/sofa/pull/3886)
-- [#3515 [LinearAlgebra] Pull Insimo's CompressedRowSparseMatrix into the main branch](https://github.com/sofa-framework/sofa/pull/3515)
-- [#3876 [test] Fix failing unit test](https://github.com/sofa-framework/sofa/pull/3876)
-- [#3869 [SofaCUDA] Deprecated CudaTexture.h](https://github.com/sofa-framework/sofa/pull/3869)
-- [#3865 [all] include base class inl file](https://github.com/sofa-framework/sofa/pull/3865)
-- [#3864 [test] Fix unit test on RestShapeSpringsForceField](https://github.com/sofa-framework/sofa/pull/3864)
-- [#3861 [all] Change variable name supportOnlySymmetricMatrix in MParams ](https://github.com/sofa-framework/sofa/pull/3861)
-- [#3858 [Constraint.Lagrangian] Add messages when no compliance is given](https://github.com/sofa-framework/sofa/pull/3858)
-- [#3857 [Constraint.Lagrangian] Activate the export of lambda forces by default](https://github.com/sofa-framework/sofa/pull/3857)
-- [#3855 [plugins] Remove fetching of SofaPython](https://github.com/sofa-framework/sofa/pull/3855)
-- [#3848 [Spring] Remove unused dependencies](https://github.com/sofa-framework/sofa/pull/3848)
-- [#3843 [SceneChecking] Add check when setting contactStiffness uselessly](https://github.com/sofa-framework/sofa/pull/3843)
-- [#3783 [StateContainer] Fix bug in dynamic data registration](https://github.com/sofa-framework/sofa/pull/3783)
-- [#3834 [LinearAlgebra] Change access specifier for the method set](https://github.com/sofa-framework/sofa/pull/3834)
- 
-
-----
-# 24/05/2023
-:x: No meeting due to the [SOFA Technical Committee #15](https://www.sofa-framework.org/sofa-events/technical-committees/) taking place in Paris!
-
-----
-# 17/05/2023
-### News
-- [SOFA Technical Committee](https://www.sofa-framework.org/sofa-events/technical-committees/) in Paris from May 23th to 26th - Next week !
-- VivaTech 2023 : 3 demos based on SOFA!
-
-### Technical discussions
-- Page on [how to release on the wiki](https://github.com/sofa-framework/sofa/wiki/Release-management-for-SOFA%20)
-- Issue when changing the `group` data dynamically in CollisionModel [#346](https://github.com/sofa-framework/SofaPython3/issues/346%20)
-  - Quick dirty fix suggested
-  - AbstractTypeInfo could be updated to offer a consistent API, [see comment](https://github.com/sofa-framework/sofa/pull/3851#issuecomment-1545409905%20)
-- Creation and freeze of the v23.06 release branch
-  - Share process to release
-  - Extend it to plugins : will be done while doing the release
-- SOFA in conda by Olivier: packages will be done for each plugin + SOFA
-→ first PR on conda forge will soon take place
-
-### SOFA PR review
-- [#3865 [all] include base class inl file](https://github.com/sofa-framework/sofa/pull/3865)
-    Required if compatibility with CUDA 12 is desired
-    → to review
-- [#3861 [all] Change variable name supportOnlySymmetricMatrix in MParams](https://github.com/sofa-framework/sofa/pull/3861)
-    → ready
-- [#3858 [Constraint.Lagrangian] Add messages when no compliance is given](https://github.com/sofa-framework/sofa/pull/3858)
-    → ready
-- [#3857 [Constraint.Lagrangian] Activate the export of lambda forces by default](https://github.com/sofa-framework/sofa/pull/3857)
-    Wait for CI and then merge
-    → ready
-- [#3855 [plugins] Remove fetching of SofaPython](https://github.com/sofa-framework/sofa/pull/3855)
-    → ready
-- [#3850 [Spring] Limit spring force to some axis](https://github.com/sofa-framework/sofa/pull/3850)
-    Interesting contributions (componentState, cleans) but the feature constraining the direction of the force of a RestShapeSFF is not that interesting for SOFA.
-    → to be discussed (waiting feedback from Youness)
-- [#3843 [SceneChecking] Add check when setting contactStiffness uselessly](https://github.com/sofa-framework/sofa/pull/3843)
-    → ready
-- [#3834 [LinearAlgebra] Change access specifier for the method set](https://github.com/sofa-framework/sofa/pull/3834)
-    Reviews taken into account
-    → ready
-- [#3821 [Components] Add functions to visualization of TetrahedronFemForceField](https://github.com/sofa-framework/sofa/pull/3821)
-    Review to be done by hugtalbot
-    → keep to review
-- [#3783 [StateContainer] Fix bug in dynamic data registration](https://github.com/sofa-framework/sofa/pull/3783)
-    Reviews to take into account. Small change
-    → keep to review
-
-### BeamAdapter PR review
-- [#95  Disable BeamLengthMapping test](https://github.com/sofa-framework/BeamAdapter/pull/95)
-Test failing to investigate. The issue seems to be a precision issue (1e-13~14), epernod nicely proposed himself
-→ keep to review
-- [#94 [MultiAdaptiveBeamMapping] Fix potential bug when removing baseEdge](https://github.com/sofa-framework/BeamAdapter/pull/94)
-Small fix on type avoiding auto
-→ ready and merged
-
-
-### PR merged within the week
-- [#3848 [Spring] Remove unused dependencies](https://github.com/sofa-framework/sofa/pull/3848)
-- [#3834 [LinearAlgebra] Change access specifier for the method set](https://github.com/sofa-framework/sofa/pull/3834)
-- [#3838 [Mapping.NonLinear] Warns when non-symmetric matrix is produced](https://github.com/sofa-framework/sofa/pull/3838)
-
-
-----
-# 10/05/2023
-### News
-- [SOFA Technical Committee #15](https://www.sofa-framework.org/sofa-events/technical-committees/) in Paris from May 23th to 26th - Organization
-  - [REGISTER NOW!](https://www.sofa-framework.org/sofa-events/technical-committees/registration/)
-  - Social events are booked!
-- For next STCs, Lille as a location might be preferred regarding the hotel / facilities availability
-
-### Technical discussions
-- Merge of the [Matrix Assembly update #2777](https://github.com/sofa-framework/sofa/pull/2777) feedback: not much feedback in general, the SoftRobots plugin has been successfully updated in [#213](https://github.com/SofaDefrost/SoftRobots/pull/213)
-- Cosserat plugin:
-  - some GitHub CI issue, related to pybind version (forcing to use C++14), used for Cosserat bindings
-  - State of code: clean of examples is required
-→ a tool is required to test python scenes in plugins
-- [Issue when changing the `group` data dynamically in CollisionModel](https://github.com/sofa-framework/SofaPython3/issues/346#issuecomment-1541843730), the change is not taken into account: it seems that setting a value in a set insert the new value, but does not remove the old one
-→ feedback from Damien is expected
-- Creation of the [v23.06 release branch](https://github.com/sofa-framework/sofa/tree/v23.06): done today. Remaining todo:
-  - All PR must now have a milestone specified
-  - Share process to release
-  - Extend it to plugins
-- Reviews on [BeamAdapter PR](https://github.com/sofa-framework/BeamAdapter/pulls) are needed as well!
-
-### SOFA PR review
-- [#3843 [SceneChecking] Add check when setting contactStiffness uselessly](https://github.com/sofa-framework/sofa/pull/3843)
-Factorize checks in separate functions
-→ wip
-- [#3838 [Mapping.NonLinear] Warns when non-symmetric matrix is produced](https://github.com/sofa-framework/sofa/pull/3838)
-Renaming `mparams->symmetricMatrix` in as `mparams->supportOnlySymmetricMatrix` should be done in another PR
-→ wait for CI then ready
-- [#3834 [LinearAlgebra] Change access specifier for the method set.](https://github.com/sofa-framework/sofa/pull/3834)
-Merge the `public:` area, then ready
-→ wip
-- [#3833 [Lagrangian.Model] Missing _API keyword](https://github.com/sofa-framework/sofa/pull/3833)
-→ wait for CI then ready
-- [#3821 [Components] Add functions to visualization of TetrahedronFemForceField](https://github.com/sofa-framework/sofa/pull/3821)
-Ziqiu requested some assistance, Hugo should help
-→ wip
-- [#3806 [SofaCUDA] Explicit instantiation of ForceField class for Cuda types](https://github.com/sofa-framework/sofa/pull/3806)
-Include of inl classes inheriting from ForceField should be done. Another PR will be open .
-→ closed
-- [#3783 [StateContainer] Fix bug in dynamic data registration](https://github.com/sofa-framework/sofa/pull/3783)
-Check if when adding an existing alias throws a warning, merge changes and ready
-→ keep to review
-- [#3515 [LinearAlgebra] Pull I
+A common use of RestShapeSpringsForceField is to fix some points using forces and sometimes fixing poin

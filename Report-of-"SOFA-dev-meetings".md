@@ -3,6 +3,166 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 
 ----
 
+
+# 03/09/2025
+
+### News
+- Get ready for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/): emailing incoming!
+
+
+### Technical discussions
+- CI issue due to Qt (early merge of [PR #18](https://github.com/sofa-framework/Sofa.Qt/pull/18)) solved by Fred, thanks!
+- CI issue regarding [FindCImg.cmake](https://ci.inria.fr/sofa-ci-dev/job/sofa-framework/job/master/CI_CONFIG=ubuntu_clang,CI_PLUGINS=options,CI_TYPE=release/6063/console): 
+
+```bash
+CMake Error at /builds/workspace/sofa-framework/master/ubuntu_clang_options_release/build/lib/cmake/FindCImg.cmake:61 (file):
+  file failed to open for reading (No such file or directory):
+```
+-  [#5675 [Type] Vec: Phase out ctor/assignment from pointers and Vec of different sizes/types](https://github.com/sofa-framework/sofa/pull/5675)
+In the code base (mainly in draw methods) a lot of implicit conversion where done between vectors of different sizes. This is not something that we want, because it is super error prone. Now constructors doing implicit conversions are deprecated and will be removed in the future. This pr adds a lot of safety to the code and avoid potential crashes. 
+
+### PR review
+#### SOFA PR review
+- [#5678 [Core] ObjectFactory: fix warning about string concatenation](https://github.com/sofa-framework/sofa/pull/5678)
+→ ready
+- [#5677 [All] Fix out-of-bounds warnings](https://github.com/sofa-framework/sofa/pull/5677)
+Continuation of 5675 also removing out of bound warning warning.
+→ keep to review
+- [#5676 [Type] BoundingBox: Phase out TBoundingBox\<Real\>](https://github.com/sofa-framework/sofa/pull/5676)
+This is on the same subject as 5675, but on BoundingBox. 
+→ keep to review
+- [#5675 [Type] Vec: Phase out ctor/assignment from pointers and Vec of different sizes/types](https://github.com/sofa-framework/sofa/pull/5675)
+See technical discussion. This needs a big review.
+→ keep to review
+- [#5663 [ODESolver] Lifecycle v25.12 : disable deprecated data](https://github.com/sofa-framework/sofa/pull/5663)
+Need to fix scenes before merging.
+→ wip 
+- [#5655 [SofaImplicitField] Add getHessian and getGradient to the python binding.](https://github.com/sofa-framework/sofa/pull/5655)
+Relaunch the ci then ready.
+→ Keep to review
+- [#5654 [Sofa.Simulation] minor modernization of Colors](https://github.com/sofa-framework/sofa/pull/5654)
+Adds a way to enrich the default colors of the helper from outside (plugins). Needs unit test then ready.
+→ wip
+- [#5653 [Plugins] Remove SofaAssimp from sources and pluginize it](https://github.com/sofa-framework/sofa/pull/5653)
+→ ready
+- [#5650 [All] Matrix: replace all calls to [i][j] with a single call (i,j)](https://github.com/sofa-framework/sofa/pull/5650)
+This comes from tests done on matrices. Instead of using vec of vec, using a big vector was way faster to use for simple operations as teranspose and so on. Also if we ever want to use Eigen matrices, the squared brackets syntax is not usable. But this is just one step towards it. It removes the `[][]` mechanism to access information to use a one call instead. This might even simplify the api of CRS matrices. A comment was made on using `()` for vectors on the whole API too. Maybe using curly brackets instead to differenciate from function call would be a good idea. 
+→ keep to review
+- [#5648 [LinearSolver] Untangle linear solver and linear system](https://github.com/sofa-framework/sofa/pull/5648)
+Put to review not so long ago. We need to review it. 
+→ keep to review
+- [#5635 [Type] Vec: update equality methods](https://github.com/sofa-framework/sofa/pull/5635)
+Let's make a PR changing the equality threashold using the std::numeric_limits to see if it breaks anything on the whole code base --> add an issue for STC. 
+→ ready
+- [#5630 [Mapping.Linear] BarycentricMappingTopologyContainerMapper: Various cleanups](https://github.com/sofa-framework/sofa/pull/5630)
+→ ready
+- [#5628 [Mapping.Linear] BarycentricMappingTopologyContainerMapper: use array for barycentric coefficients](https://github.com/sofa-framework/sofa/pull/5628)
+Relaunch the ci for windows then ready.
+→ keep to review
+- [#5566 [Sofa.Core] Merge DAGNode in Node](https://github.com/sofa-framework/sofa/pull/5566)
+Need a rebase + a relaunch of the CI. Wait for the CI then ready
+→ keep to review
+- [#5565 [SofaImplicitFIeld] Add FieldToSurfaceMesh component](https://github.com/sofa-framework/sofa/pull/5565)
+This work is interesting but should not be a simple engine, it actually fits the API of TopologicalMappings. Anyway, this is a special case that can stay as an engine for now, but a refactoring might clean the API later on. It copy-pasted a marching cube algorithm that already exists in the code. This algorithm will need to be factorized to only have one implementation. 
+→ wip
+
+
+#### SOFAPYTHON3 PR review
+- [#532 Add binding for Controller::draw() and drawTools()](https://github.com/sofa-framework/SofaPython3/pull/532)
+Very interesting feature: this is in line of the PR [#5991](https://github.com/sofa-framework/sofa/pull/5591). In additional, users often expect a customized rendering/visualization. This is a nice work. It should be split between changes in the existing API and another PR with new feature. Let's discuss the ability to use new feature as experimental in the code in the next STC. 
+→ keep to review
+- [#531 Apply changes from SOFA PR 5666 regarding GenericConstraintSolver](https://github.com/sofa-framework/SofaPython3/pull/531)
+Wait for [#5666](https://github.com/sofa-framework/sofa/pull/5666)
+→ keep to review
+- [#529 Add RPyC server/client API](https://github.com/sofa-framework/SofaPython3/pull/529)
+→ ready
+- [#516 Propagate the removal of DAGNode and DAGSimulation](https://github.com/sofa-framework/SofaPython3/pull/516)
+Wait for 5610
+→ keep to review
+
+#### BEAMADAPTER PR review
+- [#201 [Constraint] remove deprecated usage of Constraint and replace with LagrangianConstraint](https://github.com/sofa-framework/BeamAdapter/pull/201)
+→ ready
+- [#200 Apply changes from SOFA PR 5666 regarding GenericConstraintSolver](https://github.com/sofa-framework/BeamAdapter/pull/200)
+Only apply the naming changes. Wait for 5666. 
+→ keep to review
+
+
+#### DOC PR review
+- [#206 Update information about windeppack related to #5614](https://github.com/sofa-framework/doc/pull/206)
+→ ready
+
+
+#### SOFAGLFW PR review
+- [#230 [All] Remove ON default value for projects](https://github.com/sofa-framework/SofaGLFW/pull/230)
+→ ready
+- [#229 [All] Fix fetching dependencies when out-of-tree](https://github.com/sofa-framework/SofaGLFW/pull/229)
+SOFA_ALLOW_FETCH_DEPENDENCIES wasn't defined in OOT. 
+→ ready
+
+
+#### SOFA.QT PR review
+- [#22 [CI] Fix cmake for packaging with Pixi](https://github.com/sofa-framework/Sofa.Qt/pull/22)
+Small suggestions where given.
+→ ready
+- [#20 Fix color/styling problems](https://github.com/sofa-framework/Sofa.Qt/pull/20)
+→ ready
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5659 [all] Lifecycle v25.12 : disable deprecated attributes](https://github.com/sofa-framework/sofa/pull/5659)
+- [#5636 [Sofa.GUI.Common] Handle object selection in BaseViewer](https://github.com/sofa-framework/sofa/pull/5636)
+- [#5658 [LinearSolver,MechanicalLoad] Lifecycle v25.12 : remove deprecated Data](https://github.com/sofa-framework/sofa/pull/5658)
+- [#5662 [all] Lifecycle v25.12 : disable deprecated headers](https://github.com/sofa-framework/sofa/pull/5662)
+- [#5657 [all] Lifecycle v25.12 : remove deprecated headers](https://github.com/sofa-framework/sofa/pull/5657)
+- [#5656 [all] Lifecycle v25.12 : remove deprecated attributes](https://github.com/sofa-framework/sofa/pull/5656)
+- [#5604 [Response] Clean init of CollisionResponse](https://github.com/sofa-framework/sofa/pull/5604)
+- [#5614 [CMake] Use cmake and fetch mechanism for windeppack](https://github.com/sofa-framework/sofa/pull/5614)
+- [#5634 [Type] Mat: explicit instanciations and fix methods](https://github.com/sofa-framework/sofa/pull/5634)
+- [#5633 [examples] Fix stability in RegularGridTopology.scn](https://github.com/sofa-framework/sofa/pull/5633)
+- [#5624 [examples] Center default scene in world origin](https://github.com/sofa-framework/sofa/pull/5624)
+- [#5568 [SceneChecking] Introduce check on mappings and states in a Node](https://github.com/sofa-framework/sofa/pull/5568)
+- [#5562 [CMake] Add way to parametrize globally where to relocate plugins, projects and applications](https://github.com/sofa-framework/sofa/pull/5562)
+- [#5550 [Config] Add new macro for fetching dependencies](https://github.com/sofa-framework/sofa/pull/5550)
+
+#### SOFAPYTHON3 PR merged
+- [#520 Add Node constructor with kwargs](https://github.com/sofa-framework/SofaPython3/pull/520)
+- [#507 Apply modifications for SOFA PR #5562](https://github.com/sofa-framework/SofaPython3/pull/507)
+
+#### BEAMADAPTER PR merged
+- [#199 Remove onTearDown and onSetUp](https://github.com/sofa-framework/BeamAdapter/pull/199)
+
+#### SOFAGLFW PR merged
+- [#221 Add minimal support for drawSelection in imGui](https://github.com/sofa-framework/SofaGLFW/pull/221)
+- [#224 Replace disabled findOrCreateAValidPath](https://github.com/sofa-framework/SofaGLFW/pull/224)
+- [#228 Remove printed log message when control pressed](https://github.com/sofa-framework/SofaGLFW/pull/228)
+- [#227 Make the time text info more visible](https://github.com/sofa-framework/SofaGLFW/pull/227)
+- [#225 Change LineAxis style](https://github.com/sofa-framework/SofaGLFW/pull/225)
+- [#205 Apply modification from SOFA PR 5550](https://github.com/sofa-framework/SofaGLFW/pull/205)
+
+#### REGRESSION PR merged
+- [#84 [References] Add regression refs for RegularGridTopology.scn](https://github.com/sofa-framework/Regression/pull/84)
+- [#85 Update reference according to #5624 LineAxis in fallingSOFA](https://github.com/sofa-framework/Regression/pull/85)
+
+#### SOFA.QT PR merged
+- [#23 Fix compilation with Qt5](https://github.com/sofa-framework/Sofa.Qt/pull/23)
+- [#18 Use of BaseViewer selection mechanism to add live selection feedback in the 3D view](https://github.com/sofa-framework/Sofa.Qt/pull/18)
+- [#11 Apply modification from SOFA PR 5550](https://github.com/sofa-framework/Sofa.Qt/pull/11)
+
+#### CGALPLUGIN PR merged
+- [#38 Fix Compilation for newer boost and legacy version of CGAL](https://github.com/sofa-framework/CGALPlugin/pull/38)
+
+#### SOFASPHFLUID PR merged
+- [#17 [examples] Specify CollisionResponse](https://github.com/sofa-framework/SofaSphFluid/pull/17)
+
+#### SOFA.METIS PR merged
+- [#14 Apply modification from SOFA PR 5550](https://github.com/sofa-framework/Sofa.Metis/pull/14)
+
+---
+
+
 # 27/08/2025
 
 ### News
@@ -7813,98 +7973,4 @@ Create a function including all the update process, split the updates in separat
         - check the use of the Cosserat bindings
         - add it to the fetchable plugins
 - Go further with [#354 Support copy of some binary files](https://github.com/sofa-framework/SofaPython3/pull/354)
-    - when preparing the python packages at install, the `configure_file()` is corrupting some files
-    - investigate what does the macro and the `configure_file()` file (probably not only a simple copy)
-    - Alex will give a try and could be a good first complicated topic for Paul
-
-### SOFA PR review
-- [#3963 [Project] Start dev phase v23.12](https://github.com/sofa-framework/sofa/pull/3963)
-→ ready
-- [#3960 [plugins] Remove references to old plugins](https://github.com/sofa-framework/sofa/pull/3960)
-PreassembledMass and RigidScale should be removed to due to the hard link to Compliant and/or Flexible
-→ wip
-- [#3937 [all] Make local variables const](https://github.com/sofa-framework/sofa/pull/3937)
-Ready but wait for the MacOS CI
-→ ready (wait MACOS)
-- [#3934 [all] Add DeprecatedData and RemovedData](https://github.com/sofa-framework/sofa/pull/3934)
-Deeper review on the change in Base will be done. Reviews added, test failing (which is nice, this PR detected them!) and problem of indentation to solve
-→ keep to review
-- [#3931 Use NVI design pattern for drawVisual](https://github.com/sofa-framework/sofa/pull/3931)
-Missing deprecation layer on the data `d_visible` in OglLabel. Else wait for the discussion "component and data update"
-→ wip
-- [#3930 [Sofa.Type] Reformat code](https://github.com/sofa-framework/sofa/pull/3930)
-New rule `AllowShortCaseLabelsOnASingleLine: false` could be added, then the format script should be tested by other devs
-→ keep to review
-- [#3929 [FEM.Elastic] Implement buildStiffnessMatrix for FastTetrahedralCorotationalForceField](https://github.com/sofa-framework/sofa/pull/3929)
-Failing tests are due to a CI machine not cleaned (due to MacOS missing CI), two reviews validating the PR.
-→ ready
-- [#3894 [LinearAlgebra] Implement CompressedRowSparseMatrixConstraint](https://github.com/sofa-framework/sofa/pull/3894)
-Reviews taken into account. In the class, CompressedRowSparseMatrixConstraint a utilitary code was present: Fred removed it. 
-Wait for MacOS CI to merge
-→ ready (wait MACOS)
-- [#3889 [Sofa.Simulation] First steps to remove the singleton Simulation](https://github.com/sofa-framework/sofa/pull/3889)
-Change function name `sofa::simulation::node::init(node)` and `sofa::simulation::node::initRoot(rootNode)`
-→ ready
-- [#3882 [plugin] Add fetchable SoftRobots](https://github.com/sofa-framework/sofa/pull/3882)
-Warnings with the topologyHandler in the SoftRobots plugin were remaining. When the scene in constructed, some nodes are initialized before the global initialization. This double `init()` on Mass, the topology handlers are sending a warning. A proposed solution is to use the static MeshTopology instead, a longer term solution would be to avoid these double init.
-→ keep to review
-
-
-### PR merged within the week
-- [#3957 [Simulation.Core] Deprecate unused classes *VisitorScheduler](https://github.com/sofa-framework/sofa/pull/3957)
-- [#3890 [Plugins] ADD external collisions plugins](https://github.com/sofa-framework/sofa/pull/3890)
-- [#3955 [Mapping/tests] Remove dependency on SceneCreator](https://github.com/sofa-framework/sofa/pull/3955)
-- [#3954 [Sofa.Simulation] Remove Node::bwdInit](https://github.com/sofa-framework/sofa/pull/3954)
-- [#3946 [all] Remove few lines of code that do nothing](https://github.com/sofa-framework/sofa/pull/3946)
-- [#3935 [MechanicalLoad] Restore addKToMatrix and test SurfacePressureForceField](https://github.com/sofa-framework/sofa/pull/3935)
-- [#3925 [Projective] Fix and test FixedPlaneConstraint](https://github.com/sofa-framework/sofa/pull/3925)
-- [#3891 [all] Rename DefaultContactManager into CollisionResponse](https://github.com/sofa-framework/sofa/pull/3891)
-
----
-
-# 14/06/2023
-### News
-- VivaTech 2023 is coming, join us in Paris on Friday 16th of June!
-- CI MacOS is down due to moving of the SOFA consortium staff and infrastructure
-- Still a very nice dev activity (but therefore a lot of review effort)!
-
-
-### Technical discussions
-- [#3930 [Sofa.Type] Reformat code](https://github.com/sofa-framework/sofa/pull/3930)
-Such a formatting tool has a great interest for SOFA, but for now not to apply on the whole codebase. With 25+ open PR, applying it to all SOFA would generate conflicts as well as make the comparison with older codes complicated. Moreover, only one rule (e.g. only the code tabulation) can not be applied. Howevever, the script can be applied on separated modules. Alex will test clang-format in command line and a review of the format is needed.
-  - Remark: OK to apply it on Sofa.Type. Exntending it to SOFA is not a priority, minimum effort for PR author and for the core-dev
-  - it would be simpler to apply it once on the whole code base (easy to do in the Sofa.Core)
-  - must be done in a synchronized way (for developer with multiple branches)
-  - then suggest/automatize/enforce format in PR (through CI, or GitHub actions) → Paul
-- [#3924 [MechanicalLoad] Replace doUpdateInternal by callback: ConstantFF](https://github.com/sofa-framework/sofa/pull/3924)
-  - doUpdateInternal API was a DataEngine mechanism in all BaseObject to allow for a triggered update of components through the doUpdateInternal function.
-It was allowing for having input and output data but it is not spread and could be replaced by data
-  - #3636 is pursueing the work by separating the callback to have one per data, and it adds new data as input while having read-only data which are coherent
-    - have the read-only constraint (more than only GUI) and how to implement it (check in `beginEdit()`, BaseData, Data)
-    - break circular dependencies seems a good property, but we could keep only one input with an engine allowing to have other input
-    - a dedicated discussion will take place next week!
-
-
-
-
-### SOFA PR review
-- [#3925 [Projective] Fix and test FixedPlaneConstraint](https://github.com/sofa-framework/sofa/pull/3925)
-→ ready
-- [#3905 [Constraint.Lagrangian.Solver] LCPConstraintSolver: Fix when mu=0 (no friction)](https://github.com/sofa-framework/sofa/pull/3905)
-A discussion remains (but out of the PR scope): how to have a cleaner, simpler and more generic way to define friction
-→ ready
-- [#3903 [Spring] Rename RestShapeSpringsForceField to a more user-oriented name](https://github.com/sofa-framework/sofa/pull/3903)
-Agreement on names found [here](https://github.com/sofa-framework/sofa/pull/3903#issuecomment-1580109913). An issue will be created.
-→ closed
-- [#3894 [LinearAlgebra] Implement CompressedRowSparseMatrixConstraint](https://github.com/sofa-framework/sofa/pull/3894)
-Brings back the InSimo's work to replace MapMapSparseMatrix. Some refactoring could be done but a deep review is needed from a max number of devs.
-→ keep to  review
-- [#3891 [all] Rename DefaultContactManager into CollisionResponse](https://github.com/sofa-framework/sofa/pull/3891)
-→ ready
-- [#3890 [Plugins] ADD external collisions plugins](https://github.com/sofa-framework/sofa/pull/3890)
-PR on plugins merged, it's ready. Just note that those plugins do not have any CI, use at your own risk.
-→ ready
-- [#3889 [Sofa.Simulation] First steps to remove the singleton Simulation](https://github.com/sofa-framework/sofa/pull/3889)
-Fred noticed the change of `init()` functions which disappeared but `initNode()` has changed and a new `initNodeNoContextUpdate()` has been added. Damien suggests the use of different namespace to explicit the perimeter of the init function but `sofa::simulation::simulation::init()` could be misleading. A coherent renaming will be proposed
-→ keep to review
-- [#3882 [plugin] Add fetchable SoftRobots
+    - when preparing th

@@ -2,7 +2,114 @@ Join us every Wednesday **9 am CET** online: [www.sofa-framework.org/sofa-dev-me
 # SOFA DEV - Notes
 
 ----
+# 10/09/2025
 
+### News
+- Register for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/). It's free and open: [sofa-week-2025/registration](https://www.sofa-framework.org/sofa-events/sofa-week-2025/registration)
+- Presentation of Lucas' work on the Shell plugin 25th of September
+- :information_source: New schedule of the SOFA dev meeting: Thursday 9:30-11:00 pm, starting next week Thu 18th of September.
+
+
+### Technical discussions
+- Fred is working on collision pipeline, and he suggests some refactoring required in the implementation of a new pipeline. A dedicated discussion should be organized with Paul
+
+
+### PR review
+#### SOFA PR review
+- [#5689 [GL] DrawToolGL: faster rendering for Frame](https://github.com/sofa-framework/sofa/pull/5689)
+Old gl method was very slow, this PR enhance the speed of drawing frames using CPU based buffers. Restore BeamFEMForceField files
+→ ready
+- [#5677 [All] Fix out-of-bounds warnings](https://github.com/sofa-framework/sofa/pull/5677)
+Wait for #5675
+→ ready
+- [#5676 [Type] BoundingBox: Phase out TBoundingBox\<Real\>](https://github.com/sofa-framework/sofa/pull/5676)
+→ wip
+- [#5675 [Type] Vec: Phase out ctor/assignment from pointers and Vec of different sizes/types](https://github.com/sofa-framework/sofa/pull/5675)
+Need to be carefully reviewed.
+→ keep to review
+- [#5670 [Sofa.Simulation.Graph] Remove dagnode related test files ](https://github.com/sofa-framework/sofa/pull/5670)
+Rebase, solve conflicts and then fix tests are failing.
+→ wip
+- [#5654 [Sofa.Simulation] minor modernization of Colors](https://github.com/sofa-framework/sofa/pull/5654)
+Not compiling (linking) on Windows. Need to fix it
+→ wip
+- [#5650 [All] Matrix: replace all calls to [i][j] with a single call (i,j)](https://github.com/sofa-framework/sofa/pull/5650)
+Wait for one more review then ready
+→ keep to review
+- [#5648 [LinearSolver] Untangle linear solver and linear system](https://github.com/sofa-framework/sofa/pull/5648)
+Nice refactoring moving method from linear solver to linear system.
+→ keep to review
+- [#5626 [CMake] Add SofaViscoElastic as a supported plugin](https://github.com/sofa-framework/sofa/pull/5626)
+→ postponed
+- [#5625 [CMake] Add SoftRobots.Inverse as supported plugin](https://github.com/sofa-framework/sofa/pull/5625)
+→ wip
+- [#5610 [Sofa.Simulation.Graph] Remove DAGSimulation and DAGNode](https://github.com/sofa-framework/sofa/pull/5610)
+Wait for an update of the branch and for the CI. 
+→ keep to review
+
+#### SOFAPYTHON3 PR review
+- [#532 Add binding for Controller::draw() and drawTools()](https://github.com/sofa-framework/SofaPython3/pull/532)
+→ ready
+- [#516 Propagate the removal of DAGNode and DAGSimulation](https://github.com/sofa-framework/SofaPython3/pull/516)
+→ ready
+
+
+#### SOFAGLFW PR review
+- [#233 [ImGUI] Fix crash on exit](https://github.com/sofa-framework/SofaGLFW/pull/233)
+Fixes crash on exit.
+→ ready
+- [#232 [CI] Re-enable plugins compilation](https://github.com/sofa-framework/SofaGLFW/pull/232)
+→ ready
+- [#231 [All] Use BaseViewer members (root, scenefilename, camera)](https://github.com/sofa-framework/SofaGLFW/pull/231)
+This PR fixes a crash probably introduced by the changes done on BaseViewer to draw selected object. Now we still have a problem of light in the scene that needs to be investigated. Wait for 232.
+→ ready
+
+
+#### SOFA.QT PR review
+- [#24 Improve UX on the draw selection settings.](https://github.com/sofa-framework/Sofa.Qt/pull/24)
+Slight more insight needed to understand the changes, else PR would be mergeable. The scene graph was broken in Qt. Load/store mechanism to save visualization would be nice in ImGui
+→ to review
+
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5686 [SofaCUDA] adding support for CUDA 13.0: remove deprecated API usage](https://github.com/sofa-framework/sofa/pull/5686)
+- [#5687 [Sofa.Gui.Common] Fix invalid rendering of Node when selected.](https://github.com/sofa-framework/sofa/pull/5687)
+- [#5566 [Sofa.Core] Merge DAGNode in Node](https://github.com/sofa-framework/sofa/pull/5566)
+- [#5678 [Core] ObjectFactory: fix warning about string concatenation](https://github.com/sofa-framework/sofa/pull/5678)
+- [#5635 [Type] Vec: update equality methods](https://github.com/sofa-framework/sofa/pull/5635)
+- [#5630 [Mapping.Linear] BarycentricMappingTopologyContainerMapper: Various cleanups](https://github.com/sofa-framework/sofa/pull/5630)
+- [#5628 [Mapping.Linear] BarycentricMappingTopologyContainerMapper: use array for barycentric coefficients](https://github.com/sofa-framework/sofa/pull/5628)
+- [#5683 [CImgPlugin] Fix configuration when cmake is reloaded without the fetched dir](https://github.com/sofa-framework/sofa/pull/5683)
+- [#5653 [Plugins] Remove SofaAssimp from sources and pluginize it](https://github.com/sofa-framework/sofa/pull/5653)
+- [#5660 [all] Fix warnings](https://github.com/sofa-framework/sofa/pull/5660)
+
+#### SOFAPYTHON3 PR merged
+- [#529 Add RPyC server/client API](https://github.com/sofa-framework/SofaPython3/pull/529)
+
+#### BEAMADAPTER PR merged
+- [#201 [Constraint] remove deprecated usage of Constraint and replace with LagrangianConstraint](https://github.com/sofa-framework/BeamAdapter/pull/201)
+
+#### DOC PR merged
+- [#204 Change the default behavior regarding SOFA PR 5550](https://github.com/sofa-framework/doc/pull/204)
+- [#206 Update information about windeppack related to #5614](https://github.com/sofa-framework/doc/pull/206)
+
+#### CI PR merged
+- [#75 Add rpyc dependency](https://github.com/sofa-framework/ci/pull/75)
+
+#### SOFAGLFW PR merged
+- [#229 [All] Fix fetching dependencies when out-of-tree](https://github.com/sofa-framework/SofaGLFW/pull/229)
+- [#230 [All] Remove ON default value for projects](https://github.com/sofa-framework/SofaGLFW/pull/230)
+
+
+#### SOFA.QT PR merged
+- [#20 Fix color/styling problems](https://github.com/sofa-framework/Sofa.Qt/pull/20)
+- [#22 [CI] Fix cmake for packaging with Pixi](https://github.com/sofa-framework/Sofa.Qt/pull/22)
+
+---
 
 # 03/09/2025
 
@@ -7825,152 +7932,4 @@ Ready but to be merged with [#4019](https://github.com/sofa-framework/sofa/pull/
 - More than #4000 PR now!
 
 ### Technical discussions
-- [#4001 [LinearSystem] Optim: Only account for affected DoFs](https://github.com/sofa-framework/sofa/pull/4001)
-Optimize the assembly of mapped ForceFields JtKJ by identifying the useful terms of the Jacobian matrix with regards to the K matrix shape. A regression appeared on BeamFEMForceField and a scene test seems to fail SpatialGridPointModel.scn
-- [#3977 [Core] Suggestion of a better displayFlag name : ContactInteractions](https://github.com/sofa-framework/sofa/pull/3977)
-A new flag could be created displaying the DetectionOuput to visualize contact points whether you are using Penalities or Langrangian (new issue). But the suggestion will not be integrated as is. PR closed
-- A proof-of-concept plugin [SofaRaylib](https://github.com/alxbilger/SofaRaylib) which adds a GUI and a new API to draw in SOFA using the raylib library
-
-### SOFA PR review
-- [#3994 [AnimationLoop] Change the default constraint solver in FreeMotionAnimationLoop](https://github.com/sofa-framework/sofa/pull/3994)
-Setting the componentState as Valid at the end and returning when Invalid, else OK
-→ wip
-- [#3986 [LinearSolver.Direct] Parallelization of H A^-1 H^T in SparseLDLSolver](https://github.com/sofa-framework/sofa/pull/3986)
-Nice PR presenting the parallel version of the SparseLDLSolver, only benchmarks are coming soon.
-→ keep to review
-- [#3972 [MechanicalLoad] Implement buildStiffnessMatrix for PlaneForceField](https://github.com/sofa-framework/sofa/pull/3972)
-Introduce a generalized version of the dyadic operator. Wait for CI then ready
-→ ready
-- [#3959 [Simulation.Core] Refactor DefaultAnimationLoop + multithreading](https://github.com/sofa-framework/sofa/pull/3959)
-Scenes are failing
-→ back to wip
-- [#3945 [all] Unify how Animation/Visual loops are handling their "targetNode"](https://github.com/sofa-framework/sofa/pull/3945)
-Compilation failing 
-→ back to wip
-- [#3942 [Tests] Properly remove exported files](https://github.com/sofa-framework/sofa/pull/3942)
-Wait for MacOS CI
-→ keep to review
-- [#3938 [Sofa.Core] Implements a template deduction system in the object factory](https://github.com/sofa-framework/sofa/pull/3938)
-Question pending
-→ keep to review
-- [#3931 [all] Use NVI design pattern for drawVisual](https://github.com/sofa-framework/sofa/pull/3931)
-Reviews have been done, waiting for an answer
-→ wip
-- [#3930 [Sofa.Type] Reformat code](https://github.com/sofa-framework/sofa/pull/3930)
-Remains to test the PR with clang-format + solve conflicts
-→ wip
-- [#3882 [plugin] Add fetchable SoftRobots](https://github.com/sofa-framework/sofa/pull/3882)
-At install, CMake copies python files using `configure_file()`, but when applying on binary files they get corrupted. A pure copy is now used, instead of `configure_file()`. One last scene is failing *examples/thematicalDocs/T1-Elements_TetraHexaBeam/Hexa.Hexa.py*. Scene will be investigated and the SofaPython3 PR [#354](https://github.com/sofa-framework/SofaPython3/pull/354) has been merged
-→ wip
-
-### PR merged within the week
-- [#3993 [Spring] Implement buildStiffnessMatrix for AngularSpringForceField](https://github.com/sofa-framework/sofa/pull/3993)
-- [#3962 [Core.Topology] Restore invalid ids in invalid containers](https://github.com/sofa-framework/sofa/pull/3962)
-- [#3978 [Mapping.NonLinear] Fix assert in RigidMapping](https://github.com/sofa-framework/sofa/pull/3978)
-- [#3969 [FEM.Elastic] Implement buildStiffnessMatrix in HexahedralFEMForceField](https://github.com/sofa-framework/sofa/pull/3969)
-- [#3982 [tests] Restore commented unit tests](https://github.com/sofa-framework/sofa/pull/3982)
-- [#3948 [all] Implement empty buildDampingMatrix](https://github.com/sofa-framework/sofa/pull/3948)
-- [#3937 [all] Make local variables const](https://github.com/sofa-framework/sofa/pull/3937)
-- [#3889 [Sofa.Simulation] First steps to remove the singleton Simulation](https://github.com/sofa-framework/sofa/pull/3889)
-- [#3944 [Helper] add the experimental filesystem library for gcc-8 compilation](https://github.com/sofa-framework/sofa/pull/3944)
-- [#3894 [LinearAlgebra] Implement CompressedRowSparseMatrixConstraint](https://github.com/sofa-framework/sofa/pull/3894)
-- [#3961 [Helper.System] Introduce function append for paths](https://github.com/sofa-framework/sofa/pull/3961)
-- [#3985 [LinearSystem.Direct] More details in the error message](https://github.com/sofa-framework/sofa/pull/3985)
-- [#3888 [Constraint] Add tag to classify constraints](https://github.com/sofa-framework/sofa/pull/3888)
-
----
-
-
-# 28/06/2023
-### News
-- Release upcoming this week
-- MacOS down for 10 days more: a test will be done tomorrow, let's merge PR starting from Thursday evening
-
-### Technical discussions
-- Update about data/component update: discussions took place and a report will soon be presented
-- [#3968 [FEM.Elastic] Test HexahedralFEMForceField](https://github.com/sofa-framework/sofa/pull/3968): shows that HexahedralFEMForceField and HexahedronFEMForceField do not behave the same way! This should be investigated and fixed in another PR
-
-### SOFA PR review
-- [#3961 [Helper.System] Introduce function append for paths](https://github.com/sofa-framework/sofa/pull/3961)
-→ ready
-- [#3959 [Simulation.Core] Refactor DefaultAnimationLoop + multithreading](https://github.com/sofa-framework/sofa/pull/3959)
-Further review will be done. This PR raises the fact that the computation of forces due to InteractionForceFields can not be done anytime in the loop. Another topic to investigate is why the speed up is only x2 instead of x4.
-→ keep to review
-- [#3956 [Core] Remove macros!!!!!](https://github.com/sofa-framework/sofa/pull/3956)
-From this PR a new proposition will be done, maybe template based
-→ wip
-- [#3948 [all] Implement empty buildDampingMatrix](https://github.com/sofa-framework/sofa/pull/3948)
-Fix conflicts then ready
-→ keep to review
-- [#3945 [all] Unify how Animation/Visual loops are handling their "targetNode"](https://github.com/sofa-framework/sofa/pull/3945)
-Few reviews to take into account
-→ wip
-- [#3944 [Helper] add the experimental filesystem library for gcc-8 compilation](https://github.com/sofa-framework/sofa/pull/3944)
-Adds a bit of complexity to access filesystem library, but it ensures compatibility with old compilers
-→ ready
-- [#3942 [Tests] Properly remove exported files](https://github.com/sofa-framework/sofa/pull/3942)
-→ ready
-- [#3938 [Sofa.Core] Implements a template deduction system in the object factory](https://github.com/sofa-framework/sofa/pull/3938)
-In the strategy to firstly factorize/homogeneize the canCreate function, this PR propose an API to deduct template. Would be nice to apply it on the entire code base
-→ wait for CI, then ready
-- [#3936  [MechanicalLoad] Break data cross-dependency in CFF ](https://github.com/sofa-framework/sofa/pull/3936)
-Duplication of data will finally not be the way to go, an alternative PR will be proposed
-→ closed
-- [#3931 [all] Use NVI design pattern for drawVisual](https://github.com/sofa-framework/sofa/pull/3931)
-Use of a NVI design pattern. Factorize the boolean draw data, the use of getShowVisualModel. Should use the isComponentStateValid() function
-→ wip
-- [#3930 [Sofa.Type] Reformat code](https://github.com/sofa-framework/sofa/pull/3930)
-Suggestion done, remains to test the PR with clang-format
-→ keep to review
-- [#3928 [Mass] Replace doUpdateInternal by callback: MeshMatrixMass](https://github.com/sofa-framework/sofa/pull/3928)
-Same as [#3924](https://github.com/sofa-framework/sofa/pull/3924)
-→ wip
-- [#3927 [Mass] Replace doUpdateInternal by callback: UniformMass](https://github.com/sofa-framework/sofa/pull/3927)
-Same as [#3924](https://github.com/sofa-framework/sofa/pull/3924)
-→ wip
-- [#3924 [MechanicalLoad] Replace doUpdateInternal by callback: ConstantFF](https://github.com/sofa-framework/sofa/pull/3924)
-Create a function including all the update process, split the updates in separate functions (recover commits from [#3936](https://github.com/sofa-framework/sofa/pull/3924)), use function `isComponentStateValid()`
-→ wip
-- [#3894 [LinearAlgebra] Implement CompressedRowSparseMatrixConstraint](https://github.com/sofa-framework/sofa/pull/3894)
-→ ready
-- [#3888 [Constraint] Add tag to classify constraints](https://github.com/sofa-framework/sofa/pull/3888)
-→ ready
-
-
-### PR merged within the week
-- [#3973 [MechanicalLoad] Implement buildStiffnessMatrix for LinearForceField](https://github.com/sofa-framework/sofa/pull/3973)
-- [#3929 [FEM.Elastic] Implement buildStiffnessMatrix for FastTetrahedralCorotationalForceField](https://github.com/sofa-framework/sofa/pull/3929)
-- [#3934 [all] Add DeprecatedData and RemovedData](https://github.com/sofa-framework/sofa/pull/3934)
-- [#3971 [Sofa.Component] FIX default color for TetrahedronFEMForceField](https://github.com/sofa-framework/sofa/pull/3971)
-- [#3980 [plugins] Remove references to external deleted plugins](https://github.com/sofa-framework/sofa/pull/3980)
-- [#3976 [image] Fix crash in case no parameters provided to TransferFunction](https://github.com/sofa-framework/sofa/pull/3976)
-- [#3979 [MechanicalLoad] Remove empty draw function in LinearForceField](https://github.com/sofa-framework/sofa/pull/3979)
-- [#3975 [all] Minor clean on indentation and warning](https://github.com/sofa-framework/sofa/pull/3975)
-- [#3970 [Spring] Implement buildStiffnessMatrix for SpringForceField](https://github.com/sofa-framework/sofa/pull/3970)
-- [#3963 [Project] Start dev phase v23.12](https://github.com/sofa-framework/sofa/pull/3963)
-- [#3960 [plugins] Remove references to old plugins](https://github.com/sofa-framework/sofa/pull/3960)
-- [#3905 [Constraint.Lagrangian.Solver] LCPConstraintSolver: Fix when mu=0 (no friction)](https://github.com/sofa-framework/sofa/pull/3905)
-
----
-
-
-# 21/06/2023
-### News
-- Feedback on VivaTech 2023
-    - [SOFA booth](https://twitter.com/infinyTech3D/status/1669665532750987264) along with InfinyTech3D
-    - [Compliance Robotics booth](https://twitter.com/ChristianDuriez/status/1666799824136445952)
-
-### Technical discussions
-- Careful: MacOS CI is not yet online :warning: wait before massive merge!
-- Preparation of the v23.06 release
-    - Linux and Windows are successfully generated, and tested
-    - Waiting for MacOS CI to generate them
-    - Issues on Caribou:
-        - change repo name
-        - change project name
-        - clean scenes
-        - ship scenes within install
-        - check the use of the Cosserat bindings
-        - add it to the fetchable plugins
-- Go further with [#354 Support copy of some binary files](https://github.com/sofa-framework/SofaPython3/pull/354)
-    - when preparing th
+- [#4001 [LinearSystem] Optim: Only ac

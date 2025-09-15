@@ -4,10 +4,10 @@ Welcome to the SOFA wiki!
 
 You will find here various documents:
 - Reports of the weekly "sofa-dev meeting" :arrow_right: [subscribe to the sofa-dev mailing list](https://sympa.inria.fr/sympa/subscribe/sofa-dev) to attend the meeting!
-  - [2025](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2025))
-  - [2024](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2024))
-  - [2023](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2023))
-  - [2022](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2022))
+  - Find this year ([2025](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2025))) reports
+  - Find the [2024](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2024)) archive
+  - Find the [2023](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2023)) archive
+  - Find the [2022](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2022)) archive
 - Documentation describing
   - the [migration](https://github.com/sofa-framework/sofa/wiki/SOFA-NG:-documentation-on-transition) further to the [SOFA-NG project](https://github.com/sofa-framework/sofa/projects/9)
   - the [new matrix assembly API](https://github.com/sofa-framework/sofa/wiki/Matrix-Assembly-API)

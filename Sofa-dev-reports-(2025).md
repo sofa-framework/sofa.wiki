@@ -2,6 +2,119 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 18/09/2025
+
+### News
+- Register for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/). It's free and open: [sofa-week-2025/registration](https://www.sofa-framework.org/sofa-events/sofa-week-2025/registration)
+- Presentation of Lucas' work on the Shell plugin 25th of September
+- :information_source: New schedule of the SOFA dev meeting: Thursday 9:30-11:00 pm, starting next week Thu 18th of September
+- Meeting of Inria engineers in robotics took place, interesting presentations
+
+
+### Technical discussions
+
+- GitHub : Your total cache usage exceeds upcoming caching limits
+- CGAL plugin : to remove from supported plugins
+    - what about keeping it in the binary release ?
+        - No the idea is to completely sotp building it on the main CI
+    - it could bestil built in its own CI and released independently
+- [#5666 [Lagrangian] Refactoring of GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/5666)
+    - Alex has got WIP code for direct solving of constraint that'll gain from this refactoring
+- Crashes on the GUI from the newly intoduced mechanism of showing the bbox when object is cclicked on the graph. Need to investigate the changes in SOFA that does the draw. 
+
+
+
+### PR review
+#### SOFA PR review
+- [#5676 [Type] BoundingBox: Phase out TBoundingBox\<Real\>](https://github.com/sofa-framework/sofa/pull/5676)
+Wait for alex review. Then ready.
+→ keep to review
+- [#5675 [Type] Vec: Phase out ctor/assignment from pointers and Vec of different sizes/types](https://github.com/sofa-framework/sofa/pull/5675)
+Wait for alex review. Then ready.
+→ keep to review
+- [#5667 [Lagrangian] Add stopping condition in NNCG](https://github.com/sofa-framework/sofa/pull/5667)
+Add a stopping criterion as expressed in the paper. Wait for 5666 then ready
+→ keep to review
+- [#5666 [Lagrangian] Refactoring of GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/5666)
+Take reviews into account
+→ wip
+- [#5650 [all] Matrix: replace all calls to [i][j] with a single call (i,j)](https://github.com/sofa-framework/sofa/pull/5650)
+REgarding Damien' comment, the best syntax would be the one coming from C++23, so let's wait for it to be supported. 
+ON next step, being compatible with Eigen, this is nice but impossible ot make it enter inside SOFA becaus e alot of current feature will not work anymore.  
+→ ready
+- [#5648 [LinearSolver] Untangle linear solver and linear system](https://github.com/sofa-framework/sofa/pull/5648)
+New update will come soon but the PR is looking good right now. It separates properly the building of the system and the solving. 
+→ wip
+- [#5610 [Sofa.Simulation.Graph] Remove DAGSimulation and DAGNode](https://github.com/sofa-framework/sofa/pull/5610)
+PR is not building and is again outdated with master
+→ wip
+- [#5591 [StateContainer] Deprecated visualization Data](https://github.com/sofa-framework/sofa/pull/5591)
+Need to fix scene tests
+→ wip
+- [#5557 [Simulation] Introduce function to visit mappings according to the mapping graph](https://github.com/sofa-framework/sofa/pull/5557)
+This is a ongoing work that need to be done. 
+→ remove to-review tag
+- [#5513 [CMake] Add SofaMatrix.Qt to the presets](https://github.com/sofa-framework/sofa/pull/5513)
+Ci is not building
+→ wip
+- [#4991 [Collision] ADD optional viscous friction at sliding  contact points](https://github.com/sofa-framework/sofa/pull/4991)
+→ wip
+
+#### SOFAPYTHON3 PR review
+- [#538 Use SOFA_ROOT naming convention everywhere in the docs](https://github.com/sofa-framework/SofaPython3/pull/538)
+Take diff to account then ready
+→ keep to review
+- [#535 Update Installation.rst](https://github.com/sofa-framework/SofaPython3/pull/535)
+→ ready
+- [#534 Update timer example introducing the Newton Raphson](https://github.com/sofa-framework/SofaPython3/pull/534)
+Doesn't fix the scene test. Need to investigate more
+→ wip
+
+#### BEAMADAPTER PR review
+- [#204 MultiAdaptiveBeamMapping: Fix collision sampling](https://github.com/sofa-framework/BeamAdapter/pull/204)
+Need to regenerate the regression sample then ready
+→ keep to review
+- [#203 MultiAdaptiveBeamMapping: Better collision model topology (and fix 3instruments_collis.scn)](https://github.com/sofa-framework/BeamAdapter/pull/203)
+Need to regenerate the regression sample then ready
+→ keep to review
+- [#202 MultiAdaptiveBeamMapping: Add the SubMapping(s) in the slave list](https://github.com/sofa-framework/BeamAdapter/pull/202)
+→ ready
+
+
+#### DOC PR review
+- [#201 Generate doc for image](https://github.com/sofa-framework/doc/pull/201)
+Need to wait for the previous one to have a green CI.
+→ ready
+- [#200 Generate doc for ModelOrderReduction](https://github.com/sofa-framework/doc/pull/200)
+Need to wait for the previous one to have a green CI.
+→ ready
+- [#199 Generate doc for BeamAdapter](https://github.com/sofa-framework/doc/pull/199)
+Need to merge them to confirm that it doesn't crash on the ci. We also need to make sure we have all supported plugins activated.
+→ ready
+
+
+#### SOFAGLFW PR review
+- [#234 [All] Remove usage of DAGNode](https://github.com/sofa-framework/SofaGLFW/pull/234)
+→ ready
+
+
+#### SOFA.QT PR review
+- [#24 Improve UX on the draw selection settings](https://github.com/sofa-framework/Sofa.Qt/pull/24)
+Needs to be tested then ready
+→ keep to review
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5655 [SofaImplicitField] Add getHessian and getGradient to the python binding](https://github.com/sofa-framework/sofa/pull/5655)
+
+#### SOFAPYTHON3 PR merged
+- [#532 Add binding for Controller::draw() and drawTools()](https://github.com/sofa-framework/SofaPython3/pull/532)
+
+
+---
 # 10/09/2025
 
 ### News

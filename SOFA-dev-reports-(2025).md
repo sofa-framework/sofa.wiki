@@ -1,6 +1,99 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+# 25/09/2025
+
+### News
+- Register for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/). It's free and open: [sofa-week-2025/registration](https://www.sofa-framework.org/sofa-events/sofa-week-2025/registration)
+- :information_source: New schedule of the SOFA dev meeting: Thursday 9:30-11:00 pm
+
+
+### Lucas' work on the Shell plugin
+- Shell plugin :Merge both the DEFROST gitlab version and the GitHub public one
+    - The interest is to take all the scenes presents on the gitlab. They needed an update to be able to be run on the current SOFA version (89)
+    - Want to add unit/regression/performance tests in the future
+- BandSolver plugin
+    - Used in the context of Vine Robot simulation
+    - inspired from the LAPACK library
+    - storing done following the diagonal
+    - Based on LU decomposition
+    - Unit tests implemented
+    - Solver looks still much slower than existing ones
+
+
+### PR review
+#### SOFA PR review
+- [#5689 [GL] DrawToolGL: faster rendering for Frame](https://github.com/sofa-framework/sofa/pull/5689)
+LGTM
+→ ready
+- [#5680 [Lagrangian] Add corrected Jacobi constraint solving method](https://github.com/sofa-framework/sofa/pull/5680)
+First implementation of the corrected Jacobi. This is ready as is but only monothreaded. A multithreaded version will come later. Wait for #5666 then ready.
+→ keep to review
+- [#5677 [all] Fix out-of-bounds warnings](https://github.com/sofa-framework/sofa/pull/5677)
+Wait for [#5675](https://github.com/sofa-framework/sofa/pull/5675) then ready
+→ keep to review
+- [#5676 [Type] BoundingBox: Phase out TBoundingBox\<Real\>](https://github.com/sofa-framework/sofa/pull/5676)
+Still needs a review
+→ keep to review
+- [#5675 [Type] Vec: Phase out ctor/assignment from pointers and Vec of different sizes/types](https://github.com/sofa-framework/sofa/pull/5675)
+Still needs a review
+→ keep to review
+- [#5666 [Lagrangian] Refactoring of GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/5666)
+Comment where made on the fact that the API is not explicit on the imput and output of the "doXXX" methods. We agreed that we need to find a better interface but for the time being we can pass the constraint_problem as input. A future PR will rework the constraintPRoblem to make naming more understandable (like unknown, right hand side and so on...). Fred comment goes in the same way.
+→ keep to review
+- [#5591 [StateContainer] Deprecated visualization Data](https://github.com/sofa-framework/sofa/pull/5591)
+Scene tests are still failing
+→ wip
+
+
+#### SOFAPYTHON3 PR review
+- [#538 Use SOFA_ROOT naming convention everywhere in the docs](https://github.com/sofa-framework/SofaPython3/pull/538)
+Take the review into account
+→ keep to review
+- [#534 Update timer example introducing the Newton Raphson](https://github.com/sofa-framework/SofaPython3/pull/534)
+This is meant to solve a warning that appears during the lifecycle
+→ wip
+
+#### BEAMADAPTER PR review
+- [#205 [IRC] Reset the restPositions while fixed](https://github.com/sofa-framework/BeamAdapter/pull/205)
+Add a comment explaining the reason of this fix. The ForceField uses the interpolation object to compute transformation that doesn't use the rest shape.
+→ keep to review
+- [#204 MultiAdaptiveBeamMapping: Fix collision sampling](https://github.com/sofa-framework/BeamAdapter/pull/204)
+Wait for 203 to be merged then regenerate the references then ready 
+→ keep to review
+- [#203 MultiAdaptiveBeamMapping: Better collision model topology (and fix 3instruments_collis.scn)](https://github.com/sofa-framework/BeamAdapter/pull/203)
+→ ready
+
+
+
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5700 [Examples] Fix MultiStepAnimationLoop scene](https://github.com/sofa-framework/sofa/pull/5700)
+- [#5650 [all] Matrix: replace all calls to [i][j] with a single call (i,j)](https://github.com/sofa-framework/sofa/pull/5650)
+- [#5699 [GUI.Common] Fix crash when selecting a MechanicalObject\<Rigid\>](https://github.com/sofa-framework/sofa/pull/5699)
+
+#### SOFAPYTHON3 PR merged
+- [#535 Update Installation.rst](https://github.com/sofa-framework/SofaPython3/pull/535)
+
+#### BEAMADAPTER PR merged
+- [#202 MultiAdaptiveBeamMapping: Add the SubMapping(s) in the slave list](https://github.com/sofa-framework/BeamAdapter/pull/202)
+
+#### DOC PR merged
+- [#201 Generate doc for image](https://github.com/sofa-framework/doc/pull/201)
+- [#200 Generate doc for ModelOrderReduction](https://github.com/sofa-framework/doc/pull/200)
+- [#199 Generate doc for BeamAdapter](https://github.com/sofa-framework/doc/pull/199)
+
+
+#### SOFAGLFW PR merged
+- [#234 [All] Remove usage of DAGNode](https://github.com/sofa-framework/SofaGLFW/pull/234)
+- [#231 [All] Use BaseViewer members (root, scenefilename, camera)](https://github.com/sofa-framework/SofaGLFW/pull/231)
+
+
+---
 
 # 18/09/2025
 

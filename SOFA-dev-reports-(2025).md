@@ -1,6 +1,108 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+# 02/10/2025
+
+### News
+- Register for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/). It's free and open: [sofa-week-2025/registration](https://www.sofa-framework.org/sofa-events/sofa-week-2025/registration)
+- As for every year, we organize the SOFA Awards during the newt SOFA Week, where contributions to the project are rewarded with cash prizes! **Don't hesitate [to apply!!](https://www.sofa-framework.org/sofa-events/sofa-week-2025/awards/)**
+- Next week Alex will be part of the Inria-engineer HPC meeting
+
+
+### Technical discussions
+- Parallel computing with OpenMP: `#pragma omp parallel for` (tetras for loop in FEM)
+    - different from SOFA Multithreading approach relying on the thread-pull
+    - std execution policy `parallel` which becomes implementation dependent
+    - might not be efficient if using a different threading strategy than the one currently being used in SOFA. If both coexist in the same execution, they will fight over ressources. 
+- Work at Willow ongoing on coupling Eigen and [FAER](https://faer.veganb.tw/) (linear algebra library) to benefit from Rust implementation, willing to collaborate (Sarah Quinones)
+- [Eigen 5](https://gitlab.com/libeigen/eigen/-/releases/5.0.0) might be released this week
+
+
+### PR review
+#### SOFA PR review
+- [#5648 [LinearSolver] Untangle linear solver and linear system](https://github.com/sofa-framework/sofa/pull/5648)
+Preconditioner implementation was refactored. Before up the preconditioner when and how to assemble the matrix. A LinearSystem is now required. Some changes have been done in WarpPreconditioner but regression tests are failing. Questioning the interest of the WarpPreconditioner (in term of performances): not enough tests, validation on this component.
+→ wip
+- [#5715 [BaseViewer] Add configuration save/load for selection](https://github.com/sofa-framework/sofa/pull/5715)
+→ ready
+- [#5710 [BaseViewer] Change drawing default value and add a way to deactivate drawing](https://github.com/sofa-framework/sofa/pull/5710)
+Cleaning on the BaseViewer so that when drawing a selection, only the BBox is drawn and not all data. Fix wrong data used too.
+UX issue due to simple/double click, this should be cleaned later
+→ ready
+- [#5703 [CI] Update metis version](https://github.com/sofa-framework/sofa/pull/5703)
+See #5698 then ready
+→ keep to review
+- [#5698 [SofaMatrix] Allow newer metis versions](https://github.com/sofa-framework/sofa/pull/5698)
+Conda forge is requesting this. In this context, it has been noticed that that the `ci-depends-on` does not work. This must be fixed in the upcoming CI pipeline. Still pretty strange that a permutation changes the result of the resolution.
+Open a PR with a metis-based regression and see what it gives this PR suite.
+Later we should considered [scotch](https://gitlab.inria.fr/scotch/scotch) instead of metis. Themis will consider coupling scotch and Alex will report on next-week discussions in Bordeaux
+→ keep to review
+- [#5692 [Framework] Remove shadow warnings](https://github.com/sofa-framework/sofa/pull/5692)
+Shadow warnings could be activated sometimes on the CI, this PR fixes them in the SOFA codebase. Some classes (.cpp) were more tricky.
+→ ready
+- [#5676 [Type] BoundingBox: Phase out TBoundingBox\<Real\>](https://github.com/sofa-framework/sofa/pull/5676)
+→ ready
+- [#5670 [Sofa.Simulation.Graph] Remove DAGNode related test files ](https://github.com/sofa-framework/sofa/pull/5670)
+GTest fails this must be investigated
+→ wip
+- [#5666 [Lagrangian] Refactoring of GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/5666)
+Forgotten message to notice users about the method they are using and a suggestion to copy-paste. Question on if the LCPConstraintSolver could follow the same refactoring. It might be tricky because it is optimized and doesn't use the same data structure. It can be thought of in a future PR. 
+→ keep to review
+- [#5654 [Sofa.Simulation] minor modernization of Colors](https://github.com/sofa-framework/sofa/pull/5654)
+All exported symbols have to be considered (`SOFA_SIMULATION_CORE_API`)
+→ wip
+
+#### SOFAPYTHON3 PR review
+- [#538 Use SOFA_ROOT naming convention everywhere in the docs](https://github.com/sofa-framework/SofaPython3/pull/538)
+Paul will take over to make the modifs
+→ wip
+
+
+
+#### BEAMADAPTER PR review
+- [#205 [IRC] Reset the restPositions while fixed](https://github.com/sofa-framework/BeamAdapter/pull/205)
+Just beed the regeneration of the regression
+→ keep to review
+
+
+#### SOFAGLFW PR review
+- [#236 [ImGUI] Add menu to modify selection drawing settings](https://github.com/sofa-framework/SofaGLFW/pull/236)
+Add a screenshot, can be reviewed on the code itself but it requires the associated SOFA PR
+→ to review
+- [#235 Fix recent CMake changes for external dependencies compat](https://github.com/sofa-framework/SofaGLFW/pull/235)
+→ ready
+
+
+#### SOFA.QT PR review
+- [#24 Improve UX on the draw selection settings](https://github.com/sofa-framework/Sofa.Qt/pull/24)
+→ ready
+- [#19 Refactor RadioDataWidget ](https://github.com/sofa-framework/Sofa.Qt/pull/19)
+→ ready
+
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5708  [Examples] Fix RayTraceCollision scene](https://github.com/sofa-framework/sofa/pull/5708)
+- [#5677 [all] Fix out-of-bounds warnings](https://github.com/sofa-framework/sofa/pull/5677)
+- [#5675 [Type] Vec: Phase out ctor/assignment from pointers and Vec of different sizes/types](https://github.com/sofa-framework/sofa/pull/5675)
+- [#5689 [GL] DrawToolGL: faster rendering for Frame](https://github.com/sofa-framework/sofa/pull/5689)
+
+
+#### BEAMADAPTER PR merged
+- [#204 MultiAdaptiveBeamMapping: Fix collision sampling](https://github.com/sofa-framework/BeamAdapter/pull/204)
+- [#203 MultiAdaptiveBeamMapping: Better collision model topology (and fix 3instruments_collis.scn)](https://github.com/sofa-framework/BeamAdapter/pull/203)
+
+
+
+#### SOFAGLFW PR merged
+- [#233 [ImGUI] Fix crash on exit](https://github.com/sofa-framework/SofaGLFW/pull/233)
+
+
+---
+
 # 25/09/2025
 
 ### News

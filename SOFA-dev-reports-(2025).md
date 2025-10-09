@@ -1,6 +1,91 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+
+
+# 09/10/2025
+
+### News
+- Register for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/). It's free and open: [sofa-week-2025/registration](https://www.sofa-framework.org/sofa-events/sofa-week-2025/registration)
+- As for every year, we organize the SOFA Awards during the next SOFA Week, where contributions to the project are rewarded with cash prizes! **Don't hesitate [to apply!!](https://www.sofa-framework.org/sofa-events/sofa-week-2025/awards/)**
+
+
+### Technical discussions
+- Covering recent issues:
+    - [#5721 Problem with MacOS installation](https://github.com/sofa-framework/sofa/issues/5721)
+    - [#5714 MeshRefinement plugin is not found](https://github.com/sofa-framework/sofa/issues/5714)
+    - [#5713 SofaPython3](https://github.com/sofa-framework/sofa/issues/5713)
+    - [#5705 Evaluation computational cost of a simulation](https://github.com/sofa-framework/sofa/issues/5705)
+- Discussion with Thibault Tricard
+    - plan a discussion at SOFA Week
+    - information regarding OpenGL
+- Feedback from Journées Thématiques HPC
+    - frugality mostly for HPC, not exactly the topic of SOFA
+    - scientific computation with a presentation of TaskFlow
+    - restarted from scratch with TaskFlow (ongoing work), this will be soon discussed with core-devs
+    - another interesting talk about multithreading focused on FEM, possibly use Loic's library, SIMD, GPU Python computing, Guix
+- Work on delegate pattern: try creating a branch gathering all diffs to check for the tests and make sure verything is compatible then start merging them. 
+- Issue noticed regarding the scene graph for mapping: graph mappings could solve a problem that cannot currently be solved with node graphs
+
+
+
+### PR review
+#### SOFA PR review
+- [#5722 [BuiltConstraintSolver] Add svd based regularization strategy](https://github.com/sofa-framework/sofa/pull/5722)
+Introducing a new way to differ constraints that should be regularized from others. A new boolean data is now available to activate it
+→ keep to review
+- [#5719 [Sofa.Core] In BaseViewer, the condition to Hide/Show should work for both rigid and position.](https://github.com/sofa-framework/sofa/pull/5719)
+→ ready
+- [#5718 [GL] fix segfault when drawing Rigid3d frame](https://github.com/sofa-framework/sofa/pull/5718)
+Instead, use the iterator provided by find or updated by emplace. Include the hash function.
+→ wip
+- [#5717 [GitHub] Update label name and rest API in Action pr-label-checker](https://github.com/sofa-framework/sofa/pull/5717)
+→ ready
+- [#5698 [SofaMatrix] Allow newer metis versions](https://github.com/sofa-framework/sofa/pull/5698)
+Open a PR with a metis-based regression and see what it gives this PR suite.
+→ keep to review
+- [#5670 [Sofa.Simulation.Graph] Remove DAGNode related test files ](https://github.com/sofa-framework/sofa/pull/5670)
+→ ready
+- [#5666 [Lagrangian] Refactoring of GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/5666)
+SofaPython3 has no SceneCheck but Alex is working on this. In Python, the author can do whatever he/she wants.
+A scene check has been added but it polutes the PR quite a lot. A simple ComponentChange (Removed) will be added warning the user with the options to copy-paste
+→ keep to review
+- [#5654 [Sofa.Simulation] minor modernization of Colors](https://github.com/sofa-framework/sofa/pull/5654)
+→ ready
+- [#5610 [Sofa.Simulation.Graph] Remove DAGSimulation and DAGNode](https://github.com/sofa-framework/sofa/pull/5610)
+Run CI with all tests, then ready
+→ keep to review
+- [#5565 [SofaImplicitFIeld] Add FieldToSurfaceMesh component](https://github.com/sofa-framework/sofa/pull/5565)
+Take the time to review the full PR. 
+→ keep to review
+
+
+#### BEAMADAPTER PR review
+- [#205 [IRC] Reset the restPositions while fixed](https://github.com/sofa-framework/BeamAdapter/pull/205)
+Let's wait for the regeneration of the regressions
+→ keep to review
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5639 [Sofa.Component.Setting] Add data fields to control the rendering parameters for selections](https://github.com/sofa-framework/sofa/pull/5639)
+- [#5715 [BaseViewer] Add configuration save/load for selection](https://github.com/sofa-framework/sofa/pull/5715)
+- [#5710 [BaseViewer] Change drawing default value and add a way to deactivate drawing](https://github.com/sofa-framework/sofa/pull/5710)
+
+
+#### SOFAGLFW PR merged
+- [#236 [ImGUI] Add menu to modify selection drawing settings](https://github.com/sofa-framework/SofaGLFW/pull/236)
+- [#235 Fix recent CMake changes for external dependencies compat](https://github.com/sofa-framework/SofaGLFW/pull/235)
+
+
+#### SOFA.QT PR merged
+- [#24 Improve UX on the draw selection settings](https://github.com/sofa-framework/Sofa.Qt/pull/24)
+- [#19 Refactor RadioDataWidget ](https://github.com/sofa-framework/Sofa.Qt/pull/19)
+
+---
+
 # 02/10/2025
 
 ### News

@@ -61,7 +61,7 @@ Paul will take over to make the modifs
 
 #### BEAMADAPTER PR review
 - [#205 [IRC] Reset the restPositions while fixed](https://github.com/sofa-framework/BeamAdapter/pull/205)
-Just beed the regeneration of the regression
+Just need the regeneration of the regression
 → keep to review
 
 

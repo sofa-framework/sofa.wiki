@@ -3,6 +3,103 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 ----
 
 
+# 16/10/2025
+
+### News
+- Register for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/). It's free and open: [SW 2025 registration](https://www.sofa-framework.org/sofa-events/sofa-week-2025/registration)
+- Get your open-source contributions awarded at the SOFA Week: [apply for the SOFA Awards 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/awards/)
+- ANR proposal deadline just passed, several projects submitted
+
+
+### Technical discussions
+Info OFF: Hugo pas là semaine pro
+
+- VTK loader project started by Alex: [SOFA.VTK](https://github.com/SofaDefrost/SOFA.VTK). Several file formats are supported (vtk, stl, obj etc.), adding other formats including higher order meshes has been made easy. To be tested now!
+    - Should be added on the CI
+    - Could be distributed in the release
+    - Compilation on GitHub is an issue due to the VTK dependency, but Conda/Pixi should ease this. VTK would be shipped along with the plugin
+    - Alternative MeshIO but Python only. An example should be written
+- Creation of examples of GaussianSplatting (see the ongoing work, [demonstration video](https://youtu.be/nG1IyQjEUgU)). A demonstration could be done using the RigidBodyDynamics plugin
+- [#5713 Issue with SofaPython3](https://github.com/sofa-framework/sofa/issues/5713)
+
+
+### PR review
+#### SOFA PR review
+- [#5666 [Lagrangian] Refactoring of GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/5666)
+→ ready
+- [#5648 [LinearSolver] Untangle linear solver and linear system](https://github.com/sofa-framework/sofa/pull/5648)
+Not yet finished, all the tests pass including the regression due to the WarpConditioner. Possibly not enough tests on Preconditioners (frequency of precomputation), PrecomputedWarpConditioner does not seem to work. It would be nice that @courtecuisse tests it
+→ keep to review
+- [#5610 [Sofa.Simulation.Graph] Remove DAGSimulation and DAGNode](https://github.com/sofa-framework/sofa/pull/5610)
+Linking error (missing header)
+→ wip
+- [#5565 [SofaImplicitFIeld] Add FieldToSurfaceMesh component](https://github.com/sofa-framework/sofa/pull/5565)
+Some changes done seem to be out of scope, else OK.
+→ keep to review
+- [#5557 [Simulation] Introduce function to visit mappings according to the mapping graph](https://github.com/sofa-framework/sofa/pull/5557)
+Following the recent discussions, Alex continued this work, he's still looking for examples where it could help (example identified at IT3D). Visitors are still used as usual, but when a visitor calls a mapping the visitor is not in charge of the propagation.
+Mapping graph is not built (quadratic order search in the graph). Simple and short-term to manage the mapping graph.
+  - Detection of graph changes could be done but out-of-PR-scope 
+  - RigidBodyDynamics plugin might be directly affected by this work (to be tested by @olivier-roussel )
+  - Linked with TaskFlow
+  - Keep track of changes within this visitor forest
+  - Simple conflict
+→ keep to review
+
+
+
+#### SOFAPYTHON3 PR review
+- [#539 Refactored Windows-specific code](https://github.com/sofa-framework/SofaPython3/pull/539)
+File triggered when importing SOFA.
+→ ready
+
+#### BEAMADAPTER PR review
+- [#205 [IRC] Reset the restPositions while fixed - make consistent StartPosition](https://github.com/sofa-framework/BeamAdapter/pull/205)
+Checking the regression raised the fact that the error on DoFs was significant. This has beem fixed along with a deeper bug on the definition of the initial orientation. Data `startPoint` is only used for the position, the orientation is given by the topology used. Now only the `startPoint` data matters and the PR is more breaking. 
+→ ready
+
+#### SOFAGLFW PR review
+- [#238 [ImGui] Enable inspection of node](https://github.com/sofa-framework/SofaGLFW/pull/238)
+→ ready
+
+#### REGRESSION PR review
+- [#86 Improve python script launching the regression tests](https://github.com/sofa-framework/Regression/pull/86)
+→ ready
+
+#### SOFA.QT PR review
+- [#25 UX improvement when navigating from runSofa to scene file in case of Error/Warning. ](https://github.com/sofa-framework/Sofa.Qt/pull/25)
+In tooltip, all the messages (possibly huge) will be displayed. Better if these features were implemented in SofaGLFW. Reminder: the Qt plugin might be just removed from the SOFA distribution packages after the v25.12
+→ keep to review
+- [#21 Add data inspector](https://github.com/sofa-framework/Sofa.Qt/pull/21)
+→ ready
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5735 [Defaulttype] RigidDeriv: fix out-of-bounds access in ctor with Vec6](https://github.com/sofa-framework/sofa/pull/5735)
+- [#5731 [examples] Satisfy checkAlreadyContains in a few scenes](https://github.com/sofa-framework/sofa/pull/5731)
+- [#5725 [Lagrangian.Correction] remove debug statement inside loop to improve performances](https://github.com/sofa-framework/sofa/pull/5725)
+- [#5730 [Core] Improve TopologicalMapping error messages ](https://github.com/sofa-framework/sofa/pull/5730)
+- [#5717 [GitHub] Update label name and rest API in Action pr-label-checker](https://github.com/sofa-framework/sofa/pull/5717)
+- [#5692 [Framework] Remove shadow warnings](https://github.com/sofa-framework/sofa/pull/5692)
+- [#5676 [Type] BoundingBox: Phase out TBoundingBox\<Real\>](https://github.com/sofa-framework/sofa/pull/5676)
+- [#5654 [Sofa.Simulation] minor modernization of Colors](https://github.com/sofa-framework/sofa/pull/5654)
+- [#5670 [Sofa.Simulation.Graph] Remove DAGNode related test files ](https://github.com/sofa-framework/sofa/pull/5670)
+- [#5719 [Sofa.Core] In BaseViewer, the condition to Hide/Show should work for both rigid and position](https://github.com/sofa-framework/sofa/pull/5719)
+
+
+
+
+
+#### SOFAGLFW PR merged
+- [#239 [Profiling] use dedicated macro for timers](https://github.com/sofa-framework/SofaGLFW/pull/239)
+- [#237 [ImGUI] Change selection display layout](https://github.com/sofa-framework/SofaGLFW/pull/237)
+
+
+
+---
 # 09/10/2025
 
 ### News

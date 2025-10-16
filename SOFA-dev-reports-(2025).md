@@ -12,8 +12,6 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 
 ### Technical discussions
-Info OFF: Hugo pas là semaine pro
-
 - VTK loader project started by Alex: [SOFA.VTK](https://github.com/SofaDefrost/SOFA.VTK). Several file formats are supported (vtk, stl, obj etc.), adding other formats including higher order meshes has been made easy. To be tested now!
     - Should be added on the CI
     - Could be distributed in the release

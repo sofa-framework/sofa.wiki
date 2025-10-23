@@ -1,7 +1,109 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+# 23/10/2025
 
+### News
+- Register for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/). It's free and open: [SW 2025 registration](https://www.sofa-framework.org/sofa-events/sofa-week-2025/registration)
+- Get your open-source contributions awarded at the SOFA Week: [apply for the SOFA Awards 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/awards/)
+
+### Technical discussions
+- [#5736 [all] Rename pentahedron to prism](https://github.com/sofa-framework/sofa/pull/5736)
+This discussion is on which word we should use, prism or wedge. Let's use prism because is the word used by the simulation community. Same for pyramid.
+- [#5724 CMake fails with Eigen 5.0](https://github.com/sofa-framework/sofa/issues/5724)
+Let's create a FindEigen5 module then wait for CMake to distribute it. Alex will try to find it using 'NO_MODULE' option
+- V&V : Quentin's work has reach a satisfactory point for research, Alex will work with him to release it properly as a static webpage. A goal will be to integrate this in the CI pipline as for the performances tests. 
+- Hyperelasticity material: what about anisotropy ? SOFA currently has some pipeline for anisotropy, but is never used. Alex is in the process of implementing hyperelasticity in his plugin (ElasticityPlugin), and will implement anisotropy there. He doesn't plan to make any changes on the current SOFA code. Themis will take a look at it, so they'll work together and have a dedicated call.
+
+### PR review
+#### SOFA PR review
+- [#5743 [HyperElastic] Enable unit tests for off-diagonal elements of the elasticity tensor](https://github.com/sofa-framework/sofa/pull/5743)
+Adds unit tests on off diagonal element of elasticity tensor. Those tests where missing and are important. But a strange thing is done, those elements are actually multiplied by two. But some components are using it as is so we don't know is this is intentionnal or not. To be investigated. 
+→ ready
+- [#5742 [Core][Topology] Replace `PointID` and others with `sofa::Index`](https://github.com/sofa-framework/sofa/pull/5742)
+All special ids (triangleID, edgeID and so on) are deprecated. In fact all of those IDs are sofa::Index. It was there to enable one day to specialize those types for elements. This was also usefull to make the dignature explicit on what input where expected. The use of strong type might be a good solution to even see those errors at the level of compilation code. Or a templated solution to avoid having to implement a lot of newx methods each time a new element type. Remove the deprecation layer and pospone the changes. 
+→ wip
+- [#5737 [Solver] Remove `computeResidual` method as it is unused](https://github.com/sofa-framework/sofa/pull/5737)
+It has never been properly implemented and never used.
+→ ready
+- [#5736 [all] Rename pentahedron to prism](https://github.com/sofa-framework/sofa/pull/5736)
+see technical dicussions
+→ ready
+- [#5729 [Sofa.Common] Fix SceneLoaderXML invalid root filename & lineno](https://github.com/sofa-framework/sofa/pull/5729)
+Discussion on the need of a contextual menu in GLFW. It might be usefull to get linkpath of an object, expand and focus. This might be done in the future. 
+→ ready
+- [#5726 [Config] Prevent recursive calls to the same directory](https://github.com/sofa-framework/sofa/pull/5726)
+This fix a recurcive call of the macro when using the legacy windeppack. Now the legacy one should be avoided.
+→ ready
+- [#5722 [BuiltConstraintSolver] Add SVD based regularization strategy](https://github.com/sofa-framework/sofa/pull/5722)
+There was a suggestion to add a parameter for the filtering of the singular values. 
+→ wip 
+- [#5720 [Helper] Add Taskflow dependency to CMake build system](https://github.com/sofa-framework/sofa/pull/5720)
+Let's wait for a PR using TaskFlow ot merge it and keep it open.
+→ postponed 
+- [#5680 [Lagrangian] Add corrected Jacobi constraint solving method](https://github.com/sofa-framework/sofa/pull/5680)
+Wait for the CI. And wait for more reviews. The multithreaded version will be introduced in another pr using taskflow.
+→ keep to review
+- [#5667 [Lagrangian] Add stopping condition in NNCG](https://github.com/sofa-framework/sofa/pull/5667)
+→ ready
+- [#5648 [LinearSolver] Untangle linear solver and linear system](https://github.com/sofa-framework/sofa/pull/5648)
+`PrecomputedConstraintCorrection` needs to be checked because it was modified but not tested properly. Need to add a unit test to see if the precomputed works as intended (not built each time). The idea of using `gmock` to test how many time methods have been called. This would help building the unit test, same for precondtionners. 
+→ wip
+- [#5610 [Sofa.Simulation.Graph] Remove DAGSimulation and DAGNode](https://github.com/sofa-framework/sofa/pull/5610)
+Need to fix tests
+→ wip
+- [#5565 [SofaImplicitField] Add FieldToSurfaceMesh component](https://github.com/sofa-framework/sofa/pull/5565)
+Scene test is failing
+→ wip
+- [#5557 [Simulation] Introduce function to visit mappings according to the mapping graph](https://github.com/sofa-framework/sofa/pull/5557)
+Currently, the PR is ready but we need an example of scene where using the mapping graph is relevent. And wait for Olivier test with SofaRigidBodyDynamics plugin.  
+→ keep to review
+
+#### SOFAPYTHON3 PR review
+- [#542 Support more types of linear systems](https://github.com/sofa-framework/SofaPython3/pull/542)
+Added support in bindings for more CRS matrix type and full matrices too. Some matrices are still missing like BTD, but they might be added in the future. Also added alternatif names for `A()`, `b()`, and `x()`. 
+→ ready
+- [#541 Add validation for numpy array as return type in AddKToMatrix bindings](https://github.com/sofa-framework/SofaPython3/pull/541)
+Add `else` to throw error whern rteturn type of python overload is wrong.
+→ ready
+
+#### SOFA.QT PR review
+- [#25 UX improvement when navigating from runSofa to scene file in case of Error/Warning. ](https://github.com/sofa-framework/Sofa.Qt/pull/25)
+→ ready
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5744 [SolidMechanics] Replace dynamic `vector` with static `std::array`](https://github.com/sofa-framework/sofa/pull/5744)
+- [#5732 [CI] Update metis version](https://github.com/sofa-framework/sofa/pull/5732)
+- [#5738 [ComponentChange] GenericConstraintSolver: fix misleading message](https://github.com/sofa-framework/sofa/pull/5738)
+- [#5666 [Lagrangian] Refactoring of GenericConstraintSolver](https://github.com/sofa-framework/sofa/pull/5666)
+- [#5727 [GitHub] Update pr-title-checker.yml](https://github.com/sofa-framework/sofa/pull/5727)
+
+#### SOFAPYTHON3 PR merged
+- [#539 Refactored Windows-specific code](https://github.com/sofa-framework/SofaPython3/pull/539)
+- [#531 Apply changes from SOFA PR 5666 regarding GenericConstraintSolver](https://github.com/sofa-framework/SofaPython3/pull/531)
+
+#### BEAMADAPTER PR merged
+- [#200 Apply changes from SOFA PR 5666 regarding GenericConstraintSolver](https://github.com/sofa-framework/BeamAdapter/pull/200)
+- [#205 [IRC] Reset the restPositions while fixed - make consistent StartPosition](https://github.com/sofa-framework/BeamAdapter/pull/205)
+
+
+
+#### SOFAGLFW PR merged
+- [#238 [ImGui] Enable inspection of node](https://github.com/sofa-framework/SofaGLFW/pull/238)
+
+#### REGRESSION PR merged
+- [#86 Improve python script launching the regression tests](https://github.com/sofa-framework/Regression/pull/86)
+
+#### SOFA.QT PR merged
+- [#21 Add data inspector](https://github.com/sofa-framework/Sofa.Qt/pull/21)
+
+#### SOFA.METIS PR merged
+- [#16 Try using a newer METIS version](https://github.com/sofa-framework/Sofa.Metis/pull/16)
+
+---
 
 # 16/10/2025
 

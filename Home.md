@@ -3,7 +3,8 @@ Welcome to the SOFA wiki!
 ---
 
 You will find here various documents:
-- Reports of the [weekly "sofa-dev meeting"](https://github.com/sofa-framework/sofa/wiki/SOFA-dev-meetings) :arrow_right: [subscribe to the sofa-dev mailing list](https://sympa.inria.fr/sympa/subscribe/sofa-dev) to attend the meeting!
+- Reports of the [weekly "sofa-dev meeting"](https://github.com/sofa-framework/sofa/wiki/SOFA-dev-meetings)
+:arrow_right: [subscribe to the sofa-dev mailing list](https://sympa.inria.fr/sympa/subscribe/sofa-dev) to attend the meeting!
   - [Find this year reports](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2025))
   - Find the [2024](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2024)) archives
   - Find the [2023](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2023)) archives

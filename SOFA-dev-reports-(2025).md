@@ -1,6 +1,84 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+# 30/10/2025
+
+### News
+- :rotating_light: :rotating_light: ONE month left :rotating_light: :rotating_light:  Register now for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/registration)
+- ⏲️ Last moment to [apply for the SOFA Awards 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/awards/)
+- Next year major dates, you can already save them :floppy_disk: 
+    - STC#21 mid-2026 : June 2-4
+    - SOFA Week 2026 : November 23-27
+
+
+### Technical discussions
+- Data getValue is maked as const, but uses const cast to update if dirty !
+→ Let's try to remove the constness of the method and see if it changes anything in term of compilation , user experience and performance. And if we still think that we need a const version of it, we could add a getDirtyValue that would be const and wouldn't update the value. 
+- [#5751 Drift in beam deformation example with tetrahedral mesh and SurfacePressureForceField](https://github.com/sofa-framework/sofa/issues/5751)
+→ The drift that you notice for your tetrahedral mesh comes from the fact that you mesh is "oriented". All tetrahedra have an edge in the following direction: ↘ diffusing errors/forces in an anisotropic way. To solve this one can use in the Hexa2TetraTopologicalMapping, the data swapping=True.
+- [#5718 [GL] fix segfault when drawing Rigid3d frame](https://github.com/sofa-framework/sofa/pull/5718) 
+The changes in this drawing introduced a crash in SOFA. This crash is really difficult to track and randomly appears event when a fix is found. Damien will open a PR to revert those changes to rediscuss them with the core dev and then sate on wether we fix it or just revert it. 
+
+### PR review
+#### SOFA PR review
+- [#5749 [Sofa.Simulation] Change event propagation pruning](https://github.com/sofa-framework/sofa/pull/5749)
+Treats object and node at the same level and will prune directly if a controller prune it without continuing. Launching scene-tests to check if it breaks anything
+→ keep to review
+- [#5745 [CMake] Add SoftRobots.Inverse as supported plugin](https://github.com/sofa-framework/sofa/pull/5745)
+Increase value to prevent time out
+→ keep to review
+- [#5742 [Core][Topology] Replace `PointID` and others with `sofa::Index`](https://github.com/sofa-framework/sofa/pull/5742)
+Wait for Erik's check
+→ keep to review
+- [#5726 [Config] Prevent recursive calls to the same directory](https://github.com/sofa-framework/sofa/pull/5726)
+Restart CI
+→ keep to review
+- [#5722 [BuiltConstraintSolver] Add SVD based regularization strategy](https://github.com/sofa-framework/sofa/pull/5722)
+Need to be cleaned + add parameters to select kernel singular values
+→ wip
+- [#5720 [Helper] Add Taskflow dependency to CMake build system](https://github.com/sofa-framework/sofa/pull/5720)
+→ postponed
+- [#5680 [Lagrangian] Add corrected Jacobi constraint solving method](https://github.com/sofa-framework/sofa/pull/5680)
+→ keep to review
+- [#5648 [LinearSolver] Untangle linear solver and linear system](https://github.com/sofa-framework/sofa/pull/5648)
+The asked unit tests hasn't been added. Let's wait for the author to come back to discuss it and wait for the unit test.
+→ wip
+- [#5610 [Sofa.Simulation.Graph] Remove DAGSimulation and DAGNode](https://github.com/sofa-framework/sofa/pull/5610)
+→ wip
+- [#5565 [SofaImplicitField] Add FieldToSurfaceMesh component](https://github.com/sofa-framework/sofa/pull/5565)
+Scene test should be fixed, but CI currently running
+→ keep to review
+
+#### SOFAPYTHON3 PR review
+- [#546 Add basic support for Data\<Eigen::MatrixXF\> in data](https://github.com/sofa-framework/SofaPython3/pull/546)
+Compilation to fix on Windows. This might not the best way. HEre we need to hardcode it because no typeinfo is implemented for EigenMatrices. A 'Better' way to do it would be to enrich the typeinfo of SOFA by adding all meigen matrices needed tehn the binding would work without changes. 
+→ wip
+- [#545 Add context manager behavior to Node()](https://github.com/sofa-framework/SofaPython3/pull/545)
+Detail the PR description. The use of `with` in Python is now possible and can even be overriden to enrich it
+→ ready
+- [#544 Add Rigid3::Coord in the PythonFactory](https://github.com/sofa-framework/SofaPython3/pull/544)
+→ ready
+- [#543 Add support for event pruning for the events overriden in python controllers](https://github.com/sofa-framework/SofaPython3/pull/543)
+Title is self explaining
+→ ready
+
+
+#### BEAMADAPTER PR review
+- [#206 [MultiAdaptiveBeamMapping] use Link instead of a string to set the controller](https://github.com/sofa-framework/BeamAdapter/pull/206)
+Wait for review
+→ keep to review
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5737 [Solver] Deprecate `computeResidual` method as it is unused](https://github.com/sofa-framework/sofa/pull/5737)
+
+#### SOFAPYTHON3 PR merged
+- [#550 Fix usage of MeshMatrixMass](https://github.com/sofa-framework/SofaPython3/pull/550)
+- [#549 [Prefabs] cleaning to fix deformable example](https://github.com/sofa-framework/SofaPython3/pull/549)
+- [#547 [Prefabs] Reorder files to match concepts](https://github.com/sofa-framework/SofaPython3/pull/547)
+
+---
+
 # 23/10/2025
 
 ### News

@@ -1,5 +1,5 @@
 [Home](https://github.com/sofa-framework/sofa/wiki)
-- SOFA dev reports
+- [SOFA dev meeting](https://github.com/sofa-framework/sofa/wiki/SOFA-dev-meetings) reports
   - [2025](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2025))
   - [2024](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2024))
   - [2023](https://github.com/sofa-framework/sofa/wiki/Sofa-dev-reports-(2023))

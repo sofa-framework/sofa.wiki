@@ -1,6 +1,153 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+# 06/11/2025
+
+### News
+- ⏲️ Less than 3 weeks left ⏲️ Register now for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/registration)
+    - Read the [pre-program SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/#Symposium) (final program incoming)
+    - Discover the [participants](https://www.sofa-framework.org/sofa-events/sofa-week-2025/#Participants)
+    - Last moment to take part in the [training](https://www.sofa-framework.org/sofa-events/sofa-week-2025/#Training)
+    - Vote for the next STC topics : [spreadsheet](https://docs.google.com/spreadsheets/d/1b4jpBgPjLR2zoi3KzZk5fAKkspH9v354j54nc9cqmCE/edit?gid=0#gid=0)
+- Save the date of the SOFA Week 2026 : November 23-27
+
+
+### Technical discussions
+
+- Themis is working on V&V on continuum mechanics
+    - Comparing SOFA and FEniCS
+    - Linear small strain
+        - under constant force, gravity
+        - with tetrahedral and hexahedral mesh
+        - define the metrics of evaluation : deformed state, 
+    - One big difference between FEniCS and SOFA is that the constant forcefield is per node in SOFA and is per element in FEniCS
+    - The differences between the tetra under gravity are surprising
+- [#5762 [CI] Add new GitHub-based continuous integration](https://github.com/sofa-framework/sofa/pull/5762)
+    - Waiting from feedbacks from devs on the features detailed in the description.
+    - v25.12 will soon be frozen :snowflake: 
+- [#5726 [Config] Prevent recursive calls to the same directory](https://github.com/sofa-framework/sofa/pull/5726/) Restart the PR
+    - This PR has been reverted
+- When moving to std::format : this depends on the CI compiler version. Possibly use the fmt beforehand
+- Want a check on the CI for code formatting. It would be nice to have a bot that check PR once they have been accepted and make a PR on the PR suggesting formatting changes to be easilly merged before. 
+
+
+
+### PR review
+#### SOFA PR review
+- [#5759 [Sofa.Core] Add getPathName in BaseData](https://github.com/sofa-framework/sofa/pull/5759)
+→ ready
+- [#5757 [Sofa.GUI.Common] Fix the setting of viewer's camera as it is not working properly currently. ](https://github.com/sofa-framework/sofa/pull/5757)
+Take comment into account then ready
+→ keep to review
+- [#5756 [Sofa.GL] Remove the use of optimization for Frame drawing to avoid random crash](https://github.com/sofa-framework/sofa/pull/5756)
+The PR [#5718](https://github.com/sofa-framework/sofa/pull/5718) intended to fix the segfault. Nothuing indicates that it doesn't solve it. Fred will make a last change to it then it'll be merged to see if that solves the issue. 
+→ posponed
+- [#5755 [SofaCUDA] Link CUDA::cublas to SofaCUDA target](https://github.com/sofa-framework/sofa/pull/5755)
+Cublas is not activated on the CI. Paul will check on his computer before merging. 
+→ keep to review
+- [#5754 [Visual] VisualGrid: do not update bbox](https://github.com/sofa-framework/sofa/pull/5754)
+This doesn't comply with how the API is meant to be used. If we break this for this object then the API will not make sense. So adding a boolean is preferred on our side. 
+→ wip
+- [#5753 [Core] Search parent in whole map, not only first element](https://github.com/sofa-framework/sofa/pull/5753)
+Let's trigger all tests
+→ keep to review
+- [#5752 [FileSystem] Avoid race condition when two scenes try to create config dir in same time](https://github.com/sofa-framework/sofa/pull/5752)
+Three unit tests are failing
+→ wip
+- [#5749 [Sofa.Simulation] Change event propagation pruning](https://github.com/sofa-framework/sofa/pull/5749)
+Restart CI
+→ keep to review
+- [#5748 [HyperElastic] Add a working version of Ogden's material law](https://github.com/sofa-framework/sofa/pull/5748)
+Error `error: cannot convert MatrixSym` to be investigated. Alex and Fred will have a look. Avoid using `SReal`
+→ keep to review
+- [#5742 [Core][Topology] Replace `PointID` and others with `sofa::Index`](https://github.com/sofa-framework/sofa/pull/5742)
+→ closed
+- [#5680 [Lagrangian] Add corrected Jacobi constraint solving method](https://github.com/sofa-framework/sofa/pull/5680)
+→ ready
+- [#5648 [LinearSolver] Untangle linear solver and linear system](https://github.com/sofa-framework/sofa/pull/5648)
+→ ready
+- [#5610 [Sofa.Simulation.Graph] Remove DAGSimulation and DAGNode](https://github.com/sofa-framework/sofa/pull/5610)
+Error might come from my wrong-merge, so restart the CI and see what happens
+→ keep to review
+- [#5591 [StateContainer] Deprecated visualization Data](https://github.com/sofa-framework/sofa/pull/5591)
+→ wip
+- [#5565 [SofaImplicitField] Add FieldToSurfaceMesh component](https://github.com/sofa-framework/sofa/pull/5565)
+Error might come from my wrong-merge, so restart the CI and see what happens
+→ keep to review
+- [#5557 [Simulation] Introduce function to visit mappings according to the mapping graph](https://github.com/sofa-framework/sofa/pull/5557)
+→ wip
+- [#5513 [CMake] Add SofaMatrix.Qt to the presets](https://github.com/sofa-framework/sofa/pull/5513)
+Since Qt will not be released anymore further to v25.12, this PR can be closed
+→ close
+
+#### SOFAPYTHON3 PR review
+- [#556 Remove the implementation of getPathName as it is now in Sofa.Core.BaseData](https://github.com/sofa-framework/SofaPython3/pull/556)
+Seems fair, just wait for the [#5759](https://github.com/sofa-framework/sofa/pull/5759)
+→ keep to review
+- [#555 Add Quaternion to python factory so we can create data field with thi…](https://github.com/sofa-framework/SofaPython3/pull/555)
+→ ready
+- [#554 Improve error message when the SetDataFromArray does not match](https://github.com/sofa-framework/SofaPython3/pull/554)
+See the discussion above about libfmt
+→ ready
+- [#545 Add context manager behavior to Node()](https://github.com/sofa-framework/SofaPython3/pull/545)
+→ ready
+- [#541 Add validation for numpy array as return type in AddKToMatrix bindings](https://github.com/sofa-framework/SofaPython3/pull/541)
+→ ready
+
+#### BEAMADAPTER PR review
+- [#206 [MultiAdaptiveBeamMapping] use Link instead of a string to set the controller](https://github.com/sofa-framework/BeamAdapter/pull/206)
+→ ready
+
+
+#### CI PR review
+- [#66 Jenkins gha migration](https://github.com/sofa-framework/ci/pull/66)
+Linked with [#5762](https://github.com/sofa-framework/sofa/pull/5762)
+→ keep to review
+
+
+#### SOFAGLFW PR review
+- [#243  Create a short for scene axis ](https://github.com/sofa-framework/SofaGLFW/pull/243)
+Check CTRL is press in a global if statement
+→ keep to review
+- [#242 Use CTRL for keyboard events](https://github.com/sofa-framework/SofaGLFW/pull/242)
+Keep in mind that CTRL is used to send Events into SOFA. A solution could be to change the modifier in SOFA (possibly using SHIFT or ALT or CTRL+SHIFT). Propose to Damien
+→ keep to review
+- [#226 Allow the control+O to shortcut](https://github.com/sofa-framework/SofaGLFW/pull/226)
+Issue on Windows. Remove nfd or the sofa_install_libraries from ImGui module.
+→ keep to review
+
+
+#### SOFA.QT PR review
+- [#26 Change data field widget so that it is read-only if there is a parent.](https://github.com/sofa-framework/Sofa.Qt/pull/26)
+→ ready
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5765 [Type] MatSym: Generalize matrix multiplication functions for non-square matrices](https://github.com/sofa-framework/sofa/pull/5765)
+- [#5761 [Config] Revert #5726](https://github.com/sofa-framework/sofa/pull/5761)
+- [#5746 [CMake] Add SofaViscoElastic as a supported plugin](https://github.com/sofa-framework/sofa/pull/5746)
+- [#5745 [CMake] Add SoftRobots.Inverse as supported plugin](https://github.com/sofa-framework/sofa/pull/5745)
+- [#5743 [HyperElastic] Enable unit tests for off-diagonal elements of the elasticity tensor](https://github.com/sofa-framework/sofa/pull/5743)
+- [#5736 [all] Rename pentahedron to prism](https://github.com/sofa-framework/sofa/pull/5736)
+- [#5729 [Sofa.Common] Fix SceneLoaderXML invalid root filename & lineno](https://github.com/sofa-framework/sofa/pull/5729)
+- [#5726 [Config] Prevent recursive calls to the same directory](https://github.com/sofa-framework/sofa/pull/5726)
+
+#### SOFAPYTHON3 PR merged
+- [#544 Add Rigid3::Coord in the PythonFactory](https://github.com/sofa-framework/SofaPython3/pull/544)
+- [#543 Add support for event pruning for the events overriden in python controllers](https://github.com/sofa-framework/SofaPython3/pull/543)
+
+
+
+
+#### SOFAGLFW PR merged
+- [#241 Factorize component inspection code ](https://github.com/sofa-framework/SofaGLFW/pull/241)
+- [#240 Display path to parent data + allow to close pop up](https://github.com/sofa-framework/SofaGLFW/pull/240)
+- [#244 Restore timer begin/end](https://github.com/sofa-framework/SofaGLFW/pull/244)
+
+
+---
+
 # 30/10/2025
 
 ### News

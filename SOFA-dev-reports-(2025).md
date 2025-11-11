@@ -23,12 +23,12 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
     - One big difference between FEniCS and SOFA is that the constant forcefield is per node in SOFA and is per element in FEniCS
     - The differences between the tetra under gravity are surprising
 - [#5762 [CI] Add new GitHub-based continuous integration](https://github.com/sofa-framework/sofa/pull/5762)
-    - Waiting from feedbacks from devs on the features detailed in the description.
+    - Waiting from feedback from devs on the features detailed in the description.
     - v25.12 will soon be frozen :snowflake: 
 - [#5726 [Config] Prevent recursive calls to the same directory](https://github.com/sofa-framework/sofa/pull/5726/) Restart the PR
     - This PR has been reverted
 - When moving to std::format : this depends on the CI compiler version. Possibly use the fmt beforehand
-- Want a check on the CI for code formatting. It would be nice to have a bot that check PR once they have been accepted and make a PR on the PR suggesting formatting changes to be easilly merged before. 
+- Want a check on the CI for code formatting. It would be nice to have a bot that check PR once they have been accepted and make a PR on the PR suggesting formatting changes to be easily merged before. 
 
 
 
@@ -40,8 +40,8 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 Take comment into account then ready
 → keep to review
 - [#5756 [Sofa.GL] Remove the use of optimization for Frame drawing to avoid random crash](https://github.com/sofa-framework/sofa/pull/5756)
-The PR [#5718](https://github.com/sofa-framework/sofa/pull/5718) intended to fix the segfault. Nothuing indicates that it doesn't solve it. Fred will make a last change to it then it'll be merged to see if that solves the issue. 
-→ posponed
+The PR [#5718](https://github.com/sofa-framework/sofa/pull/5718) intended to fix the segfault. Nothing indicates that it doesn't solve it. Fred will make a last change to it then it'll be merged to see if that solves the issue. 
+→ postponed
 - [#5755 [SofaCUDA] Link CUDA::cublas to SofaCUDA target](https://github.com/sofa-framework/sofa/pull/5755)
 Cublas is not activated on the CI. Paul will check on his computer before merging. 
 → keep to review

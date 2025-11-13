@@ -1,6 +1,132 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+
+# 13/11/2025
+
+### News
+- ⏲️ Less than 2 weeks left ⏲️ Register now for the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/registration)
+    - Read the [pre-program SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025/#Symposium) (final program incoming)
+    - Discover the [participants](https://www.sofa-framework.org/sofa-events/sofa-week-2025/#Participants)
+- Prepare your slides for the STC#20
+- A new Inria team is recruiting on SOFA [ÉPIMETHÉE](https://research.pasteur.fr/en/team/decision-and-bayesian-computation/)
+
+
+
+### Technical discussions
+
+- CMake 4 : see the [work done on Nix](https://github.com/NixOS/nixpkgs/issues/445447)
+- SOFA Technical Committee : [program](https://www.sofa-framework.org/stc20/program)
+- See issues for the [STC#20 sprint](https://github.com/sofa-framework/sofa/issues?q=is%3Aissue+is%3Aopen+label%3ASTC%2320)
+- Long discussion about new profiles to recruit 
+:briefcase: Looking for a job? Get in touch with the devs :email: consortium@sofa-framework.org
+
+
+
+### PR review
+#### SOFA PR review
+- [#5770 [Visual] Changes trackball to remove precession](https://github.com/sofa-framework/sofa/pull/5770)
+Changes not taken into account
+→ wip
+- [#5769 [All] Eigen: fix cmake to find Eigen 5 and fix compilation](https://github.com/sofa-framework/sofa/pull/5769)
+→ ready
+- [#5766 [Collision.Geometry] Rename TriangleOctreeModel to TriangleOctreeCollisionModel](https://github.com/sofa-framework/sofa/pull/5766)
+Changes not taken into account
+→ wip
+- [#5760 [Sofa.Core] Add a castTo in fwd.h to support "const" conversion](https://github.com/sofa-framework/sofa/pull/5760)
+Rebased, wait for CI
+→ keep to review
+- [#5757 [Sofa.GUI.Common] Fix the setting of viewer's camera as it is not working properly currently. ](https://github.com/sofa-framework/sofa/pull/5757)
+→ wip
+- [#5755 [SofaCUDA] Link CUDA::cublas to SofaCUDA target](https://github.com/sofa-framework/sofa/pull/5755)
+→ ready
+- [#5753 [Core] Search parent in whole map, not only first element](https://github.com/sofa-framework/sofa/pull/5753)
+Wait for the CI then ready, short rewriting/expliciting variable names incoming
+→ keep to review
+- [#5752 [FileSystem] Avoid race condition when two scenes try to create config dir in same time](https://github.com/sofa-framework/sofa/pull/5752)
+→ ready
+- [#5749 [Sofa.Simulation] Change event propagation pruning](https://github.com/sofa-framework/sofa/pull/5749)
+→ ready
+- [#5748 [HyperElastic] Add a working version of Ogden's material law](https://github.com/sofa-framework/sofa/pull/5748)
+PR would requires Eigen 5 to use one specific SVD solver, but another one is currently being used that does thet work. Do not wait for the Eigen PR. Changes to be taken into account
+→ wip
+- [#5722 [BuiltConstraintSolver] Add SVD based regularization strategy](https://github.com/sofa-framework/sofa/pull/5722)
+Requested changes, small fix on unused variable. Rebase SOFA, wait for the CI
+→ keep to review
+- [#5610 [Sofa.Simulation.Graph] Remove DAGSimulation and DAGNode](https://github.com/sofa-framework/sofa/pull/5610)
+Tests are failing
+→ wip
+
+
+#### SOFAPYTHON3 PR review
+- [#558 add missing required plugin in test](https://github.com/sofa-framework/SofaPython3/pull/558)
+→ ready
+- [#557 Example of a ForceField implemented with JAX ](https://github.com/sofa-framework/SofaPython3/pull/557)
+Add the scene to the ignored scenes and test it locally
+→ keep to review
+- [#556 Remove the implementation of getPathName as it is now in Sofa.Core.BaseData](https://github.com/sofa-framework/SofaPython3/pull/556)
+Wait for checks, else ready
+→ keep to review 
+
+
+
+#### SOFAGLFW PR review
+- [#243  Create a shortcut for scene axis ](https://github.com/sofa-framework/SofaGLFW/pull/243)
+→ keep to review
+- [#242 Use CTRL for keyboard events](https://github.com/sofa-framework/SofaGLFW/pull/242)
+→ wip
+- [#226 Allow the control+O to shortcut](https://github.com/sofa-framework/SofaGLFW/pull/226)
+→ wip
+
+
+#### REGRESSION PR review
+- [#87 [Regression] Add reference for scene testing Ogden's model](https://github.com/sofa-framework/Regression/pull/87)
+See SOFA PR
+→ keep to review
+
+
+#### CGALPLUGIN PR review
+- [#39 Apply new factory registration mechanism](https://github.com/sofa-framework/CGALPlugin/pull/39)
+Check all tests with PR [#5773](https://github.com/sofa-framework/sofa/pull/5773)
+→ keep to review
+
+
+#### REGISTRATION PR review
+- [#29 Apply new factory registration mechanism](https://github.com/sofa-framework/Registration/pull/29)
+Check all tests with PR [#5773](https://github.com/sofa-framework/sofa/pull/5773)
+→ keep to review
+
+
+#### CSPARSESOLVERS PR review
+- [#6 Apply new factory registration mechanism](https://github.com/sofa-framework/CSparseSolvers/pull/6)
+Check all tests with PR [#5773](https://github.com/sofa-framework/sofa/pull/5773)
+→ keep to review
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5774 [LinearSolver] Fix applyConstraintForce broken in #5648](https://github.com/sofa-framework/sofa/pull/5774)
+- [#5759 [Sofa.Core] Add getPathName in BaseData](https://github.com/sofa-framework/sofa/pull/5759)
+- [#5680 [Lagrangian] Add corrected Jacobi constraint solving method](https://github.com/sofa-framework/sofa/pull/5680)
+- [#5648 [LinearSolver] Untangle linear solver and linear system](https://github.com/sofa-framework/sofa/pull/5648)
+
+
+#### SOFAPYTHON3 PR merged
+- [#528 Fix binding after #5648](https://github.com/sofa-framework/SofaPython3/pull/528)
+- [#541 Add validation for numpy array as return type in AddKToMatrix bindings](https://github.com/sofa-framework/SofaPython3/pull/541)
+
+
+#### BEAMADAPTER PR merged
+- [#206 [MultiAdaptiveBeamMapping] use Link instead of a string to set the controller](https://github.com/sofa-framework/BeamAdapter/pull/206)
+
+
+
+#### SOFA.QT PR merged
+- [#26 Change data field widget so that it is read-only if there is a parent.](https://github.com/sofa-framework/Sofa.Qt/pull/26)
+
+---
+
+
 # 06/11/2025
 
 ### News

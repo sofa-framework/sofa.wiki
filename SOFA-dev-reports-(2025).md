@@ -30,11 +30,11 @@ Suggestion done to reserve, merge and ready
 - [#5784 [Topology] Container for prisms and pyramids](https://github.com/sofa-framework/sofa/pull/5784)
 → ready
 - [#5782 [Visual] Introduce generic visualization of mesh](https://github.com/sofa-framework/sofa/pull/5782)
-Very nice PR. GUI now proposes visualisation option (e.g. adding LineAxis) and also while selecting an object. So a factorization of the drawing code could be done. Enabling the GUI to also draw the FEM but the components are also needed.
+Very nice PR. GUI now proposes visualization option (e.g. adding LineAxis) and also while selecting an object. So a factorization of the drawing code could be done. Enabling the GUI to also draw the FEM but the components are also needed.
 Deprecation if the ForceField doDraw could be done by using this component.
 → wip
 - [#5777 [Simulation] Move all files related to tasks into a dedicated folder](https://github.com/sofa-framework/sofa/pull/5777)
-To avoid loosing history of files, a compat directory is added for the compatibility layer while saving the history. Rework the PR
+To avoid loosing history of files, a "Compat" directory is added for the compatibility layer while saving the history. Rework the PR
 → wip
 - [#5775 [CMake] Use find or fetch mechanism for nlohmann json](https://github.com/sofa-framework/sofa/pull/5775)
 Same as for cxxopts. Might be breaking. Possibly update the expected version

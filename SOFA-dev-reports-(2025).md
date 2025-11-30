@@ -2,6 +2,103 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+
+
+# 20/11/2025
+
+### News
+- 🔥 Next week is the [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025) 🔥
+    - Read the [conference program](https://www.sofa-framework.org/sofa-events/sofa-week-2025/#Symposium)
+    - Discover the [150+ participants](https://www.sofa-framework.org/sofa-events/sofa-week-2025/#Participants)
+    - Read the [STC#20 program](https://www.sofa-framework.org/sofa-events/sofa-week-2025/#STC)
+- Due to SOFA Week, no SOFA dev next week :no_entry: See you at the STC!
+
+
+### Technical discussions
+- CMake presets, need to specify generator for them to show on CMake-GUI 
+    - Tests all use cases (basic user, advanced that want another generator on Cmake-GUI, command line user)
+
+
+### PR review
+#### SOFA PR review
+- [#5789 [Collision.Geometry] Rename \*Model header files to \*CollisionModel](https://github.com/sofa-framework/sofa/pull/5789)
+Compatibility layer, saving the history. Check the install CPack then ready
+→ keep to review
+- [#5788 [Topology.Mapping] Secure pointers access, remove macro and cache Data](https://github.com/sofa-framework/sofa/pull/5788)
+Suggestion done to reserve, merge and ready
+→ ready
+- [#5784 [Topology] Container for prisms and pyramids](https://github.com/sofa-framework/sofa/pull/5784)
+→ ready
+- [#5782 [Visual] Introduce generic visualization of mesh](https://github.com/sofa-framework/sofa/pull/5782)
+Very nice PR. GUI now proposes visualisation option (e.g. adding LineAxis) and also while selecting an object. So a factorization of the drawing code could be done. Enabling the GUI to also draw the FEM but the components are also needed.
+Deprecation if the ForceField doDraw could be done by using this component.
+→ wip
+- [#5777 [Simulation] Move all files related to tasks into a dedicated folder](https://github.com/sofa-framework/sofa/pull/5777)
+To avoid loosing history of files, a compat directory is added for the compatibility layer while saving the history. Rework the PR
+→ wip
+- [#5775 [CMake] Use find or fetch mechanism for nlohmann json](https://github.com/sofa-framework/sofa/pull/5775)
+Same as for cxxopts. Might be breaking. Possibly update the expected version
+→ ready
+- [#5773 [image] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5773)
+Registration of the test should be done within the test itself. Thanks Fred for the push. CGAL seems to be still struggling
+→ wip
+- [#5770 [Visual] Changes trackball to remove precession](https://github.com/sofa-framework/sofa/pull/5770)
+→ ready
+- [#5753 [Core] Search parent in whole map, not only first element](https://github.com/sofa-framework/sofa/pull/5753)
+Comments were added. Linking error on CUDA and one scene test is failing and new review incoming
+→ wip
+- [#5748 [HyperElastic] Add a working version of Ogden's material law](https://github.com/sofa-framework/sofa/pull/5748)
+CUDA and Regression compilation failing
+→ keep to review
+
+
+#### SOFAPYTHON3 PR review
+- [#557 Example of a ForceField implemented with JAX](https://github.com/sofa-framework/SofaPython3/pull/557)
+Scene wasn't working but changes has been made so we need to re test it.
+→ to review
+- [#556 Remove the implementation of getPathName as it is now in Sofa.Core.BaseData](https://github.com/sofa-framework/SofaPython3/pull/556)
+→ ready
+- [#548 [Prefab] Modify generic add to support object creation passing parameter for prefab](https://github.com/sofa-framework/SofaPython3/pull/548)
+Need to be discussed among the Prefab workgroup
+→ remove to-review
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5766 [Collision.Geometry] Rename TriangleOctreeModel to TriangleOctreeCollisionModel](https://github.com/sofa-framework/sofa/pull/5766)
+- [#5722 [BuiltConstraintSolver] Add SVD based regularization strategy](https://github.com/sofa-framework/sofa/pull/5722)
+- [#5783 [MeshTopology] Remove unused accessors for edges, faces, and elements](https://github.com/sofa-framework/sofa/pull/5783)
+- [#5781 [Core] Remove spamming warning](https://github.com/sofa-framework/sofa/pull/5781)
+- [#5779 [Type] Full support of Mat1x1](https://github.com/sofa-framework/sofa/pull/5779)
+- [#5769 [All] Eigen: fix cmake to find Eigen 5 and fix compilation](https://github.com/sofa-framework/sofa/pull/5769)
+- [#5776 [Type] Add symmetric matrix access test](https://github.com/sofa-framework/sofa/pull/5776)
+- [#5755 [SofaCUDA] Link CUDA::cublas to SofaCUDA target](https://github.com/sofa-framework/sofa/pull/5755)
+- [#5752 [FileSystem] Avoid race condition when two scenes try to create config dir in same time](https://github.com/sofa-framework/sofa/pull/5752)
+- [#5749 [Sofa.Simulation] Change event propagation pruning](https://github.com/sofa-framework/sofa/pull/5749)
+- [#5565 [SofaImplicitField] Add FieldToSurfaceMesh component](https://github.com/sofa-framework/sofa/pull/5565)
+
+
+#### SOFAPYTHON3 PR merged
+- [#555 Add Quaternion to python factory](https://github.com/sofa-framework/SofaPython3/pull/555)
+- [#554 Improve error message when the SetDataFromArray does not match](https://github.com/sofa-framework/SofaPython3/pull/554)
+- [#545 Add context manager behavior to Node()](https://github.com/sofa-framework/SofaPython3/pull/545)
+- [#542 Support more types of linear systems](https://github.com/sofa-framework/SofaPython3/pull/542)
+- [#558 add missing required plugin in test](https://github.com/sofa-framework/SofaPython3/pull/558)
+
+
+#### DOC PR merged
+- [#208 Update links for videos](https://github.com/sofa-framework/doc/pull/208)
+
+
+#### SOFAGLFW PR merged
+- [#245 FIX rendering when the FBO contains non-opaque image.](https://github.com/sofa-framework/SofaGLFW/pull/245)
+
+
+
+---
+
 # 13/11/2025
 
 ### News

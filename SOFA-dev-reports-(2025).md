@@ -2,6 +2,112 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 04/12/2025
+
+### News
+- [SOFA Week 2025](https://www.sofa-framework.org/sofa-events/sofa-week-2025) Took place last week
+    - Discover the [150+ participants](https://www.sofa-framework.org/sofa-events/sofa-week-2025/#Participants)
+    - [STC#20](https://www.sofa-framework.org/sofa-events/sofa-week-2025/#STC) led to the definition of a technical roadmap, it will be presented at the next SOFA dev meeting
+    - Still technical issues for online participation: our apologies, new technical infrastructure has been prepared for 2026!
+    - All feedback are most welcome
+
+### Technical discussions
+- Release is coming, the release branch will be frozen by middle of next week. Make sure to milestone all your ongoing PR
+- Interest PR on check dynamic allocation : [Add Realtime Sanitizer (RTsan) support](https://github.com/stack-of-tasks/pinocchio/pull/2809)
+- [#5794 [Core] Start renaming BaseObject to BaseComponent](https://github.com/sofa-framework/sofa/pull/5794)
+    - This renaming comes from the fact that Object is an old nomenclature which is not anymore used in the SOFA lexicography. This corresponds today to a Component
+    - Base inherits from IntrusiveObject, this part should also be considered (Base to rename?). This will be done later
+
+
+### PR review
+#### SOFA PR review
+- [#5807 [Type] Extern template specialization of MatSym](https://github.com/sofa-framework/sofa/pull/5807)
+Here it is important toadd the explicit instantiation to make sure all symbols are compiled. But adding the external symbol will force the compiler to use the binary version of the code and we will loose potential, so we need to benchmark it.
+→ wip
+- [#5806 [Type] Extern template specialization of Vec](https://github.com/sofa-framework/sofa/pull/5806)
+Adding the external symbol will force the compiler to use the binary version of the code and we will loose potential, so we need to benchmark it.
+→ wip
+- [#5805 [gui] Cleaning BaseViewer selection](https://github.com/sofa-framework/sofa/pull/5805)
+Since orange is the color of CollisionModel, we should use another color.
+Suggested color : purple to avoid the current yellow (too hard to see)
+→ keep to review
+- [#5804 [Constraints] Rename PGS into BlockGaussSeidel](https://github.com/sofa-framework/sofa/pull/5804)
+Need to fix the CI, integrate changes and try as many plugins as possible
+→ wip
+- [#5801 [CMake] Define generator in cmake-gui](https://github.com/sofa-framework/sofa/pull/5801)
+Give a try specifying another specific generator (ex MakeFile)
+→ keep to review
+- [#5798 [FileSystem] Add openFileWithDefaultApplication method](https://github.com/sofa-framework/sofa/pull/5798)
+Unsafe call to `std::system` might come from this PR. We would need to add a lot of sinitarizing or reduced right to tthe execution.
+→ wip
+- [#5795 [DrawToolGL] FIX crash related to Frame drawing](https://github.com/sofa-framework/sofa/pull/5795)
+→ ready
+- [#5794 [Core] Start renaming BaseObject to BaseComponent](https://github.com/sofa-framework/sofa/pull/5794)
+PoC, see the above "Technical discussion" comment
+→ keep to review
+- [#5792 [Collision] Add ccd collision detection based on TightInclusion method](https://github.com/sofa-framework/sofa/pull/5792)
+CI fails, need to be fixed. Later optimization will come in future PR.
+→ keep to review
+- [#5791 [PersistentContact] Update the plugin according to SOFA changes](https://github.com/sofa-framework/sofa/pull/5791)
+Merge it then pluginize
+→ ready
+- [#5789 [Collision.Geometry] Rename Model header files to CollisionModel](https://github.com/sofa-framework/sofa/pull/5789)
+Test CPack regarding the Compat folder, moving files
+→ keep to review
+- [#5782 [Visual] Introduce generic visualization of mesh](https://github.com/sofa-framework/sofa/pull/5782)
+CI is failing on CUDA and this PR is milestoned v26.06
+→ wip
+- [#5762 [CI] Add new GitHub-based continuous integration](https://github.com/sofa-framework/sofa/pull/5762)
+:rotating_light: ready to be merged :rotating_light: 
+→ ready
+- [#5757 [Sofa.GUI.Common] Fix the setting of viewer's camera as it is not working properly currently](https://github.com/sofa-framework/sofa/pull/5757)
+→ ready
+- [#5748 [HyperElastic] Add a working version of Ogden's material law](https://github.com/sofa-framework/sofa/pull/5748)
+Unit tests were fixed in the process of factorizing the code. But the factorization is still not perfect. This factorization will be added in another PR.
+→ ready
+- [#5610 [Sofa.Simulation.Graph] Remove DAGSimulation and DAGNode](https://github.com/sofa-framework/sofa/pull/5610)
+CI is failing. The comment "[ci-build]" shoudl be used to test the PR on the CI
+→ wip
+
+
+#### SOFAPYTHON3 PR review
+- [#557 Example of a ForceField implemented with JAX](https://github.com/sofa-framework/SofaPython3/pull/557)
+Let's make sure to try the scene, if it works, PR is ready
+→ keep to review
+
+
+#### BEAMADAPTER PR review
+- [#207 [src] Fix key event behavior to be able to hold key to move faster](https://github.com/sofa-framework/BeamAdapter/pull/207)
+→ ready
+
+
+#### SOFAGLFW PR review
+- [#243  Create a shortcut for scene axis ](https://github.com/sofa-framework/SofaGLFW/pull/243)
+→ wip
+
+
+#### CGALPLUGIN PR review
+- [#40 Fix compilation when not using `image` plugin](https://github.com/sofa-framework/CGALPlugin/pull/40)
+This type of issue should be managed with a dedicated subfolder `image/`. `target_compile_definitions` could be removed since the symbol is already created at `sofa_find_package()`.
+→ keep to review
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5800 [Type] getsub for MatSym](https://github.com/sofa-framework/sofa/pull/5800)
+- [#5777 [Simulation] Move all files related to tasks into a dedicated folder](https://github.com/sofa-framework/sofa/pull/5777)
+- [#5802 [MultiThreading] Missing namespace in extern template instantiation](https://github.com/sofa-framework/sofa/pull/5802)
+- [#5797 [Type] Add determinant for 1x1 matrices](https://github.com/sofa-framework/sofa/pull/5797)
+- [#5796 [Type] Add determinant tests for 2x2 and 3x3 matrices](https://github.com/sofa-framework/sofa/pull/5796)
+
+
+#### CI PR merged
+- [#66 Jenkins gha migration](https://github.com/sofa-framework/ci/pull/66)
+
+
+
+---
+
 
 
 # 20/11/2025

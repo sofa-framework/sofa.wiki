@@ -1,6 +1,106 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+# 11/12/2025
+
+### News
+- Release is coming, the v25.12 branch will be frozen
+    - backport flag is available for PR to be merged for v25.12
+    - breaking PR will be possible to merge starting from Tomorrow
+
+
+### Technical discussions
+- Several test failures are now detected by the GitHub-based CI, a sprint could be organized to fix them
+- METIS compilation fail when building package, warning appeared out of nowhere on CI without any code change with flag -Wall + -Werror. Dirty solution: removed -Wxx flags from compilation. 
+
+
+### PR review
+#### SOFA PR review
+- [#5819 [all] Virtual inheritance of SingleStateAccessor](https://github.com/sofa-framework/sofa/pull/5819)
+Needed when a component inherits from two components, themselves inheriting from SingleStateAccessor. Compilation fails on CUDA
+→ keep to review
+- [#5818 [Helper] Add test with SelectableItem as Data](https://github.com/sofa-framework/sofa/pull/5818)
+→ ready
+- [#5817 [CI] Add timeout option for timeouting scene](https://github.com/sofa-framework/sofa/pull/5817)
+→ wip
+- [#5816 [CI] Fix bad syntax in trigger build script](https://github.com/sofa-framework/sofa/pull/5816)
+→ ready
+- [#5813 [DrawToolGL] Frame: fix crash on macOS](https://github.com/sofa-framework/sofa/pull/5813)
+→ ready
+- [#5811 [all] Deprecate contaminating using declarations of BaseObject](https://github.com/sofa-framework/sofa/pull/5811)
+Would be great to 
+→ ready 
+- [#5810 [GitHub] Update actions: check label and PR age](https://github.com/sofa-framework/sofa/pull/5810)
+→ ready
+- [#5809 [Type] Mimic traits from Mat in MatSym](https://github.com/sofa-framework/sofa/pull/5809)
+→ ready
+- [#5805 [gui] Cleaning BaseViewer selection](https://github.com/sofa-framework/sofa/pull/5805)
+Next step : GLFW should now allow to change the selectionColor
+→ ready
+- [#5804 [Constraints] Rename PGS into BlockGaussSeidel](https://github.com/sofa-framework/sofa/pull/5804)
+→ ready
+- [#5801 [CMake] Define generator in cmake-gui](https://github.com/sofa-framework/sofa/pull/5801)
+To test using a custom generator. If working then ready.
+→ keep to review
+- [#5792 [Collision] Add ccd collision detection based on TightInclusion method](https://github.com/sofa-framework/sofa/pull/5792)
+Wait for the CI, then ready
+→ keep to review
+- [#5782 [Visual] Introduce generic visualization of mesh](https://github.com/sofa-framework/sofa/pull/5782)
+Ongoing resolution by Alex
+→ keep to review
+- [#5663 [ODESolver] Lifecycle v25.12 : disable deprecated data](https://github.com/sofa-framework/sofa/pull/5663)
+→ wip
+
+
+#### SOFAPYTHON3 PR review
+- [#557 Example of a ForceField implemented with JAX](https://github.com/sofa-framework/SofaPython3/pull/557)
+Scene is failing, more testers should assess the PR
+→ keep to review
+
+
+#### SOFAGLFW PR review
+- [#250 Fix warnings](https://github.com/sofa-framework/SofaGLFW/pull/250)
+Take review into account
+→ wip /s
+- [#249 Alternative: Allow shortcut CTRL+O to open file ](https://github.com/sofa-framework/SofaGLFW/pull/249)
+To be tested 
+→ keep to review
+- [#248 Add button to take screenshot](https://github.com/sofa-framework/SofaGLFW/pull/248)
+To be tested
+→ keep to review
+- [#243  Create a shortcut for scene axis ](https://github.com/sofa-framework/SofaGLFW/pull/243)
+To be tested (through the test on 249)
+→ keep to review
+- [#242 Use CTRL for keyboard events](https://github.com/sofa-framework/SofaGLFW/pull/242)
+To be tested (through the test on 249)
+→ keep to review
+
+
+#### CGALPLUGIN PR review
+- [#40 Fix compilation when not using `image` plugin](https://github.com/sofa-framework/CGALPlugin/pull/40)
+→ ready 
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5815 [CI] Fix reboot action](https://github.com/sofa-framework/sofa/pull/5815)
+- [#5812 [CI] Fix default preset to launch unit and regression tests](https://github.com/sofa-framework/sofa/pull/5812)
+- [#5762 [CI] Add new GitHub-based continuous integration](https://github.com/sofa-framework/sofa/pull/5762)
+- [#5795 [DrawToolGL] FIX crash related to Frame drawing](https://github.com/sofa-framework/sofa/pull/5795)
+- [#5791 [PersistentContact] Update the plugin according to SOFA changes](https://github.com/sofa-framework/sofa/pull/5791)
+- [#5789 [Collision.Geometry] Rename *Model header files to *CollisionModel](https://github.com/sofa-framework/sofa/pull/5789)
+- [#5757 [Sofa.GUI.Common] Fix the setting of viewer's camera as it is not working properly currently](https://github.com/sofa-framework/sofa/pull/5757)
+- [#5748 [HyperElastic] Add a working version of Ogden's material law](https://github.com/sofa-framework/sofa/pull/5748)
+
+
+#### BEAMADAPTER PR merged
+- [#207 [BeamAction] Fix key event behavior to be able to hold key to move faster](https://github.com/sofa-framework/BeamAdapter/pull/207)
+
+
+#### REGRESSION PR merged
+- [#87 [Regression] Add reference for scene testing Ogden's model](https://github.com/sofa-framework/Regression/pull/87)
+
+---
 
 # 04/12/2025
 

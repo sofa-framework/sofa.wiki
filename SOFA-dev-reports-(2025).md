@@ -1,6 +1,118 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+# 25/12/2025
+No SOFA dev meeting :christmas_tree: Let's meet next year!
+
+For :two::zero::two::six:, next meeting will be on January 8th :arrow_right: [2026 SOFA dev reports](https://github.com/sofa-framework/sofa/wiki/SOFA-dev-reports-(2026)/)
+
+:gift: :gift_heart: :gift: 
+
+# 18/12/2025
+
+### News
+- [Awards 2026 competition](https://www.sofa-framework.org/sofa-events/sofa-week-2026/awards/) will be open thorough the year!
+- Possible dates for the STC#21 : June 24-26 in Strasbourg
+
+
+### Technical discussions
+- Release branch creation: TODAY
+- Binary release will be done early January
+- Remaining unit tests failing, that will be tackled
+- spdlog could be generalized for message in SOFA, possibly header-only
+
+### PR review
+#### SOFA PR review
+- [#5823 [Node] A node name can now be surrounded by quotation marks ](https://github.com/sofa-framework/sofa/pull/5823)
+Need to change '/' character into another not breaking one like '|'
+→ wip
+- [#5822 [Spring] SpringForceField now handles configuration singularity](https://github.com/sofa-framework/sofa/pull/5822)
+Review comments pending.
+→ keep to review
+- [#5821 [IO] Update MeshVTKLoader so that it can read polydata description of meshes](https://github.com/sofa-framework/sofa/pull/5821)
+Review comments pending. Let's see if tests scene passes and take comment into account
+→ keep to review
+- [#5817 [CI] Deactivate timeouting scene](https://github.com/sofa-framework/sofa/pull/5817)
+Removing the slash "/Component" might help
+→ keep to review
+- [#5663 [ODESolver] Lifecycle v25.12 : disable deprecated data](https://github.com/sofa-framework/sofa/pull/5663)
+Required in v25.12, wait for CI then ready (and merge [#562](https://github.com/sofa-framework/SofaPython3/pull/562) too)
+→ keep to review
+
+
+#### SOFAPYTHON3 PR review
+- [#562 Update advanced_timer.py with comments and fix deprecated data](https://github.com/sofa-framework/SofaPython3/pull/562)
+→ ready
+- [#561 Clean getRecords in Timer module](https://github.com/sofa-framework/SofaPython3/pull/561)
+Review needed here
+→ keep to review
+- [#557 Example of a ForceField implemented with JAX](https://github.com/sofa-framework/SofaPython3/pull/557)
+Still not tested
+→ keep to review
+
+
+#### CI PR review
+- [#76 Update PR label checks for review and ready status](https://github.com/sofa-framework/ci/pull/76)
+→ ready
+
+
+#### SOFAGLFW PR review
+- [#253 [Record] Use rotating PBO to accelerate recording](https://github.com/sofa-framework/SofaGLFW/pull/253)
+Hugo will test the PR (merge after release branch is created)
+→ keep to review
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5835 [Helper] Replace weird implicit cast with an explicit cast](https://github.com/sofa-framework/sofa/pull/5835)
+- [#5834 [BuiltConstraintSolver] Fix for regularization call with empty W and SVD](https://github.com/sofa-framework/sofa/pull/5834)
+- [#5792 [Collision] Add ccd collision detection based on TightInclusion method](https://github.com/sofa-framework/sofa/pull/5792)
+- [#5801 [CMake] Define generator in cmake-gui](https://github.com/sofa-framework/sofa/pull/5801)
+- [#5811 [all] Deprecate contaminating using declarations of BaseObject](https://github.com/sofa-framework/sofa/pull/5811)
+- [#5826 [GUI.Common] Fix OperationFactory::getInstance() on macOS + pixi / conda](https://github.com/sofa-framework/sofa/pull/5826)
+- [#5833 [image] Try fix linking issue](https://github.com/sofa-framework/sofa/pull/5833)
+- [#5830 [image] Remove dependency to Multitreading by modularizing part of the code](https://github.com/sofa-framework/sofa/pull/5830)
+- [#5829 [All] Fix small typos](https://github.com/sofa-framework/sofa/pull/5829)
+- [#5819 [all] Virtual inheritance of SingleStateAccessor](https://github.com/sofa-framework/sofa/pull/5819)
+- [#5804 [Constraints] Rename PGS into BlockGaussSeidel](https://github.com/sofa-framework/sofa/pull/5804)
+- [#5816 [CI] Fix bad syntax in trigger build script](https://github.com/sofa-framework/sofa/pull/5816)
+- [#5813 [DrawToolGL] Frame: fix crash on macOS](https://github.com/sofa-framework/sofa/pull/5813)
+- [#5805 [gui] Cleaning BaseViewer selection](https://github.com/sofa-framework/sofa/pull/5805)
+- [#5818 [Helper] Add test with SelectableItem as Data](https://github.com/sofa-framework/sofa/pull/5818)
+- [#5810 [CI] Update actions: check label and PR age](https://github.com/sofa-framework/sofa/pull/5810)
+- [#5809 [Type] Mimic traits from Mat in MatSym](https://github.com/sofa-framework/sofa/pull/5809)
+
+#### SOFAPYTHON3 PR merged
+- [#559 Add example scene using CCDTightInclusion](https://github.com/sofa-framework/SofaPython3/pull/559)
+- [#560 Apply name changing on code and examples](https://github.com/sofa-framework/SofaPython3/pull/560)
+
+#### BEAMADAPTER PR merged
+- [#208 Apply name changing on code and examples](https://github.com/sofa-framework/BeamAdapter/pull/208)
+
+#### DOC PR merged
+- [#209 Add description for SofaViscoElastic SofatRobots.Inverse](https://github.com/sofa-framework/doc/pull/209)
+
+#### SOFAGLFW PR merged
+- [#251 Update README with video recording dependencies and shortcuts](https://github.com/sofa-framework/SofaGLFW/pull/251)
+- [#249 Alternative: Allow shortcut CTRL+O to open file ](https://github.com/sofa-framework/SofaGLFW/pull/249)
+- [#248 Add button to take screenshot](https://github.com/sofa-framework/SofaGLFW/pull/248)
+- [#243  Create a shortcut for scene axis ](https://github.com/sofa-framework/SofaGLFW/pull/243)
+- [#252 Add display flags menu to the display port parameters](https://github.com/sofa-framework/SofaGLFW/pull/252)
+- [#246 [Record] Add a VideoRecorder using libav (ffmpeg)](https://github.com/sofa-framework/SofaGLFW/pull/246)
+- [#250 Fix warnings](https://github.com/sofa-framework/SofaGLFW/pull/250)
+- [#242 Use CTRL for keyboard events](https://github.com/sofa-framework/SofaGLFW/pull/242)
+
+#### CGALPLUGIN PR merged
+- [#40 Fix compilation when not using `image` plugin](https://github.com/sofa-framework/CGALPlugin/pull/40)
+
+#### SOFASPHFLUID PR merged
+- [#18 Include base class inl](https://github.com/sofa-framework/SofaSphFluid/pull/18)
+
+
+---
+
+
 # 11/12/2025
 
 ### News

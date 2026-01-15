@@ -74,7 +74,7 @@ The issue should now be fixed, let's give a try on v25.12 release (upcoming!)
 
 #### SOFAGLFW PR review
 - [#256 Hide non-public interface](https://github.com/sofa-framework/SofaGLFW/pull/256)
-Signficant refactoring to hide non-public interfaces, which is required for conda. The question of having private and public header on the project and or on the plugins only has been discussed, no agreement has been reached. Symbol export should be investigated.
+Significant refactoring to hide non-public interfaces, which is required for conda. The question of having private and public header on the project and or on the plugins only has been discussed, no agreement has been reached. Symbol export should be investigated.
 → ready
 - [#255 Allow user to close the Selection window](https://github.com/sofa-framework/SofaGLFW/pull/255)
 Paul is tested then ready

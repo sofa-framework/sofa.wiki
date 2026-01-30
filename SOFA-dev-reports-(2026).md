@@ -5,6 +5,108 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 # 22/01/2026
 ### News
 - v25.12 release should come before the end of January !
+
+
+### Technical discussions
+- Issue with Metis (see #[#5878](https://github.com/sofa-framework/sofa/pull/5878)), the binaries are crashing in the Eigen support code for Metis when version is 5.2.1. Full debut mode is not helping analyzing the bug.
+The error stops when simulation speed decreases, thus possibly linked to multithreading. For the release, we suggest to roll-back to 5.1.0. Either the problem is in SOFA else we should signal the issue to mark the Conda package as broken. EigenSimplicialLDLT using Metis is crashing too. This would advocate that since SOFA + Eigen experience the issue, the problem origins in Metis.
+- Blinking [LCPForceFeedback_test #4671](https://github.com/sofa-framework/sofa/issues/4671): rather than deactivating the test, we could investigate the number of iterations computed by the Gauss-Seidel in the LCPForceFeedback and decrease this number (+ update the reference values)
+- [#5882 [FEM.Elastic] Introduce generic element-agnostic elastic FEM force field](https://github.com/sofa-framework/sofa/pull/5882): this comes from the [Elasticity plugin](https://github.com/alxbilger/Elasticity). Linear elasticity is introduced in two different classes : pure linear elasticity and co-rotational elasticity. PR is not finished yet.
+The component agnostic from the type of element is not yet added. Other features like test codes, benchmarks (in C++, in Python), the mass (not necessarily restricting to a tensor mass implementation, approximating non-simplex cases), plasticity are still present in the plugin. 
+
+
+
+### PR review
+#### SOFA PR review
+- [#5889 [Config] CMake: Shallow clone when using the git-fetch mechanism](https://github.com/sofa-framework/sofa/pull/5889)
+A ci-depends-on has been added in the PR description to test
+→ keep to review
+- [#5888  [Lifecycle] v26.06 : SOFA_ATTRIBUTE_DISABLED](https://github.com/sofa-framework/sofa/pull/5888)
+Lifecycle has started, four PRs are open to remove and disable codes
+→ keep to review
+- [#5885 [GitHub] Update install-nix-action to version 31](https://github.com/sofa-framework/sofa/pull/5885)
+New dependencies appeared in SOFA (nholmann_json, tight_inclusion) however tight_inclusion is not yet distributed with Nix.
+→ keep to review
+- [#5883 [script] replace bash script by Python](https://github.com/sofa-framework/sofa/pull/5883)
+Compilation issue, due to "unexpected character"
+→ wip
+- [#5882 [FEM.Elastic] Introduce generic element-agnostic elastic FEM force field](https://github.com/sofa-framework/sofa/pull/5882)
+Need a thorough review from as many people as possible
+→ keep to review
+- [#5880 [CMake] Fix CMake error on already defined Metis target](https://github.com/sofa-framework/sofa/pull/5880)
+Problem faced when compiling with various versions of Metis
+→ ready
+- [#5879 [Tools] Fix windows postinstall](https://github.com/sofa-framework/sofa/pull/5879)
+Under Windows, few people were using the install process outside from the release
+→ ready
+- [#5878 [tools] Remove autoload of Sofa.Metis for windows](https://github.com/sofa-framework/sofa/pull/5878)
+A new PR will be done to change the Metis version
+→ closed
+- [#5877 [Type] Introduce function to compute the determinant of any square matrix](https://github.com/sofa-framework/sofa/pull/5877)
+Pending Paul's implementation
+→ keep to review
+- [#5876 [Type] Remove non-square determinant](https://github.com/sofa-framework/sofa/pull/5876)
+PR is not to merge because since the deprecation layer is not implemented. Later a generic implement would be proposed.
+→ wip
+- [#5875 [Lagrangian.Solver] UnbuiltConstraintSolver: implement hotstart](https://github.com/sofa-framework/sofa/pull/5875)
+Pending reply to reviews
+→ keep to review
+- [#5873 Quick test on current regression on the CI](https://github.com/sofa-framework/sofa/pull/5873)
+This PR is a draft, adding two changes to check if the regressions are well caught. Before this was not caught, [PR#98](https://github.com/sofa-framework/Regression/pull/98) has to be checked, reviewed and merged to fix regressions.
+→ draft
+- [#5857 [helper/system] FileRepository: adds findAllFilesInRepository method](https://github.com/sofa-framework/sofa/pull/5857)
+→ ready
+- [#5841 [Collision] Introduce multi-staged collision pipeline](https://github.com/sofa-framework/sofa/pull/5841)
+Pending Paul's review
+→ keep to review
+- [#5822 [Spring] SpringForceField now handles configuration singularity](https://github.com/sofa-framework/sofa/pull/5822)
+Create test case reproducing the singular configuration. Investigate the role of regParams. Remove magic numbers and make it as data
+→ wip
+- [#5821 [IO] Update MeshVTKLoader so that it can read polydata description of meshes](https://github.com/sofa-framework/sofa/pull/5821)
+PR updated but a mesh would needed to actually test the PR
+→ keep to review
+- [#5383 [MechanicalLoad] Factorize damping forcefields](https://github.com/sofa-framework/sofa/pull/5383)
+Scene tests failing
+→ wip
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5906 [all] Fix some compilation warnings](https://github.com/sofa-framework/sofa/pull/5906)
+- [#5827 [SofaCUDA] Apply new factory registration mechanism](https://github.com/sofa-framework/sofa/pull/5827)
+- [#5897 [StateContainer] Fix warning in MechanicalObjectVOp_test](https://github.com/sofa-framework/sofa/pull/5897)
+- [#5896 [ODESolver] Minor fix warning in NewtonRaphsonSolver_test](https://github.com/sofa-framework/sofa/pull/5896)
+- [#5894 [Core] Fix warning in CollisionModel](https://github.com/sofa-framework/sofa/pull/5894)
+- [#5886 [Mass] Remove wrong URL from doxygen](https://github.com/sofa-framework/sofa/pull/5886)
+- [#5884 [Core] Show closest matches only if any](https://github.com/sofa-framework/sofa/pull/5884)
+- [#5874 [CMake] Bump SOFA version v25.12.00](https://github.com/sofa-framework/sofa/pull/5874)
+- [#5869 [CMake] Remove CGALPlugin from supported plugins](https://github.com/sofa-framework/sofa/pull/5869)
+
+#### SOFAPYTHON3 PR merged
+- [#556 Remove the implementation of getPathName as it is now in Sofa.Core.BaseData](https://github.com/sofa-framework/SofaPython3/pull/556)
+- [#569 Introduce an example of a custom message handler](https://github.com/sofa-framework/SofaPython3/pull/569)
+- [#571 Follow lifecycle v26.06 deprecated header : task](https://github.com/sofa-framework/SofaPython3/pull/571)
+
+#### SOFAGLFW PR merged
+- [#270 Introduce widget for bounding box](https://github.com/sofa-framework/SofaGLFW/pull/270)
+- [#267 Resize the plugins window the first use](https://github.com/sofa-framework/SofaGLFW/pull/267)
+- [#265 Open documentation in context menu](https://github.com/sofa-framework/SofaGLFW/pull/265)
+- [#264 move bool implementation in a dedicated file](https://github.com/sofa-framework/SofaGLFW/pull/264)
+- [#261 Fix ImGui DPI scaling by using DPI-scaled fonts and removing inverse global scaling](https://github.com/sofa-framework/SofaGLFW/pull/261)
+
+#### REGRESSION PR merged
+- [#91 [scripts] Add filter to select scenes for regression detection](https://github.com/sofa-framework/Regression/pull/91)
+- [#90 [scripts] Add description for the input argument](https://github.com/sofa-framework/Regression/pull/90)
+- [#89 [scripts] error message if directory not exist](https://github.com/sofa-framework/Regression/pull/89)
+
+#### SOFAVISCOELASTIC PR merged
+- [#40 Fix a few example scenes](https://github.com/SofaDefrost/SofaViscoElastic/pull/40)
+
+
+---
+
+# 22/01/2026
+### News
+- v25.12 release should come before the end of January !
 - The consortium will take part to a workshop on simulation @ICRA2026, thanks to Ziqiu Zeng at NUS!
 
 ### Technical discussions

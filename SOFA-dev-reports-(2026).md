@@ -4,7 +4,7 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 # 30/01/2026
 ### News
-- Exceptionally the SOFA dev took place on Friday afternoon
+- Exceptionally the SOFA dev meeting took place on Friday afternoon
 - v25.12 release should come before the end of January !
 
 

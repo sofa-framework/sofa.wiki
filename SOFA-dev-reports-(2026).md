@@ -2,6 +2,182 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+
+
+# 05/02/2026
+
+### News
+- Update of the release:
+    - binary created
+    - official publication will be done within the next 48h
+- Presentation of Jupyter Notebook (postponed next week)
+
+### Technical discussions
+- [#5916 CMake & Nix: add tight_inclusion](https://github.com/sofa-framework/sofa/pull/5916)
+    - process to add a rockies dependency (Tight Inclusion)
+    - should be validated by STC
+    - researchers coding, not finished
+    - present in conda but cannot install properly : patch not in upstream
+(divergence between packages)
+    - symptomatic error : know what you miss
+    - define our relationship with the authors
+- An evolution of the process of adding a dependency in the core is needed. To make sure every time a dependency is added we need to make sure every consequences are though of. 
+- target `SofaGTestMain` 
+    - target to be linked against all targets for unit tests
+    - allow to init() and cleanup() before and after all tests
+    - install is not done usually since we do not distribute it
+- libraries targets sorted in a folder `⁨libraries`⁩despite the command`set_target_properties(${PROJECT_NAME} PROPERTIES FOLDER Sofa.Framework)`
+    - command `Sofa.Framework` is useless : two contradictory intentions sofa_add_* (module/library/plugin) will do the sort, Sofa.Component will overwrite to sort into a `Sofa.Component` folder
+    - clarify this later 
+- [#5891 [Core] BaseObject: remove components from the slave list](https://github.com/sofa-framework/sofa/pull/5891)
+    -  if a component is overriding this function and not calling `super::cleanup()`
+    -  the template method pattern would solve this
+- [#573 [Controller] POC: overall speedup](https://github.com/sofa-framework/SofaPython3/pull/573)
+    - We could have a review from Damien
+    - Need to take a dynamic change of the method into account (see pr comment) 
+- [#5938 [Type] Default constructor zero-initialized](https://github.com/sofa-framework/sofa/pull/5938)
+    - we had a component if not initialized (with no_init). This has been changed since [#4396](https://github.com/sofa-framework/sofa/pull/4396)
+    - this went un-noticed due to the compilers we use
+    - we should initialize to zero by default, explicitly
+
+
+### PR review
+#### SOFA PR review
+- [#5916 CMake & Nix: add tight_inclusion](https://github.com/sofa-framework/sofa/pull/5916)
+→ ready
+- [#5911 [Ordering] Remove deprecated 'ordering' datafield](https://github.com/sofa-framework/sofa/pull/5911)
+Scene tests are falling
+→ wip 
+- [#5909 [Type] Mat: add unit tests and fix isDiagonal()](https://github.com/sofa-framework/sofa/pull/5909)
+→ ready
+- [#5908 [Collision.Geometry] Use StateAccessor and Topology accessor](https://github.com/sofa-framework/sofa/pull/5908)
+Need time to fix it
+→ keep to review
+- [#5907 [Type] Array/Vec: small refresh for modern C++](https://github.com/sofa-framework/sofa/pull/5907)
+Remove stl version of inner product and accumulate because of a slow down in debug debug + add a comment
+→ keep to review
+- [#5905 [Lifecycle] v26.06 : SOFA_HEADER_DEPRECATED](https://github.com/sofa-framework/sofa/pull/5905)
+Need to fix compilation
+→ wip
+- [#5904 [All] Security : memory management, destructors and al](https://github.com/sofa-framework/sofa/pull/5904)
+→ ready
+- [#5903 [All] Security : nullptr checks](https://github.com/sofa-framework/sofa/pull/5903)
+→ ready
+- [#5902 [All] Security: unsafe string operations](https://github.com/sofa-framework/sofa/pull/5902)
+→ ready
+- [#5901 [All] Security: fix overflows](https://github.com/sofa-framework/sofa/pull/5901)
+Remove wouldOverflowCompliance and use the hardening method
+→ ready
+- [#5899 [Lifecycle] v26.06 : SOFA_ATTRIBUTE_DEPRECATED ](https://github.com/sofa-framework/sofa/pull/5899)
+SoftRobots.Inverse needs an update
+→ keep to review
+- [#5898  [all] Clean uncovered lifecycle codes](https://github.com/sofa-framework/sofa/pull/5898)
+→ ready
+- [#5895 [Spring] Add empty buildStiffnessMatrix in JointSpringForceField](https://github.com/sofa-framework/sofa/pull/5895)
+Superseed by #5936
+→ close
+- [#5891 [Core] BaseObject: remove components from the slave list](https://github.com/sofa-framework/sofa/pull/5891)
+see technical discussions 
+→ ready
+- [#5889 [Config] CMake: Shallow clone when using the git-fetch mechanism](https://github.com/sofa-framework/sofa/pull/5889)
+→ ready
+- [#5888  [Lifecycle] v26.06 : SOFA_ATTRIBUTE_DISABLED](https://github.com/sofa-framework/sofa/pull/5888)
+Take remarks into account then ready 
+→ keep to review
+- [#5885 [GitHub] Update install-nix-action to version 31](https://github.com/sofa-framework/sofa/pull/5885)
+Merge 5916 then this one if nix green
+→ keep to review
+- [#5883 [script] replace bash script by Python](https://github.com/sofa-framework/sofa/pull/5883)
+→ ready
+- [#5877 [Type] Introduce function to compute the determinant of any square matrix](https://github.com/sofa-framework/sofa/pull/5877)
+→ keep to review
+- [#5873 Quick test on current regression on the CI](https://github.com/sofa-framework/sofa/pull/5873)
+Would be a real plus to detect / warn when a test reference is not found
+→ closed
+- [#5841 [Collision] Introduce multi-staged collision pipeline](https://github.com/sofa-framework/sofa/pull/5841)
+→ ready
+- [#5821 [IO] Update MeshVTKLoader so that it can read polydata description of meshes](https://github.com/sofa-framework/sofa/pull/5821)
+Waiting for a mesh to test
+→ wip
+
+#### SOFAPYTHON3 PR review
+- [#557 Example of a ForceField implemented with JAX](https://github.com/sofa-framework/SofaPython3/pull/557)
+Another try should be done
+→ keep to review
+
+#### SOFAGLFW PR review
+- [#269 Fix crashes when changing Mouse operation](https://github.com/sofa-framework/SofaGLFW/pull/269)
+Paul will test, then ready
+→ keep to review
+- [#266 Show more information about SOFA](https://github.com/sofa-framework/SofaGLFW/pull/266)
+→ ready
+
+#### REGRESSION PR review
+- [#99 [scripts] Fix recursive node parsing was forgetting root and add option to test if mechanicalObject is mapped ](https://github.com/sofa-framework/Regression/pull/99)
+Difference between current regression and new one with a error of 10^-7 with a threshold if 10^-8. Using json has been finally selected, versatile
+→ keep to review
+- [#98 [refs] rename all references files with new default name](https://github.com/sofa-framework/Regression/pull/98)
+→ ready
+
+#### SOFA.QT PR review
+- [#29 Follow lifecycle #5905](https://github.com/sofa-framework/Sofa.Qt/pull/29)
+→ ready
+- [#28 Follow lifecycle for isNegligible function](https://github.com/sofa-framework/Sofa.Qt/pull/28)
+→ ready
+
+#### SOFTROBOTS.INVERSE PR review
+- [#79 [extlibs] fixes qpOASES libs conflict](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/79)
+Integration of changes from the original repository of qpOASES. The use of the same BLAS version could also be an option. The use of ProxSuite could be the next way to go. Could be discussed at the next STC.
+→ ready
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5924 [Helper] Match ubuntu implementation of create dir for Windows](https://github.com/sofa-framework/sofa/pull/5924)
+- [#5926 [Type] Deprecated determinant for non-square matrices](https://github.com/sofa-framework/sofa/pull/5926)
+- [#5919 [Elastic] Load required plugin in test](https://github.com/sofa-framework/sofa/pull/5919)
+- [#5906 [all] Fix some compilation warnings](https://github.com/sofa-framework/sofa/pull/5906)
+- [#5900 [All] Security: malloc checks](https://github.com/sofa-framework/sofa/pull/5900)
+- [#5880 [CMake] Fix cmake error on already defined metis target](https://github.com/sofa-framework/sofa/pull/5880)
+- [#5879 [Tools] Fix windows postinstall](https://github.com/sofa-framework/sofa/pull/5879)
+- [#5871 [Lagrangian.Solver] UnbuiltConstraintSolver: Fix resetForUnbuiltResolution (constraint re-ordering)](https://github.com/sofa-framework/sofa/pull/5871)
+- [#5857 [helper/system] FileRepository: adds findAllFilesInRepository method](https://github.com/sofa-framework/sofa/pull/5857)
+- [#5923 [SofaMatrix] Rollback to metis 5.1.0](https://github.com/sofa-framework/sofa/pull/5923)
+- [#5927 [v25.12] Add changelog](https://github.com/sofa-framework/sofa/pull/5927)
+
+#### SOFAPYTHON3 PR merged
+- [#575 include `sofa/core/fwd.h` instead of the forward declaration](https://github.com/sofa-framework/SofaPython3/pull/575)
+- [#574 [Example] MessageHandler: fix mixed-up quote/doublequote](https://github.com/sofa-framework/SofaPython3/pull/574)
+- [#566 Generalize use of initRoot](https://github.com/sofa-framework/SofaPython3/pull/566)
+- [#556 Remove the implementation of getPathName as it is now in Sofa.Core.BaseData](https://github.com/sofa-framework/SofaPython3/pull/556)
+- [#569 Introduce an example of a custom message handler](https://github.com/sofa-framework/SofaPython3/pull/569)
+- [#571 Follow lifecycle v26.06 deprecated header : task](https://github.com/sofa-framework/SofaPython3/pull/571)
+
+#### BEAMADAPTER PR merged
+- [#213 Add missing required plugin](https://github.com/sofa-framework/BeamAdapter/pull/213)
+
+#### SOFAGLFW PR merged
+- [#271 Remove some compilation warnings](https://github.com/sofa-framework/SofaGLFW/pull/271)
+- [#270 Introduce widget for bounding box](https://github.com/sofa-framework/SofaGLFW/pull/270)
+- [#267 Resize the plugins window the first use](https://github.com/sofa-framework/SofaGLFW/pull/267)
+- [#265 Open documentation in context menu](https://github.com/sofa-framework/SofaGLFW/pull/265)
+- [#264 move bool implementation in a dedicated file](https://github.com/sofa-framework/SofaGLFW/pull/264)
+
+#### REGRESSION PR merged
+- [#97 [scripts] Fix support of REGRESSION_DIR env variable](https://github.com/sofa-framework/Regression/pull/97)
+- [#88 [scripts] Add option to display reference state along the simulation to visually compare them](https://github.com/sofa-framework/Regression/pull/88)
+- [#91 [scripts] Add filter to select scenes for regression detection](https://github.com/sofa-framework/Regression/pull/91)
+
+#### SOFA.METIS PR merged
+- [#18 Rollback to metis 5.1.0](https://github.com/sofa-framework/Sofa.Metis/pull/18)
+
+#### SOFTROBOTS PR merged
+- [#340 feat(constraint): Improve SurfacePressureConstraint logic and fix bug](https://github.com/SofaDefrost/SoftRobots/pull/340)
+
+#### SOFAVISCOELASTIC PR merged
+- [#40 Fix a few example scenes](https://github.com/SofaDefrost/SofaViscoElastic/pull/40)
+
+---
+
 # 30/01/2026
 ### News
 - Exceptionally the SOFA dev meeting took place on Friday afternoon

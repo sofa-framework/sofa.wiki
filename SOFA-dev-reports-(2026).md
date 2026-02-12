@@ -2,8 +2,124 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 12/02/2026
+
+### News
+- Update about TIRREX
+    - sofa-core library is now officially on the conda forge
+    - Another PR is pending on conda forge since :christmas_tree:
+    - RigidBodyDynamics plugin with a robotic hand
+    - Pixi CI
+- Starting discussion about mapped mapped
+- Presentation of Jupyter Notebook
+    - powerful tool to lean/teach SOFA
+    - work of an intern extended by Alex
+    - tests are added to check the notebook
+    - it would be nice to get an online version (using notebook.link from QwantStack or mybinder.org) avoiding installing SOFA. The solution using notebook.link requires a web-assembly compilation for this.
 
 
+### PR review
+#### SOFAPYTHON3 PR review
+- [#579 fix wrong parameter order in addDForce and addKToMatrix](https://github.com/sofa-framework/SofaPython3/pull/579)
+→ ready
+- [#578 Add bindings for prism and pyramid topology functions](https://github.com/sofa-framework/SofaPython3/pull/578)
+→ ready
+- [#577 ordering field is deprecated, use NaturalOrderingMethod instead](https://github.com/sofa-framework/SofaPython3/pull/577)
+Modify scene to follow depreciation
+→ ready 
+- [#576 Redirect SOFA logs to Python's sys.stdout using a custom PythonMessageHandler](https://github.com/sofa-framework/SofaPython3/pull/576)
+This could have be implemented in the `__init__` of the module SofaRuntime for instance. Could be done in another PR.
+→ ready
+- [#573 [Controller] POC: overall speedup](https://github.com/sofa-framework/SofaPython3/pull/573)
+New changes made by Fred. Pending Damien's review, then ready
+→ keep to review
+- [#572 Update cachix/install-nix-action to version 31](https://github.com/sofa-framework/SofaPython3/pull/572)
+Changing version made the nix ci crash. 
+→ wip
+- [#567 Add python modules that uses the CGAL binding ](https://github.com/sofa-framework/SofaPython3/pull/567)
+→ ready
+- [#561 Clean getRecords in Timer module](https://github.com/sofa-framework/SofaPython3/pull/561)
+→ ready
+- [#557 Example of a ForceField implemented with JAX](https://github.com/sofa-framework/SofaPython3/pull/557)
+If working as expected, let's get this merged. Examples of ForceFields are not extensive enough, we should work on this. Alex is working on a 
+→ keep to review
+
+#### BEAMADAPTER PR review
+- [#214 [ci] Fix Regression url zip for other releases, not on master](https://github.com/sofa-framework/BeamAdapter/pull/214)
+CI is broken because of last commit
+→ wip
+- [#212 [mapping] BeamProjectionDifferenceMultiMapping: new feature and refactoring](https://github.com/sofa-framework/BeamAdapter/pull/212)
+Need real review during next week
+→ keep to review
+
+#### SOFAGLFW PR review
+- [#269 Fix crashes when changing Mouse operation](https://github.com/sofa-framework/SofaGLFW/pull/269)
+Need to test if value entered are kept even without the static value
+→ keep to review
+
+#### REGRESSION PR review
+- [#100 [scripts] Just add some color in the logs to highlight errors](https://github.com/sofa-framework/Regression/pull/100)
+Need real review during next week
+→ keep to review
+- [#93 [scripts] Add option to load and compare old regression files](https://github.com/sofa-framework/Regression/pull/93)
+Need real review during next week
+→ keep to review
+- [#92 [scripts] Update SofaRegressionProgram to support both JSON and CSV format](https://github.com/sofa-framework/Regression/pull/92)
+Need real review during next week
+→ keep to review
+
+#### SOFA.QT PR review
+- [#30 include `sofa/core/fwd.h` instead of the forward declaration](https://github.com/sofa-framework/Sofa.Qt/pull/30)
+→ ready
+
+#### SOFTROBOTS PR review
+- [#344 [behavior] Rename epsilon by energyWeight](https://github.com/SofaDefrost/SoftRobots/pull/344)
+Wait for [#77](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/77)
+→ keep to review
+
+#### SOFTROBOTS.INVERSE PR review
+- [#77 [solver-constraint] Rename epsilon by energyWeight](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/77)
+Should rather use an homogeneous way to manage the lifecycle in all codes. Avoid the boiler plate code in the init. Paul will test this PR soon with his new sofa-test-action.
+Olivier will also take a look at the failing conda CI and update it with Pixi
+→ keep to review
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5945 [Simulation.Core] use `getNodeObjects` for cleaner iteration over objects](https://github.com/sofa-framework/sofa/pull/5945)
+- [#5877 [Type] Introduce function to compute the determinant of any square matrix](https://github.com/sofa-framework/sofa/pull/5877)
+- [#5940 [Type] Add unit tests for matrix default constructors](https://github.com/sofa-framework/sofa/pull/5940)
+- [#5932 [Framework] remove virtual keyword for final classes](https://github.com/sofa-framework/sofa/pull/5932)
+- [#5909 [Type] Mat: add unit tests and fix isDiagonal()](https://github.com/sofa-framework/sofa/pull/5909)
+- [#5903 [All] Security : nullptr checks](https://github.com/sofa-framework/sofa/pull/5903)
+- [#5901 [all] Security: fix overflows](https://github.com/sofa-framework/sofa/pull/5901)
+- [#5891 [Core] BaseObject: remove components from the slave list](https://github.com/sofa-framework/sofa/pull/5891)
+- [#5889 [Config] CMake: Shallow clone when using the git-fetch mechanism](https://github.com/sofa-framework/sofa/pull/5889)
+- [#5898  [all] Clean uncovered lifecycle codes](https://github.com/sofa-framework/sofa/pull/5898)
+- [#5892 [Lifecycle] v26.06 : SOFA_HEADER_DISABLED](https://github.com/sofa-framework/sofa/pull/5892)
+- [#5883 [script] replace bash script by Python](https://github.com/sofa-framework/sofa/pull/5883)
+- [#5841 [Collision] Introduce multi-staged collision pipeline](https://github.com/sofa-framework/sofa/pull/5841)
+- [#5916 CMake & Nix: add tight_inclusion](https://github.com/sofa-framework/sofa/pull/5916)
+
+#### SOFAGLFW PR merged
+- [#266 Show more information about SOFA](https://github.com/sofa-framework/SofaGLFW/pull/266)
+
+#### REGRESSION PR merged
+- [#99 [scripts] Fix recursive node parsing was forgetting root and add option to test if MechanicalObject is mapped ](https://github.com/sofa-framework/Regression/pull/99)
+- [#98 [refs] rename all references files with new default name](https://github.com/sofa-framework/Regression/pull/98)
+- [#96 [References] Add CompositeCollisionPipeline scenes](https://github.com/sofa-framework/Regression/pull/96)
+
+#### SOFA.QT PR merged
+- [#28 Follow lifecycle for isNegligible function](https://github.com/sofa-framework/Sofa.Qt/pull/28)
+- [#29 Follow lifecycle #5905](https://github.com/sofa-framework/Sofa.Qt/pull/29)
+
+#### SOFTROBOTS.INVERSE PR merged
+- [#79 [extlibs] fixes qpOASES libs conflict](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/79)
+
+#### SOFAVISCOELASTIC PR merged
+- [#41 Update package name in binding macro](https://github.com/SofaDefrost/SofaViscoElastic/pull/41)
+
+
+---
 # 05/02/2026
 
 ### News

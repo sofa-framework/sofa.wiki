@@ -2,6 +2,161 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 19/02/2026
+### News
+- The [sofa-test-action](https://github.com/sofa-framework/sofa-test-action/tree/v1.0) is now ready to be used/tested on your plugin CI. It is a reusable action that launches unit tests, scene tests and regression tests directly on your plugin for master commits and every PRs. It works on Ubuntu, MacOS and Windows. Here is an example PR adding the test to BeamAdapter : https://github.com/sofa-framework/BeamAdapter/pull/216
+→ Don't hesitate to try it out and give feedback ! 
+
+### PR review
+#### SOFA PR review
+- [#5953 [HyperElastic] Enable the SelfAdjointEigenSolver in Ogden ](https://github.com/sofa-framework/sofa/pull/5953)
+Let's update the regression tests
+→ keep to review
+- [#5952 [Mapping] Introduce SubsetTopologicalMultiMapping with multiple topology inputs and one output](https://github.com/sofa-framework/sofa/pull/5952)
+Adding regression test is required + need a review from Alex
+→ keep to review
+- [#5948 [Topology.Mapping] Support MeshTopology as output in Tetra2TriangleTopologicalMapping](https://github.com/sofa-framework/sofa/pull/5948)
+Let's wait from IT3D's reviews
+→ keep to review
+- [#5947 [Topology.Mapping] Refactor Hexa2TetraTopologicalMapping to support MeshTopology output](https://github.com/sofa-framework/sofa/pull/5947)
+Let's wait from IT3D's reviews
+→ keep to review
+- [#5946 [Topology] Add support for adding prism and pyramid elements in MeshTopology](https://github.com/sofa-framework/sofa/pull/5946)
+Let's wait from IT3D's reviews
+→ keep t o review
+- [#5944 [Nix] Update cachix/install-nix-action version to v31](https://github.com/sofa-framework/sofa/pull/5944)
+Nix is failing. Maybe a rebase after the merge of #5885 might fix
+→ wip
+- [#5943 [Mapping] Fix rigid mapping init ](https://github.com/sofa-framework/sofa/pull/5943)
+Let's wait for the CI 
+→ then ready
+- [#5942 [Collision] CompositeCollisionPipeline: add bwdInit for subcollision pipelines](https://github.com/sofa-framework/sofa/pull/5942)
+Let's waut for the CI 
+→ then ready
+- [#5939 [Type] Initialize Mat and Vec with random values](https://github.com/sofa-framework/sofa/pull/5939)
+→ closed
+- [#5938 [Type] Default constructor zero-initialized](https://github.com/sofa-framework/sofa/pull/5938)
+Let's wait for the regression tests.
+→ then ready
+- [#5937 [LinearSolver] Add unit test for SparseLDLLinearSolver](https://github.com/sofa-framework/sofa/pull/5937)
+Take comment into acocunt
+→ wip
+- [#5936 [SpringForceField] Add stiffness matrix computation to JointSpringForceField](https://github.com/sofa-framework/sofa/pull/5936)
+Need more review for next meeting
+→ keep to review
+- [#5935 [Constraint] Improve initialization and state validation in StopperLagrangianConstraint](https://github.com/sofa-framework/sofa/pull/5935)
+Finish discussion
+→ keep to review
+- [#5934 [Core] Rename BaseObject to BaseComponent](https://github.com/sofa-framework/sofa/pull/5934)
+→ ready
+- [#5928 [Project] Start dev phase v26.06](https://github.com/sofa-framework/sofa/pull/5928)
+→ ready
+- [#5921 [Type] Mat: better cache locality for operator*(Mat)](https://github.com/sofa-framework/sofa/pull/5921)
+→ ready
+- [#5920 [Mass] Add unit test framework and tests for Mass components](https://github.com/sofa-framework/sofa/pull/5920)
+Need to fix crash on Ubuntu
+→ wip
+- [#5918 [Testing] Modularize functions in ForceFieldTestCreation and add test of buildStiffnessMatrix](https://github.com/sofa-framework/sofa/pull/5918)
+Wait for more reviews
+→ keep to review
+- [#5917 [Type] Fix type conversion in RGBAColor](https://github.com/sofa-framework/sofa/pull/5917)
+Fixes compilaiton on Windows but crashes on unix. 
+→ wip
+- [#5915 [Config] Runs clang-tidy on specific targets during the build](https://github.com/sofa-framework/sofa/pull/5915)
+Take comment into account
+→ keep to review
+- [#5914  [Config] Introduce CMake function to treat compilation warnings as errors](https://github.com/sofa-framework/sofa/pull/5914)
+This has been broken by anopther PR.
+→ wip
+- [#5907 [Type] Array/Vec: small refresh for modern C++](https://github.com/sofa-framework/sofa/pull/5907)
+→ ready
+- [#5905 [Lifecycle] v26.06 : SOFA_HEADER_DEPRECATED](https://github.com/sofa-framework/sofa/pull/5905)
+Need to fix Qt compilation
+→ wip
+- [#5899 [Lifecycle] v26.06 : SOFA_ATTRIBUTE_DEPRECATED ](https://github.com/sofa-framework/sofa/pull/5899)
+A PR on at least SoftRobots.Inverse is needed (some other plugins might fail)
+→ wip 
+- [#5885 [GitHub] Update install-nix-action to version 31](https://github.com/sofa-framework/sofa/pull/5885)
+It fixes NIX so let's merge this
+→ ready
+- [#5882 [FEM.Elastic] Introduce generic element-agnostic elastic FEM force field](https://github.com/sofa-framework/sofa/pull/5882)
+Take review into account
+→ keep to review
+
+#### SOFAPYTHON3 PR review
+- [#581 [CMake] Multi-Config: Avoid creating configuration-related folders for the python packages when building](https://github.com/sofa-framework/SofaPython3/pull/581)
+Let's wait for Alex to test this PR on Windows and see if it still fits him.
+→ keep to review
+- [#573 [Controller] POC: overall speedup](https://github.com/sofa-framework/SofaPython3/pull/573)
+Wait for Damien's review
+→ keep to review
+- [#572 Update cachix/install-nix-action to version 31](https://github.com/sofa-framework/SofaPython3/pull/572)
+Nix still failing. We might need to relaunch it after the PR on SOFA has been merged. 
+→ keep to review
+- [#570 [RPyC] Add new exposed methods to SOFA server](https://github.com/sofa-framework/SofaPython3/pull/570)
+Wait for Damien's review
+→ keep to review
+- [#567 Add python modules that uses the CGAL binding ](https://github.com/sofa-framework/SofaPython3/pull/567)
+→ ready
+- [#557 Example of a ForceField implemented with JAX](https://github.com/sofa-framework/SofaPython3/pull/557)
+Hugo need to double ckeck with Léo
+→ keep to review
+
+#### BEAMADAPTER PR review
+- [#216 Use sofa-test-action ](https://github.com/sofa-framework/BeamAdapter/pull/216)
+→ ready
+- [#215 [All] Lifecycle for v26.06](https://github.com/sofa-framework/BeamAdapter/pull/215)
+→ ready
+- [#214 [ci] Fix Regression url zip for other releases, not on master](https://github.com/sofa-framework/BeamAdapter/pull/214)
+→ close
+- [#212 [mapping] BeamProjectionDifferenceMultiMapping: new feature and refactoring](https://github.com/sofa-framework/BeamAdapter/pull/212)
+We should add either a description of the object in C++ or an example scene. 
+→ ready
+
+#### SOFAGLFW PR review
+- [#273 [SofaGLFW] Add FPS in the title bar](https://github.com/sofa-framework/SofaGLFW/pull/273)
+30% Overhead using imgui instead of GLFW for the default scene (more for some other), wait for the screenshot 
+→ then ready
+- [#272 [Dependency] NFD: use the alias for nfd only if it exists](https://github.com/sofa-framework/SofaGLFW/pull/272)
+→ ready
+- [#269 Fix crashes when changing Mouse operation](https://github.com/sofa-framework/SofaGLFW/pull/269)
+Let's try it.
+→ keep to review
+
+#### REGRESSION PR review
+- [#100 [scripts] Just add some color in the logs to highlight errors](https://github.com/sofa-framework/Regression/pull/100)
+wait for comment to be taken into account
+→ keep to review
+- [#93 [scripts] Add option to load and compare old regression files](https://github.com/sofa-framework/Regression/pull/93)
+→ ready
+- [#92 [scripts] Update SofaRegressionProgram to support both JSON and CSV format](https://github.com/sofa-framework/Regression/pull/92)
+→ ready
+
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5925 [Mass] Fix kinetic energy in MeshMatrixMass when lumped](https://github.com/sofa-framework/sofa/pull/5925)
+- [#5913 [Config] Enable W4 option for MSVC](https://github.com/sofa-framework/sofa/pull/5913)
+- [#5911 [Ordering] Remove deprecated 'ordering' datafield](https://github.com/sofa-framework/sofa/pull/5911)
+- [#5910 [CI] Add action to trigger conda packages "nightly" builds](https://github.com/sofa-framework/sofa/pull/5910)
+- [#5929 [Helper] FileSystem::createDirectory:  fix missing return warning](https://github.com/sofa-framework/sofa/pull/5929)
+- [#5931 [Framework] BaseMatrix:: Remove warnings about overloaded-virtual about add()](https://github.com/sofa-framework/sofa/pull/5931)
+- [#5888  [Lifecycle] v26.06 : SOFA_ATTRIBUTE_DISABLED](https://github.com/sofa-framework/sofa/pull/5888)
+
+#### SOFAPYTHON3 PR merged
+- [#579 fix wrong parameter order in addDForce and addKToMatrix](https://github.com/sofa-framework/SofaPython3/pull/579)
+- [#578 Add bindings for prism and pyramid topology functions](https://github.com/sofa-framework/SofaPython3/pull/578)
+- [#577 ordering field is deprecated, use NaturalOrderingMethod instead](https://github.com/sofa-framework/SofaPython3/pull/577)
+- [#576 Redirect SOFA logs to Python's sys.stdout using a custom PythonMessageHandler](https://github.com/sofa-framework/SofaPython3/pull/576)
+- [#561 Clean getRecords in Timer module](https://github.com/sofa-framework/SofaPython3/pull/561)
+
+#### SOFA.QT PR merged
+- [#30 include `sofa/core/fwd.h` instead of the forward declaration](https://github.com/sofa-framework/Sofa.Qt/pull/30)
+
+---
+
 # 12/02/2026
 
 ### News

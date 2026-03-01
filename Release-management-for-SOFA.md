@@ -1,3 +1,7 @@
+For next release:
+- flag to identify AI-aided PR (see contributing)
+
+---
 Steps to follow for a bi-annual SOFA release (here v2X.XX):
 
 * [ ] Make sure all PR have milestones ([backport-todo](https://github.com/sofa-framework/sofa/pulls?q=is%3Aopen+is%3Apr+label%3A%22pr%3A+backport+todo%22) + [no milestone](https://github.com/sofa-framework/sofa/pulls?q=is%3Aopen+is%3Apr+no%3Amilestone))

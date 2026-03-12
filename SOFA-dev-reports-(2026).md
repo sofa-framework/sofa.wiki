@@ -42,7 +42,7 @@ Let's wait for scene and regression tests, and better reviews
 - [#5979 [Helper] Add `getName` method to all `MessageHandler` implementations and update related tests](https://github.com/sofa-framework/sofa/pull/5979)
 → keep to review
 - [#5978 [Helper] Replace console message handler instantiation with singleton usage](https://github.com/sofa-framework/sofa/pull/5978)
-This pr uses a singleton to avoid memory leak. Let's launch the scne tests to see if debug info are well outputed.
+This pr uses a singleton to avoid memory leak. Let's launch the scene tests to see if debug info are well output.
 → keep to review
 - [#5976 [Visual] Scene center and radius are not longer cached](https://github.com/sofa-framework/sofa/pull/5976)
 → ready

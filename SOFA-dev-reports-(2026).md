@@ -119,7 +119,7 @@ Related to a SOFA PR
 This PR comes from testing the nodebook in a python context (using `with`). In the notebook, `SofaRuntime.init()` clears all message handlers while one is being used when opening the context. SOFA and Python are both singleton and SofaRuntime behavior interferes with the messages. Work around is using the logs from the Python environment.
 → close
 - [#588 Introduce bindings for MessageDispatcher](https://github.com/sofa-framework/SofaPython3/pull/588)
-One conflict. The naming should be updated accordingly to surrent convention. 
+One conflict. The naming should be updated accordingly to current convention. 
 → wip
 - [#585 Fix rightBeforeLoadingScene method overloading](https://github.com/sofa-framework/SofaPython3/pull/585)
 SofaTestAction will be firstly configured and then this PR will be merged

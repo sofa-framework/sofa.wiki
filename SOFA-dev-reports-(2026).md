@@ -2,6 +2,169 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 19/03/2026
+### News
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+- Pixi infrastructure is now officially supported ! Since the merge of [#5252](https://github.com/sofa-framework/sofa/pull/5252), you can download and build sofa in only three steps without any environment installation : 
+  1. Clone SOFA : https://github.com/sofa-framework/sofa
+  2. Install pixi : https://pixi.prefix.dev/latest/installation/
+  3. Launch the build : run `pixi run -e supported-plugins build` in the sofa source folder
+
+
+### Technical discussions
+- [#6025 [SceneChecking] Introduce SceneCheckSpecialCharacters](https://github.com/sofa-framework/sofa/pull/6025)
+Special characters in object names break links paths. This scene checker ensure that those characters are tracked and warning displayed. PR [#6026 [Simulation.Core] Refactor logic of loading a plugin from a RequiredPlugin name] tries to automatise the required plugins case where the name is used intead of another data. But we really should disable this feature. A compatibility layer will be added by Alex. 
+- [#6031 [Tracy] Fix compilation when enabling Tracy](https://github.com/sofa-framework/sofa/pull/6031)
+A PR broke the compilation of SOFA with Tracy because it uses a dynamic name when Tracy expects `constexpr`. To fix this a new PR introduced a new set of macro enabling this. It works with Tracy now, but the issue is that still, the CI will not see when it is not used for future dev. [#6036](https://github.com/sofa-framework/sofa/pull/6036) introduced a compile time check so that in the future we will track those errors. 
+- Question about dropping explicit solvers. 
+They are a good entry point for ODE solvers in term of learning and also for testing dev. It might even be relevant for multiphysics simulations.
+
+
+### PR review
+#### SOFA PR review
+- [#6036 [Helper] ScopedAdvancedTimer: add a compile-time check on string argument in macros](https://github.com/sofa-framework/sofa/pull/6036)
+→ ready
+- [#6035 [Type] vector: Fix warning(error) about implicit cast of long into int](https://github.com/sofa-framework/sofa/pull/6035)
+→ ready
+- [#6033 [Mapping.Linear] Add applyJT for matrices for IdentityMultiMapping](https://github.com/sofa-framework/sofa/pull/6033)
+Wanted to check for mapped mass under multimapping that those masses are correctyly transfered to the main DOFS. It was actually not working because of a lack of API inmplementation in the IdentityMultimapping. Need reviews. 
+→ keep to review
+- [#6032 [Core] Introduce WriteAccessor move constructor](https://github.com/sofa-framework/sofa/pull/6032)
+Add tests to clarify what appends when the write accessor is moved
+→ then ready
+- [#6030 [Type] Quat: factorize matrix code](https://github.com/sofa-framework/sofa/pull/6030)
+It might be good at one point to simplify this API and give correct names. To deprecate it we could add a warning when using this matrix.
+→ ready
+- [#6029 [Core] Fix MeshLoader parse method when calling super method](https://github.com/sofa-framework/sofa/pull/6029)
+→ ready
+- [#6026 [Simulation.Core] Refactor logic of loading a plugin from a RequiredPlugin name](https://github.com/sofa-framework/sofa/pull/6026)
+see technical discussions
+→ keep to riview
+- [#6025 [SceneChecking] Introduce SceneCheckSpecialCharacters](https://github.com/sofa-framework/sofa/pull/6025)
+→ ready
+- [#6022 [Type] Vec: Short-circuit toVecN for same-type conversions](https://github.com/sofa-framework/sofa/pull/6022)
+Avoid overhead when the input and the output type are equivalent. The compiler does it properly most of the time when the compilation is optimized. 
+→ ready 
+- [#6020 [all] Another round of renaming of BaseObject to BaseComponent](https://github.com/sofa-framework/sofa/pull/6020)
+Let's wait for the windows CI  
+→ then ready
+- [#6000 [ODESolver.Forward] Support mapped masses in EulerExplicitSolver](https://github.com/sofa-framework/sofa/pull/6000)
+If a mass is mapped, by default the mass is considered as non diagonal. Loosing the fast property of implicit solvers, but it is not very used. At least this offers a working mechanism.  
+→ ready
+- [#5989 [LinearAlgebra] Various bugfixes and add unit tests](https://github.com/sofa-framework/sofa/pull/5989)
+→ ready
+- [#5987 [Geometry] Bugfixes and add unit tests](https://github.com/sofa-framework/sofa/pull/5987)
+Need real review
+→ keep to review
+- [#5981 [Topology.Mapping] Refactor Hexa2TetraTopologicalMapping to improve readability and add unit tests](https://github.com/sofa-framework/sofa/pull/5981)
+→ ready
+- [#5979 [Helper] Add `getName` method to all `MessageHandler` implementations and update related tests](https://github.com/sofa-framework/sofa/pull/5979)
+Wait for windows CI 
+→ then ready
+- [#5920 [Mass] Add unit test framework and tests for Mass components](https://github.com/sofa-framework/sofa/pull/5920)
+→ ready
+- [#5882 [FEM.Elastic] Introduce generic element-agnostic elastic FEM force field](https://github.com/sofa-framework/sofa/pull/5882)
+It is ready, Alex added a lot of new scene test. He intend to add them to the regression tests. We can put them also on the performance regression tests, Alex will select a set of heavy load scenes to add them. If the added regression pass then it is ready.
+→ keep to review
+- [#5821 [IO] Update MeshVTKLoader so that it can read polydata description of meshes](https://github.com/sofa-framework/sofa/pull/5821)
+Wait for ubuntu to report status 
+→ then ready
+
+#### SOFAPYTHON3 PR review
+- [#590 Add `getName` method to MessageHandler classes and bindings](https://github.com/sofa-framework/SofaPython3/pull/590)
+Wait for the SOFA PR
+→ keep to review
+- [#585 Fix rightBeforeLoadingScene method overloading](https://github.com/sofa-framework/SofaPython3/pull/585)
+→ ready
+
+#### BEAMADAPTER PR review
+- [#219 [InterventionalRadiologyController] fix when giving 0 as index for fixFirstNodesWithUntil](https://github.com/sofa-framework/BeamAdapter/pull/219)
+Maybe adding a warning would be great.
+→ then ready
+- [#218 AdaptiveBeamMapping: remove unused buffer mechanism](https://github.com/sofa-framework/BeamAdapter/pull/218)
+→ ready
+- [#217 AdaptiveBeamForceFieldAndMass:move step-constant things out of the loop in addForce](https://github.com/sofa-framework/BeamAdapter/pull/217)
+→ ready
+
+#### REGRESSION PR review
+- [#103 add the hash of the path to the test name](https://github.com/sofa-framework/Regression/pull/103)
+Name of scenes where used to give the name of the test to GTest. So if you have two scenes with same name in two separated folders, gtest would break. Need to be tested on a opened SOFA PR with a ci-depends-on.  
+→ keep to review
+
+#### SOFTROBOTS PR review
+- [#345 [CI] Add sofa-test-action](https://github.com/SofaDefrost/SoftRobots/pull/345)
+Need to fix timeout
+→ keep to review
+- [#344 [behavior] Rename epsilon by energyWeight](https://github.com/SofaDefrost/SoftRobots/pull/344)
+→ keep to review
+
+#### SOFTROBOTS.INVERSE PR review
+- [#81 Add sofa-test-action](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/81)
+Need to fix action
+→ keep to reveiew
+
+#### MODELORDERREDUCTION PR review
+- [#174 [CI] Add sofa-test-action](https://github.com/SofaDefrost/ModelOrderReduction/pull/174)
+Need to fix action
+→ keep to review
+
+#### SOFA.VTK PR review
+- [#2 Enable loading cell/point data arrays in the BaseVTKLoader](https://github.com/SofaDefrost/SOFA.VTK/pull/2)
+Question on some uncommon types (int8) present in VTK. They should be converted in the usual SOFA types. If they are indices we need to cast them to sofa::Index. The team need also to make a review on this PR. 
+→ keep to review
+
+### PR merged within the week
+#### SOFA PR merged
+- [#5978 [Helper] Replace console message handler instantiation with singleton usage](https://github.com/sofa-framework/sofa/pull/5978)
+- [#6031  [Tracy] Fix compilation when enabling Tracy](https://github.com/sofa-framework/sofa/pull/6031)
+- [#6034 [Sofa.Topology] Treat warnings as errors](https://github.com/sofa-framework/sofa/pull/6034)
+- [#6024 [CMake] Add path to the windeppack to help cmake find it](https://github.com/sofa-framework/sofa/pull/6024)
+- [#6019 [Collision.Detection] SubCollisionPipeline: fix timings](https://github.com/sofa-framework/sofa/pull/6019)
+- [#5973 [SofaCUDA] SofaCUDA is now a meta-plugin of two plugins: SofaCUDA.Core and SofaCUDA.Component](https://github.com/sofa-framework/sofa/pull/5973)
+- [#6028 [Sofa.Geometry] Treat warnings as errors](https://github.com/sofa-framework/sofa/pull/6028)
+- [#6027 [Sofa.Type] Treat warnings as errors](https://github.com/sofa-framework/sofa/pull/6027)
+- [#5971 [SofaCUDA] GUI: create extension to use Sofa.GUI with SofaCUDA](https://github.com/sofa-framework/sofa/pull/5971)
+- [#5968 [SofaCUDA] move Qt-related code](https://github.com/sofa-framework/sofa/pull/5968)
+- [#5967 [SofaCUDA] Reorganize files and components](https://github.com/sofa-framework/sofa/pull/5967)
+- [#6023 [CMake] Add missing install compat headers for Sofa.Component.LinearSystem](https://github.com/sofa-framework/sofa/pull/6023)
+- [#6021 [Geometry] Prism: remove warning about multiline comment](https://github.com/sofa-framework/sofa/pull/6021)
+- [#6004 [Core] Use `toBaseComponent()` instead of `toBaseObject()`](https://github.com/sofa-framework/sofa/pull/6004)
+- [#5998 [LinearSystem] Remove stale cached components](https://github.com/sofa-framework/sofa/pull/5998)
+- [#6015 [CMake] Fix TinyXML2 cmake module for windeppack](https://github.com/sofa-framework/sofa/pull/6015)
+- [#6014 [CI] Fix scene tests by ignoring Cuda scenes from benchmarks](https://github.com/sofa-framework/sofa/pull/6014)
+- [#6011 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6011)
+- [#6013 [CI] Fix title and label in update pixi lockfile action](https://github.com/sofa-framework/sofa/pull/6013)
+- [#6012 [CI] Change name of pr and tags for update pixi lockfile PR](https://github.com/sofa-framework/sofa/pull/6012)
+- [#6010 [CI] Add action to update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6010)
+- [#5252 [Pixi][CI] Add pixi support](https://github.com/sofa-framework/sofa/pull/5252)
+- [#5991 [Simulation] Move MappingGraph class from Sofa.Component.LinearSystem to Sofa.Simulation.Core](https://github.com/sofa-framework/sofa/pull/5991)
+- [#5988 [Defaulttype] RigidTypes: Fix various bugs in RigidCoord/RigidMass and add unit tests](https://github.com/sofa-framework/sofa/pull/5988)
+- [#5984 [Topology.Mapping] Introduce component `Hexa2PrismTopologicalMapping`](https://github.com/sofa-framework/sofa/pull/5984)
+- [#5980 [Type] Quat : Add more unit tests and two bugfixes](https://github.com/sofa-framework/sofa/pull/5980)
+- [#5983 [examples] Mitigate mesh-induced anisotropy in cantilever beam simulations](https://github.com/sofa-framework/sofa/pull/5983)
+- [#5961 [SofaCUDA] Call register functions in the plugin initialization function](https://github.com/sofa-framework/sofa/pull/5961)
+- [#5965 [SofaCUDA] Cleanup cmake file and remove obsolete options](https://github.com/sofa-framework/sofa/pull/5965)
+
+#### SOFAPYTHON3 PR merged
+- [#593 Support all types of mappings](https://github.com/sofa-framework/SofaPython3/pull/593)
+- [#588 Introduce bindings for MessageDispatcher](https://github.com/sofa-framework/SofaPython3/pull/588)
+- [#399 Update on Transform and Quat bindings](https://github.com/sofa-framework/SofaPython3/pull/399)
+- [#599 Use sofa-test-action in github action](https://github.com/sofa-framework/SofaPython3/pull/599)
+
+#### SOFAGLFW PR merged
+- [#275 Fix some crashes](https://github.com/sofa-framework/SofaGLFW/pull/275)
+
+#### REGRESSION PR merged
+- [#102 Update reference files for #5983](https://github.com/sofa-framework/Regression/pull/102)
+
+#### REGISTRATION PR merged
+- [#31 [CI] Add sofa-test-action](https://github.com/sofa-framework/Registration/pull/31)
+
+#### PLUGINEXAMPLE PR merged
+- [#22 [CI] Add sofa-test-action](https://github.com/sofa-framework/PluginExample/pull/22)
+
+
+---
 
 # 12/03/2026
 ### News

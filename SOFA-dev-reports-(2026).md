@@ -27,7 +27,7 @@ They are a good entry point for ODE solvers in term of learning and also for tes
 - [#6035 [Type] vector: Fix warning(error) about implicit cast of long into int](https://github.com/sofa-framework/sofa/pull/6035)
 → ready
 - [#6033 [Mapping.Linear] Add applyJT for matrices for IdentityMultiMapping](https://github.com/sofa-framework/sofa/pull/6033)
-Wanted to check for mapped mass under multimapping that those masses are correctyly transfered to the main DOFS. It was actually not working because of a lack of API inmplementation in the IdentityMultimapping. Need reviews. 
+Wanted to check for mapped mass under multimapping that those masses are correctly transferred to the main DOFS. It was actually not working because of a lack of API implementation in the IdentityMultiMapping. Need reviews. 
 → keep to review
 - [#6032 [Core] Introduce WriteAccessor move constructor](https://github.com/sofa-framework/sofa/pull/6032)
 Add tests to clarify what appends when the write accessor is moved

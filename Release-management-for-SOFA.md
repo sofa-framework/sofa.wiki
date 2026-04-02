@@ -19,6 +19,7 @@ Steps to follow for a bi-annual SOFA release (here v2X.XX):
   * [ ] check the out-of-tree build of a plugin
     * [ ] [MyAwesomeComponents](https://github.com/sofa-framework/MyAwesomeComponents/)
     * [ ] [SofaPython3](https://github.com/sofa-framework/sofapython3/)
+    * [ ] registration/imageregistration.scn
 * [ ] Make sure plugins are following
   * [ ] stable branch compatible with the Release v2X.XX branch is created --> see [plugin script to automatize](https://mybox.inria.fr/smart-link/9e49c057-48cc-493d-93ed-b40937a18cc6/) (read the `README.md` !!!)
   * [ ] possibly .git/workflows are updated (`sofa-branch`) 

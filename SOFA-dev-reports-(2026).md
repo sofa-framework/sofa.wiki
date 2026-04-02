@@ -1,6 +1,116 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+# 02/04/2026
+
+### News
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+- Pixi infrastructure is officially supported since the merge of [#5252](https://github.com/sofa-framework/sofa/pull/5252)
+
+
+
+## Technical discussions
+- [#6063 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6063)
+    - PR is not triggering the Pixi CI, except when a pixi file is modified
+    - PR is green on CI :+1:
+    - Remark: hard to trust updates of so many packages
+- [#6044 Eigen 3.4.1 and 5.01 available and more third party updates](https://github.com/sofa-framework/sofa/issues/6044)
+    - SOFA supports the last Ubuntu LTS which means that the version of the dependencies is frozen for two years each time, while allowing ourselves to update some sparsely. All dependencies will be updated at once for the next LTS
+- Question : how to generate a mesh with quadratic elements? 
+    - MechanicalObject needs to be extended, the elements too
+    - Discussions with Mimesis could be of interest
+    - VTK seems to support quadratic elements (cell type name, vtkQuadraticTetra)
+    - Missing : mappings for quadratic, even if we could use our existing linear mapping
+- Cuda code : we might try to implement new version of linear solvers on GPU starting from the example of the [CudaSparseLDLSolver](https://github.com/SofaDefrost/SofaCUDALinearSolver) of Alex, and maybe a CG using AI agents. Might also rework the CPU version of the LDL using a new lib doing sparse work [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse). 
+
+
+### PR review
+#### SOFA PR review
+- [#6063 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6063)
+→ ready
+- [#6062 [FEM] Add support for elasticity of prisms](https://github.com/sofa-framework/sofa/pull/6062)
+Add a specilization of FEM for prisms. Add a regression test in the validation folder. Need review from the team. 
+→ keep to review
+- [#6061 [Mass] Introduce element-agnostic FEM mass](https://github.com/sofa-framework/sofa/pull/6061)
+It's similar to the elasticity forcefields. Based on the same design, so working similarly. It relies on a nodal expression of the mass density to better support heterogeneity. Need profound reviews. Even when updating a regression test he didn't have to update the regression reference, meaning that we have the same behavior. An other example using tetraerdra should be updated using this new mass, even using Eulalie's engine that compute the mass density from the total mass. 
+→ keep to review
+- [#6060 [Framework] Fix warnings from modern gcc/clang](https://github.com/sofa-framework/sofa/pull/6060)
+→ merged
+- [#6059 [SceneChecking] Update message for missing RequiredPlugin](https://github.com/sofa-framework/sofa/pull/6059)
+→ ready
+- [#6057 [visual] VisualModelImpl: add resetMaterial variable](https://github.com/sofa-framework/sofa/pull/6057)
+Variable should be renamed, set as protected, a getter should be added, a documentation also. And the pointer towards when it is used would be nice
+→ keep to review
+- [#6055 [CMake] Activate the errors in scene checking in the dev configurations](https://github.com/sofa-framework/sofa/pull/6055)
+Good demonstration, that could be the start of a dev sprint. Keep it open and then restart the CI once the [#6039](https://github.com/sofa-framework/sofa/pull/6039) would be merged. Drafted.
+→ keep to review + draft
+- [#6039 [all] In RequiredPlugin, use pluginName instead of name](https://github.com/sofa-framework/sofa/pull/6039)
+One scene missing (Validation/Cantilever)
+→ keep to review
+- [#5987 [Geometry] Bugfixes and add unit tests](https://github.com/sofa-framework/sofa/pull/5987)
+Wait one last week for a last review 
+→ then ready
+
+#### SOFAPYTHON3 PR review
+- [#604 [All] Deprecation: replace BaseObject with BaseComponent](https://github.com/sofa-framework/SofaPython3/pull/604)
+Rebased, wait for CI then ready
+→ keep to review
+- [#603 [RequiredPlugin] Use pluginName instead of name](https://github.com/sofa-framework/SofaPython3/pull/603)
+→ ready
+
+#### BEAMADAPTER PR review
+- [#222 [All] Deprecations: fix type::Vec casting and BaseObject with BaseComponent](https://github.com/sofa-framework/BeamAdapter/pull/222)
+Simple API should also be renamed, BaseObjectDescription, ObjectFactory, the addObject() Python interface
+→ ready
+- [#221 [RequiredPlugin] Use pluginName instead of name](https://github.com/sofa-framework/BeamAdapter/pull/221)
+Strange regression on MacOS, check then ready
+→ keep to review
+- [#219 [InterventionalRadiologyController] fix when giving 0 as index for fixFirstNodesWithUntil](https://github.com/sofa-framework/BeamAdapter/pull/219)
+→ ready
+
+#### DOC PR review
+- [#218 Update doc with Pixi installation](https://github.com/sofa-framework/doc/pull/218)
+Remove info about Qt, remove the not-supported plugins. Move the manual installation among the alternative solutions. Other OS to be done.
+→ wip
+
+
+#### REGISTRATION PR review
+- [#32 Update imageregistration.scn](https://github.com/sofa-framework/Registration/pull/32)
+WARNING scenes using old plugin names are not launched by the CI. This might be the reason why the scene wasn't launched by the CI.
+→ ready
+
+
+#### SOFA.VTK PR review
+- [#2 Enable loading cell/point data arrays in the BaseVTKLoader](https://github.com/SofaDefrost/SOFA.VTK/pull/2)
+Need review
+→ keep to review
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6033 [Mapping.Linear] Add applyJT for matrices for IdentityMultiMapping](https://github.com/sofa-framework/sofa/pull/6033)
+- [#6056 [CI] Fix conda ci curl call](https://github.com/sofa-framework/sofa/pull/6056)
+- [#6058 [Type] FullySymmetric4Tensor: fix compilation error on macos/xcode 26](https://github.com/sofa-framework/sofa/pull/6058)
+- [#5821 [IO] Update MeshVTKLoader so that it can read polydata description of meshes](https://github.com/sofa-framework/sofa/pull/5821)
+- [#6038 [Simulation.Core] Add warning if RequiredPlugin uses its name to load a plugin](https://github.com/sofa-framework/sofa/pull/6038)
+- [#6048 [SofaCUDA] init: print info about driver and runtime version](https://github.com/sofa-framework/sofa/pull/6048)
+- [#6046 [Framework] Remove warnings by adding compilation time checks](https://github.com/sofa-framework/sofa/pull/6046)
+- [#6045 [Sofa.Config] Remove already define macro warning](https://github.com/sofa-framework/sofa/pull/6045)
+- [#6025 [SceneChecking] Introduce SceneCheckSpecialCharacters](https://github.com/sofa-framework/sofa/pull/6025)
+- [#6050 [LinearAlgebra] Fixed element for lower triangular part of BTDMatrix](https://github.com/sofa-framework/sofa/pull/6050)
+- [#6042 [SceneChecking] CMake option to treat warnings as errors in SceneChecking](https://github.com/sofa-framework/sofa/pull/6042)
+
+#### SOFAPYTHON3 PR merged
+- [#602 [examples] Use pluginName for RequiredPlugin](https://github.com/sofa-framework/SofaPython3/pull/602)
+- [#601 Renamed BaseObject to BaseComponent](https://github.com/sofa-framework/SofaPython3/pull/601)
+
+#### BEAMADAPTER PR merged
+- [#220 [InterventionalRadiologyController] fix potential div by 0 in computeInstrumentsCurvAbs](https://github.com/sofa-framework/BeamAdapter/pull/220)
+
+#### COSSERAT PR merged
+- [#168 Feature/improve hookeserat mapping](https://github.com/SofaDefrost/Cosserat/pull/168)
+
+
+---
 
 # 26/03/2026
 ### News

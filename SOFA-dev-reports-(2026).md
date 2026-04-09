@@ -1,6 +1,87 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+
+
+# 09/04/2026
+
+### News
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+
+
+### Technical discussions
+- SOFAGym project
+    - Research initiative on which no one masters it currently
+    - Let's contact the researchers that used Gym with SOFA to decide on a direction for this project
+- Template Method Pattern : PR sorting has restarted [#6074](https://github.com/sofa-framework/sofa/pull/6074)
+- Mateo's work aims at animating via Gaussian Splatting (Interval Shading)
+    - use a mesh shader (too recent for our supported OpenGL version)
+    - geometry shader, a workaround
+    - a work remains to be done to update our rendering API, using BGFX possibly
+
+### PR review
+#### SOFA PR review
+- [#6075 [Visual] Fix crash when texturename is not leading to a valid texture file](https://github.com/sofa-framework/sofa/pull/6075)
+→ keep to review
+- [#6074 [all] Apply template method pattern to SOFA Core](https://github.com/sofa-framework/sofa/pull/6074)
+→ see technical discussions
+- [#6055 [CMake] Activate the errors in scene checking in the dev configurations](https://github.com/sofa-framework/sofa/pull/6055)
+About 480 scene check warnings that we would need to fix at one point.
+→ close
+- [#5987 [Geometry] Bugfixes and add unit tests](https://github.com/sofa-framework/sofa/pull/5987)
+Discussion about whether or not the function computing barycentric coordinates for a triangle should return a value (negative) when the point is out from the triangle. This PR should not affect performances
+→ ready
+
+#### SOFAPYTHON3 PR review
+- [#605 Add binding for modifying and adding entries to sparse matrices](https://github.com/sofa-framework/SofaPython3/pull/605)
+Flag auto-compress at compilation exists for sparse matrices. To be checked whether it is used for both mechanical / constraint matrices. Aiming at doing a Mapping written in Python (apply, applyJ, applyJT). The issue is that applyJT works with matrices and the binding does not allow for this
+→ ready
+
+#### DOC PR review
+- [#218 Update doc with Pixi installation](https://github.com/sofa-framework/doc/pull/218)
+→ keep to review
+
+#### CI PR review
+- [#80 Remove draft check](https://github.com/sofa-framework/ci/pull/80)
+→ ready
+
+#### SOFAGLFW PR review
+- [#280 Make both CTRL keys active](https://github.com/sofa-framework/SofaGLFW/pull/280)
+→ ready
+- [#279 Minor cleaning on camera](https://github.com/sofa-framework/SofaGLFW/pull/279)
+→ ready
+
+
+#### SOFA.VTK PR review
+- [#2 Enable loading cell/point data arrays in the BaseVTKLoader](https://github.com/SofaDefrost/SOFA.VTK/pull/2)
+→ ready
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6070 [FEM.Elastic] Fix includes](https://github.com/sofa-framework/sofa/pull/6070)
+- [#6066 [FEM.Elastic] FEMForcefield: getExecutionPolicy did not use the provided data](https://github.com/sofa-framework/sofa/pull/6066)
+- [#6039 [all] In RequiredPlugin, use pluginName instead of name](https://github.com/sofa-framework/sofa/pull/6039)
+- [#6059 [SceneChecking] Update message for missing RequiredPlugin](https://github.com/sofa-framework/sofa/pull/6059)
+- [#6063 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6063)
+- [#6060 [Framework] Fix warnings from modern gcc/clang](https://github.com/sofa-framework/sofa/pull/6060)
+
+#### SOFAPYTHON3 PR merged
+- [#604 [All] Deprecation: replace BaseObject with BaseComponent](https://github.com/sofa-framework/SofaPython3/pull/604)
+- [#603 [RequiredPlugin] Use pluginName instead of name](https://github.com/sofa-framework/SofaPython3/pull/603)
+
+#### BEAMADAPTER PR merged
+- [#221 [RequiredPlugin] Use pluginName instead of name](https://github.com/sofa-framework/BeamAdapter/pull/221)
+
+#### CI PR merged
+- [#79 Check if none type before proceeding with the split](https://github.com/sofa-framework/ci/pull/79)
+
+#### REGISTRATION PR merged
+- [#32 Update imageregistration.scn](https://github.com/sofa-framework/Registration/pull/32)
+
+
+---
+
 # 02/04/2026
 
 ### News

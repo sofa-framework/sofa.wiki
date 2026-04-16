@@ -2,6 +2,92 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 16/04/2026
+
+### News
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+
+### Technical discussion
+- Alex talked about a new plugin he made using symbolic calculus to express new forcefield by only giving the energy function. He will make a full demonstration next week.
+
+### PR review
+#### SOFA PR review
+- [#6084 [Core, Simulation.Core] MSVC: fix inconsistent linkages](https://github.com/sofa-framework/sofa/pull/6084)
+This fixes warning because the fwd.h header is forwarding external implementation, breaking the import/export mechanism. The solution is good, bu we might think of other ones. Let's discuss it together next dev-meeting
+→ keep to review
+- [#6083 [Framework] Fix more warnings (clang, macos)](https://github.com/sofa-framework/sofa/pull/6083)
+Need real review because it was made with AI.
+→ keep to review
+- [#6080 [Mapping] SkinningMapping: compute weights from position](https://github.com/sofa-framework/sofa/pull/6080)
+This is mandatory for pre-stressed model.
+→ ready
+- [#6079 [SofaCUDA] CMake: Remove old options](https://github.com/sofa-framework/sofa/pull/6079)
+I would prefer to leave the possibility to deactivate the DOUBLE compilation. So IMO, let's keep the option but put it to on by default.
+→ keep to review
+- [#6078 [FEM.Elastic] FEMForcefield: implement computeBBox](https://github.com/sofa-framework/sofa/pull/6078)
+→ ready
+- [#6075 [Visual] Fix crash when texturename is not leading to a valid texture file](https://github.com/sofa-framework/sofa/pull/6075)
+→ keep to review
+- [#6074 [all] Apply template method pattern to SOFA Core](https://github.com/sofa-framework/sofa/pull/6074)
+→ keep to review
+- [#6073 [Diffusion] Explicit MechanicalObject link](https://github.com/sofa-framework/sofa/pull/6073)
+Hello, all ForceFields are SingleStateAccessor, which are member called mstate and already are a link to the mechanical state. Let's wait for his feedback.
+→ keep to review
+- [#6071 [SofaCUDA] ElementFEMForceField: Generic CUDA implementation](https://github.com/sofa-framework/sofa/pull/6071)
+This PR is a first CUDA version that has the merit to exists. We expected that this implementation could be closer to the CPU version. But it is not the case. This makes the code difficult to understand and thus to keep up to date. Maybe doing cross validation (comparing CPU results to the GPU ones) to validate it. This PR will need more review, expecially on the kernels. 
+→ keep to review
+- [#6069 [FEM.Elastic] Cache stiffness matrices before computations](https://github.com/sofa-framework/sofa/pull/6069)
+"Tetra don't use the assembled matrix on purpose. It's supposed to be faster to use the factorization. If not, there is something wrong". This PR needs to be investigated by Alex. 
+→ keep to review
+- [#6068 [LinearSolver.Direct] Add some unit tests](https://github.com/sofa-framework/sofa/pull/6068)
+→ ready
+- [#6067 [LinearSystem] ConstantSparsityPatternSystem: change key type to support bigger meshes](https://github.com/sofa-framework/sofa/pull/6067)
+Try to use unsigned 64 integer
+→ keep to review
+- [#6061 [Mass] Introduce element-agnostic FEM mass](https://github.com/sofa-framework/sofa/pull/6061)
+Hugo made some review, Themis will do it too. 
+→ keep to review
+- [#6057 [visual] VisualModelImpl: add resetMaterial variable](https://github.com/sofa-framework/sofa/pull/6057)
+→ ready
+
+
+#### SOFAPYTHON3 PR review
+- [#606 Component is the new controller](https://github.com/sofa-framework/SofaPython3/pull/606)
+Implements binding fo the BaseComponent Class. The issue was that BaseController and BaseComponent are basically the same class with just simple inheritance in between. In order not to duplicate the trampoline code, a CRTP implementation has been proposed. An runtime error on windows is to be fixed.
+→ wip
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6062 [FEM] Add support for elasticity of prisms](https://github.com/sofa-framework/sofa/pull/6062)
+- [#6072 [CMake] Remove Qt from all configurations](https://github.com/sofa-framework/sofa/pull/6072)
+- [#5987 [Geometry] Bugfixes and add unit tests](https://github.com/sofa-framework/sofa/pull/5987)
+
+#### SOFAPYTHON3 PR merged
+- [#608 Fix Clang compilation](https://github.com/sofa-framework/SofaPython3/pull/608)
+- [#605 Add binding for modifying and adding entries to sparse matrices](https://github.com/sofa-framework/SofaPython3/pull/605)
+
+#### CI PR merged
+- [#80 Remove draft check](https://github.com/sofa-framework/ci/pull/80)
+
+#### SOFAGLFW PR merged
+- [#279 Minor cleaning on camera](https://github.com/sofa-framework/SofaGLFW/pull/279)
+- [#280 Make both CTRL keys active](https://github.com/sofa-framework/SofaGLFW/pull/280)
+
+#### REGISTRATION PR merged
+- [#33 Fix cmakedefine variable to fix the CI](https://github.com/sofa-framework/Registration/pull/33)
+
+#### COSSERAT PR merged
+- [#171 Tutorial cleanning](https://github.com/SofaDefrost/Cosserat/pull/171)
+
+#### SOFACUDALINEARSOLVER PR merged
+- [#10 Fix solve_impl() mixups args and cusolverSpScsrcholBufferInfoHost() call with wrong values](https://github.com/SofaDefrost/SofaCUDALinearSolver/pull/10)
+- [#9 Fix compilation with gcc](https://github.com/SofaDefrost/SofaCUDALinearSolver/pull/9)
+
+#### SOFA.VTK PR merged
+- [#2 Enable loading cell/point data arrays in the BaseVTKLoader](https://github.com/SofaDefrost/SOFA.VTK/pull/2)
+
+----
 
 # 09/04/2026
 

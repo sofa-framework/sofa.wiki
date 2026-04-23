@@ -15,13 +15,13 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 Make the indices readable with white background. Need real review.
 → keep to review
 - [#6092 [Sofa.GL] DrawtoolGL: Auto-scale indices display based on camera distance](https://github.com/sofa-framework/sofa/pull/6092)
-Make the show indices automatically scalled. Need real review.
+Make the show indices automatically scaled. Need real review.
 → keep to review
 - [#6090 [Visual] draw more lines for LineAxis and VisualGrid](https://github.com/sofa-framework/sofa/pull/6090)
 Because those two objects are components, we would prefer this number to be added as a data. Maybe a video or puicture of the artifact to better understand the issue would be good. 
 → keep to review
 - [#6089 [Example] Convert Torusfall XML scene to SofaPython3 scene](https://github.com/sofa-framework/sofa/pull/6089)
-Might be usefull to add it in the PerformanceRegressionTests. Wait for scene and regression tests 
+Might be useful to add it in the PerformanceRegressionTests. Wait for scene and regression tests 
 → then ready
 - [#6086 [Core] Clarify how the visitor knows if a state is mapped or not](https://github.com/sofa-framework/sofa/pull/6086)
 Unify the check on the mapped state
@@ -47,7 +47,7 @@ Maybe the rotation finder could be suppressed from the API.
 Waiting for the answer of Gaetan. 
 → keep to review
 - [#6071 [SofaCUDA] ElementFEMForceField: Generic CUDA implementation](https://github.com/sofa-framework/sofa/pull/6071)
-We need to compare it against the CPU verison using Regression tests. In the future such test might be done using V&V pipeline.
+We need to compare it against the CPU version using Regression tests. In the future such test might be done using V&V pipeline.
 → keep to review
 - [#6069 [FEM.Elastic] Cache stiffness matrices before computations](https://github.com/sofa-framework/sofa/pull/6069)
 Wait for Alex investigation

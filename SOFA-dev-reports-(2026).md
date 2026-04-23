@@ -2,6 +2,81 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+
+# 23/04/2026
+
+### News
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+
+
+### PR review
+#### SOFA PR review
+- [#6093 [Sofa.GL] DrawToolGL: improve indices text rendering quality](https://github.com/sofa-framework/sofa/pull/6093)
+Make the indices readable with white background. Need real review.
+→ keep to review
+- [#6092 [Sofa.GL] DrawtoolGL: Auto-scale indices display based on camera distance](https://github.com/sofa-framework/sofa/pull/6092)
+Make the show indices automatically scalled. Need real review.
+→ keep to review
+- [#6090 [Visual] draw more lines for LineAxis and VisualGrid](https://github.com/sofa-framework/sofa/pull/6090)
+Because those two objects are components, we would prefer this number to be added as a data. Maybe a video or puicture of the artifact to better understand the issue would be good. 
+→ keep to review
+- [#6089 [Example] Convert Torusfall XML scene to SofaPython3 scene](https://github.com/sofa-framework/sofa/pull/6089)
+Might be usefull to add it in the PerformanceRegressionTests. Wait for scene and regression tests 
+→ then ready
+- [#6086 [Core] Clarify how the visitor knows if a state is mapped or not](https://github.com/sofa-framework/sofa/pull/6086)
+Unify the check on the mapped state
+→ ready
+- [#6084 [Core, Simulation.Core] MSVC: fix inconsistent linkages](https://github.com/sofa-framework/sofa/pull/6084)
+Wait for the Macos to be green, it crashed
+→ then ready
+- [#6083 [Framework] Fix more warnings (clang, macos)](https://github.com/sofa-framework/sofa/pull/6083)
+Need to take a look at the change on         `FSEventStreamSetDispatchQueue(m_eventStream, dispatch_get_main_queue());`
+→ keep to review
+- [#6081 [LinearSystem] Check if state is mapped to contribute to the global vector](https://github.com/sofa-framework/sofa/pull/6081)
+This pull request fix one bugs which make the scene broken, so what do we do with this PR ? Maybe put the scene as a regression test in the PR at the end. Wait for Alex comment on this PR. 
+→ keep to review
+- [#6079 [SofaCUDA] CMake: Remove old options](https://github.com/sofa-framework/sofa/pull/6079)
+→ ready
+- [#6075 [Visual] Fix crash when texturename is not leading to a valid texture file](https://github.com/sofa-framework/sofa/pull/6075)
+'findFile' is already used in 'getFullPAth'. So the real check should be to only check if the file exists. 
+→ keep to review
+- [#6074 [all] Apply template method pattern to SOFA Core](https://github.com/sofa-framework/sofa/pull/6074)
+Maybe the rotation finder could be suppressed from the API.
+→ keep to review
+- [#6073 [Diffusion] Explicit MechanicalObject link](https://github.com/sofa-framework/sofa/pull/6073)
+Waiting for the answer of Gaetan. 
+→ keep to review
+- [#6071 [SofaCUDA] ElementFEMForceField: Generic CUDA implementation](https://github.com/sofa-framework/sofa/pull/6071)
+We need to compare it against the CPU verison using Regression tests. In the future such test might be done using V&V pipeline.
+→ keep to review
+- [#6069 [FEM.Elastic] Cache stiffness matrices before computations](https://github.com/sofa-framework/sofa/pull/6069)
+Wait for Alex investigation
+→ keep to review
+- [#6067 [LinearSystem] ConstantSparsityPatternSystem: change key type to support bigger meshes](https://github.com/sofa-framework/sofa/pull/6067)
+→ ready
+- [#6061 [Mass] Introduce element-agnostic FEM mass](https://github.com/sofa-framework/sofa/pull/6061)
+Resolve remaining discussions 
+→ then ready
+
+#### SOFAPYTHON3 PR review
+- [#609 Acquire gil for the full scope of the lifetime returned matrix](https://github.com/sofa-framework/SofaPython3/pull/609)
+Fix a crash on addKToMatrix
+→ ready
+- [#606 Component is the new controller](https://github.com/sofa-framework/SofaPython3/pull/606)
+Change the date on the license and wait for Damien's review. 
+→ keep to review
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6085 [test] Unit test describing visitor behavior](https://github.com/sofa-framework/sofa/pull/6085)
+- [#6080 [Mapping] SkinningMapping: compute weights from position](https://github.com/sofa-framework/sofa/pull/6080)
+- [#6068 [LinearSolver.Direct] Add some unit tests](https://github.com/sofa-framework/sofa/pull/6068)
+
+#### COSSERAT PR merged
+- [#169 Cosserat: Correction des tutoriels ET ajout de la fonction draw dans HookeSeratDiscretMapping](https://github.com/SofaDefrost/Cosserat/pull/169)
+
+---
 # 16/04/2026
 
 ### News

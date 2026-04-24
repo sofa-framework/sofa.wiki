@@ -88,7 +88,7 @@ Change the date on the license and wait for Damien's review.
 ### PR review
 #### SOFA PR review
 - [#6084 [Core, Simulation.Core] MSVC: fix inconsistent linkages](https://github.com/sofa-framework/sofa/pull/6084)
-This fixes warning because the fwd.h header is forwarding external implementation, breaking the import/export mechanism. The solution is good, bu we might think of other ones. Let's discuss it together next dev-meeting
+This fixes warning because the fwd.h header is forwarding an external implementation, thus breaking the import/export mechanism. The solution is good, but we might think of other ones. Let's discuss it at the next dev-meeting
 → keep to review
 - [#6083 [Framework] Fix more warnings (clang, macos)](https://github.com/sofa-framework/sofa/pull/6083)
 Need real review because it was made with AI.
@@ -97,7 +97,7 @@ Need real review because it was made with AI.
 This is mandatory for pre-stressed model.
 → ready
 - [#6079 [SofaCUDA] CMake: Remove old options](https://github.com/sofa-framework/sofa/pull/6079)
-I would prefer to leave the possibility to deactivate the DOUBLE compilation. So IMO, let's keep the option but put it to on by default.
+It would be preferred to leave the possibility to deactivate the DOUBLE compilation. So, let's keep the option but put it to on by default.
 → keep to review
 - [#6078 [FEM.Elastic] FEMForcefield: implement computeBBox](https://github.com/sofa-framework/sofa/pull/6078)
 → ready
@@ -106,10 +106,10 @@ I would prefer to leave the possibility to deactivate the DOUBLE compilation. So
 - [#6074 [all] Apply template method pattern to SOFA Core](https://github.com/sofa-framework/sofa/pull/6074)
 → keep to review
 - [#6073 [Diffusion] Explicit MechanicalObject link](https://github.com/sofa-framework/sofa/pull/6073)
-Hello, all ForceFields are SingleStateAccessor, which are member called mstate and already are a link to the mechanical state. Let's wait for his feedback.
+All ForceFields are SingleStateAccessor, which are member called mstate and already are a link to the mechanical state. Let's wait for Gaetan's feedback.
 → keep to review
 - [#6071 [SofaCUDA] ElementFEMForceField: Generic CUDA implementation](https://github.com/sofa-framework/sofa/pull/6071)
-This PR is a first CUDA version that has the merit to exists. We expected that this implementation could be closer to the CPU version. But it is not the case. This makes the code difficult to understand and thus to keep up to date. Maybe doing cross validation (comparing CPU results to the GPU ones) to validate it. This PR will need more review, expecially on the kernels. 
+This PR is a first CUDA version that has the merit to exists. We expected that this implementation could be closer to the CPU version. But it is not the case. This makes the code difficult to understand and thus to keep up to date. Maybe doing cross validation (comparing CPU results to the GPU ones) to validate it. This PR will need more review, especially on the kernels. 
 → keep to review
 - [#6069 [FEM.Elastic] Cache stiffness matrices before computations](https://github.com/sofa-framework/sofa/pull/6069)
 "Tetra don't use the assembled matrix on purpose. It's supposed to be faster to use the factorization. If not, there is something wrong". This PR needs to be investigated by Alex. 

@@ -15,12 +15,12 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
     - new tool to implement new FEM models
     - based on nothing, on a symbolic library SOFA.Symbolic made with AI that has only one dependency which is SOFA
     - only needs the implementation the energy computation in one element (in the `energyFunction` function)
-    - At init the forcefield will generate/compile the derived functions (gradient for the force and hessian for the stifness matrix)
+    - At init the forcefield will generate/compile the derived functions (gradient for the force and hessian for the stiffness matrix)
     - Using hash of the symbolic expression, it is able to cache the compiled functions to avoid rebuilding at each launch
-    - Can be used to derive the forces with respect to the parameters for differentiable simuation using the SOFA.Diff plugin
+    - Can be used to derive the forces with respect to the parameters for differentiable simulation using the SOFA.Diff plugin
     - Wish-list
-        - Python bindinigs could be added in order to create new forcefield in Python using energy expression 
-        - It could be tought how to make so that user could still change the mechanical parameters of the material law while the simulation is running
+        - Python bindings could be added in order to create new forcefield in Python using energy expression 
+        - It could be thought how to make so that user could still change the mechanical parameters of the material law while the simulation is running
         - It would be nice to abstract this for all types of elements
 - Leo will present in an upcoming SOFA dev meeting his Sofa.Diff plugin. Release and presentation coming soon. Stay tuned!
 - Paul is working on a big refactoring of ODESolvers and AnimationLoop to enable the use of NewtonSolver with Lagrangian constraints that'll break a bit the API. He will make a presentation of the design in upcoming meeting. 
@@ -51,19 +51,19 @@ Take review into account
 - [#6090 [Visual] draw more lines for LineAxis and VisualGrid](https://github.com/sofa-framework/sofa/pull/6090)
 → ready
 - [#6089 [Example] Convert Torusfall XML scene to SofaPython3 scene](https://github.com/sofa-framework/sofa/pull/6089)
-A question on the fact that why having this as an exception in the examples ? We should do this for all examples. Wait for fred answer.  
+A question on the fact that why having this as an exception in the examples ? We should do this for all examples. Wait for Fred's answer.  
 → keep to review
 - [#6087 [Simulation] Mapping graph visitors](https://github.com/sofa-framework/sofa/pull/6087)
 Continue to work on it, soon to be ready. Needs reviews.
 → keep to review
 - [#6083 [Framework] Fix more warnings (clang, macos)](https://github.com/sofa-framework/sofa/pull/6083)
-Wait for his anwer and for Ubuntu CI
+Wait for his answer and for Ubuntu CI
 → then ready
 - [#6081 [LinearSystem] Check if state is mapped to contribute to the global vector](https://github.com/sofa-framework/sofa/pull/6081)
-This is mergable because it will not affect non-problematic scenes. And the one that'll break already have warning telling what to do. It actually breaks simulations that should'nt work normally. 
+This is mergeable because it will not affect non-problematic scenes. And the one that'll break already have warning telling what to do. It actually breaks simulations that should not work normally. 
 → ready
 - [#6073 [Diffusion] Explicit MechanicalObject link](https://github.com/sofa-framework/sofa/pull/6073)
-Instead of searching it in the init, we should use the feature of the SingleStateAccess. Hugo will discuss it with him
+Instead of searching it in the init, we should use the feature of the SingleStateAccessor. Hugo will discuss it with him
 → wip
 - [#6071 [SofaCUDA] ElementFEMForceField: Generic CUDA implementation](https://github.com/sofa-framework/sofa/pull/6071)
 Need to generate CPU regression files to test them against a GPU execution of the scenes to make sure it follows the CPU behavior properly. Based on [#6069](https://github.com/sofa-framework/sofa/pull/6069)
@@ -86,10 +86,10 @@ Adds documentation on Pixi, modifying the recommended and alternative methods fo
 
 #### REGRESSION PR review
 - [#106 [scripts] Fix error check to use error_by_dof](https://github.com/sofa-framework/Regression/pull/106)
-Error was tested against the wrong one. This PR fixes it and use the real error by dof
+Error was tested against the wrong one. This PR fixes it and use the real error by DoF
 → ready
 - [#105 [scripts] Fix ReplayState class to use the IO method and add the id of scene to replay form the input list](https://github.com/sofa-framework/Regression/pull/105)
-Enables to replay the regression when it fails to understand more what's appening
+Enables to replay the regression when it fails to understand more what's happening
 → keep to review
 
 

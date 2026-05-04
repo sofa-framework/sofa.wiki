@@ -3,6 +3,117 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 ----
 
 
+# 30/04/2026
+
+### News
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+- First demos by Tristan Cordeboeuf for VFX with SOFA
+
+
+### Technical Discussions
+- Alex presents his work on symbolic automatic differentiation plugin for SOFA
+    - new tool to implement new FEM models
+    - based on nothing, on a symbolic library SOFA.Symbolic made with AI that has only one dependency which is SOFA
+    - only needs the implementation the energy computation in one element (in the `energyFunction` function)
+    - At init the forcefield will generate/compile the derived functions (gradient for the force and hessian for the stifness matrix)
+    - Using hash of the symbolic expression, it is able to cache the compiled functions to avoid rebuilding at each launch
+    - Can be used to derive the forces with respect to the parameters for differentiable simuation using the SOFA.Diff plugin
+    - Wish-list
+        - Python bindinigs could be added in order to create new forcefield in Python using energy expression 
+        - It could be tought how to make so that user could still change the mechanical parameters of the material law while the simulation is running
+        - It would be nice to abstract this for all types of elements
+- Leo will present in an upcoming SOFA dev meeting his Sofa.Diff plugin. Release and presentation coming soon. Stay tuned!
+- Paul is working on a big refactoring of ODESolvers and AnimationLoop to enable the use of NewtonSolver with Lagrangian constraints that'll break a bit the API. He will make a presentation of the design in upcoming meeting. 
+- Documentation process should be updated
+    - the master branch as a working version
+    - the website should display only the latest release (currently v25.12)
+- Duplication of FEM based forcefield/mass (with Alex's recent contributions)
+    - Promotion and presentation at the next release (v26.06)
+    - Switch all scenes using the new components
+    - Start the deprecation (v26.12) to plan a deletion (v27.12 or later)
+    - We don't ant to delete the old one directly, to make sure demos are stable and behaves the same before. 
+    - Still not compatible with topological changes
+    - Engine could also be implemented to allow user to input the total mass (instead of mass density)
+    
+### PR review
+#### SOFA PR review
+- [#6096 [Helper] FileSystem: refactor using std::filesystem](https://github.com/sofa-framework/sofa/pull/6096)
+Wait for the CI to run all tests that might depends on filesystem. 
+→ keep to review
+- [#6095 [Helper] FileSystem: add more unittests](https://github.com/sofa-framework/sofa/pull/6095)
+Take comment into account
+→ then ready
+- [#6093 [Sofa.GL] DrawToolGL: improve indices text rendering quality](https://github.com/sofa-framework/sofa/pull/6093)
+→ ready
+- [#6092 [Sofa.GL] DrawtoolGL: Auto-scale indices display based on camera distance](https://github.com/sofa-framework/sofa/pull/6092)
+Take review into account
+→ then ready
+- [#6090 [Visual] draw more lines for LineAxis and VisualGrid](https://github.com/sofa-framework/sofa/pull/6090)
+→ ready
+- [#6089 [Example] Convert Torusfall XML scene to SofaPython3 scene](https://github.com/sofa-framework/sofa/pull/6089)
+A question on the fact that why having this as an exception in the examples ? We should do this for all examples. Wait for fred answer.  
+→ keep to review
+- [#6087 [Simulation] Mapping graph visitors](https://github.com/sofa-framework/sofa/pull/6087)
+Continue to work on it, soon to be ready. Needs reviews.
+→ keep to review
+- [#6083 [Framework] Fix more warnings (clang, macos)](https://github.com/sofa-framework/sofa/pull/6083)
+Wait for his anwer and for Ubuntu CI
+→ then ready
+- [#6081 [LinearSystem] Check if state is mapped to contribute to the global vector](https://github.com/sofa-framework/sofa/pull/6081)
+This is mergable because it will not affect non-problematic scenes. And the one that'll break already have warning telling what to do. It actually breaks simulations that should'nt work normally. 
+→ ready
+- [#6073 [Diffusion] Explicit MechanicalObject link](https://github.com/sofa-framework/sofa/pull/6073)
+Instead of searching it in the init, we should use the feature of the SingleStateAccess. Hugo will discuss it with him
+→ wip
+- [#6071 [SofaCUDA] ElementFEMForceField: Generic CUDA implementation](https://github.com/sofa-framework/sofa/pull/6071)
+Need to generate CPU regression files to test them against a GPU execution of the scenes to make sure it follows the CPU behavior properly. Based on [#6069](https://github.com/sofa-framework/sofa/pull/6069)
+→ keep to review
+- [#6069 [FEM.Elastic] Cache stiffness matrices before computations](https://github.com/sofa-framework/sofa/pull/6069)
+Need to run the tests of increasing the mesh size again (on Windows). Performance comparison with legacy codes. Ideally to be discussed with Fred. Not ready by itself, and if ready, it would be that we can simplify some implementation.
+→ keep to review
+- [#6061 [Mass] Introduce element-agnostic FEM mass](https://github.com/sofa-framework/sofa/pull/6061)
+Nodal definition of properties should then allow us to model real heteregeneous materials. Check nodal values (mass, Poisson ratio) is not always meaningful.
+→ ready
+
+#### SOFAPYTHON3 PR review
+- [#606 Component is the new controller](https://github.com/sofa-framework/SofaPython3/pull/606)
+→ ready
+
+#### DOC PR review
+- [#218 Update doc with Pixi installation](https://github.com/sofa-framework/doc/pull/218)
+Adds documentation on Pixi, modifying the recommended and alternative methods for building SOFA. 
+→ review upcoming from Paul, then ready
+
+#### REGRESSION PR review
+- [#106 [scripts] Fix error check to use error_by_dof](https://github.com/sofa-framework/Regression/pull/106)
+Error was tested against the wrong one. This PR fixes it and use the real error by dof
+→ ready
+- [#105 [scripts] Fix ReplayState class to use the IO method and add the id of scene to replay form the input list](https://github.com/sofa-framework/Regression/pull/105)
+Enables to replay the regression when it fails to understand more what's appening
+→ keep to review
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6086 [Core] Clarify how the visitor knows if a state is mapped or not](https://github.com/sofa-framework/sofa/pull/6086)
+- [#6057 [visual] VisualModelImpl: add resetMaterial variable](https://github.com/sofa-framework/sofa/pull/6057)
+- [#6094 [Engine.Select] Explicit template instantiation for BaseROI and export to API](https://github.com/sofa-framework/sofa/pull/6094)
+- [#6079 [SofaCUDA] CMake: Remove old options](https://github.com/sofa-framework/sofa/pull/6079)
+- [#6078 [FEM.Elastic] FEMForcefield: implement computeBBox](https://github.com/sofa-framework/sofa/pull/6078)
+- [#6084 [Core, Simulation.Core] MSVC: fix inconsistent linkages](https://github.com/sofa-framework/sofa/pull/6084)
+- [#6067 [LinearSystem] ConstantSparsityPatternSystem: change key type to support bigger meshes](https://github.com/sofa-framework/sofa/pull/6067)
+
+#### SOFAPYTHON3 PR merged
+- [#609 Acquire gil for the full scope of the lifetime returned matrix](https://github.com/sofa-framework/SofaPython3/pull/609)
+
+#### BEAMADAPTER PR merged
+- [#222 [All] Deprecations: fix type::Vec casting and BaseObject with BaseComponent](https://github.com/sofa-framework/BeamAdapter/pull/222)
+- [#219 [InterventionalRadiologyController] fix when giving 0 as index for fixFirstNodesWithUntil](https://github.com/sofa-framework/BeamAdapter/pull/219)
+
+
+---
+
+
 # 23/04/2026
 
 ### News

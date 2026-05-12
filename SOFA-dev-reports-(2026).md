@@ -30,11 +30,11 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 - [#6108 Fix pixi compilation for CUDA related plugins](https://github.com/sofa-framework/sofa/pull/6108)
 Let's wait for the CI then ready
 → ready
-- [#6106 [Type] Add streaming deserialization for vector<std::string>](https://github.com/sofa-framework/sofa/pull/6106)
+- [#6106 [Type] Add streaming de-serialization for vector<std::string>](https://github.com/sofa-framework/sofa/pull/6106)
 Implement a missing serialization for vector of strings. This is for Lucas's work. Wait for the scene tests.
 → keep to review
 - [#6105 [Type] Standardize extern template instantiations for vector](https://github.com/sofa-framework/sofa/pull/6105)
-Instead of having the compiler to instnaciate it every time. This PR ensure the comiler always use the explicitly instanciated version. But overhead might appear. Needs to be invastigated.
+Instead of having the compiler to instantiate it every time. This PR ensure the compiler always use the explicitly instantiated version. But overhead might appear. Needs to be investigated.
 → wip
 - [#6103 [plugins] Change Cosserat plugin GIT_REF from master to main](https://github.com/sofa-framework/sofa/pull/6103)
 Let's discuss it next time.
@@ -43,7 +43,7 @@ Let's discuss it next time.
 Wait for ci then ready
 → ready
 - [#6099 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6099)
-Need to first merge the one fixing the cuda compilation. Then update this one to see if it fixs compilation.
+Need to first merge the one fixing the CUDA compilation. Then update this one to see if it fixes compilation.
 → keep to review
 - [#6096 [Helper] FileSystem: refactor using std::filesystem](https://github.com/sofa-framework/sofa/pull/6096)
 need real reviews
@@ -65,7 +65,7 @@ Paul will generate the CPU regression files and test the GPU one.
 → keep to review
 - [#6069 [FEM.Elastic] Cache stiffness matrices before computations](https://github.com/sofa-framework/sofa/pull/6069)
 Alex found similar results on Windows. On other OS, we also have increase of performances. Compare Linux performance. A recent change introduced the Voigt mapping, this might have affected the performances.
-With the current code, it is better to only rely on the assembled matrix, so if this is the case, we have to remove the currenty implemented non-assembled version.
+With the current code, it is better to only rely on the assembled matrix, so if this is the case, we have to remove the currently implemented non-assembled version.
 → keep to review
 - [#5899 [Lifecycle] v26.06 : SOFA_ATTRIBUTE_DEPRECATED ](https://github.com/sofa-framework/sofa/pull/5899)
 Need to be merged ASAP. Need last reviews then ready
@@ -78,7 +78,7 @@ Merge comments then ready
 → ready
 
 #### REGRESSION PR review
-- [#108 [Python] Remove hard dependecy to tqdm if progress bar are not needed](https://github.com/sofa-framework/Regression/pull/108)
+- [#108 [Python] Remove hard dependency to tqdm if progress bar are not needed](https://github.com/sofa-framework/Regression/pull/108)
 Removes tqdm as a required dependency. Now if it is not installed, no progress bar is shown
 → ready
 - [#107 [Python] add duration for each regression test](https://github.com/sofa-framework/Regression/pull/107)

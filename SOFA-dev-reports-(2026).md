@@ -3,6 +3,110 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 ----
 
 
+# 07/05/2026
+
+### News
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+
+
+### Technical Discussions
+- Short question from Leo : *how to build an augmented system for constraints so that they can be solved directly*
+    - Alex started to work on this, it is paused for now (still on the roadmap)
+    - Possibly using InteractionForceField
+- Presentation by Lucas Burel : save and load snapshots of a simulation
+    - Struggling with using Links extraction
+    - Graph structure not saved: need to load the scene
+    - Next
+        - Work on internal state
+        - Use Python to detect corner cases
+    - Contact cases could be a bit complex to export
+- Disturbances on the CI due to work on VM (Inria's infrastructure)
+
+
+### PR review
+#### SOFA PR review
+- [#6109 [SofaCarving] CarvingManager: use checkEventType instead of dynamic_cast-ing](https://github.com/sofa-framework/sofa/pull/6109)
+→ ready
+- [#6108 Fix pixi compilation for CUDA related plugins](https://github.com/sofa-framework/sofa/pull/6108)
+Let's wait for the CI then ready
+→ ready
+- [#6106 [Type] Add streaming deserialization for vector<std::string>](https://github.com/sofa-framework/sofa/pull/6106)
+Implement a missing serialization for vector of strings. This is for Lucas's work. Wait for the scene tests.
+→ keep to review
+- [#6105 [Type] Standardize extern template instantiations for vector](https://github.com/sofa-framework/sofa/pull/6105)
+Instead of having the compiler to instnaciate it every time. This PR ensure the comiler always use the explicitly instanciated version. But overhead might appear. Needs to be invastigated.
+→ wip
+- [#6103 [plugins] Change Cosserat plugin GIT_REF from master to main](https://github.com/sofa-framework/sofa/pull/6103)
+Let's discuss it next time.
+→ keep to review
+- [#6102 [Core] Fix: avoid extra ';' in macro causing massive warnings](https://github.com/sofa-framework/sofa/pull/6102)
+Wait for ci then ready
+→ ready
+- [#6099 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6099)
+Need to first merge the one fixing the cuda compilation. Then update this one to see if it fixs compilation.
+→ keep to review
+- [#6096 [Helper] FileSystem: refactor using std::filesystem](https://github.com/sofa-framework/sofa/pull/6096)
+need real reviews
+→ keep to review
+- [#6095 [Helper] FileSystem: add more unittests](https://github.com/sofa-framework/sofa/pull/6095)
+→ ready
+- [#6093 [Sofa.GL] DrawToolGL: improve indices text rendering quality](https://github.com/sofa-framework/sofa/pull/6093)
+→ ready
+- [#6092 [Sofa.GL] DrawtoolGL: Auto-scale indices display based on camera distance](https://github.com/sofa-framework/sofa/pull/6092)
+→ ready
+- [#6089 [Example] Convert Torusfall XML scene to SofaPython3 scene](https://github.com/sofa-framework/sofa/pull/6089)
+Move this scene in SofaPython3 examples. 
+→ closed
+- [#6083 [Framework] Fix more warnings (clang, macos)](https://github.com/sofa-framework/sofa/pull/6083)
+The fix here really removes a warning on implicit cast to bool. The rest is out of this PR scope. 
+→ ready
+- [#6071 [SofaCUDA] ElementFEMForceField: Generic CUDA implementation](https://github.com/sofa-framework/sofa/pull/6071)
+Paul will generate the CPU regression files and test the GPU one. 
+→ keep to review
+- [#6069 [FEM.Elastic] Cache stiffness matrices before computations](https://github.com/sofa-framework/sofa/pull/6069)
+Alex found similar results on Windows. On other OS, we also have increase of performances. Compare Linux performance. A recent change introduced the Voigt mapping, this might have affected the performances.
+With the current code, it is better to only rely on the assembled matrix, so if this is the case, we have to remove the currenty implemented non-assembled version.
+→ keep to review
+- [#5899 [Lifecycle] v26.06 : SOFA_ATTRIBUTE_DEPRECATED ](https://github.com/sofa-framework/sofa/pull/5899)
+Need to be merged ASAP. Need last reviews then ready
+→ ready
+
+
+#### DOC PR review
+- [#218 Update doc with Pixi installation](https://github.com/sofa-framework/doc/pull/218)
+Merge comments then ready
+→ ready
+
+#### REGRESSION PR review
+- [#108 [Python] Remove hard dependecy to tqdm if progress bar are not needed](https://github.com/sofa-framework/Regression/pull/108)
+Removes tqdm as a required dependency. Now if it is not installed, no progress bar is shown
+→ ready
+- [#107 [Python] add duration for each regression test](https://github.com/sofa-framework/Regression/pull/107)
+Add time tracking for regression test
+→ready 
+- [#105 [scripts] Fix ReplayState class to use the IO method and add the id of scene to replay form the input list](https://github.com/sofa-framework/Regression/pull/105)
+→ waiting for Erik feedback, then ready
+
+#### SOFTROBOTS.INVERSE PR review
+- [#83 [Lifecycle] Removal of computeResidual and rebuildSystem](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/83)
+Related to [#5899](https://github.com/sofa-framework/sofa/pull/5899)
+→ ready
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6061 [Mass] Introduce element-agnostic FEM mass](https://github.com/sofa-framework/sofa/pull/6061)
+- [#6090 [Visual] draw more lines for LineAxis and VisualGrid](https://github.com/sofa-framework/sofa/pull/6090)
+
+#### REGRESSION PR merged
+- [#106 [scripts] Fix error check to use error_by_dof](https://github.com/sofa-framework/Regression/pull/106)
+
+#### COSSERAT PR merged
+- [#174 Fixing the applyJT function in Strain2RigidCosseratMaping | The way the force propagates along the rod still needs to be verified. ](https://github.com/SofaDefrost/Cosserat/pull/174)
+- [#176 Fix the Strain to Rigid  branch : Remove comments  ](https://github.com/SofaDefrost/Cosserat/pull/176)
+
+---
+
 # 30/04/2026
 
 ### News

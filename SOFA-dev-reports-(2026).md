@@ -3,6 +3,122 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 ----
 
 
+# 21/05/2026
+
+### News
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+- Scientific & Technical Committees with members take place this week
+- A SOFA paper could be a good idea to:
+    - provide a up-to-date pitch for SOFA
+    - highlight the current features
+    - share our vision of the project
+
+
+### Technical Discussions
+- Fork the CollisionAlgorithm plugin (GPL) at InfinyTech3D, including history and reference to the original project
+- Regression in Python is fully home-made
+- [#6103 [plugins] Change Cosserat plugin GIT_REF from master to main](https://github.com/sofa-framework/sofa/pull/6103)
+    - The actual maintained branch is the amin branch
+    - We would like to build it in the CI at one point
+    - We will test it in the CI by creating a PR adding it to the supported plugins
+- SofaImplicitField, SofaDistanceGrid, Cosserat officially supported ?
+    - It has been accepted to put the two first as supported as they are already tested and built. We could also take them out of the main repo. 
+    - Cosserat will wait for the CI to say it is good
+- Documentation du plugin [SofaPyhon3](https://sofa-framework.github.io/doc/plugins/usual-plugins/python-scripting/)
+    - OK to simplify the documentation
+    - Having a readthedoc is fine for self-contained Python project, SofaPython3 should be merged within SOFA and its documentation too
+    - a first step could be to merged the plugin within the SOFA repo as the Sofa.GL repositories
+- Float compilation
+    - We want to keep it but we need to test it on the CI somehow
+
+
+### PR review
+#### SOFA PR review
+- [#6118 [SofaCarving] Clean the handleEvent method to have less conditions and also remove some Data](https://github.com/sofa-framework/sofa/pull/6118)
+Need to incorporate the review changes 
+→ then ready
+- [#6116 [Simulation.Core] WorkerThread: fix use-after-free crash with ultra-short Task](https://github.com/sofa-framework/sofa/pull/6116)
+In the process of parallelizing an algo, Fred found a crash due to the deleting of small task before re-using it. This PR is currently to show the issue, he will push the fix soon in this same PR.  
+→ wip
+- [#6115 [All] Fix float compilation](https://github.com/sofa-framework/sofa/pull/6115)
+→ ready
+- [#6113 [Framework] Fix more warnings (msvc)](https://github.com/sofa-framework/sofa/pull/6113)
+Need review
+→ keep to review
+- [#6112 [GitHub] Revise CONTRIBUTING.md for clarity and updates](https://github.com/sofa-framework/sofa/pull/6112)
+→ ready
+- [#6108 Fix pixi compilation for CUDA related plugins](https://github.com/sofa-framework/sofa/pull/6108)
+→ ready
+- [#6105 [Type] Standardize extern template instantiations for vector](https://github.com/sofa-framework/sofa/pull/6105)
+We need benchmarks to make sur there is no overhead
+→ wip
+- [#6103 [plugins] Change Cosserat plugin GIT_REF from master to main](https://github.com/sofa-framework/sofa/pull/6103)
+→ see technical discussions
+- [#6099 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6099)
+Wait for  [#6108](https://github.com/sofa-framework/sofa/pull/6108)
+→ keep to review
+- [#6096 [Helper] FileSystem: refactor using std::filesystem](https://github.com/sofa-framework/sofa/pull/6096)
+Reviews to be taken into account
+→ then ready
+- [#6087 [Simulation] Mapping graph visitors](https://github.com/sofa-framework/sofa/pull/6087)
+Need full review. This pr enables now more complex mapping configuration unrelated to the simulation graph.
+→ keep to review
+- [#6075 [Visual] Fix crash when texturename is not leading to a valid texture file](https://github.com/sofa-framework/sofa/pull/6075)
+Changes taking into account reviews. Launch the tests then ready
+→ wait for CI then ready
+- [#6071 [SofaCUDA] ElementFEMForceField: Generic CUDA implementation](https://github.com/sofa-framework/sofa/pull/6071)
+Benchmarks done by Paul, implementation produces correct results. The support of Prisms could be added to the list
+→ keep to review
+- [#6069 [FEM.Elastic] Cache stiffness matrices before computations](https://github.com/sofa-framework/sofa/pull/6069)
+→ keep to review
+- [#5905 [Lifecycle] v26.06 : SOFA_HEADER_DEPRECATED](https://github.com/sofa-framework/sofa/pull/5905)
+→ ready
+
+#### SOFAPYTHON3 PR review
+- [#611 Fix float compilation](https://github.com/sofa-framework/SofaPython3/pull/611)
+This enables the compilation in float. The Python bindings with Vec3 will not be able to generate Vec3f bindings.
+→ ready
+
+#### BEAMADAPTER PR review
+- [#228 Fix wires with 3+ sections: initTopology accumulation + chained-section rest frame](https://github.com/sofa-framework/BeamAdapter/pull/228)
+PR is not passing the tests
+→ keep to review
+- [#224 [RodStraightSection] Fix rest shape double-offset for non-first sections](https://github.com/sofa-framework/BeamAdapter/pull/224)
+A priori AI-assisted PRs. InfinyTech3D will be reviewing it
+→ keep to review
+
+
+#### REGRESSION PR review
+- [#109 [Python] SofaRegressionProgram: move all related files to a new cmake "project" and install](https://github.com/sofa-framework/Regression/pull/109)
+Conflicts to solve. The CI should activate the flag `APPLICATION_SOFAREGRESSIONPROGRAM=ON` in the presets. Then, ready
+→ keep to review
+
+#### SOFAMJEDFEM PR review
+- [#7  Update with the new registration mechanism ](https://github.com/sofa-framework/SofaMJEDFEM/pull/7)
+→ ready
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6092 [Sofa.GL] DrawToolGL: Auto-scale indices display based on camera distance](https://github.com/sofa-framework/sofa/pull/6092)
+- [#6083 [Framework] Fix more warnings (clang, macos)](https://github.com/sofa-framework/sofa/pull/6083)
+- [#6095 [Helper] FileSystem: add more unittests](https://github.com/sofa-framework/sofa/pull/6095)
+- [#6110 [Mass] Support prisms in mass](https://github.com/sofa-framework/sofa/pull/6110)
+- [#6106 [Type] Add streaming deserialization for vector<std::string>](https://github.com/sofa-framework/sofa/pull/6106)
+
+#### SOFAPYTHON3 PR merged
+- [#606 Component is the new controller](https://github.com/sofa-framework/SofaPython3/pull/606)
+
+#### BEAMADAPTER PR merged
+- [#229 Fix float compilation](https://github.com/sofa-framework/BeamAdapter/pull/229)
+
+#### REGRESSION PR merged
+- [#112 [Python] Add optional flag to disable printing from the SOFA side](https://github.com/sofa-framework/Regression/pull/112)
+- [#110 [Python] add duration for all regression test (even if it fails)](https://github.com/sofa-framework/Regression/pull/110)
+- [#111 [Python] Fix errors introduced by the ProgressHandler PR](https://github.com/sofa-framework/Regression/pull/111)
+
+
+---
+
 # 07/05/2026
 
 ### News

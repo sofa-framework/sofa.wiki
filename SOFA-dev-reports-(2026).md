@@ -18,16 +18,16 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 - Fork the CollisionAlgorithm plugin (GPL) at InfinyTech3D, including history and reference to the original project
 - Regression in Python is fully home-made
 - [#6103 [plugins] Change Cosserat plugin GIT_REF from master to main](https://github.com/sofa-framework/sofa/pull/6103)
-    - The actual maintained branch is the amin branch
+    - The actual maintained branch is the main branch
     - We would like to build it in the CI at one point
     - We will test it in the CI by creating a PR adding it to the supported plugins
 - SofaImplicitField, SofaDistanceGrid, Cosserat officially supported ?
-    - It has been accepted to put the two first as supported as they are already tested and built. We could also take them out of the main repo. 
+    - It has been accepted to put the two first as supported as they are already tested and built. We could also take them out of the main repository. 
     - Cosserat will wait for the CI to say it is good
-- Documentation du plugin [SofaPyhon3](https://sofa-framework.github.io/doc/plugins/usual-plugins/python-scripting/)
+- Documentation of the plugin [SofaPyhon3](https://sofa-framework.github.io/doc/plugins/usual-plugins/python-scripting/)
     - OK to simplify the documentation
     - Having a readthedoc is fine for self-contained Python project, SofaPython3 should be merged within SOFA and its documentation too
-    - a first step could be to merged the plugin within the SOFA repo as the Sofa.GL repositories
+    - a first step could be to merged the plugin within the SOFA repository as the Sofa.GL repositories
 - Float compilation
     - We want to keep it but we need to test it on the CI somehow
 
@@ -47,14 +47,14 @@ Need review
 → keep to review
 - [#6112 [GitHub] Revise CONTRIBUTING.md for clarity and updates](https://github.com/sofa-framework/sofa/pull/6112)
 → ready
-- [#6108 Fix pixi compilation for CUDA related plugins](https://github.com/sofa-framework/sofa/pull/6108)
+- [#6108 Fix Pixi compilation for CUDA related plugins](https://github.com/sofa-framework/sofa/pull/6108)
 → ready
 - [#6105 [Type] Standardize extern template instantiations for vector](https://github.com/sofa-framework/sofa/pull/6105)
-We need benchmarks to make sur there is no overhead
+We need benchmarks to make sure there is no overhead
 → wip
 - [#6103 [plugins] Change Cosserat plugin GIT_REF from master to main](https://github.com/sofa-framework/sofa/pull/6103)
 → see technical discussions
-- [#6099 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6099)
+- [#6099 [CI] Update Pixi lockfile](https://github.com/sofa-framework/sofa/pull/6099)
 Wait for  [#6108](https://github.com/sofa-framework/sofa/pull/6108)
 → keep to review
 - [#6096 [Helper] FileSystem: refactor using std::filesystem](https://github.com/sofa-framework/sofa/pull/6096)

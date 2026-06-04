@@ -2,6 +2,98 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 04/06/2026
+
+### News
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+- The SOFA consortium was present at ICRA 2026 in Vienna. We presented the framework at the workshop [**Synthetic Data for Robot Learning**](https://sites.google.com/view/icra-2026-sdrl-workshop/home) ! Many interesting discussions and presentations there ! 
+
+### Technical Discussions
+
+### PR review
+#### SOFA PR review
+- [#6141 [GUI] Factorize camera related code to use in child class](https://github.com/sofa-framework/sofa/pull/6141)
+→ ready
+- [#6139 [FEM.Elastic] introduce virtual method called before force derivatives](https://github.com/sofa-framework/sofa/pull/6139)
+Not used directly in the COre but needed for the hyperelastic forcefields. It mimics design already present in classical forcefield in addForce.
+→ ready
+- [#6133 [FEM.Elastic] Remove complex unproductive stiffness matrix data structure](https://github.com/sofa-framework/sofa/pull/6133)
+Remove the local factorized version of stiffness matrix because it seems to be slowing down results. This is certainly due to the use of the Voigt mapping that is difficult to be optimized by the compiler. The benchmarks show real speedup. We can see the speedupt everywhere except for tetra on ubuntu. Anyway, this is not a "dealbreaker" because it still simplify the API for not too much loose. 
+→ ready
+- [#6132 [FEM] Add support of pyramids elements](https://github.com/sofa-framework/sofa/pull/6132)
+Alex will add the example scene as a regression test. This PR requires reviews ! 
+→ keep to review
+- [#6130 [CORE] Add remove function in BaseLink](https://github.com/sofa-framework/sofa/pull/6130)
+Add a remove function in the base class. Unit tests incoming
+→ wip
+- [#6129 [CORE] Refactoring add functions from BaseLink and Link](https://github.com/sofa-framework/sofa/pull/6129)
+This fixes an inssue in the BaseLink class implementing an non-virtual add class that is overriden in the child class. Unit tests incoming too.  
+→ wip
+- [#6128 [FEM] TetrahedralCorotationalFEMForceField fix stream functions](https://github.com/sofa-framework/sofa/pull/6128)
+Adds the stream operator to the structure TetrahedronInformation. Internaly precomputed information required for the ForceField to work.
+→ wip 
+- [#6125 [Simulation.Core] WorkerThread: fix memory leak/resource retention](https://github.com/sofa-framework/sofa/pull/6125)
+It only adds a test to show the error, the fix will come soon.
+→ WIP
+- [#6124 [FEM] Refactor templates in latest FEM classes](https://github.com/sofa-framework/sofa/pull/6124)
+We would also like to remove the prefix 'Element' from forcefields names. But the issue is that this name already exists as a "prefab" instanciating the proper template given the topology. In the real prefabs we expect the user to specify the element type once. So it would be great to also have a way to only specify once the element type, as a template for every type or as a component in the scene 'Tetrahedron'. For this PR we will start by removing the templated classes and add it to the template. 
+→ keep to review
+- [#6122 [LinearAlgebra] Factorize matrix bloc trait using concept](https://github.com/sofa-framework/sofa/pull/6122)
+Fix unit tests. And launch all tests then ready
+→ keep to review
+- [#6116 [Simulation.Core] WorkerThread: fix use-after-free crash with ultra-short Task](https://github.com/sofa-framework/sofa/pull/6116)
+→ ready
+- [#6087 [Simulation] Mapping graph visitors](https://github.com/sofa-framework/sofa/pull/6087)
+We could discuss at one point efficiency of sharing this mapping graph in the scene instead of having local version of it. (matrix assemply + ODE)
+→ ready
+- [#6071 [SofaCUDA] ElementFEMForceField: Generic CUDA implementation](https://github.com/sofa-framework/sofa/pull/6071)
+Wait for #6133 
+→ then ready
+
+#### BEAMADAPTER PR review
+- [#231 [src] Add option to get the tip dof id of a beam/wire](https://github.com/sofa-framework/BeamAdapter/pull/231)
+Add a data that gives the tip if f the tool. Scene test is failing, it'll need to be fixed
+→ wip
+- [#230 [mapping] BeamProjectionDifferenceMultiMapping: cleaning initial value](https://github.com/sofa-framework/BeamAdapter/pull/230)
+→ ready
+- [#228 Fix wires with 3+ sections: initTopology accumulation + chained-section rest frame](https://github.com/sofa-framework/BeamAdapter/pull/228)
+Fixing 2 bugs, the first one is real and the fix is good. Second bug might not be a real bug actually. The proposed fix is correct regarding the description, but Erik is not sure the original issue is actually one. Waiting for his answer
+→ keep to review
+- [#224 [RodStraightSection] Fix rest shape double-offset for non-first sections](https://github.com/sofa-framework/BeamAdapter/pull/224)
+Review have been made by Erik, catching mistake in logic. Let's wait for his response
+→ keep to review
+
+#### SOFAGLFW PR review
+- [#281 Fix scale issue and gizmo not showing when reloading scene](https://github.com/sofa-framework/SofaGLFW/pull/281)
+Fixes the reloading of a scene.
+→ ready 
+
+#### REGRESSION PR review
+- [#109 [Python] SofaRegressionProgram: move all related files to a new cmake "project" and install](https://github.com/sofa-framework/Regression/pull/109)
+This will not break compilation because the option is not on by default. Let's merge this and deal with the presets once we have the finale name. 
+→ ready
+
+#### SHELL PR review
+- [#20 [forcefield] TriangularShellForceField: changes inheritance ](https://github.com/SofaDefrost/Shell/pull/20)
+Changes inheritance to inherit from the new elasticity classes. Ci is failing but it is unrealated to this PR, we will need to fix it in another PR.
+→ ready
+- [#19 [forcefield] TriangularShellForceField: draw element showing the measured values (color map)](https://github.com/SofaDefrost/Shell/pull/19)
+Wait for her to tell us that she finished to copy missing features
+→ keep to review
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6099 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6099)
+- [#6134 [type] Add missing TypeTrait.h in CMakeList](https://github.com/sofa-framework/sofa/pull/6134)
+- [#6121 [all] Factorize primitive numeric types reflection](https://github.com/sofa-framework/sofa/pull/6121)
+- [#6103 [plugins] Change Cosserat plugin GIT_REF from master to main](https://github.com/sofa-framework/sofa/pull/6103)
+
+#### SOFAPYTHON3 PR merged
+- [#613 [Prefabs] Fix ExtractGeometry](https://github.com/sofa-framework/SofaPython3/pull/613)
+- [#614 Ensure stdout and stderr are not None before flushing](https://github.com/sofa-framework/SofaPython3/pull/614)
+
+
+---
 
 # 21/05/2026
 

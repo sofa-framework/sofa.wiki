@@ -2,6 +2,93 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+
+# 11/06/2026
+
+### News
+
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+- Scientific & Technical Committees with members take place this week
+
+
+
+### PR review
+#### SOFA PR review
+- [#6146 [Simulation.Core] Fix BoundingBox initialization and updates](https://github.com/sofa-framework/sofa/pull/6146)
+isSet is sometimes used for other purposes : defined by the user. This could be extended into data as a state. updateBBox should be renamed as updateVisualBBox
+→ keep to review
+- [#6145 [Framework] Cmake: set warnings-as-errors in all the Framework targets](https://github.com/sofa-framework/sofa/pull/6145)
+When updating of VMs / CIs, warnings are to be expected therefore creating errors. Let's discuss this with Paul
+→ keep to review
+- [#6143 [Topology][Mapping] Add swapping of triangle diagonals when mapping Quads-2-Triangles as an option](https://github.com/sofa-framework/sofa/pull/6143)
+In the scope of MMS, need to test locking cases in 2D
+→ ready
+- [#6140 [Helper] Refactor SimpleTimer](https://github.com/sofa-framework/sofa/pull/6140)
+→ ready
+- [#6138 [Type] Remove `VecView` class and update codebase to use `Vec` utilities instead](https://github.com/sofa-framework/sofa/pull/6138)
+We could let Alex talk more about it, else ready
+→ ready
+- [#6137 [Visual] VisualModelImpl: add data to optionally generate uv coords](https://github.com/sofa-framework/sofa/pull/6137)
+Computation of uv coords is now triggered through a data
+→ ready
+- [#6136 [Visual] VisualModelImpl: clean apply transformations](https://github.com/sofa-framework/sofa/pull/6136)
+In init, the computeVisual was committing changes at each apply call. Minor refactoring and optim
+→ ready
+- [#6135 [Helper] FileRepository::findFile(): use the list of paths when given a dotted path](https://github.com/sofa-framework/sofa/pull/6135)
+This PR is changing the behavior of file search in case of relative paths (relative to the list of paths). But it might bring perturbations with other libs. runSofa (+SofaPython3) and Python do not use the same, respectively the script path and the path from which you run Python. Sofa.Runtime could set the current working directory, consistently with runSofa. To be rediscussed
+→ keep to review
+- [#6125 [Simulation.Core] WorkerThread: fix memory leak/resource retention](https://github.com/sofa-framework/sofa/pull/6125)
+Test has been added and fixed
+→ ready
+- [#6124 [FEM] Refactor templates in latest FEM classes](https://github.com/sofa-framework/sofa/pull/6124)
+This PR should be discussed (it's for now more a PoC). Important we should avoid repeating things. Possibly deducing DoFs template, deducing elements might be more complicated when having mixed elements. Note that it also requires users to know the existing templates. Why not having two solutions : static type definition, or on-the-fly deduction
+→ keep to review
+- [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)
+Compatibility layer could be added without effort. Fred might ask a colleague to review this dense work
+→ keep to review
+- [#6071 [SofaCUDA] ElementFEMForceField: Generic CUDA implementation](https://github.com/sofa-framework/sofa/pull/6071)
+Wait for the [#6132](https://github.com/sofa-framework/sofa/pull/6132)
+→ keep to review
+
+#### SOFAPYTHON3 PR review
+- [#612 [Prefabs] Add modifiers](https://github.com/sofa-framework/SofaPython3/pull/612)
+Scene tests failing and typo in header
+→ keep to review
+
+#### SHELL PR review
+- [#19 [forcefield] TriangularShellForceField: draw element showing the measured values (color map)](https://github.com/SofaDefrost/Shell/pull/19)
+Conflict to solve then ready
+→ keep to review
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6147 [CI] Only launch pixi action in sofa-framework](https://github.com/sofa-framework/sofa/pull/6147)
+- [#6122 [LinearAlgebra] Factorize matrix bloc trait using concept](https://github.com/sofa-framework/sofa/pull/6122)
+- [#6096 [Helper] FileSystem: refactor using std::filesystem](https://github.com/sofa-framework/sofa/pull/6096)
+- [#6116 [Simulation.Core] WorkerThread: fix use-after-free crash with ultra-short Task](https://github.com/sofa-framework/sofa/pull/6116)
+- [#6133 [FEM.Elastic] Remove complex unproductive stiffness matrix data structure](https://github.com/sofa-framework/sofa/pull/6133)
+- [#6139 [FEM.Elastic] introduce virtual method called before force derivatives](https://github.com/sofa-framework/sofa/pull/6139)
+- [#6113 [Framework] Fix more warnings (msvc)](https://github.com/sofa-framework/sofa/pull/6113)
+- [#6141 [GUI] Factorize camera related code to use in child class](https://github.com/sofa-framework/sofa/pull/6141)
+- [#6087 [Simulation] Mapping graph visitors](https://github.com/sofa-framework/sofa/pull/6087)
+
+#### BEAMADAPTER PR merged
+- [#230 [mapping] BeamProjectionDifferenceMultiMapping: cleaning initial value](https://github.com/sofa-framework/BeamAdapter/pull/230)
+
+#### DOC PR merged
+- [#221 Drop polyfill as it is a potential threat](https://github.com/sofa-framework/doc/pull/221)
+
+#### SOFAGLFW PR merged
+- [#282 Restore the screenshot binding](https://github.com/sofa-framework/SofaGLFW/pull/282)
+- [#281 Fix scale issue and gizmo not showing when reloading scene](https://github.com/sofa-framework/SofaGLFW/pull/281)
+
+#### SHELL PR merged
+- [#20 [forcefield] TriangularShellForceField: changes inheritance ](https://github.com/SofaDefrost/Shell/pull/20)
+
+
+---
+
 # 04/06/2026
 
 ### News

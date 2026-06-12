@@ -8,8 +8,6 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 ### News
 
 - Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
-- Scientific & Technical Committees with members take place this week
-
 
 
 ### PR review

@@ -179,6 +179,88 @@ Wait for her to tell us that she finished to copy missing features
 
 
 ---
+# 28/05/2026
+
+### News 
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+### Technical discussions
+- [#6099 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6099)
+Paul will work on it
+→ keep to review
+
+
+### PR review
+#### SOFA PR review
+- [#6132 [FEM] Add support of pyramids elements](https://github.com/sofa-framework/sofa/pull/6132)
+Alex will add the example scene as a regression test. This PR requires reviews
+→ keep to review
+- [#6130 [CORE] Add remove function in BaseLink](https://github.com/sofa-framework/sofa/pull/6130)
+Work to be done
+→ wip
+- [#6129 [CORE] Refactoring add functions from BaseLink and Link](https://github.com/sofa-framework/sofa/pull/6129)
+Work to be done
+→ wip
+- [#6128 [FEM] TetrahedralCorotationalFEMForceField fix stream functions](https://github.com/sofa-framework/sofa/pull/6128)
+Work to be done
+→ wip
+- [#6125 [Simulation.Core] WorkerThread: fix memory leak/resource retention](https://github.com/sofa-framework/sofa/pull/6125)
+This adds a new test showing a current memory leak in the WorkerThread
+→ keep to review
+- [#6122 [LinearAlgebra] Factorize matrix bloc trait using concept](https://github.com/sofa-framework/sofa/pull/6122)
+→ ready
+- [#6121 [all] Factorize primitive numeric types reflection](https://github.com/sofa-framework/sofa/pull/6121)
+Now all reflections are available in TypeTrait.h, only the VecTypes are not covered due to constexpr status
+→ ready
+- [#6113 [Framework] Fix more warnings (msvc)](https://github.com/sofa-framework/sofa/pull/6113)
+Reviews taken into account
+→ ready
+- [#6103 [plugins] Change Cosserat plugin GIT_REF from master to main](https://github.com/sofa-framework/sofa/pull/6103)
+CI has been updated
+→ ready
+
+#### SHELL PR review
+- [#20 [forcefield] TriangularShellForceField: changes inheritance ](https://github.com/SofaDefrost/Shell/pull/20)
+Changes inheritance to inherit from the new elasticity classes. Ci is failing but it is unrealated to this PR, we will need to fix it in another PR.
+→ ready
+- [#19 [forcefield] TriangularShellForceField: draw element showing the measured values (color map)](https://github.com/SofaDefrost/Shell/pull/19)
+Wait for her to tell us that she finished to copy missing features
+→ keep to review
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6119 [LinearSolver,LinearSystem] Include appropriate inl to no longer on extern symbols](https://github.com/sofa-framework/sofa/pull/6119)
+- [#6131 [FEM.Elastic] Expose potential energy getter in FEM force fields](https://github.com/sofa-framework/sofa/pull/6131)
+- [#6115 [all] Fix float compilation](https://github.com/sofa-framework/sofa/pull/6115)
+- [#6126 [CI] Fix build_and_test script](https://github.com/sofa-framework/sofa/pull/6126)
+- [#6123 [GitHub] Prefix actions for better readibility](https://github.com/sofa-framework/sofa/pull/6123)
+- [#6075 [Visual] Fix crash when texturename is not leading to a valid texture file](https://github.com/sofa-framework/sofa/pull/6075)
+- [#6120 [defaulttype] Fix VecN type when compiling with float](https://github.com/sofa-framework/sofa/pull/6120)
+- [#6118 [SofaCarving] Clean the handleEvent method to have less conditions and also remove some Data](https://github.com/sofa-framework/sofa/pull/6118)
+- [#6112 [GitHub] Revise CONTRIBUTING.md for clarity and updates](https://github.com/sofa-framework/sofa/pull/6112)
+- [#6108 [Pixi] Fix pixi compilation for CUDA related plugins](https://github.com/sofa-framework/sofa/pull/6108)
+- [#6093 [Sofa.GL] DrawToolGL: improve indices text rendering quality](https://github.com/sofa-framework/sofa/pull/6093)
+- [#5905 [Lifecycle] v26.06 : SOFA_HEADER_DEPRECATED](https://github.com/sofa-framework/sofa/pull/5905)
+
+#### SOFAPYTHON3 PR merged
+- [#614 Ensure stdout and stderr are not None before flushing](https://github.com/sofa-framework/SofaPython3/pull/614)
+- [#611 Fix float compilation](https://github.com/sofa-framework/SofaPython3/pull/611)
+
+#### SOFASPHFLUID PR merged
+- [#21 Update collision model class names in includes](https://github.com/sofa-framework/SofaSphFluid/pull/21)
+
+#### SOFTROBOTS.INVERSE PR merged
+- [#85 [constraint] YoungModulusActuator: cleaning](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/85)
+- [#84 Update include path for task scheduling](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/84)
+
+#### MODELORDERREDUCTION PR merged
+- [#175 Update paths for collision models](https://github.com/SofaDefrost/ModelOrderReduction/pull/175)
+
+#### SOFA.VTK PR merged
+- [#3 Propagate 'pentahedra->prisms' rename from SOFA](https://github.com/SofaDefrost/SOFA.VTK/pull/3)
+
+
+---
 
 # 21/05/2026
 

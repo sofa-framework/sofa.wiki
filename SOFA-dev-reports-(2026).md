@@ -2,6 +2,126 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 18/06/2026
+
+### News
+
+- Registration for the [STC#21](https://www.sofa-framework.org/sofa-events/technical-committees/) is open: [technical-committees > registration](https://www.sofa-framework.org/sofa-events/technical-committees/registration)
+
+
+### Technical discussions
+
+- Skills for compatibility layer by Paul: https://github.com/bakpaul/AI-skills/tree/main/custom-skills/sofa-compat-layer
+    - existing one on CMake, now we have another skill
+    - not restricted to Claude
+    - next : Lifecycle, integration of SofaPython3, possibly merging the design pattern PR suite
+- Plugin [SOFA.FloatPrecision]( https://github.com/alxbilger/SOFA.FloatPrecision) made by Alex to change the floating point precision : if you want to compile it with double precision, and with float, the script creates another dynamic library
+    - This investigation led to some fixes (see PR)
+    - Mixing precision is common to gain in performance. Instantiation of SparseLDLSolver in float which seems to slow down the simulation (possibly due to many conversions)
+    - Another solution would be to add some factors in the linear system so that we have a 'unit' linear system
+- Write new material laws in Python is becoming easier and easier. An [example here](https://github.com/alxbilger/Elasticity/blob/bindings/examples/python/stvenant_kirchhoff.py) is available with St Venant Kirchhoff
+    - This is a part of the roadmap : providing bindings for hyperelastic materials
+    - Hyperelasticity seems to work as expected
+    - Only 3 functions to overwrite
+    - Next : second type of material using the SPK (Second Piola Kirchhoff). However, this will have downside : huge overhead using python conversion
+    - A next step woul dbe to use autodiff to help building such FF.
+
+
+### PR review
+#### SOFA PR review
+- [#6159 [examples] Use CCD for example scene](https://github.com/sofa-framework/sofa/pull/6159)
+Update comments. And update regression test 
+→ Then ready
+- [#6154 [SolidMechanics][FEM] Fix FastTetrahedralCorotationalForceField stiffness matrix assembly](https://github.com/sofa-framework/sofa/pull/6154)
+Issue when loading mesh from GMesh. If you forward it to the topology container using src, or using link the result is not the same, and worse it is wrong. This is because sourcing will copy the edges but those edges are not computed the same way by the loader and the topology. Wait for the CI with all tests.
+→ then ready
+- [#6153 [Spring] Enable dynamic update of spring stiffness](https://github.com/sofa-framework/sofa/pull/6153)
+Dynamically changing the stifness of springs was not possible until this PR. It is needed for SOFA.Diff
+→ ready
+- [#6152 [Core] DrawMesh\<Hexahedron\>: add quick test for quads when drawing hexa](https://github.com/sofa-framework/sofa/pull/6152)
+This doesn't solve everything, it prevents crash but some topology will still not be drawn. We might fix the topology to compute those sub elements each time. 
+→ ready
+- [#6150 [Core] Move SceneCheckerVisitor out of the SceneChecking project into the core](https://github.com/sofa-framework/sofa/pull/6150)
+Wait for the CI. Then fix/merge the python one.
+→ then ready
+- [#6146 [Simulation.Core] Fix BoundingBox initialization and updates](https://github.com/sofa-framework/sofa/pull/6146)
+UPdates and initilization where broken because of a bug in the visitors. It could be increased but never shrank because it wasn't set to zero properly.
+→ ready
+- [#6145 [Framework] Cmake: set warnings-as-errors in all the Framework targets](https://github.com/sofa-framework/sofa/pull/6145)
+Wait for the update of builder to merge this PR. Make another PR to an option to activate the warning as error so that they are not activated by default.
+→ keep to review
+- [#6135 [Helper] FileRepository::findFile(): use the list of paths when given a dotted path](https://github.com/sofa-framework/sofa/pull/6135)
+Let's wait for the tests
+→ then ready
+- [#6132 [FEM] Add support of pyramids elements](https://github.com/sofa-framework/sofa/pull/6132)
+→ ready
+- [#6129 [CORE] Refactoring add functions from BaseLink and Link](https://github.com/sofa-framework/sofa/pull/6129)
+Test if a simple add would work instead of the `_doAdd_`
+→ keep to review
+- [#6128 [FEM] TetrahedralCorotationalFEMForceField fix stream functions](https://github.com/sofa-framework/sofa/pull/6128)
+Wait for the CI then ready
+→ then ready
+- [#6124 [FEM] Refactor templates in latest FEM classes](https://github.com/sofa-framework/sofa/pull/6124)
+Wait for the CI then ready
+→ then ready
+- [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)
+Still ongoing. Compatibility layer on C++ and CMake (deleted ODESolver repository is warned in CMake). Use the namespace *integrationscheme*
+→ keep to review
+
+
+#### SOFAPYTHON3 PR review
+- [#621 add binding to convert elastic parameters to Lamé's parameters](https://github.com/sofa-framework/SofaPython3/pull/621)
+It would be nice to see an example of this binding.
+→ keep to review
+- [#620 Fix/add/test Mat bindings](https://github.com/sofa-framework/SofaPython3/pull/620)
+Related to the technical discussions. Some of the bindings were broken and no test was implemented. This PR fixes the one already implemented and add tests. But anyway, converting to numpy whould be the way to go when using matrix in python. Python "self" should return itsef for the binding to be supported by PyBind11
+→ ready
+- [#619 export symbols for BindingBase to be used in other libs](https://github.com/sofa-framework/SofaPython3/pull/619)
+→ ready
+- [#618 Replace deprecated PYBIND11_OVERLOAD* by PYBIND11_OVERRIDE*](https://github.com/sofa-framework/SofaPython3/pull/618)
+Update the minimal required 2.6 version for PyBind11
+→ keep to review
+- [#617 [Python] Set the current cwd to the scene's path](https://github.com/sofa-framework/SofaPython3/pull/617)
+We should avoid changing the current working directory. The path of the scene file should be added to the list of path. This PR is too breaking and we should merge the PR in SOFA
+→ close
+- [#616 Enable scene checking when launching through python](https://github.com/sofa-framework/SofaPython3/pull/616)
+Enable scne checking when launching python3 scenes out of runSofa. Add a default bool 'applySceneCheck=true' so that it is possible to deactivate it when launching batches of scenes
+→ keep to review
+
+#### BEAMADAPTER PR review
+- [#228 Fix wires with 3+ sections: initTopology accumulation + chained-section rest frame](https://github.com/sofa-framework/BeamAdapter/pull/228)
+Wait for his modifications
+→ keep to review
+
+
+#### SHELL PR review
+- [#19 [forcefield] TriangularShellForceField: draw element showing the measured values (color map)](https://github.com/SofaDefrost/Shell/pull/19)
+Wait for conflict fixes 
+→ then ready
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6155 [Visual] Instantiate VisualPointCloud for more DataTypes](https://github.com/sofa-framework/sofa/pull/6155)
+- [#6071 [SofaCUDA] ElementFEMForceField: Generic CUDA implementation](https://github.com/sofa-framework/sofa/pull/6071)
+- [#6149 [XML] Error handling when parsing](https://github.com/sofa-framework/sofa/pull/6149)
+- [#6140 [Helper] Refactor SimpleTimer](https://github.com/sofa-framework/sofa/pull/6140)
+- [#6143 [Topology][Mapping] Add swapping of triangle diagonals when mapping Quads-2-Triangles as an option](https://github.com/sofa-framework/sofa/pull/6143)
+- [#6144 [Framework] Fix last warnings](https://github.com/sofa-framework/sofa/pull/6144)
+- [#6138 [Type] Remove `VecView` class and update codebase to use `Vec` utilities instead](https://github.com/sofa-framework/sofa/pull/6138)
+- [#6137 [Visual] VisualModelImpl: add data to optionally generate uv coords](https://github.com/sofa-framework/sofa/pull/6137)
+- [#6136 [Visual] VisualModelImpl: clean apply transformations](https://github.com/sofa-framework/sofa/pull/6136)
+
+#### SOFAPYTHON3 PR merged
+- [#612 [Prefabs] Add modifiers](https://github.com/sofa-framework/SofaPython3/pull/612)
+
+#### BEAMADAPTER PR merged
+- [#224 [RodStraightSection] Fix rest shape double-offset for non-first sections](https://github.com/sofa-framework/BeamAdapter/pull/224)
+
+#### SOFA.VTK PR merged
+- [#4 [scenes] Fix RequiredPlugin warnings by using pluginName instead of name](https://github.com/SofaDefrost/SOFA.VTK/pull/4)
+
+
+---
 
 # 11/06/2026
 

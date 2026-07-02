@@ -2,6 +2,13 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+
+# 25/06/2026
+
+SOFA dev meeting will not take place because the STC#21 was meeting on that same date in Strasbourg.
+
+---
+
 # 18/06/2026
 
 ### News

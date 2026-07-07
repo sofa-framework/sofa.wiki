@@ -30,7 +30,8 @@ Rewrote the factory from scratch to review the process of creating a component.
    * Template attribute is not "template" anymore but is set by the registering method. 
    * Same for the element type
  * Comments on reflexion mechanism
-   * Reflexion is a complexe mechanism to keep but it is usefull anyway to avoid having names completely unrelated to the C++ symbol name. Let 
+   * Reflexion is a complexe mechanism to keep but it is usefull anyway to avoid having names completely unrelated to the C++ symbol name. 
+   * Anyway the current implementation will keep it for compatibility issue, we can later think of what we want to do with it 
  * Comment on template name
    * Issue with the fact that now we will have multiple names for the same exact mechanism. It will be difficult to follow for the users.
    * This mechanism adds a new attribute that can be modified by the dev and the issue is that if we force the dev to name it, we will end up with many different template name attribute. 

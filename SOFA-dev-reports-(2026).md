@@ -19,24 +19,24 @@ Failing for windows and ubuntu. We want it for the release
 Superseed by 6162 that is more complex
 *  [#6162 [Core] Rework the component factory](https://github.com/sofa-framework/sofa/pull/6162)\
 Rewrote the factory from scratch to review the process of creating a component. 
-  * **Breaking** 
-  * Cleaned the data structure defining the component (ClassEntry), replaced by a list.
-  * It also changes the way components are registered in the factory. The idea is, instead of having one registration per object per template, the registration is unique with multiple templates. A work has been done to make those entry independents in the factory
-  * Now the module has to be defined explicitly
-  * Name of the component no longer rely on the reflexion mechanism in SOFA
-  * Remove the use of static class function used in the factory (getCustomClassName, create, canCreate). Create could be completely deleted from the API.
-  * One effect is that we can create a component even if it doesn't match the current context (like when creating a mapping without mechanical object)
-  * Template deduction rule is not implemented in the factory any more, and because the create method doesn't exist anymore, we need to specify it when we register the component
-  * Template attribute is not "template" anymore but is set by the registering method. 
-  * Same for the element type
+   * **Breaking** 
+   * Cleaned the data structure defining the component (ClassEntry), replaced by a list.
+   * It also changes the way components are registered in the factory. The idea is, instead of having one registration per object per template, the registration is unique with multiple templates. A work has been done to make those entry independents in the factory
+   * Now the module has to be defined explicitly
+   * Name of the component no longer rely on the reflexion mechanism in SOFA
+   * Remove the use of static class function used in the factory (getCustomClassName, create, canCreate). Create could be completely deleted from the API.
+   * One effect is that we can create a component even if it doesn't match the current context (like when creating a mapping without mechanical object)
+   * Template deduction rule is not implemented in the factory any more, and because the create method doesn't exist anymore, we need to specify it when we register the component
+   * Template attribute is not "template" anymore but is set by the registering method. 
+   * Same for the element type
 Comments on reflexion mechanism
-  * Reflexion is a complexe mechanism to keep but it is usefull anyway to avoid having names completely unrelated to the C++ symbol name. Let 
+   * Reflexion is a complexe mechanism to keep but it is usefull anyway to avoid having names completely unrelated to the C++ symbol name. Let 
 Comment on template name
-  * Issue with the fact that now we will have multiple names for the same exact mechanism. It will be difficult to follow for the users.
-  * This mechanism adds a new attribute that can be modified by the dev and the issue is that if we force the dev to name it, we will end up with many different template name attribute. 
-  * The idea of having a default name so that there is no need to redefine it each time might solve it.  
-  * Some idea was proposed on putting the template name in the component but that would be difficult because it removes the template deduction mechanism. 
-  * We need a 1h discussion with interested devs (especially Damien)
+   * Issue with the fact that now we will have multiple names for the same exact mechanism. It will be difficult to follow for the users.
+   * This mechanism adds a new attribute that can be modified by the dev and the issue is that if we force the dev to name it, we will end up with many different template name attribute. 
+   * The idea of having a default name so that there is no need to redefine it each time might solve it.  
+   * Some idea was proposed on putting the template name in the component but that would be difficult because it removes the template deduction mechanism. 
+   * We need a 1h discussion with interested devs (especially Damien)
 
 
 

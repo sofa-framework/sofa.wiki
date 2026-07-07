@@ -29,9 +29,9 @@ Rewrote the factory from scratch to review the process of creating a component.
    * Template deduction rule is not implemented in the factory any more, and because the create method doesn't exist anymore, we need to specify it when we register the component
    * Template attribute is not "template" anymore but is set by the registering method. 
    * Same for the element type
-Comments on reflexion mechanism
+ * Comments on reflexion mechanism
    * Reflexion is a complexe mechanism to keep but it is usefull anyway to avoid having names completely unrelated to the C++ symbol name. Let 
-Comment on template name
+ * Comment on template name
    * Issue with the fact that now we will have multiple names for the same exact mechanism. It will be difficult to follow for the users.
    * This mechanism adds a new attribute that can be modified by the dev and the issue is that if we force the dev to name it, we will end up with many different template name attribute. 
    * The idea of having a default name so that there is no need to redefine it each time might solve it.  

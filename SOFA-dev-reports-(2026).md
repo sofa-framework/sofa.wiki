@@ -2,6 +2,95 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 02/07/2026
+
+### News
+
+* STC#21 took place last week in Strasbourg, the associated report will be soon released online.
+* The consortium gave a training session at this year edition of the [Summer School on soft robotics](https://defrobotics2026.sciencesconf.org/) in Lille ! 
+
+
+### Technical discussions
+
+* The release process for the 26.06 has started. The branch has been frozen on every plugin and in the main repository. The release will be generated once the binaries meet the requirements.
+* [#6167 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6167)\
+Failing for windows and ubuntu. We want it for the release
+* [#6161 [Core] Improve UX when defining template of a Component](https://github.com/sofa-framework/sofa/pull/6161)\
+Superseed by 6162 that is more complex
+*  [#6162 [Core] Rework the component factory](https://github.com/sofa-framework/sofa/pull/6162)\
+Rewrote the factory from scratch to review the process of creating a component. 
+  * **Breaking** 
+  * Cleaned the data structure defining the component (ClassEntry), replaced by a list.
+  * It also changes the way components are registered in the factory. The idea is, instead of having one registration per object per template, the registration is unique with multiple templates. A work has been done to make those entry independents in the factory
+  * Now the module has to be defined explicitly
+  * Name of the component no longer rely on the reflexion mechanism in SOFA
+  * Remove the use of static class function used in the factory (getCustomClassName, create, canCreate). Create could be completely deleted from the API.
+  * One effect is that we can create a component even if it doesn't match the current context (like when creating a mapping without mechanical object)
+  * Template deduction rule is not implemented in the factory any more, and because the create method doesn't exist anymore, we need to specify it when we register the component
+  * Template attribute is not "template" anymore but is set by the registering method. 
+  * Same for the element type
+Comments on reflexion mechanism
+  * Reflexion is a complexe mechanism to keep but it is usefull anyway to avoid having names completely unrelated to the C++ symbol name. Let 
+Comment on template name
+  * Issue with the fact that now we will have multiple names for the same exact mechanism. It will be difficult to follow for the users.
+  * This mechanism adds a new attribute that can be modified by the dev and the issue is that if we force the dev to name it, we will end up with many different template name attribute. 
+  * The idea of having a default name so that there is no need to redefine it each time might solve it.  
+  * Some idea was proposed on putting the template name in the component but that would be difficult because it removes the template deduction mechanism. 
+  * We need a 1h discussion with interested devs (especially Damien)
+
+
+
+### PR review
+
+#### SOFA PR review
+
+* [#6167 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6167)
+→ see technical discussion
+
+* [#6164 [Helper] Messaging: add msg](https://github.com/sofa-framework/sofa/pull/6164)*[*](https://github.com/sofa-framework/sofa/pull/6164)*[once macros to display a message only once per component instance](https://github.com/sofa-framework/sofa/pull/6164)\
+This PR is to ensure that a message is only sent once  (not repeated multiple times). It is using a local structure that register when it has been called. The mechanism is a bit complex but does the job properly. Let's keep it open for next week. 
+
+→ keep to review
+
+* [#6159 [examples] Use CCD for example scene](https://github.com/sofa-framework/sofa/pull/6159)\
+test for warning 
+→ then ready
+
+* [#6135 [Helper] FileRepository::findFile(): use the list of paths when given a dotted path](https://github.com/sofa-framework/sofa/pull/6135)\
+Wait for CI to turn green 
+→ then ready
+
+#### SOFAPYTHON3 PR review
+
+* [#622 Add SOFAUnits, a utilitary lib for unit conversion](https://github.com/sofa-framework/SofaPython3/pull/622)\
+Might be better to install it in the site-packages of SOFA (directly with the bindings). 
+→ ready
+
+#### SOFAGLFW PR review
+
+* [#285 Give more ❤️ to the log window](https://github.com/sofa-framework/SofaGLFW/pull/285)\
+Log is broken for long lines. This makes the log window more usable. We would like to have it for the 26.06 release. Need to test it locally 
+→ then ready
+
+### PR merged within the week
+
+#### SOFA PR merged
+
+* [#6154 [SolidMechanics][FEM] Fix FastTetrahedralCorotationalForceField stiffness matrix assembly](https://github.com/sofa-framework/sofa/pull/6154)
+* [#6128 [FEM] TetrahedralCorotationalFEMForceField fix stream functions](https://github.com/sofa-framework/sofa/pull/6128)
+* [#6152 [Core] DrawMesh: add quick test for quads when drawing hexa](https://github.com/sofa-framework/sofa/pull/6152)
+
+#### DOC PR merged
+
+* [#224 Fix html details using pure html code within this section](https://github.com/sofa-framework/doc/pull/224)
+* [#223 Update build doc using html within the details scope](https://github.com/sofa-framework/doc/pull/223)
+* [#222 Remove unused CMake options](https://github.com/sofa-framework/doc/pull/222)
+
+#### SHELL PR merged
+
+* [#19 [forcefield] TriangularShellForceField: draw element showing the measured values (color map)](https://github.com/SofaDefrost/Shell/pull/19)
+
+---
 
 # 25/06/2026
 

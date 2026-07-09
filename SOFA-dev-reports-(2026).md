@@ -2,6 +2,147 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 09/07/2026
+
+### News
+
+* STC#21 took place this month in Strasbourg, the associated report will be soon released online
+* The consortium gave a training session at this year edition of the [Summer School on soft robotics](https://defrobotics2026.sciencesconf.org/) in Lille ! 
+
+
+
+### Technical discussions
+
+* [#6172 [Core] Start discussion about higher-order topologies](https://github.com/sofa-framework/sofa/pull/6172)
+  * This PR is a suggestion to support higher-order topologies. E.g. access topology of quadratic tetrahedron from a BaseMeshTopology. BaseMeshTopology is an abstract class and most functions are hardcoded (plus functions to access neighboring information). To do so, the PR proposes an new homogeneized API which can be extended with new element types.
+  * One weak point raised was that we need to explicitly add all types with their corresponding enum, duplicating static knowledge. But it is not easy to do it dynamically, especially for component interfaces. 
+  * Compatibility with existing data structure is proposed
+  * Implementation should be rigorous on the const aspects. 
+  * Missing features (neighboring elements) might not be needed for rendering and physics computation. So next steps would be to test these directly in rendering and FF.  But before going to FF, engine to produce those higher order elements will be needed.
+  * For masses, the surrounding elements will be needed. Of course, starting simple with physics is good, but we need to keep an eye on all corner cases (all dynamical topologies will be tricky because of hardcoded topological changes methods)
+  * Another issue to think about in the future are mapping which are currently though of for linear elements (especially barycentric mappings).
+* Contribution of CholMod linear solver might take place soon (by Fred)
+* Coupling with PETSc : could be done through the Python bindings of linear solvers
+
+
+
+
+
+### PR review
+
+#### SOFA PR review
+
+* [#6172 [Core] Start discussion about higher-order topologies](https://github.com/sofa-framework/sofa/pull/6172)
+→ see technical discussions
+
+* [#6171 [SofaCUDA] ElementForceField(s): add support for Prisms and Pyramids](https://github.com/sofa-framework/sofa/pull/6171)
+→ ready
+
+* [#6170 [SofaCUDA] FEMMass: add CUDA instanciations](https://github.com/sofa-framework/sofa/pull/6170)
+→ ready
+
+* [#6169 [Mass] NodalMassDensity: add explicit registrations to float and double instead of SReal](https://github.com/sofa-framework/sofa/pull/6169)\
+This and the following two PR are related to the SOFACuda Work on adding GPU version of the new FEM. Some template types where missing (here float, for the next, the element type and so on...)
+→ ready
+
+* [#6168 [All] Introduce Snapshot feature](https://github.com/sofa-framework/sofa/pull/6168)\
+`SnapshotJSONExporter` and `SnapshotManager` are introduced. Review is needed. Some changes to come soon since the feature is very GUI-dependent.\
+Sanitizing the scene names (without spaces) should be done separately (regarding the associated regression regeneration)
+→ keep to review
+
+* [#6164 [Helper] Messaging: add msg](https://github.com/sofa-framework/sofa/pull/6164)*[*](https://github.com/sofa-framework/sofa/pull/6164)*[once macros to display a message only once per component instance](https://github.com/sofa-framework/sofa/pull/6164)\
+Add one example of use in the codebase
+→ keep to review (then ready)
+
+* [#6145 [Framework] Cmake: set warnings-as-errors in all the Framework targets](https://github.com/sofa-framework/sofa/pull/6145)\
+Need to wait for the CI migration. Plus the Windows compilation is already failing, we will need to fix it
+→ keep to review
+
+* [#6130 [CORE] Add remove function in BaseLink](https://github.com/sofa-framework/sofa/pull/6130)\
+Lucas did not have time to work on it. This PR is linked to the snapshot feature [#6168](https://github.com/sofa-framework/sofa/pull/6168) and should be close to an end
+→ wip
+
+* [#6129 [CORE] Refactoring add functions from BaseLink and Link](https://github.com/sofa-framework/sofa/pull/6129)\
+Lucas did not have time to work on it. This PR is linked to the snapshot feature [#6168](https://github.com/sofa-framework/sofa/pull/6168) and should be close to an end
+→ wip
+
+* [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)\
+A sprint will be done by Paul but some work is needed to regenerated unit tests
+→ wip 
+
+* [#6073 [Diffusion] Explicit MechanicalObject link](https://github.com/sofa-framework/sofa/pull/6073)\
+It seems that Gaetan faced an issue to use a PCG preconditioner using a CG linear solver, then asked an AI to solve the issue. The original PR is about adding a link. However, all ForceFields are SingleStateAccessor, which are member called `mstate` and already are a link to the mechanical state
+→ keep to review
+
+#### SOFAPYTHON3 PR review
+
+* [#625 Introduce rigidification example/tutorial](https://github.com/sofa-framework/SofaPython3/pull/625)\
+Further to the changes related to the mapping graph, rigidification can now be done differently, actually in a more simple way. It could even be possible in XML. Text has been AI-generated. To be carefully reviewed, and to be backported.
+→ keep to review
+
+* [#622 Add SOFAUnits, a utilitary lib for unit conversion](https://github.com/sofa-framework/SofaPython3/pull/622)\
+Hugo will share some reviews
+→ keep to review
+
+* [#621 add binding to convert elastic parameters to Lamé's parameters](https://github.com/sofa-framework/SofaPython3/pull/621)\
+Need an example of usage of this binding
+→ keep to review
+
+* [#618 Replace deprecated PYBIND11_OVERLOAD* by PYBIND11_OVERRIDE*](https://github.com/sofa-framework/SofaPython3/pull/618)\
+Requires to update the minimal version of pybind, wait for the update of the CI VM
+→ keep to review + postponed
+
+* [#616 Enable scene checking when launching through python](https://github.com/sofa-framework/SofaPython3/pull/616)\
+Wait for the CI
+→ then ready
+
+#### BEAMADAPTER PR review
+* [#228 Fix wires with 3+ sections: initTopology accumulation + chained-section rest frame](https://github.com/sofa-framework/BeamAdapter/pull/228)
+→ keep to review
+
+#### DOC PR review
+
+* [#225 Complete build step for Windows](https://github.com/sofa-framework/doc/pull/225)
+→ keep to review
+
+#### SOFAGLFW PR review
+
+* [#285 Give more ❤️ to the log window](https://github.com/sofa-framework/SofaGLFW/pull/285)
+→ ready
+
+* [#284 Expand/collapse for element vectors](https://github.com/sofa-framework/SofaGLFW/pull/284)\
+Reimplement the same feature existing for vec3
+→ ready
+
+### PR merged within the week
+
+#### SOFA PR merged
+* [#6173 [FileSystem] Use generic_string to enfore forward slash in path](https://github.com/sofa-framework/sofa/pull/6173)
+* [#6167 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6167)
+* [#6159 [examples] Use CCD for example scene](https://github.com/sofa-framework/sofa/pull/6159)
+* [#6135 [Helper] FileRepository::findFile(): use the list of paths when given a dotted path](https://github.com/sofa-framework/sofa/pull/6135)
+* [#6132 [FEM] Add support of pyramids elements](https://github.com/sofa-framework/sofa/pull/6132)
+
+#### REGRESSION PR merged
+
+* [#116 [CI] Update workflow to match branch name](https://github.com/sofa-framework/Regression/pull/116)
+* [#115 Update fallingSOFA reference file for 6159](https://github.com/sofa-framework/Regression/pull/115)
+
+#### SOFAMJEDFEM PR merged
+
+* [#12 Fix namespace of registered object](https://github.com/sofa-framework/SofaMJEDFEM/pull/12)
+
+#### COSSERAT PR merged
+
+* [#181 Correction dans le tuto4 du frames2strain | suppression des logs dans…](https://github.com/SofaDefrost/Cosserat/pull/181)
+
+#### SOFTROBOTS PR merged
+
+* [#348 [CI] Update workflow to match branch name](https://github.com/SofaDefrost/SoftRobots/pull/348)
+
+--- 
+
+
 # 02/07/2026
 
 ### News

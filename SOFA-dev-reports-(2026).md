@@ -24,7 +24,6 @@ Performances are strongly impacted by the version of BLAS used (Linux) which is 
 
 * [#6191 [Plugins] Set Cosserat as supported plugin](https://github.com/sofa-framework/sofa/pull/6191)\
 Check that Cosserat is well taken into account, and check tests
-
 → keep to review
 
 * [#6190 [Plugins] Set SofaDistanceGrid as supported plugin](https://github.com/sofa-framework/sofa/pull/6190)\

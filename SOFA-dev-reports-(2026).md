@@ -2,6 +2,223 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 16/07/2026
+
+Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy, Themis Skamagkis, Hugo Talbot
+
+### News
+
+* The v26.06 release is out! Thank's to all the contibutors - developers and users - who made this release an even better version of SOFA
+* Training session planned on July 31st: available *free* seats
+
+### Technical discussions
+
+* [#6172 [Core] Start discussion about higher-order topologies](https://github.com/sofa-framework/sofa/pull/6172)\
+Alex worked on dynamic topologies to assess the implementation of a generic function
+* [#6176 [Plugin] SofaCHOLMOD: Add plugin with a supernodal Cholesky direct solver (EigenCholmodSupernodalLLT)](https://github.com/sofa-framework/sofa/pull/6176)\
+Performances are strongly impacted by the version of BLAS used (Linux) which is only checked at runtime. Not optimal. MacOS *accelerate* is using the optimized version of BLAS. Not yet tested on Windows. To be tested by core-devs. Cholmod doesn't need a reordering method but the current API forces to provide one that'll be ignored (because an internal one is already used).
+
+### PR review
+
+#### SOFA PR review
+
+* [#6191 [Plugins] Set Cosserat as supported plugin](https://github.com/sofa-framework/sofa/pull/6191)\
+Check that Cosserat is well taken into account, and check tests
+
+→ keep to review
+
+* [#6190 [Plugins] Set SofaDistanceGrid as supported plugin](https://github.com/sofa-framework/sofa/pull/6190)\
+wait for tests
+
+→ keep to review
+
+* [#6189 [Plugins] Set SofaImplicitFiled as supported plugin](https://github.com/sofa-framework/sofa/pull/6189)\
+wait for tests
+
+→ keep to review
+
+* [#6187 [StateContainer] fix warnings ](https://github.com/sofa-framework/sofa/pull/6187)`declaration of * hides class member`\
+All data of the MechanicalObject could start with `d_` but renaming C++ data symbols can be sensitive. Instead this PR aims at local fixes and local fixes. Wait for CI to turn green.
+
+→ then ready
+
+* [#6183 [Defaulttype] TypeInfoRegistry: Fix crash at exit in TypeInfoRegistry deleter](https://github.com/sofa-framework/sofa/pull/6183)\
+Fix bug happening when deleting the not-owned pointers. Alex might take a bit of time to review this work
+
+→ keep to review
+
+* [#6181 [Config] Cmake: Skip dependency re-fetch when already at requested reference](https://github.com/sofa-framework/sofa/pull/6181)\
+Paul will give it a try, to make sure it works with branches
+
+→ keep to review
+
+* [#6176 [Plugin] SofaCHOLMOD: Add plugin with a supernodal Cholesky direct solver (EigenCholmodSupernodalLLT)](https://github.com/sofa-framework/sofa/pull/6176)\
+See technical discussions
+
+→ keep to review
+
+* [#6175 [Engine] Rename VolumeFromTetrahedrons to VolumeFromVolumetricElements](https://github.com/sofa-framework/sofa/pull/6175)\
+Rename scene + wait for CI
+
+→ then ready
+
+* [#6172 [Core] Start discussion about higher-order topologies](https://github.com/sofa-framework/sofa/pull/6172)\
+See technical discussions
+
+→ keep to review
+
+* [#6171 [SofaCUDA] ElementForceField(s): add support for Prisms and Pyramids](https://github.com/sofa-framework/sofa/pull/6171)
+
+→ ready
+
+* [#6170 [SofaCUDA] FEMMass: add CUDA instanciations](https://github.com/sofa-framework/sofa/pull/6170)
+
+→ ready
+
+* [#6169 [Mass] NodalMassDensity: add explicit registrations to float and double instead of SReal](https://github.com/sofa-framework/sofa/pull/6169)
+
+→ ready
+
+* [#6168 [All] Introduce Snapshot feature](https://github.com/sofa-framework/sofa/pull/6168)\
+CI triggered and now needs review
+
+→ keep to review
+
+* [#6164 [Helper] Messaging: add msg](https://github.com/sofa-framework/sofa/pull/6164)*[*](https://github.com/sofa-framework/sofa/pull/6164)*[once macros to display a message only once per component instance](https://github.com/sofa-framework/sofa/pull/6164)
+
+→ ready
+
+* [#6162 [Core] Rework the component factory](https://github.com/sofa-framework/sofa/pull/6162)
+
+→ wip
+
+* [#6145 [Framework] Cmake: set warnings-as-errors in all the Framework targets](https://github.com/sofa-framework/sofa/pull/6145)\
+Wait for new builders
+
+→ keep to review
+
+* [#6130 [CORE] Add remove function in BaseLink](https://github.com/sofa-framework/sofa/pull/6130)\
+A test has been added
+
+→ keep to review
+
+* [#6129 [CORE] Refactoring add functions from BaseLink and Link](https://github.com/sofa-framework/sofa/pull/6129)\
+Need reviews
+
+→ keep to review
+
+
+
+#### BEAMADAPTER PR review
+
+* [#236 [InterventionalRadiologyController] Fix various potential bugs](https://github.com/sofa-framework/BeamAdapter/pull/236)\
+Wait for the previous one to be reviewed
+
+→ keep to review
+
+* [#235 [InterventionalRadiologyController] Add tests](https://github.com/sofa-framework/BeamAdapter/pull/235)
+
+→ ready
+
+* [#234 [InterventionalRadiologyController] Remove motionData-related code](https://github.com/sofa-framework/BeamAdapter/pull/234)
+
+→ ready
+
+* [#228 Fix wires with 3+ sections: initTopology accumulation + chained-section rest frame](https://github.com/sofa-framework/BeamAdapter/pull/228)
+
+→ keep to review
+
+#### SOFAGLFW PR review
+
+* [#288 Fix display of SOFA version in About menu](https://github.com/sofa-framework/SofaGLFW/pull/288)\
+Would be great to instead modify CMake so that the string is already rightly formed in CMake then use it as is.
+
+→ ready
+
+* [#287 Support of Data edition](https://github.com/sofa-framework/SofaGLFW/pull/287)
+
+→ keep to review
+
+#### CGALPLUGIN PR review
+
+* [#44 Fix compilation](https://github.com/sofa-framework/CGALPlugin/pull/44)
+
+→ ready
+
+### PR merged within the week
+
+#### SOFA PR merged
+
+* [#6186 [StateContainer] Avoid many calls to ](https://github.com/sofa-framework/sofa/pull/6186)`getValue`[ in MechanicalObject](https://github.com/sofa-framework/sofa/pull/6186)
+* [#6185 [Visual] LineAxis cleaning](https://github.com/sofa-framework/sofa/pull/6185)
+* [#6177 [SceneChecking] Mapping checks are no longer errors](https://github.com/sofa-framework/sofa/pull/6177)
+* [#6180 [v26.06] Add changelog](https://github.com/sofa-framework/sofa/pull/6180)
+* [#6179 [CMake] Bump SOFA version v26.06.00](https://github.com/sofa-framework/sofa/pull/6179)
+* [#6178 [applications] Change remote version for fetched plugins](https://github.com/sofa-framework/sofa/pull/6178)
+* [#6174 [CI] Fix relocation in NSIS](https://github.com/sofa-framework/sofa/pull/6174)
+
+#### SOFAPYTHON3 PR merged
+
+* [#625 Introduce rigidification example/tutorial](https://github.com/sofa-framework/SofaPython3/pull/625)
+* [#622 Add SOFAUnits, a utilitary lib for unit conversion](https://github.com/sofa-framework/SofaPython3/pull/622)
+* [#627 Add all py examples and data to install](https://github.com/sofa-framework/SofaPython3/pull/627)
+* [#616 Enable scene checking when launching through python](https://github.com/sofa-framework/SofaPython3/pull/616)
+* [#624 [CI] Update workflow to match branch name](https://github.com/sofa-framework/SofaPython3/pull/624)
+
+#### BEAMADAPTER PR merged
+
+* [#233 [CI] Update workflow to match branch name](https://github.com/sofa-framework/BeamAdapter/pull/233)
+
+#### DOC PR merged
+
+* [#225 Complete build step for Windows](https://github.com/sofa-framework/doc/pull/225)
+* [#226 bump version of 26.06](https://github.com/sofa-framework/doc/pull/226)
+
+#### SOFAGLFW PR merged
+
+* [#286 [CI] Update workflow to match branch name](https://github.com/sofa-framework/SofaGLFW/pull/286)
+* [#285 Give more ❤️ to the log window](https://github.com/sofa-framework/SofaGLFW/pull/285)
+* [#284 Expand/collapse for element vectors](https://github.com/sofa-framework/SofaGLFW/pull/284)
+
+#### SOFAMJEDFEM PR merged
+
+* [#11 [CI] Update workflow to match branch name](https://github.com/sofa-framework/SofaMJEDFEM/pull/11)
+
+#### REGISTRATION PR merged
+
+* [#36 [CI] Update workflow to match branch name](https://github.com/sofa-framework/Registration/pull/36)
+
+#### PLUGINEXAMPLE PR merged
+
+* [#24 [CI] Update workflow to match branch name](https://github.com/sofa-framework/PluginExample/pull/24)
+
+#### SOFASPHFLUID PR merged
+
+* [#23 [CI] Update workflow to match branch name](https://github.com/sofa-framework/SofaSphFluid/pull/23)
+
+#### CSPARSESOLVERS PR merged
+
+* [#9 [CI] Update workflow to match branch name](https://github.com/sofa-framework/CSparseSolvers/pull/9)
+
+#### SOFA.METIS PR merged
+
+* [#19 [CI] Update workflow to match branch name](https://github.com/sofa-framework/Sofa.Metis/pull/19)
+
+#### COSSERAT PR merged
+
+* [#179 [CI] Update workflow to match branch name](https://github.com/SofaDefrost/Cosserat/pull/179)
+
+#### SOFTROBOTS.INVERSE PR merged
+
+* [#87 [CI] Update workflow to match branch name](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/87)
+
+#### MODELORDERREDUCTION PR merged
+
+* [#177 [CI] Update workflow to match branch name](https://github.com/SofaDefrost/ModelOrderReduction/pull/177)
+
+***
+
+
 # 09/07/2026
 
 ### News

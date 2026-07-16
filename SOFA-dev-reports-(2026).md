@@ -28,82 +28,65 @@ Check that Cosserat is well taken into account, and check tests
 
 * [#6190 [Plugins] Set SofaDistanceGrid as supported plugin](https://github.com/sofa-framework/sofa/pull/6190)\
 wait for tests
-
 → keep to review
 
 * [#6189 [Plugins] Set SofaImplicitFiled as supported plugin](https://github.com/sofa-framework/sofa/pull/6189)\
 wait for tests
-
 → keep to review
 
 * [#6187 [StateContainer] fix warnings ](https://github.com/sofa-framework/sofa/pull/6187)`declaration of * hides class member`\
 All data of the MechanicalObject could start with `d_` but renaming C++ data symbols can be sensitive. Instead this PR aims at local fixes and local fixes. Wait for CI to turn green.
-
 → then ready
 
 * [#6183 [Defaulttype] TypeInfoRegistry: Fix crash at exit in TypeInfoRegistry deleter](https://github.com/sofa-framework/sofa/pull/6183)\
 Fix bug happening when deleting the not-owned pointers. Alex might take a bit of time to review this work
-
 → keep to review
 
 * [#6181 [Config] Cmake: Skip dependency re-fetch when already at requested reference](https://github.com/sofa-framework/sofa/pull/6181)\
 Paul will give it a try, to make sure it works with branches
-
 → keep to review
 
 * [#6176 [Plugin] SofaCHOLMOD: Add plugin with a supernodal Cholesky direct solver (EigenCholmodSupernodalLLT)](https://github.com/sofa-framework/sofa/pull/6176)\
 See technical discussions
-
 → keep to review
 
 * [#6175 [Engine] Rename VolumeFromTetrahedrons to VolumeFromVolumetricElements](https://github.com/sofa-framework/sofa/pull/6175)\
 Rename scene + wait for CI
-
 → then ready
 
 * [#6172 [Core] Start discussion about higher-order topologies](https://github.com/sofa-framework/sofa/pull/6172)\
 See technical discussions
-
 → keep to review
 
 * [#6171 [SofaCUDA] ElementForceField(s): add support for Prisms and Pyramids](https://github.com/sofa-framework/sofa/pull/6171)
-
 → ready
 
 * [#6170 [SofaCUDA] FEMMass: add CUDA instanciations](https://github.com/sofa-framework/sofa/pull/6170)
-
 → ready
 
 * [#6169 [Mass] NodalMassDensity: add explicit registrations to float and double instead of SReal](https://github.com/sofa-framework/sofa/pull/6169)
-
 → ready
 
 * [#6168 [All] Introduce Snapshot feature](https://github.com/sofa-framework/sofa/pull/6168)\
 CI triggered and now needs review
-
 → keep to review
 
 * [#6164 [Helper] Messaging: add msg](https://github.com/sofa-framework/sofa/pull/6164)*[*](https://github.com/sofa-framework/sofa/pull/6164)*[once macros to display a message only once per component instance](https://github.com/sofa-framework/sofa/pull/6164)
-
 → ready
 
 * [#6162 [Core] Rework the component factory](https://github.com/sofa-framework/sofa/pull/6162)
-
 → wip
 
 * [#6145 [Framework] Cmake: set warnings-as-errors in all the Framework targets](https://github.com/sofa-framework/sofa/pull/6145)\
 Wait for new builders
-
 → keep to review
 
 * [#6130 [CORE] Add remove function in BaseLink](https://github.com/sofa-framework/sofa/pull/6130)\
 A test has been added
-
 → keep to review
 
 * [#6129 [CORE] Refactoring add functions from BaseLink and Link](https://github.com/sofa-framework/sofa/pull/6129)\
 Need reviews
-
 → keep to review
 
 
@@ -112,36 +95,29 @@ Need reviews
 
 * [#236 [InterventionalRadiologyController] Fix various potential bugs](https://github.com/sofa-framework/BeamAdapter/pull/236)\
 Wait for the previous one to be reviewed
-
 → keep to review
 
 * [#235 [InterventionalRadiologyController] Add tests](https://github.com/sofa-framework/BeamAdapter/pull/235)
-
 → ready
 
 * [#234 [InterventionalRadiologyController] Remove motionData-related code](https://github.com/sofa-framework/BeamAdapter/pull/234)
-
 → ready
 
 * [#228 Fix wires with 3+ sections: initTopology accumulation + chained-section rest frame](https://github.com/sofa-framework/BeamAdapter/pull/228)
-
 → keep to review
 
 #### SOFAGLFW PR review
 
 * [#288 Fix display of SOFA version in About menu](https://github.com/sofa-framework/SofaGLFW/pull/288)\
 Would be great to instead modify CMake so that the string is already rightly formed in CMake then use it as is.
-
 → ready
 
 * [#287 Support of Data edition](https://github.com/sofa-framework/SofaGLFW/pull/287)
-
 → keep to review
 
 #### CGALPLUGIN PR review
 
 * [#44 Fix compilation](https://github.com/sofa-framework/CGALPlugin/pull/44)
-
 → ready
 
 ### PR merged within the week

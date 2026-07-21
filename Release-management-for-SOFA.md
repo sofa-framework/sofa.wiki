@@ -28,8 +28,9 @@ Steps to follow for a bi-annual SOFA release (here v2X.XX):
   * [ ] master branch
     * [ ] cherry-pick the ChangeLog
     * [ ] [bump version](https://github.com/sofa-framework/sofa/commit/57c63c876db80e85eedd2329f6a7fc23595fc0c3) towards xx.xx.99
-      		\- CMakeLists.txt
-      * Nix package
+      * CMakeLists.txt
+      * package.nix
+      * pixi.toml
       * Filter build action (reference to latest stable release)
 * [ ] Regenerate doc python : [see doc "Automatic updates of the SP3 documentation"](https://github.com/sofa-framework/SofaPython3/wiki/Automatic-updates-of-the-documentation)
 * [ ] Website (sofa-framework.org) update

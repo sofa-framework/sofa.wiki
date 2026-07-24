@@ -2,6 +2,178 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 23/07/2026
+
+Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy, Themis Skamagkis, Hugo Talbot
+
+### News
+
+* The v26.06 release is out! Thank's to all the contibutors - developers and users - who made this release an even better version of SOFA
+  * [Release page v26.06](https://www.sofa-framework.org/about/sofa-v26-06/)
+  * [Discover the new release v26.06](https://github.com/sofa-framework/sofa/discussions/6200)
+  * [Sofa.Unit : handling your simulation units](https://github.com/sofa-framework/sofa/discussions/6199)
+* Training session planned on July 31st: Contact us if you want to take part in this *free* session
+
+
+
+### Technical discussions
+
+* Non-deterministic test case:
+  * Compliance Robotics faced a grasping scene with contacts where contacts times and behavior were not deterministic (within the four different processes)
+  * LN Robotics had similar issues but for regressions where two runs were not giving the same results. Investigations showed that static member variables in Python are kept in memory. But it seems quite different from Compliance's problem
+  * An effort was done in the class *map_ptr_stable_compare*. It might be related to the fact that the content of pointers.
+  * Ideas
+    * Possibly investigate InSimo's fork
+    * Checking convergence of Gauss-Seidel
+    * Check behavior while reloading and restarting
+* [#6193 CMake: Issues with install and fetched packages (for out-of-tree compilation)](https://github.com/sofa-framework/sofa/issues/6193)
+  * When CMake configuring, generating, compiling, installing and then re-configuring, it generates an error
+  * In such cases, *CMAKE_FIND_USE_INSTALL_PREFIX* seems to be a solution
+* [#6172 [Core] Second-order elements (physics, visualization)](https://github.com/sofa-framework/sofa/pull/6172)
+  * Visualization is not the most complicated obviously
+  * Structure of containers for the additional degrees of freedom
+  * MeshTopology : a data for each type of element (linear and quadratic)
+  * Problem with data interface growing wih every new order of element. It might be good to uniformize and make names of such data deterministic like 'P1Triangles' .  
+
+### PR review
+
+#### SOFA PR review
+
+* [#6196 [SolidMechanics] Add component for source term integration based on new FEM framework](https://github.com/sofa-framework/sofa/pull/6196)\
+Need review from Hugo and Alex and an example scene
+→ keep to review
+
+* [#6195 [Project] Start dev phase v26.12](https://github.com/sofa-framework/sofa/pull/6195)
+→ wait for CI then ready
+
+* [#6194 [MechanicalObject] Fix vOp when lhs is present in rhs](https://github.com/sofa-framework/sofa/pull/6194)\
+When computing pos = pos using the MechanicalOperations, a segfault was taking place. The fix consists simply in making sure that first ReadAccessor then WriteAccessor are called, in this proper order
+→ ready
+
+* [#6192 [Helper,Visual] Visualize scalar field on meshes using color palette](https://github.com/sofa-framework/sofa/pull/6192)
+→ ready
+
+* [#6191 [Plugins] Set Cosserat as supported plugin](https://github.com/sofa-framework/sofa/pull/6191)
+→ keep to review
+
+* [#6190 [Plugins] Set SofaDistanceGrid as supported plugin](https://github.com/sofa-framework/sofa/pull/6190)
+→ keep te review
+
+* [#6189 [Plugins] Set SofaImplicitField as supported plugin](https://github.com/sofa-framework/sofa/pull/6189)
+→ keep to review
+
+* [#6187 [StateContainer] fix warnings ](https://github.com/sofa-framework/sofa/pull/6187)`declaration of * hides class member`\
+Solve conflicts
+→ keep to review
+
+* [#6183 [Defaulttype] TypeInfoRegistry: Fix crash at exit in TypeInfoRegistry deleter](https://github.com/sofa-framework/sofa/pull/6183)\
+Run scene tests on all OS
+→ wait for CI then ready
+
+* [#6181 [Config] Cmake: Skip dependency re-fetch when already at requested reference](https://github.com/sofa-framework/sofa/pull/6181)\
+Suggested solution by Paul added and will be tested by Fred. Need to fix the condifiont 'FETCHCONTENT_FULLY_DISCONNECTED'
+→ keep to review
+
+* [#6176 [Plugin] SofaCHOLMOD: Add plugin with a supernodal Cholesky direct solver (EigenCholmodSupernodalLLT)](https://github.com/sofa-framework/sofa/pull/6176)\
+Windows is now supported. Fred used Conda for the setup and it works with a nice speedup. Paul will provide an example scene with collision that is meaningfull. 
+→ ready
+
+* [#6175 [Engine] Rename VolumeFromTetrahedrons to VolumeFromVolumetricElements](https://github.com/sofa-framework/sofa/pull/6175)\
+Simply requires the renaming of the example scene
+→ keep to review
+
+* [#6172 [Core] Second-order elements (physics, visualization)](https://github.com/sofa-framework/sofa/pull/6172)
+→ see technical discussions
+
+* [#6168 [All] Introduce Snapshot feature](https://github.com/sofa-framework/sofa/pull/6168)\
+Reviews are being taken into account. Slaves are taken into account which requires to update the tests
+→ wip
+
+* [#6145 [Framework] Cmake: set warnings-as-errors in all the Framework targets](https://github.com/sofa-framework/sofa/pull/6145)\
+Wait for new builders
+→ keep to review
+
+* [#6130 [CORE] Add remove function in BaseLink](https://github.com/sofa-framework/sofa/pull/6130)\
+A first include of fca (*fast closed addressing*) could be removed
+→ then ready
+
+* [#6129 [CORE] Refactoring add functions from BaseLink and Link](https://github.com/sofa-framework/sofa/pull/6129)\
+Need to take comment into account
+→ keep to review
+
+* [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)\
+Paul is actively working on it. Struggling with diffusion
+→ keep to review
+
+#### SOFAPYTHON3 PR review
+
+* [#631 [SOFA.Units] Take input unit ratio into account when creating a scaled unit](https://github.com/sofa-framework/SofaPython3/pull/631)
+→ ready (conflict)
+
+* [#630 [SOFA.Units] Fix tests and change list into tuple](https://github.com/sofa-framework/SofaPython3/pull/630)
+→ ready
+
+* [#621 add binding to convert elastic parameters to Lamé's parameters](https://github.com/sofa-framework/SofaPython3/pull/621)
+→ ready
+
+#### BEAMADAPTER PR review
+
+* [#237 Fix AdaptiveBeamForceFieldAndMass](https://github.com/sofa-framework/BeamAdapter/pull/237)\
+Add MDx wasn't using the dx id and thus made the new design of integration scheme not working with it. This fixes it. The failing regression test needs to be investigated. 
+→ keep to review
+
+* [#236 [InterventionalRadiologyController] Fix various potential bugs](https://github.com/sofa-framework/BeamAdapter/pull/236)\
+This bug fixing commits even changed references for regression. Need to review it to make sure this is a real fix and not an issue. 
+→ keep to review
+
+#### [REGRESSION](https://github.com/sofa-framework/Regression/pull/117) PR review
+* [#117 [Python] run [write/compare] in isolated process](https://github.com/sofa-framework/Regression/pull/117)\
+Need to take time for reviews
+→ keep to review
+
+#### SOFAIMPLICITFIELD PR review
+
+* [#1 Refactorize includes to fix compilation](https://github.com/sofa-framework/SofaImplicitField/pull/1)
+→ ready
+
+### PR merged within the week
+
+#### SOFA PR merged
+
+* [#6198 [Scenes] SofaCUDA: ignore newly introduced scenes (again) for the CI](https://github.com/sofa-framework/sofa/pull/6198)
+* [#6171 [SofaCUDA] ElementForceField(s): add support for Prisms and Pyramids](https://github.com/sofa-framework/sofa/pull/6171)
+* [#6170 [SofaCUDA] FEMMass: add CUDA instanciations](https://github.com/sofa-framework/sofa/pull/6170)
+* [#6169 [Mass] NodalMassDensity: add explicit registrations to float and double instead of SReal](https://github.com/sofa-framework/sofa/pull/6169)
+* [#6164 [Helper] Messaging: add msg](https://github.com/sofa-framework/sofa/pull/6164)*[*](https://github.com/sofa-framework/sofa/pull/6164)*[once macros to display a message only once per component instance](https://github.com/sofa-framework/sofa/pull/6164)
+
+#### SOFAPYTHON3 PR merged
+
+* [#628 Fix names in example scenes](https://github.com/sofa-framework/SofaPython3/pull/628)
+
+#### BEAMADAPTER PR merged
+
+* [#235 [InterventionalRadiologyController] Add tests](https://github.com/sofa-framework/BeamAdapter/pull/235)
+* [#234 [InterventionalRadiologyController] Remove motionData-related code](https://github.com/sofa-framework/BeamAdapter/pull/234)
+
+#### SOFAGLFW PR merged
+
+* [#287 Support of Data edition](https://github.com/sofa-framework/SofaGLFW/pull/287)
+
+#### CGALPLUGIN PR merged
+
+* [#44 Fix compilation](https://github.com/sofa-framework/CGALPlugin/pull/44)
+
+#### SOFADISTANCEGRID PR merged
+
+* [#1 Fix OOT cmake configuration](https://github.com/sofa-framework/SofaDistanceGrid/pull/1)
+
+#### SOFAVISCOELASTIC PR merged
+
+* [#42 [Bindings] Fix compilation for v26.06](https://github.com/SofaDefrost/SofaViscoElastic/pull/42)
+* [#43 [CI] Update workflow to match branch name](https://github.com/SofaDefrost/SofaViscoElastic/pull/43)
+
+---
+
 # 16/07/2026
 
 Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy, Themis Skamagkis, Hugo Talbot

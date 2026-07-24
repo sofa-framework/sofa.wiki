@@ -4,8 +4,6 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 # 23/07/2026
 
-Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy, Themis Skamagkis, Hugo Talbot
-
 ### News
 
 * The v26.06 release is out! Thank's to all the contibutors - developers and users - who made this release an even better version of SOFA

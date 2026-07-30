@@ -7,7 +7,7 @@ Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy
 
 ### News
 
-* The v26.06 release is out! Thank's to all the contibutors - developers and users - who made this release an even better version of SOFA
+* The v26.06 release is out! Thanks to all the contributors - developers and users - who made this release an even better version of SOFA
   * [Release page v26.06](https://www.sofa-framework.org/about/sofa-v26-06/)
   * [Discover the new release v26.06](https://github.com/sofa-framework/sofa/discussions/6200)
   * [Sofa.Unit : handling your simulation units](https://github.com/sofa-framework/sofa/discussions/6199)
@@ -52,11 +52,11 @@ This PR brings the hyperelastic models from Hyperelasticity plugin with added ex
 → keep review
 
 * [#6202 [LinearSystem] Fix CompositeLinearSystem not invalidating its matrix](https://github.com/sofa-framework/sofa/pull/6202)\
-This component was broken for 1 year. It is now fixed cith a test. 
+This component was broken for 1 year. It is now fixed with a test. 
 → ready
 
 * [#6172 [Core] Second-order elements (physics, visualization)](https://github.com/sofa-framework/sofa/pull/6172)
-  * This is a big PR introducing new elemenrts. **We need reviews on this PR**. Only tetra and hexa has been really tested. We need to validate the other too, this requires to also implement rendering of such elements. 
+  * This is a big PR introducing new elements. **We need reviews on this PR**. Only tetra and hexa has been really tested. We need to validate the other too, this requires to also implement rendering of such elements. 
   * Drawing of such elements becomes a new bottleneck.   
 → keep to review
 
@@ -65,12 +65,12 @@ Comments has been taken into account, this PR needs new reviews
 → keep to review
 
 * [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)\
-PR is now ready for last reviews as everithing that was needed in CPP is now DONE. Still some work on the documentation coming your way. Some things have to be noted : 
+PR is now ready for last reviews as everything that was needed in CPP is now DONE. Still some work on the documentation coming your way. Some things have to be noted : 
   * Some regression files has been regenerated because of non convergence of the CG in the original file
   * Some are regenerated because of the fix of Beamadapter (addMDx)
   * Some where updated because the PR fixes some stuff in the code such as
     * trapezoidal rule
-    * first order computaiton 
+    * first order computation 
   * The forceFeedback component in SOFA wasn't using the contact force but the impulsion `dt*lambda`) because the legacy implementation of the EulerImplicitSolver was multiplying the RHS and the LHS by dt. This is not the case anymore, so now the forces are real forces, and so **you will need to carefully update the force factors in your scene to cope for this missing factor.**  Plus, it has to be noted that the unit test values of forces will be updated with forces instead of impulsion. 
 → keep to review
 
@@ -79,7 +79,7 @@ PR is now ready for last reviews as everithing that was needed in CPP is now DON
 #### SOFAGLFW PR review
 
 * [#292 Introduce clamped scalar ensuring value not outside bounds](https://github.com/sofa-framework/SofaGLFW/pull/292) \
-Depends onf SOFA PR 6209
+Depends on SOFA PR [#6209](https://github.com/sofa-framework/sofa/pull/6209)
 → keep to review
 
 * [#291 add missing headers in CMakeLists.txt](https://github.com/sofa-framework/SofaGLFW/pull/291)\
@@ -91,7 +91,7 @@ This will break what [olivier-roussel did for conda distribution](https://github
 #### REGRESSION PR review
 
 * [#123 Remove SofaDistanceGrid references](https://github.com/sofa-framework/Regression/pull/123)\
-Wait for 6190
+Wait for [#6190](https://github.com/sofa-framework/sofa/pull/6190)
 → keep to review
 
 * [#122 [Python] Parallelize regression {compare|write} processes](https://github.com/sofa-framework/Regression/pull/122)\
@@ -99,7 +99,7 @@ need review
 → keep to review
 
 * [#120 Update number of steps in regression step of ShewchukPCGLinearSolver.scn](https://github.com/sofa-framework/Regression/pull/120)\
-To be mergde for the one on SOFA
+To be merged for the one on SOFA
 → ready
 
 * [#117 [Python] run [write/compare] in isolated process](https://github.com/sofa-framework/Regression/pull/117)\

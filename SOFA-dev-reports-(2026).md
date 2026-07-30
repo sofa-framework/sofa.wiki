@@ -1,6 +1,172 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+# 30/07/2026
+
+Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy
+
+### News
+
+* The v26.06 release is out! Thank's to all the contibutors - developers and users - who made this release an even better version of SOFA
+  * [Release page v26.06](https://www.sofa-framework.org/about/sofa-v26-06/)
+  * [Discover the new release v26.06](https://github.com/sofa-framework/sofa/discussions/6200)
+  * [Sofa.Unit : handling your simulation units](https://github.com/sofa-framework/sofa/discussions/6199)
+* Training session planned on July 31st: Contact us if you want to take part in this *free* session
+
+### Technical discussions
+
+* Internship proposals by University Calgary
+  * New GUI SOFA using web or DearImGui with Emscripten
+  * Implement end-2-end tests and Cypress components
+  * Minimal version of SOFA
+GUI web could be a good idea but it might be also complicated for an intern ?
+Other idea : on asynchronous GUI, thread safety implementaiton + tests
+Other idea : on haptic ? Investigation of strange spikes on haptic rendering (some old issues)
+Other idea : 3D rendering of some haptic tools are not supported, some new tools could be integrated (haption ?) 
+* [SofaGLFW : Asynchronous simulation loop](https://github.com/sofa-framework/SofaGLFW/pull/290)
+  * This PR implement a new thread for the rendering.
+  * Two cases : when simulation goes faster thant rendering or the contrary. In both cases we want to keep a steady rendering frequency.
+  * Uses new cpp feature of shared ptr atomic operation to swap buffers in order to enfore thread safety -> might be adapted to haptic thread
+  * Only supoprt debug draws and not visual models.
+  * This is linked to the BGFX project, this buffers might be more efficient if stored directly on GPU because rendering is done on GPU -> might ease the integration
+  * Will need to also render the FPS of the simulation
+  * Need to rethink the mouse interaction
+* [#1 Update spdlog version](https://github.com/sofa-framework/Tight-Inclusion/pull/1)
+* Regression : 
+  * New python script will be used in the main CI in september
+  * Still some fix to make (refactoring need to be done to simplify the code)
+  * Code coverage of regression tests need to be increased
+  * Make it more usier friendly with pytests
+  * Make its use with github more flawless (maybe in an action/bot)
+
+
+
+### PR review
+
+#### SOFA PR review
+
+* [#6206 [FEM.HyperElastic] Integration of hyperelasticity from Elasticity plugin to SOFA](https://github.com/sofa-framework/sofa/pull/6206)\
+This PR brings the hyperelastic models from Hyperelasticity plugin with added examples. It needs reviews. After this nothing will be left in the plugin itself. 
+  * Now there is a question on the old Hyperelasticity objects that have other materials, so we will have two sets of materials. We will need to clean this at one point. 
+  * We need to create a new plugin "SOFA.LegacyHyperelasticity" to dump all old hyperelasticity code. 
+→ keep review
+
+* [#6202 [LinearSystem] Fix CompositeLinearSystem not invalidating its matrix](https://github.com/sofa-framework/sofa/pull/6202)\
+This component was broken for 1 year. It is now fixed cith a test. 
+→ ready
+
+* [#6172 [Core] Second-order elements (physics, visualization)](https://github.com/sofa-framework/sofa/pull/6172)
+  * This is a big PR introducing new elemenrts. **We need reviews on this PR**. Only tetra and hexa has been really tested. We need to validate the other too, this requires to also implement rendering of such elements. 
+  * Drawing of such elements becomes a new bottleneck.   
+→ keep to review
+
+* [#6129 [CORE] Refactoring add functions from BaseLink and Link](https://github.com/sofa-framework/sofa/pull/6129)\
+Comments has been taken into account, this PR needs new reviews
+→ keep to review
+
+* [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)\
+PR is now ready for last reviews as everithing that was needed in CPP is now DONE. Still some work on the documentation coming your way. Some things have to be noted : 
+  * Some regression files has been regenerated because of non convergence of the CG in the original file
+  * Some are regenerated because of the fix of Beamadapter (addMDx)
+  * Some where updated because the PR fixes some stuff in the code such as
+    * trapezoidal rule
+    * first order computaiton 
+  * The forceFeedback component in SOFA wasn't using the contact force but the impulsion `dt*lambda`) because the legacy implementation of the EulerImplicitSolver was multiplying the RHS and the LHS by dt. This is not the case anymore, so now the forces are real forces, and so **you will need to carefully update the force factors in your scene to cope for this missing factor.**  Plus, it has to be noted that the unit test values of forces will be updated with forces instead of impulsion. 
+→ keep to review
+
+
+
+#### SOFAGLFW PR review
+
+* [#292 Introduce clamped scalar ensuring value not outside bounds](https://github.com/sofa-framework/SofaGLFW/pull/292) \
+Depends onf SOFA PR 6209
+→ keep to review
+
+* [#291 add missing headers in CMakeLists.txt](https://github.com/sofa-framework/SofaGLFW/pull/291)\
+This will break what [olivier-roussel did for conda distribution](https://github.com/sofa-framework/SofaGLFW/pull/256). To fix this we will need to add a custom target enabling to add those header in the IDE. We will need to make a pass again to see if this hasn't been broken by another pr. 
+→ closed
+
+
+
+#### REGRESSION PR review
+
+* [#123 Remove SofaDistanceGrid references](https://github.com/sofa-framework/Regression/pull/123)\
+Wait for 6190
+→ keep to review
+
+* [#122 [Python] Parallelize regression {compare|write} processes](https://github.com/sofa-framework/Regression/pull/122)\
+need review
+→ keep to review
+
+* [#120 Update number of steps in regression step of ShewchukPCGLinearSolver.scn](https://github.com/sofa-framework/Regression/pull/120)\
+To be mergde for the one on SOFA
+→ ready
+
+* [#117 [Python] run [write/compare] in isolated process](https://github.com/sofa-framework/Regression/pull/117)\
+We will need to investigate why it wasn't working at the first time
+→ ready
+
+
+
+#### SOFADISTANCEGRID PR review
+
+* [#2 Add regression tests files](https://github.com/sofa-framework/SofaDistanceGrid/pull/2)
+Update CI in PR to make it run properly (using sofa-test-action)
+→ keep to review
+
+
+
+### PR merged within the week
+
+#### SOFA PR merged
+
+* [#6215 [Mapper] Missing ](https://github.com/sofa-framework/sofa/pull/6215)`override`[ keyword](https://github.com/sofa-framework/sofa/pull/6215)
+* [#6175 [Engine] Rename VolumeFromTetrahedrons to VolumeFromVolumetricElements](https://github.com/sofa-framework/sofa/pull/6175)
+* [#6189 [Plugins] Set SofaImplicitField as supported plugin](https://github.com/sofa-framework/sofa/pull/6189)
+* [#6213 [Tests] Fix LCPForceFeedbackTests](https://github.com/sofa-framework/sofa/pull/6213)
+* [#6130 [CORE] Add remove function in BaseLink](https://github.com/sofa-framework/sofa/pull/6130)
+* [#6212 [Scene] TetrahedronHyperelasticityFEMForceField.scn: add correct plugin for topology](https://github.com/sofa-framework/sofa/pull/6212)
+* [#6195 [Project] Start dev phase v26.12](https://github.com/sofa-framework/sofa/pull/6195)
+* [#6176 [Plugin] SofaCHOLMOD: Add plugin with a supernodal Cholesky direct solver (EigenCholmodSupernodalLLT)](https://github.com/sofa-framework/sofa/pull/6176)
+* [#6194 [MechanicalObject] Fix vOp when lhs is present in rhs](https://github.com/sofa-framework/sofa/pull/6194)
+* [#6192 [Helper,Visual] Visualize scalar field on meshes using color palette](https://github.com/sofa-framework/sofa/pull/6192)
+* [#6201 [LinearSystem] support BTD matrix in CompositeLinearSystem](https://github.com/sofa-framework/sofa/pull/6201)
+
+#### SOFAPYTHON3 PR merged
+
+* [#630 [SOFA.Units] Fix tests and change list into tuple](https://github.com/sofa-framework/SofaPython3/pull/630)
+* [#621 add binding to convert elastic parameters to Lamé's parameters](https://github.com/sofa-framework/SofaPython3/pull/621)
+
+#### BEAMADAPTER PR merged
+
+* [#237 Fix AdaptiveBeamForceFieldAndMass](https://github.com/sofa-framework/BeamAdapter/pull/237)
+
+#### REGRESSION PR merged
+
+* [#121 [Python] Add checks when parsing RegressionStateScenes.regression-tests file](https://github.com/sofa-framework/Regression/pull/121)
+* [#119 add references for CompositeLinearSystem example scene](https://github.com/sofa-framework/Regression/pull/119)
+* [#118 more verbosity and error detection](https://github.com/sofa-framework/Regression/pull/118)
+* [#109 [Python] SofaRegressionProgram: move all related files to a new cmake "project" and install](https://github.com/sofa-framework/Regression/pull/109)
+
+#### SOFAIMPLICITFIELD PR merged
+
+* [#1 Refactorize includes to fix compilation](https://github.com/sofa-framework/SofaImplicitField/pull/1)
+
+#### TIGHT-INCLUSION PR merged
+
+* [#1 Update spdlog version](https://github.com/sofa-framework/Tight-Inclusion/pull/1)
+
+#### COSSERAT PR merged
+
+* [#184 [mapping] Fix compilation (ColorMap)](https://github.com/SofaDefrost/Cosserat/pull/184)
+* [#183 Painless/frames2strain decouple](https://github.com/SofaDefrost/Cosserat/pull/183)
+* [#175 Feature/strain2rigid fixes](https://github.com/SofaDefrost/Cosserat/pull/175)
+* [#182 Painless/frames2strain decouple report: mirror banded-tangent appendix from the paper draft](https://github.com/SofaDefrost/Cosserat/pull/182)
+
+
+
+---
+
 
 # 23/07/2026
 

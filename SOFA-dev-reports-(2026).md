@@ -237,7 +237,7 @@ Run scene tests on all OS
 → wait for CI then ready
 
 * [#6181 [Config] Cmake: Skip dependency re-fetch when already at requested reference](https://github.com/sofa-framework/sofa/pull/6181)\
-Suggested solution by Paul added and will be tested by Fred. Need to fix the condifiont 'FETCHCONTENT_FULLY_DISCONNECTED'
+Suggested solution by Paul added and will be tested by Fred. Need to fix the condition 'FETCHCONTENT_FULLY_DISCONNECTED'
 → keep to review
 
 * [#6176 [Plugin] SofaCHOLMOD: Add plugin with a supernodal Cholesky direct solver (EigenCholmodSupernodalLLT)](https://github.com/sofa-framework/sofa/pull/6176)\

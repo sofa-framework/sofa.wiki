@@ -1,6 +1,115 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+
+# 06/08/2026
+
+Present: Erik Pernod, Frederick Roy, Themis Skamagkis, Hugo Talbot
+
+### Technical discussions
+
+* Investigation on Mappings with no physics, using Claude
+* Investigation using Fable on constraint solvers
+  * UnbuiltConstraintCorrection allowing to accelerate code in BeamAdapter
+  * NNCG and other constraint solvers using warm start
+
+### PR review
+
+#### SOFA PR review
+
+* [#6217 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6217)\
+Pixi CI is passing
+→ ready
+* [#6216 [FEM] Compute and draw von Mises stress](https://github.com/sofa-framework/sofa/pull/6216)\
+Very nice contribution which will allow to visualize vM stress with any type of element (for now only LinearSmallStrain)
+→ keep to review
+* [#6211 [SofaMatrix.imgui] Custom style for the rendered matrix](https://github.com/sofa-framework/sofa/pull/6211)
+→ ready
+* [#6210 [preset] Add SofaMatrix.imgui plugin to the list of supported plugins](https://github.com/sofa-framework/sofa/pull/6210)
+→ ready
+* [#6208 [mesh] Remove unused mesh files](https://github.com/sofa-framework/sofa/pull/6208)
+→ ready
+* [#6207 [scripts] Introduce script to identify unused resources in mesh folder](https://github.com/sofa-framework/sofa/pull/6207)
+→ ready
+* [#6206 [FEM.HyperElastic] Integration of hyperelasticity from Elasticity plugin to SOFA](https://github.com/sofa-framework/sofa/pull/6206)\
+Oncoming review at InfinyTech3D
+→ keep to review
+* [#6205 Update number of steps in regression step of ShewchukPCGLinearSolver.scn](https://github.com/sofa-framework/sofa/pull/6205)
+→ ready
+* [#6204 [RigidContactMapper] Take radius into account for spheres](https://github.com/sofa-framework/sofa/pull/6204)
+→ ready
+* [#6196 [SolidMechanics] Add component for source term integration based on new FEM framework](https://github.com/sofa-framework/sofa/pull/6196)\
+Discussion about factorizing several loads on a same body, and possibly refactoring the mass
+→ keep to review
+* [#6191 [Plugins] Set Cosserat as supported plugin](https://github.com/sofa-framework/sofa/pull/6191)\
+Ongoing fixes / ignore of scenes
+→ keep to review
+* [#6190 [Plugins] Set SofaDistanceGrid as supported plugin](https://github.com/sofa-framework/sofa/pull/6190)\
+Fix the PR on regressions in SofaDistanceGrid plugin then ready
+→ keep to review
+* [#6183 [Defaulttype] TypeInfoRegistry: Fix crash at exit in TypeInfoRegistry deleter](https://github.com/sofa-framework/sofa/pull/6183)
+→ ready
+* [#6181 [Config] Cmake: Skip dependency re-fetch when already at requested reference](https://github.com/sofa-framework/sofa/pull/6181)
+→ ready
+* [#6172 [Core] Second-order elements (physics, visualization)](https://github.com/sofa-framework/sofa/pull/6172)\
+Ready for review
+→ keep to review
+* [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)\
+Ready for review
+→ keep to review
+
+#### BEAMADAPTER PR review
+
+* [#236 [InterventionalRadiologyController] Fix various potential bugs](https://github.com/sofa-framework/BeamAdapter/pull/236)\
+Erik will take the time to take a look at it
+→ keep to review
+* [#228 Fix wires with 3+ sections: initTopology accumulation + chained-section rest frame](https://github.com/sofa-framework/BeamAdapter/pull/228)\
+Poke Lennart at the end of the summer
+→ keep to review
+
+#### DOC PR review
+* [#227 New integration schemes - new doc !](https://github.com/sofa-framework/doc/pull/227)\
+Take the time to understand and review it. Possibly a bot will review it too
+→ keep to review
+
+#### SOFAGLFW PR review
+
+* [#294 Plugin: update the button shape to load plugins](https://github.com/sofa-framework/SofaGLFW/pull/294)
+→ ready
+* [#293 change logic of new records in profiler](https://github.com/sofa-framework/SofaGLFW/pull/293)
+→ ready
+
+#### REGRESSION PR review
+
+* [#122 [Python] Parallelize regression {compare|write} processes](https://github.com/sofa-framework/Regression/pull/122)\
+Conflicts, then make sure to review it
+→ keep to review
+
+#### SOFADISTANCEGRID PR review
+
+* [#2 Add regression tests files](https://github.com/sofa-framework/SofaDistanceGrid/pull/2)\
+Missing LD_LIBRARY_PATH on SOFA libs
+→ keep to review
+
+### PR merged within the week
+
+#### SOFA PR merged
+
+* [#6218 [SolidMechanics] Lifecycle: remove warning due to change of default value](https://github.com/sofa-framework/sofa/pull/6218)
+* [#6202 [LinearSystem] Fix CompositeLinearSystem not invalidating its matrix](https://github.com/sofa-framework/sofa/pull/6202)
+* [#6187 [StateContainer] fix warnings ](https://github.com/sofa-framework/sofa/pull/6187)`declaration of * hides class member`
+
+#### SOFAPYTHON3 PR merged
+
+* [#632 Fix comment on triggering controllers](https://github.com/sofa-framework/SofaPython3/pull/632)
+
+#### SOFAGLFW PR merged
+
+* [#288 Fix display of SOFA version in About menu](https://github.com/sofa-framework/SofaGLFW/pull/288)
+
+---
+
+
 # 30/07/2026
 
 Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy
@@ -20,24 +129,24 @@ Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy
   * Implement end-2-end tests and Cypress components
   * Minimal version of SOFA
 GUI web could be a good idea but it might be also complicated for an intern ?
-Other idea : on asynchronous GUI, thread safety implementaiton + tests
+Other idea : on asynchronous GUI, thread safety implementation + tests
 Other idea : on haptic ? Investigation of strange spikes on haptic rendering (some old issues)
-Other idea : 3D rendering of some haptic tools are not supported, some new tools could be integrated (haption ?) 
+Other idea : 3D rendering of some haptic tools are not supported, some new tools could be integrated (Haption ?) 
 * [SofaGLFW : Asynchronous simulation loop](https://github.com/sofa-framework/SofaGLFW/pull/290)
   * This PR implement a new thread for the rendering.
-  * Two cases : when simulation goes faster thant rendering or the contrary. In both cases we want to keep a steady rendering frequency.
-  * Uses new cpp feature of shared ptr atomic operation to swap buffers in order to enfore thread safety -> might be adapted to haptic thread
-  * Only supoprt debug draws and not visual models.
+  * Two cases : when simulation goes faster that rendering or the contrary. In both cases we want to keep a steady rendering frequency.
+  * Uses new cpp feature of shared ptr atomic operation to swap buffers in order to enforce thread safety -> might be adapted to haptic thread
+  * Only support debug draws and not visual models.
   * This is linked to the BGFX project, this buffers might be more efficient if stored directly on GPU because rendering is done on GPU -> might ease the integration
   * Will need to also render the FPS of the simulation
   * Need to rethink the mouse interaction
 * [#1 Update spdlog version](https://github.com/sofa-framework/Tight-Inclusion/pull/1)
 * Regression : 
-  * New python script will be used in the main CI in september
+  * New python script will be used in the main CI in September
   * Still some fix to make (refactoring need to be done to simplify the code)
   * Code coverage of regression tests need to be increased
-  * Make it more usier friendly with pytests
-  * Make its use with github more flawless (maybe in an action/bot)
+  * Make it more user friendly with pytests
+  * Make its use with Github more flawless (maybe in an action/bot)
 
 
 
@@ -83,7 +192,7 @@ Depends on SOFA PR [#6209](https://github.com/sofa-framework/sofa/pull/6209)
 → keep to review
 
 * [#291 add missing headers in CMakeLists.txt](https://github.com/sofa-framework/SofaGLFW/pull/291)\
-This will break what [olivier-roussel did for conda distribution](https://github.com/sofa-framework/SofaGLFW/pull/256). To fix this we will need to add a custom target enabling to add those header in the IDE. We will need to make a pass again to see if this hasn't been broken by another pr. 
+This will break what [olivier-roussel did for Conda distribution](https://github.com/sofa-framework/SofaGLFW/pull/256). To fix this we will need to add a custom target enabling to add those header in the IDE. We will need to make a pass again to see if this hasn't been broken by another pr. 
 → closed
 
 

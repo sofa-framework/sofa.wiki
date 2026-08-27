@@ -1,6 +1,98 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+# 27/08/2026
+
+### News
+
+* We are back from vacation ready to make the project even better for the next release !! 
+* IT3D has been awarded the project funding for MMS on SOFA ! 
+
+
+### Technical discussions
+
+* [#6230 Memory leak](https://github.com/sofa-framework/sofa/issues/6230)
+The parent and the children was storing SPtr to each other. This has been solved by #6259 by replacing one of the two by weak pointer. It might ease to design to use only weak pointers but as it seems to be working like that we can keep it as is. 
+* [#6229 MatrixLinearSystem assembles groups using an address-ordered std::map, causing run-to-run nondeterminism](https://github.com/sofa-framework/sofa/issues/6229)
+This is a known issue in SOFA that shouldn't have a big impact on simulation. We expect his change of behavior to rather come from something else like the constraint solving that doesn't seem to be converged in his simulation. But anyway we might want to solve this issue at one point. Alex will have a look at it.  
+* Pull requests (6222 6256 6257 6258 6260 6262) are all about a crash when using a linear system with interaction forcefield. This bug was on the matrix assembly. The problem was that when the matrix is assembled it is corrupted (the data structure is not valid anymore). This leads to accessing memory region that are not available. \
+--> This tells us that the matrix data structure is weak because no indicators told us that this was happening. \
+--> Now we need to understand why the matrix is invalid. \
+--> Three solutions have been proposed : \
+   - 2 first one are in the matrix projection code. This code is responsible for choosing on which block to make the projection. Two solutions where given by AI, the latest one (one of FRED in 6256) seems to be a good solution. \
+   - Last solution by Alex (6260 6262) : when projecting, the contributing state is visited and the parent state is also visited but this mechanism seems to be broken because wrong state are given.   \
+--> New tests have been introduced to check for these errors. Now with those PRs these tests are passing. 
+
+### PR review
+
+#### SOFA PR review
+
+* [#6227 BTDLinearSolver::partial_solve: fix members initialization/bad values](https://github.com/sofa-framework/sofa/pull/6227)
+In BeamAdapter scenes, when using constraints between two beams a random crash appeared. This was because of a non-initialized member. This pr fixes it. It needs reviews ! 
+→ ready
+
+* [#6216 [FEM] Compute and draw von Mises stress](https://github.com/sofa-framework/sofa/pull/6216)
+To be reviewed absolutely
+→ keep to review
+
+* [#6206 [FEM.HyperElastic] Integration of hyperelasticity from Elasticity plugin to SOFA](https://github.com/sofa-framework/sofa/pull/6206)
+Almost done. Few comments to tackle. To be reviewed absolutely 
+→ keep to review
+
+* [#6196 [SolidMechanics] Add component for source term integration based on new FEM framework](https://github.com/sofa-framework/sofa/pull/6196)
+This PR needs review from Alex and Hugo. A question was raised : why is it OK to have the gradient but not the Hessian ? --> It'll be added later on because it was not used in the V&V project. Another PR (#6225) introducing higher order quadrature rules, this PR is using it so now it depends on it
+→ keep to review
+
+* [#6191 [Plugins] Set Cosserat as supported plugin](https://github.com/sofa-framework/sofa/pull/6191)
+We need to fix all of the scene tests before merging. 
+→ keep to review
+
+* [#6190 [Plugins] Set SofaDistanceGrid as supported plugin](https://github.com/sofa-framework/sofa/pull/6190)
+Let's fix the plugin CI, using the sofa-test-action. 
+→ keep to review
+
+* [#6172 [Core] Second-order elements (physics, visualization)](https://github.com/sofa-framework/sofa/pull/6172)
+This PR need more reviews. 
+→ keep to review
+
+* [#6168 [All] Introduce Snapshot feature](https://github.com/sofa-framework/sofa/pull/6168)
+Waiting for reviews and for the PR on which it is based to be merged. 
+→ keep to review
+
+* [#6145 [Framework] Cmake: set warnings-as-errors in all the Framework targets](https://github.com/sofa-framework/sofa/pull/6145)
+→ keep to review
+
+* [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)
+Some advanced reviews where made touching the compat' layer, the unit tests and the constraint correction. This is being solved 
+→ keep to review
+
+* [#6073 [Diffusion] Explicit MechanicalObject link](https://github.com/sofa-framework/sofa/pull/6073)
+Nothing has been done since last time let's keep it to review
+→ keep to review
+
+* [#5969 [Collision] Set Data & Links to public in Collision models. Adopt state accessor for mstate.](https://github.com/sofa-framework/sofa/pull/5969)
+→ ready
+
+#### SOFAPYTHON3 PR review
+
+* [#634 Bindings for quadrature data and element Jacobian](https://github.com/sofa-framework/SofaPython3/pull/634)
+These bindings add a way to make computation in python on the quadrature points. This PR needs a example, and we need to compile it on the main CI (ci-depends-on).
+→ keep to review
+
+
+
+### PR merged within the week
+
+#### SOFA PR merged
+
+* [#6209 [Type] Introduce clamped scalar ensuring value not outside bounds](https://github.com/sofa-framework/sofa/pull/6209)
+* [#6263 [LinearSolver] Fix minor typo](https://github.com/sofa-framework/sofa/pull/6263)
+
+#### SOFAPYTHON3 PR merged
+
+* [#633 Binding for getPotentialEnergy](https://github.com/sofa-framework/SofaPython3/pull/633)
+
+---
 
 # 06/08/2026
 

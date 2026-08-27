@@ -3,6 +3,8 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 ----
 # 27/08/2026
 
+Attendees: Paul Baksic, Alexandre Bilger, Erik Pernod, Frederick Roy, Themis Skamagkis.
+
 ### News
 
 * We are back from vacation ready to make the project even better for the next release !! 

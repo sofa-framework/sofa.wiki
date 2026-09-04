@@ -1,6 +1,67 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
+ 
+# 03/09/2026
+
+Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy, Themis Skamagkis, Hugo Talbot
+ 
+
+### News
+
+- Registration for the [SOFA Week 2026](https://www.sofa-framework.org/sofa-events/sofa-week-2026/) is now open, save your seat!
+- InfinyTech3D has been awarded the project funding for V&V on SOFA
+- New items on the SOFA plugin page:
+    - [Cushion](https://www.sofa-framework.org/applications/plugins/cushion-soft-robotics-simulation-in-grasshopper/)
+    - [PiecewiseElasticity](https://www.sofa-framework.org/applications/plugins/piecewiseelasticity/)
+
+
+### Technical discussions
+
+- Policy regarding AI
+    - PR AI-authored: requires a manual decription of what the PR is doing and technical choices, as well as the points where the changes are unclear for the author
+    - Review AI-aided: requires a priori analysis from the reviewer before posting it (might add a note at the end explaining his understanding)
+    - If no one understand the PR we should put more stress on the unit tests and they need to be understood
+    - Paul and Hugo will produce a file summarizing those rules. 
+
+### Technical discussions
+- [#6230 Memory leak](https://github.com/sofa-framework/sofa/issues/6230)
+    - Fixed in PR [#6259](https://github.com/sofa-framework/sofa/issues/6259)
+
+
+### PR review
+#### SOFA PR review
+- [#6206 [FEM.HyperElastic] Integration of hyperelasticity from Elasticity plugin to SOFA](https://github.com/sofa-framework/sofa/pull/6206)
+Reviews from Claude showed that an issue is present in case of embedded elements (element from smaller dimension than the 3D space). It leads to null determinant of the deformation gradient (due to rank deficiency). You need to manipulate other tensors than the classical ones which is not wanted.
+→ keep to review    
+- [#6196 [FEM] Add component for source term integration based on new FEM framework - constant source terms](https://github.com/sofa-framework/sofa/pull/6196)
+→ keep to review
+- [#6172 [Core] Second-order elements (physics, visualization)](https://github.com/sofa-framework/sofa/pull/6172)
+Part of this PR needs some rework for some elements (prisms pyramids). So these parts will be pruned then the PR should be ready once it has been validated through V&V by IT3D.  
+→ keep to review
+- [#6168 [All] Introduce Snapshot feature](https://github.com/sofa-framework/sofa/pull/6168)
+Feature works on 90% of the SOFA scenes. Remains to fix an issue on the Links. Adding a Python example would be nice, with a regression. An ongoing branch is investigating the coverage of member variables (no Data).
+→ keep to review
+- [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)
+All comments from Claude Fable are taken into account. Some part of the review pointed critical points, interesting ones and useless ones. Review is now expected within the next two weeks, just looking within Sofa/Component/IntegrationScheme
+→ keep to review
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6285 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6285)
+- [#6267 [Type] UnitTest: use EXPECT_DOUBLE_EQ as advised for Matrix:trace() test](https://github.com/sofa-framework/sofa/pull/6267)
+- [#6268 [LinearAlgebra] Unittests: increase the epsilon for tests with SparseMatrix](https://github.com/sofa-framework/sofa/pull/6268)
+- [#6280 [Simulation] Deprecate MechanicalGetNonDiagonalMassesCountVisitor](https://github.com/sofa-framework/sofa/pull/6280)
+- [#6279 [Simulation] Clean identical overriden methods in visitors](https://github.com/sofa-framework/sofa/pull/6279)
+- [#6217 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6217)
+- [#5969 [Collision] Set Data & Links to public in Collision models. Adopt state accessor for mstate](https://github.com/sofa-framework/sofa/pull/5969)
+
+#### SOFTROBOTS PR merged
+- [#349 rename based on #6175](https://github.com/SofaDefrost/SoftRobots/pull/349)
+
+---
+
+
 # 27/08/2026
 
 Attendees: Paul Baksic, Alexandre Bilger, Erik Pernod, Frederick Roy, Themis Skamagkis.

@@ -23,8 +23,6 @@ Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy,
     - Review AI-aided: requires a priori analysis from the reviewer before posting it (might add a note at the end explaining his understanding)
     - If no one understand the PR we should put more stress on the unit tests and they need to be understood
     - Paul and Hugo will produce a file summarizing those rules. 
-
-### Technical discussions
 - [#6230 Memory leak](https://github.com/sofa-framework/sofa/issues/6230)
     - Fixed in PR [#6259](https://github.com/sofa-framework/sofa/issues/6259)
 

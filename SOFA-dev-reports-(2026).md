@@ -1,7 +1,128 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
 ----
- 
+
+# 10/09/2026
+
+Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy, Themis Skamagkis, Hugo Talbot
+
+### News
+
+- Registration for the [SOFA Week 2026](https://www.sofa-framework.org/sofa-events/sofa-week-2026/) is now open, save your seat!
+
+
+### Technical discussions
+- Issues on GitHub actions: possibly linked to authentification (token-based request). Some issues still take place, to be investigated further. Workaround using http1 will be tested.
+
+### PR review
+#### SOFA PR review
+- [#6262 [Example] Add a scene checking the projection of mapped matrices](https://github.com/sofa-framework/sofa/pull/6262)
+Wait for CI then ready
+→ ready
+- [#6261 [Simulation] Remove DAGSimulation](https://github.com/sofa-framework/sofa/pull/6261)
+Quite a large PR introducing the MainSimulation. This PR is a step towards deleting the singleton
+→ ready
+- [#6258 [LinearSolver.Direct] EigenDirectSparseSolver: Fix out-of-bounds read on matrices with empty rows](https://github.com/sofa-framework/sofa/pull/6258)
+→ ready
+- [#6257 [LinearSystem] MatrixProjectionMethod : add checks while adding to GlobalMatrix (in debug)](https://github.com/sofa-framework/sofa/pull/6257)
+→ ready
+- [#6227 [LinearSolver.Direct] BTDLinearSolver::partial_solve: fix members initialization/bad values](https://github.com/sofa-framework/sofa/pull/6227)
+→ ready
+- [#6226 [all] Fix compilation warnings](https://github.com/sofa-framework/sofa/pull/6226)
+Take review into account 
+→ wip
+- [#6225 [FEM] Introduce higher accuracy quadrature rules](https://github.com/sofa-framework/sofa/pull/6225)
+Compilation is failing
+→ keep to review
+- [#6224 [all] Lifecycle v26.12 auto-generated](https://github.com/sofa-framework/sofa/pull/6224)
+CI failing
+→ wip
+- [#6223 [Constraint][Correction] Enable PrecomputedConstraintCorrection to operate with preconditioned systems](https://github.com/sofa-framework/sofa/pull/6223)
+Strange crash in the regression test of Beam_FEM unrelated to this PR
+→ ready
+- [#6196 [FEM] Add component for source term integration based on new FEM framework - constant source terms](https://github.com/sofa-framework/sofa/pull/6196)
+This PR is now based on #6225 which is failing. In the meantime, this PR must be further reviewed and discussed in the V&V scope
+→ keep to review
+- [#6191 [Plugins] Set Cosserat as supported plugin](https://github.com/sofa-framework/sofa/pull/6191)
+Work done on scenes, let's check on Windows + ask Younes whether there is any ongoing work
+→ keep to review
+- [#6190 [Plugins] Set SofaDistanceGrid as supported plugin](https://github.com/sofa-framework/sofa/pull/6190)
+To be done after CI update
+→ wip
+- [#6168 [All] Introduce Snapshot feature](https://github.com/sofa-framework/sofa/pull/6168)
+Some final fixes will be added then it should be ready
+→ keep to review
+- [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)
+Waiting for reviews
+→ keep to review
+
+#### SOFAPYTHON3 PR review
+- [#639 Fix required plugins related errors](https://github.com/sofa-framework/SofaPython3/pull/639)
+→ ready
+- [#638 [Example] Fix emptyDataEngine method declaration](https://github.com/sofa-framework/SofaPython3/pull/638)
+→ ready
+- [#634 Bindings for quadrature data and element Jacobian](https://github.com/sofa-framework/SofaPython3/pull/634)
+Waiting for an example using the bindings
+→ keep to review
+
+#### BEAMADAPTER PR review
+- [#236 [InterventionalRadiologyController] Fix various potential bugs](https://github.com/sofa-framework/BeamAdapter/pull/236)
+Comments using AI sometimes include information relative to the previous code or prompt-discussion. Let's be careful with it.
+→ keep to review then ready
+- [#228 Fix wires with 3+ sections: initTopology accumulation + chained-section rest frame](https://github.com/sofa-framework/BeamAdapter/pull/228)
+Contact the author again
+→ keep to review
+
+#### REGRESSION PR review
+- [#122 [Python] Parallelize regression {compare\|write} processes](https://github.com/sofa-framework/Regression/pull/122)
+Paul will start to use this script in order to have a unified way to visualize logs and to manage threads. This PR could be merged and the work on CI will rework possibly it subsequently.
+→ ready
+
+#### CGALPLUGIN PR review
+- [#45 [ci] Fix workflow to not automatically create release on push on fork](https://github.com/sofa-framework/CGALPlugin/pull/45)
+→ ready
+
+
+#### SOFAIMPLICITFIELD PR review
+- [#2 Add vectorized version of the getValue function in ScalarField.](https://github.com/sofa-framework/SofaImplicitField/pull/2)
+→ ready
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6305 [Simulation] Deprecate dead code](https://github.com/sofa-framework/sofa/pull/6305)
+- [#6302 [all] Remove unused includes](https://github.com/sofa-framework/sofa/pull/6302)
+- [#6301 [Simulation] Move events in the dedicated folder](https://github.com/sofa-framework/sofa/pull/6301)
+- [#6282 [Core] Merge 8 template specializations into 1](https://github.com/sofa-framework/sofa/pull/6282)
+- [#6303 [CI] Fix fetching in cmake configuration](https://github.com/sofa-framework/sofa/pull/6303)
+- [#6206 [FEM.HyperElastic] Integration of hyperelasticity from Elasticity plugin to SOFA](https://github.com/sofa-framework/sofa/pull/6206)
+- [#6287 [Core] MultiVecId tests](https://github.com/sofa-framework/sofa/pull/6287)
+- [#6286 [Core] Complete unit test suite for VecId](https://github.com/sofa-framework/sofa/pull/6286)
+- [#6297 [CI] Fix fetching failing ](https://github.com/sofa-framework/sofa/pull/6297)
+- [#6296 [GitHub] Update CONTRIBUTING about LLM](https://github.com/sofa-framework/sofa/pull/6296)
+- [#6293 [examples] Add Von Mises stress in Validation/cantilever_beam examples](https://github.com/sofa-framework/sofa/pull/6293)
+- [#6216 [FEM] Compute and draw von Mises stress](https://github.com/sofa-framework/sofa/pull/6216)
+- [#6275 [Type] Mat: Fix invertMatrix self-aliasing bug in Mat2x2/Mat3x3](https://github.com/sofa-framework/sofa/pull/6275)
+- [#6260 [Simulation] Mapping graph: restrict construction of edges between groups and mappings](https://github.com/sofa-framework/sofa/pull/6260)
+- [#6259 [Sofa.Simulation.Core] MappingGraph: fix memory leak in from parent/child shared_ptr cycle](https://github.com/sofa-framework/sofa/pull/6259)
+- [#6264 [Mass] Support matrix lumping in FEMMass](https://github.com/sofa-framework/sofa/pull/6264)
+- [#6228 [FEM] Implement getPotentialEnergy for Linear & Corotational FEMForceField](https://github.com/sofa-framework/sofa/pull/6228)
+- [#6172 [Core] Second-order elements (physics, visualization)](https://github.com/sofa-framework/sofa/pull/6172)
+- [#6256 [LinearSystem] MatrixProjectionMethod: Fix out-of-bounds matrix writes](https://github.com/sofa-framework/sofa/pull/6256)
+
+#### SOFAGLFW PR merged
+- [#292 Introduce clamped scalar ensuring value not outside bounds](https://github.com/sofa-framework/SofaGLFW/pull/292)
+
+#### REGRESSION PR merged
+- [#126 Update regression due to PR6256 (MatrixProjectionMethod fix)](https://github.com/sofa-framework/Regression/pull/126)
+
+#### COSSERAT PR merged
+- [#186 [painless] migrate staggered scenes to tutorials/advanced/staggered/](https://github.com/SofaDefrost/Cosserat/pull/186)
+- [#185 Painless/ci ignore legacy examples](https://github.com/SofaDefrost/Cosserat/pull/185)
+
+
+--- 
+
+
 # 03/09/2026
 
 Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy, Themis Skamagkis, Hugo Talbot

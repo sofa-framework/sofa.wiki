@@ -11,7 +11,7 @@ Present: Paul Baksic, Lucas Burel, Erik Pernod, Frederick Roy, Themis Skamagkis
 
 ### News
 - Registration for the [SOFA Week 2026](https://www.sofa-framework.org/sofa-events/sofa-week-2026/) is now open, save your seat!
-- The consortium is present at the RobotSim conference organized by Google DeepMind in London !  
+- The consortium is present at the RoboSim conference organized by Google DeepMind in London
 
 ### Technical discussions
 - Currently in tunnel for the windows CI
@@ -83,10 +83,10 @@ Wait for reviews from Hugo and Alex and the merge of the PR it is based on
 Wait for the CI
 → then ready
 - [#6168 [All] Introduce Snapshot feature](https://github.com/sofa-framework/sofa/pull/6168)
-Waiting for approvale then ready
+Waiting for approval then ready
 → keep to review
 - [#6129 [CORE] Refactoring add functions from BaseLink and Link](https://github.com/sofa-framework/sofa/pull/6129)
-WAit for the CI 
+Wait for the CI 
 → then ready
 - [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)
 Will need to regenerate the regression tests for one scene that has been broken by master

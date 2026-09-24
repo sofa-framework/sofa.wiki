@@ -2,7 +2,131 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 24/09/2026
 
+
+Present: Paul Baksic, Alexandre Bilger, Lucas Burel, Erik Pernod, Frederick Roy, Themis Skamagkis, Hugo Talbot
+
+### News
+- Registration for the [SOFA Week 2026](https://www.sofa-framework.org/sofa-events/sofa-week-2026/) is now open, save your seat!
+
+### Technical discussions
+- Update on Windows CI. TODOs were:
+    - Python scripts are now implemented. It is currently being tested
+    - Regressions do not match yet exactly, some remaining work to do
+    - Nightly binary is an remaining important task. Later we will need to migrate the binary based plugin ci into conda-based CI using our own forge.
+- Key events are somehow broken since we use the CTRL+SHIFT (numerical pad)
+    - This was because of the differenciation between the gui interaction and keyboard events
+    - An odea would be to add a mode in the GUI 'interaction' and 'visualization', one throwing event and the other one interaction with the GUI
+
+
+### PR review
+#### SOFA PR review
+- [#6300 [Simulation.Core] Differential operations](https://github.com/sofa-framework/sofa/pull/6300)
+→ ready
+- [#6295 [runSofa] Main: add an option "quiet" , ignoring info messages at start-up](https://github.com/sofa-framework/sofa/pull/6295)
+This option could be considered as a new Log category (`[LOG]` in opposite to `[INFO]`)
+→ ready
+- [#6294 [examples] Validation: beam extension/compression](https://github.com/sofa-framework/sofa/pull/6294)
+→ ready
+- [#6291 [Core] Explicit x and v vectors in `addForce`](https://github.com/sofa-framework/sofa/pull/6291)
+→ keep to review 
+- [#6288 [Core] Explicit x vector in `getPotentialEnergy`](https://github.com/sofa-framework/sofa/pull/6288)
+→ keep to review 
+- [#6281 [Core] Explicit all input vectors in `addDForce`](https://github.com/sofa-framework/sofa/pull/6281)
+Approved. Some unit tests failing (maybe Cosserat related)
+→ keep to review
+- [#6271 [LinearAlgebra] CompressedRowSparseMatrix family: Remove unused/dead code](https://github.com/sofa-framework/sofa/pull/6271)
+Same
+→ keep to review
+- [#6270 [LinearAlgebra] CompressedRowSparseMatrix family: Fix problematic cases](https://github.com/sofa-framework/sofa/pull/6270)
+Paul would like to take some review time
+→ keep to review
+- [#6269 [LinearAlgebra] CompressedRowSparseMatrix family: add unit tests on problematic cases](https://github.com/sofa-framework/sofa/pull/6269)
+Review first #6270
+→ keep to review
+- [#6225 [FEM] Introduce higher accuracy quadrature rules](https://github.com/sofa-framework/sofa/pull/6225)
+Review needed especially for the quadrature rules
+→ keep to review
+- [#6196 [FEM] Add component for source term integration based on new FEM framework - constant source terms](https://github.com/sofa-framework/sofa/pull/6196)
+Review needed here too starting with [#6225](https://github.com/sofa-framework/sofa/pull/6225)
+→ keep to review
+- [#6168 [All] Introduce Snapshot feature](https://github.com/sofa-framework/sofa/pull/6168)
+Review needed, final reviews with Alex to come
+→ keep to review
+- [#6117 [All] Introduce integration schemes](https://github.com/sofa-framework/sofa/pull/6117)
+→ ready :heart_decoration: 
+
+#### BEAMADAPTER PR review
+- [#236 [InterventionalRadiologyController] Fix various potential bugs](https://github.com/sofa-framework/BeamAdapter/pull/236)
+→ ready
+- [#228 Fix wires with 3+ sections: initTopology accumulation + chained-section rest frame](https://github.com/sofa-framework/BeamAdapter/pull/228)
+Erik will take over
+→ keep to review
+
+#### DOC PR review
+- [#228 Update tutorial year and video iframe](https://github.com/sofa-framework/doc/pull/228)
+→ ready
+- [#227 New integration schemes - new doc ! ](https://github.com/sofa-framework/doc/pull/227)
+→ keep to review
+
+#### CI PR review
+- [#81 Final jenkins 2 GitHub migration](https://github.com/sofa-framework/ci/pull/81)
+Still WIP. This PR introduces all the Python-based scripts
+→ keep to review
+
+#### SOFAGLFW PR review
+- [#299 [GLFW] add feature: write rendered frames](https://github.com/sofa-framework/SofaGLFW/pull/299)
+Same here
+→ keep to review
+- [#298 [GLFW] add Offscreen rendering](https://github.com/sofa-framework/SofaGLFW/pull/298)
+Same here
+→ keep to review
+- [#297 Fix runSofaGLFW crash and update](https://github.com/sofa-framework/SofaGLFW/pull/297)
+Hugo will test it and then ready
+→ keep to review
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6318 [CI] Simple clean of the build action](https://github.com/sofa-framework/sofa/pull/6318)
+- [#6129 [CORE] Refactoring add functions from BaseLink and Link](https://github.com/sofa-framework/sofa/pull/6129)
+- [#6276 [Type] Mat: Fix {add,sub}Transposed() self-aliasing calls](https://github.com/sofa-framework/sofa/pull/6276)
+- [#6307 [Hyperelastic] Support von mises stress in HyperelasticMaterial](https://github.com/sofa-framework/sofa/pull/6307)
+- [#6309 [Framework] Events: remove deprecation warnings](https://github.com/sofa-framework/sofa/pull/6309)
+- [#6299 [Simulation.Core] RequiredPlugin: Clarify "no component registered" warning](https://github.com/sofa-framework/sofa/pull/6299)
+- [#6266 [Core] Merge Context into BaseContext](https://github.com/sofa-framework/sofa/pull/6266)
+- [#6261 [Simulation] Remove DAGSimulation](https://github.com/sofa-framework/sofa/pull/6261)
+- [#6311 [framework] Add TypeInfo for MatSym](https://github.com/sofa-framework/sofa/pull/6311)
+- [#6313 [Framework] Clean empty TypeInfo_*.cpp files](https://github.com/sofa-framework/sofa/pull/6313)
+- [#6191 [Plugins] Set Cosserat as supported plugin](https://github.com/sofa-framework/sofa/pull/6191)
+
+#### SOFAPYTHON3 PR merged
+- [#636 Apply changes from PR #6266](https://github.com/sofa-framework/SofaPython3/pull/636)
+- [#635 Apply changes from #6261](https://github.com/sofa-framework/SofaPython3/pull/635)
+
+#### BEAMADAPTER PR merged
+- [#239 Apply changes from PR #6261](https://github.com/sofa-framework/BeamAdapter/pull/239)
+
+#### SOFAGLFW PR merged
+- [#296 Apply changes from PR #6261](https://github.com/sofa-framework/SofaGLFW/pull/296)
+
+#### REGRESSION PR merged
+- [#139 Fix error handling for sofa](https://github.com/sofa-framework/Regression/pull/139)
+- [#136 Error logs are written in stderr](https://github.com/sofa-framework/Regression/pull/136)
+- [#137 Add topology tests in script](https://github.com/sofa-framework/Regression/pull/137)
+- [#132 Refacto logging ](https://github.com/sofa-framework/Regression/pull/132)
+
+#### SOFTROBOTS PR merged
+- [#352 Apply changes from PR #6261](https://github.com/SofaDefrost/SoftRobots/pull/352)
+
+#### SOFTROBOTS.INVERSE PR merged
+- [#90 Apply changes from PR #6261](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/90)
+
+#### MODELORDERREDUCTION PR merged
+- [#181 Apply changes from PR #6261](https://github.com/SofaDefrost/ModelOrderReduction/pull/181)
+
+
+---
 
 
 # 17/09/2026

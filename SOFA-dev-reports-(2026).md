@@ -17,12 +17,12 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 ### PR review
 #### SOFA PR review
 - [#6366 [CI] Pin pybind11 version ](https://github.com/sofa-framework/sofa/pull/6366)
-This solves segfault with newer version of pybind11. We want to remove claude from co-authors.  
+This solves segfault with newer version of pybind11. We want to remove Claude from co-authors.  
 → wip
 - [#6365 [MultiThreading] Remove error from advice-oriented scene check](https://github.com/sofa-framework/sofa/pull/6365)
 → ready
 - [#6362 [Core] Deprecate `beginIntegration` method in `BaseMechanicalState`](https://github.com/sofa-framework/sofa/pull/6362)
-This PR removes some empty/dead code related to begin/end integration mechanis. It seems that the 'end' part was the only one being used for reseting external forces. It might be replaced by such a specialized visitor. Need Hugo's review on that. 
+This PR removes some empty/dead code related to begin/end integration mechanics. It seems that the 'end' part was the only one being used for reseting external forces. It might be replaced by such a specialized visitor. Need Hugo's review on that. 
 → keep to review
 - [#6361 [Core] Introduce `resetVec` to deprecate `resetForce` and `resetAcc`](https://github.com/sofa-framework/sofa/pull/6361)
 Wait for the week then ready
@@ -40,10 +40,10 @@ This adds a proper user-side compat layer for loading the newly introduced Integ
 This is not wanted and will be closed. We want to keep only one version to avoid having the euclidean product of the python version in the pixi environnements. This newer version will be pinned at one point by the new
 → closed
 - [#6346 [IntegrationScheme] Fix propagation of unknown state](https://github.com/sofa-framework/sofa/pull/6346)
-This PR solves unstabilites added by the new integration schemes. One remark has been made by the fact that the position where wrongly computed under non-linear mapping because of the use of a visitor line    arly inegrating the velocitiy to compute the new positons under the mappings. This will be solved in future work. 
+This PR solves unstabilites added by the new integration schemes. One remark has been made by the fact that the position where wrongly computed under non-linear mapping because of the use of a visitor linearly inegrating the velocitiy to compute the new positions under the mappings. This will be solved in future work. 
 → ready
 - [#6337 [framework] Factor out common Data into an IterativeSolver class](https://github.com/sofa-framework/sofa/pull/6337)
-This factorize the data interface of the iterative solvers. Relaunch the ci then ready
+This factorize the data interface of the iterative solvers. Relaunch the CI then ready
 → keep to review
 - [#6334 [Core,IntegrationScheme] Replace legacy propagation by mapping-graph based propagation](https://github.com/sofa-framework/sofa/pull/6334)
 One scene test failing to investigate

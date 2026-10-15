@@ -2,6 +2,92 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 15/10/2026
+### News
+- Registration for the [SOFA Week 2026](https://www.sofa-framework.org/sofa-events/sofa-week-2026/) is now open, save your seat!
+    - First +50 registered participants
+    - First [awards contributors announced](https://www.sofa-framework.org/sofa-events/sofa-week-2026/#Awards)
+    - First [booth holders announced](https://www.sofa-framework.org/sofa-events/sofa-week-2026/#Participants)
+
+### Technical discussions
+- Updates Tristan: RIG staff, muscular anatomy, 
+    - Potentialy go to the conference RADI with Tristan on VFX and simulation to present his extension
+- [#6393 [CI] Activate new builder images](https://github.com/sofa-framework/sofa/pull/6393)
+    - PR is ready
+    - macos15 update
+    - RegressionStateScenes: all distance mappings (non-linear mappings) have a regression with precision about 10e-6. Precision has been changed back to 10e-5. Files used for references are using only 5 digits.
+    - Should we specify the OS on which the reference has been generated?
+- Legacy regression should be dropped, using the new Python-based regression. Then, differentiate the regressions for each configuration.
+- Ubuntu new builders added (we now have 8 builders)
+- [STLIB : SofaPython3 import leads to segfault](https://github.com/SofaDefrost/STLIB/pull/141)
+    - Pierre recently visited Defrost
+    - Working in Montpellier as MdC
+- [#6370 [Simulation] add warnings if mapping in/out is out of the context](https://github.com/sofa-framework/sofa/pull/6370)
+    - Some mappings are using two inputs which one is not in the current context. In such case, this may lead to a crash (VecId from one solver is not necessarily present in other solvers)
+    - PR to merge
+
+### PR review
+#### SOFA PR review
+- [#6346 [IntegrationScheme] Fix propagation of unknown state](https://github.com/sofa-framework/sofa/pull/6346)
+Fix problems identified by Compliance Robotics. This PR should be ready
+→ keep to review
+- [#6340 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6340)
+Updated by Paul, should be all green
+→ keep to review
+- [#6334 [Core,IntegrationScheme] Replace legacy propagation by mapping-graph based propagation](https://github.com/sofa-framework/sofa/pull/6334)
+Linked to the technical discussion about the mapping graph with out of the context object. The PR #6375 removes the scene which was badly designed and should be merged fist.
+→ keep to review
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6389 Revert "[ODESolver] Add plugin autoloading for ODE compat layer"](https://github.com/sofa-framework/sofa/pull/6389)
+- [#6366 [CI] Pin pybind11 version ](https://github.com/sofa-framework/sofa/pull/6366)
+- [#6168 [All] Introduce Snapshot feature](https://github.com/sofa-framework/sofa/pull/6168)
+- [#6390 [CI] Add the last three builders to reboot action and remove the old ones](https://github.com/sofa-framework/sofa/pull/6390)
+- [#6369 [Simulation] Introduce `MappingGraphUser` class](https://github.com/sofa-framework/sofa/pull/6369)
+- [#6384 [GitHub] Add 'edited' type to PR label checker workflow](https://github.com/sofa-framework/sofa/pull/6384)
+- [#6391 [CI] Remove credential auth to gh](https://github.com/sofa-framework/sofa/pull/6391)
+- [#6367 [CI] Fix OOT compilation for windows nightly](https://github.com/sofa-framework/sofa/pull/6367)
+- [#6388 [CI] Add new builders names to the reboot action](https://github.com/sofa-framework/sofa/pull/6388)
+- [#6387 [CI] Fix formating for gh auth](https://github.com/sofa-framework/sofa/pull/6387)
+- [#6351 [ODESolver] Add plugin autoloading for ODE compat layer](https://github.com/sofa-framework/sofa/pull/6351)
+- [#6321 [IntegrationScheme.Backward] Introduce TrapezoidalIntegrationScheme](https://github.com/sofa-framework/sofa/pull/6321)
+- [#6380 [IO.Mesh] remove data members as it is used only locally](https://github.com/sofa-framework/sofa/pull/6380)
+- [#6288 [Core] Explicit x vector in `getPotentialEnergy`](https://github.com/sofa-framework/sofa/pull/6288)
+- [#6333 [HyperElastic] Fix OgdenMaterial spatial_dimension parameterization](https://github.com/sofa-framework/sofa/pull/6333)
+- [#6330 [Core,IntegrationScheme] Mapping graph available for all explicit integration schemes](https://github.com/sofa-framework/sofa/pull/6330)
+- [#6327 [Core,StateContainer] Extract vector storage from MechanicalObject](https://github.com/sofa-framework/sofa/pull/6327)
+- [#6372 [Correction] Initialize links in PrecomputedConstraintCorrection](https://github.com/sofa-framework/sofa/pull/6372)
+- [#6291 [Core] Explicit x and v vectors in `addForce`](https://github.com/sofa-framework/sofa/pull/6291)
+- [#6365 [MultiThreading] Remove error from advice-oriented scene check](https://github.com/sofa-framework/sofa/pull/6365)
+- [#6225 [FEM] Introduce higher accuracy quadrature rules](https://github.com/sofa-framework/sofa/pull/6225)
+- [#6271 [LinearAlgebra] CompressedRowSparseMatrix family: Remove unused/dead code](https://github.com/sofa-framework/sofa/pull/6271)
+- [#6270 [LinearAlgebra] CompressedRowSparseMatrix family: Fix problematic cases](https://github.com/sofa-framework/sofa/pull/6270)
+
+#### CI PR merged
+- [#87 Add env files for all new builders](https://github.com/sofa-framework/ci/pull/87)
+- [#86 Refactor PR data fetching and function parameters](https://github.com/sofa-framework/ci/pull/86)
+- [#85 Fix last errors on unix](https://github.com/sofa-framework/ci/pull/85)
+
+#### SOFAGLFW PR merged
+- [#298 [GLFW] add Offscreen rendering](https://github.com/sofa-framework/SofaGLFW/pull/298)
+
+#### SOFA.QT PR merged
+- [#32 [sofa/qt] Fix compilation with SOFA v26.06 API changes](https://github.com/sofa-framework/Sofa.Qt/pull/32)
+
+#### COSSERAT PR merged
+- [#188 adapt to #6288 (`getPotentialEnergy`)](https://github.com/SofaDefrost/Cosserat/pull/188)
+- [#187 adapt to #6291 (`addForce`)](https://github.com/SofaDefrost/Cosserat/pull/187)
+
+#### SOFTROBOTS.INVERSE PR merged
+- [#88 Refactoring the interface for constraint data](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/88)
+
+#### MODELORDERREDUCTION PR merged
+- [#182 [scenes] Update scenes to be compatible with changes in SOFA regarding IntegrationScheme](https://github.com/SofaDefrost/ModelOrderReduction/pull/182)
+
+
+---
 
 # 08/10/2026
 ### News

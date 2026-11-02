@@ -2,6 +2,166 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 29/10/2026
+### News
+- Registration for the [SOFA Week 2026](https://www.sofa-framework.org/sofa-events/sofa-week-2026/) is still open, save your seat!
+    - First +80 registered participants
+    - 13/15 presentations already announced
+    - First [awards contributors announced](https://www.sofa-framework.org/sofa-events/sofa-week-2026/#Awards)
+    - First [booth holders announced](https://www.sofa-framework.org/sofa-events/sofa-week-2026/#Participants)
+- SOFA dev retreat :no_entry: 
+- Social events ready for the SOFA Week
+- Upcoming SOFA events
+    - [Graphyz conference](https://project.inria.fr/graphyz3/program/)
+    - RT Calcul Scientifique 9-10 novembre at Saclay
+    - [RADI-RAF](https://www.radi-raf.org/) in Angouleme to present Tristan's work
+    - SOFA Week (of course!)
+
+### Technical discussions
+
+- Restart SofaGym : https://github.com/SofaDefrost/SofaGym/pull/67
+- [#6410 [Mass] Make MeshMatrixMass positive definite on hexahedra and quads](https://github.com/sofa-framework/sofa/pull/6410)
+    - in the new NeoHookean scene, Claude noticed some issues in hexahedra and quad integration 
+- [#6340 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6340)
+- [#6325 [CI] Use python based ci script on unix ci](https://github.com/sofa-framework/sofa/pull/6325)
+    - The system which did its reference should compare with its own
+    - ideally reference per configuration, but at least one per OS (*strategy chosen*)
+    - It will become complicated to add new references. An GH Action could be created to generate the reference and PR it against the regression repository
+    - TODO:
+        - Make sure the regression pass on unix
+        - After STC we will make a mechanism to have references for each OS
+        - This will require to have an action that will create new references for all os using the builders.
+
+
+### PR review
+#### SOFA PR review
+- [#6433  [LinearSolver.Direct] BTDLinearSolver: do not clear the dense inverse at each factorization](https://github.com/sofa-framework/sofa/pull/6433)
+→ 
+- [#6431 [Diffusion] Introduce generic diffusion](https://github.com/sofa-framework/sofa/pull/6431) 
+Introducing diffusion. It relies on base class mentioning "mechanics", this should be refactored so that it becomes agnostic from the type of physics. Having higher order elements should not be needed for diffusion (linear phenomenon) but we might still want to perform diffusion AND non-linear elasticity for the same topology, so all cases should be considered. Need to verify the true overhead of compiling everything then decide. 
+→ to review
+- [#6428 Fix CUDA MechanicalObject global vector offsets for multiple states](https://github.com/sofa-framework/sofa/pull/6428)
+Description requested
+→ keep to review
+- [#6427 [Topology.Grid,Mapping.Linear] BarycentricMapperRegularGridTopology: grid resolution read once per loop](https://github.com/sofa-framework/sofa/pull/6427)
+getValue was called too many times in nested loops, this fixes it. We might introduce a new getter tha doesn't check dirtyness and simply return the value to reduce such cost.  
+→ ready
+- [#6426 [LinearSystem] Contributions to the global matrix in the order of the scene graph traversal](https://github.com/sofa-framework/sofa/pull/6426)
+Some performances issue might appear with use of long paths. Review needed on the C++ part.
+→ to review
+- [#6425 [LinearSystem] Add tests: the global matrix depends on the addresses of the components](https://github.com/sofa-framework/sofa/pull/6425)
+Related issue [#6229](https://github.com/sofa-framework/sofa/pull/6229), the following PR [#6426](https://github.com/sofa-framework/sofa/pull/6426) fixes those unit tests
+→ to be closed
+- [#6421 [FEM] Refactor PolarDecomposition and add an affine motion fit for rotation extraction](https://github.com/sofa-framework/sofa/pull/6421)
+Coming from the V&V project, the polar decomposition is improved by adding an affine fit. We need to review the documentation PR too and at least one more reviewer on the math introduced... 
+→ to review
+- [#6420 [HyperElastic] Projected Newton in HyperelasticityFEMForceField](https://github.com/sofa-framework/sofa/pull/6420)
+Take comment into account then ready
+→ to review
+- [#6419 [CI] Use launcher for display input](https://github.com/sofa-framework/sofa/pull/6419)
+→ ready
+- [#6414 [All] Fix unused variable and parameter warnings](https://github.com/sofa-framework/sofa/pull/6414)
+solve conflicts then ready
+→ ready
+- [#6413 [All] Fix remaining deprecation warnings](https://github.com/sofa-framework/sofa/pull/6413)
+`#define` will be hard to detect to remove them when the visitors will be removed. Comment should be added so that we can note this in future lifecycles. We should also update the newly introduced changes #6346 in the implicit integration scripts
+→ merge comment then ready
+- [#6411 [Mass] Fix MeshMatrixMass totalMass when initialized from vertexMass/edgemass](https://github.com/sofa-framework/sofa/pull/6411)
+→ to review
+- [#6410 [Mass] Make MeshMatrixMass positive definite on hexahedra and quads](https://github.com/sofa-framework/sofa/pull/6410)
+→ see technical discussions
+- [#6409 [Type] Windows: dont export explicit instanciations](https://github.com/sofa-framework/sofa/pull/6409)
+Comment from Fred : he thinks that Quaternions should also be inlined everywhere
+→ ready
+- [#6402 [All] Windows: Fix compilation with clang for MSVC](https://github.com/sofa-framework/sofa/pull/6402)
+→ ready
+- [#6397 remove MechanicalIdentityBlocksInJacobianVisitor](https://github.com/sofa-framework/sofa/pull/6397)
+→ closed
+- [#6396 remove MechanicalGetMomentumVisitor](https://github.com/sofa-framework/sofa/pull/6396)
+→ closed
+- [#6381 [Constraint/Lagrangian] Replace d_index by d_indices in FooterLagrangianConstraint](https://github.com/sofa-framework/sofa/pull/6381)
+Launch the scenes tests then ready.
+→ keep to review
+- [#6379 [IO] Clean MeshExporter](https://github.com/sofa-framework/sofa/pull/6379)
+→ wip
+- [#6377 [HyperElastic] Fix inverted Stable Neo-Hookean scene and add regression coverage](https://github.com/sofa-framework/sofa/pull/6377)
+The scene is not working as expected from the initial PR. Current behavior does not match the original dynamics (GIF). Implementation did not include the eigen value clamping (in another PR). MeshMatrixMass should be used instead of UniformMass. ChangeLog and regression should be removed from the diff
+→ keep to review
+- [#6374 [Core] Simplify Data access from MultiVecId in Multi2Mapping](https://github.com/sofa-framework/sofa/pull/6374)
+Compilation to be fixed (with Fred's suggestion)
+→ wip
+- [#6371 [Simulation] Reset solver after each use in PrecomputedConstraintCorrection](https://github.com/sofa-framework/sofa/pull/6371)
+→ ready
+- [#6370 [Simulation] add warnings if mapping in/out is out of the context](https://github.com/sofa-framework/sofa/pull/6370)
+→ wip
+- [#6362 [Core] Deprecate `beginIntegration` method in `BaseMechanicalState`](https://github.com/sofa-framework/sofa/pull/6362)
+Hugo need to review it. This work could be extended to also remove the endIntegration part because it only clear a vector that oculd be performed by the integration scheme. 
+→ keep to review 
+- [#6361 [Core] Introduce `resetVec` to deprecate `resetForce` and `resetAcc`](https://github.com/sofa-framework/sofa/pull/6361)
+Fix one spotted error in Deriv/Coord edition then ready
+→ ready
+- [#6358 [all] Rename `applyJ` to `applyJacobianVectorProduct`](https://github.com/sofa-framework/sofa/pull/6358)
+Conflicts and compilation to be fixed.
+→ wip
+- [#6357 [GitHub] Update PR label checker with permissions and comments](https://github.com/sofa-framework/sofa/pull/6357)
+→ ready
+- [#6349 [Pixi] Add a standard environment on the newest python (3.14)](https://github.com/sofa-framework/sofa/pull/6349)
+→ closed
+- [#6340 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6340)
+Conflict to solve
+→ wip
+- [#6334 [Core,IntegrationScheme] Replace legacy propagation by mapping-graph based propagation](https://github.com/sofa-framework/sofa/pull/6334)
+Take the review into account, if the ci is green we can merge it.
+→ keep to review
+- [#6332 [Core] Rename `accFromF` to `solveLinearSystem` in `BaseMass`](https://github.com/sofa-framework/sofa/pull/6332)
+Let's wait for CI
+→ keep to review
+- [#6325 [CI] Use python based ci script on unix ci](https://github.com/sofa-framework/sofa/pull/6325)
+→ see technical discussions 
+- [#6281 [Core] Explicit all input vectors in `addDForce`](https://github.com/sofa-framework/sofa/pull/6281)
+Re-run the CI, to be check
+→ keep to review
+- [#6226 [all] Fix compilation warnings](https://github.com/sofa-framework/sofa/pull/6226)
+Conflict to be solved
+→ wip
+- [#6224 [all] Lifecycle v26.12 auto-generated](https://github.com/sofa-framework/sofa/pull/6224)
+CI is not compiling
+→ wip
+- [#6196 [FEM] Add component for source term integration based on new FEM framework - constant source terms](https://github.com/sofa-framework/sofa/pull/6196)
+Hugo must take time
+→ keep to review
+- [#6145 [Framework] Cmake: set warnings-as-errors in all the Framework targets](https://github.com/sofa-framework/sofa/pull/6145)
+Re-run the CI and merge quicky the PR fixing warnings
+→ keep to review
+- [#6073 [Diffusion] Explicit MechanicalObject link](https://github.com/sofa-framework/sofa/pull/6073)
+→ close
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6432 [Visual] Fix vertex value range in VisualMesh](https://github.com/sofa-framework/sofa/pull/6432)
+- [#6346 [IntegrationScheme] Fix propagation of unknown state](https://github.com/sofa-framework/sofa/pull/6346)
+- [#6405 [FEM] Enable potential energy in Hyperelastic force field and strain energy density in materials](https://github.com/sofa-framework/sofa/pull/6405)
+- [#6423 [SolidMechanics] Make checkAddKToMatrix conditional in unit tests for Force Fields](https://github.com/sofa-framework/sofa/pull/6423)
+- [#6337 [framework] Factor out common Data into an IterativeSolver class](https://github.com/sofa-framework/sofa/pull/6337)
+- [#6404 [FEM] Port Hyperelastic material unit tests from Elasticity](https://github.com/sofa-framework/sofa/pull/6404)
+- [#6430 [Core] StateVectorStorage : Fix override warnings](https://github.com/sofa-framework/sofa/pull/6430)
+- [#6394 [Tests, CMake] Add dependencies in Mapping/Testing CMakeLists.txt](https://github.com/sofa-framework/sofa/pull/6394)
+
+#### SOFAPYTHON3 PR merged
+- [#647 Use only major and minor version to enable patch compatibility](https://github.com/sofa-framework/SofaPython3/pull/647)
+
+#### SOFAGLFW PR merged
+- [#305 [SofaImGui] Construct the DataWidgetFactory map on first use](https://github.com/sofa-framework/SofaGLFW/pull/305)
+- [#301 Access to mapping graphs](https://github.com/sofa-framework/SofaGLFW/pull/301)
+- [#289 [ImGui] User interface for Snapshot feature](https://github.com/sofa-framework/SofaGLFW/pull/289)
+- [#304 Following v26.12 lifecycle](https://github.com/sofa-framework/SofaGLFW/pull/304)
+
+#### SOFTROBOTS.INVERSE PR merged
+- [#93 [ci] Fix: remove pybind11 version assignment](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/93)
+
+----
+
 # 15/10/2026
 ### News
 - Registration for the [SOFA Week 2026](https://www.sofa-framework.org/sofa-events/sofa-week-2026/) is now open, save your seat!

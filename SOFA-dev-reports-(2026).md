@@ -2,6 +2,163 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 05/11/2026
+### News
+- Registration for the [SOFA Week 2026](https://www.sofa-framework.org/sofa-events/sofa-week-2026/) is still open, save your seat!
+    - First +100 registered participants
+    - Presenters will be contacted today in preparation of the symposium
+    - First [awards contributors announced](https://www.sofa-framework.org/sofa-events/sofa-week-2026/#Awards)
+    - First [booth holders announced](https://www.sofa-framework.org/sofa-events/sofa-week-2026/#Participants)
+- Upcoming SOFA events
+    - [Graphyz conference](https://project.inria.fr/graphyz3/program/)
+    - RT Calcul Scientifique 9-10 novembre at Saclay
+    - [RADI-RAF](https://www.radi-raf.org/) in Angouleme to present Tristan's work
+    - SOFA Week (of course!)
+
+### Technical discussions
+- Fred merged a large PR from Alex having a ci-depends on which did not block the merge. This has to be fixed
+
+
+### PR review
+#### SOFA PR review
+- [#6438 [Framework] Fix remaining warnings](https://github.com/sofa-framework/sofa/pull/6438)
+This one needs to be updated with new warnings. And investigate morre on virtual/final changes. We need to remove the 'overriding' of pure virtual function by another pure virtual one. We shouldn't do this. 
+→ wip
+- [#6437 [DefaultType] Constexpr construction of fixed-size type names](https://github.com/sofa-framework/sofa/pull/6437)
+WAit for macos CI
+→ then ready
+- [#6435 [CI] Set new python version to 3.14](https://github.com/sofa-framework/sofa/pull/6435)
+Wait for next release and see with IT3D for support. 
+→ keep to review
+- [#6434 [Component] Rename redisue to residual](https://github.com/sofa-framework/sofa/pull/6434)
+→ ready
+- [#6433  [LinearSolver.Direct] BTDLinearSolver: do not clear the dense inverse at each factorization](https://github.com/sofa-framework/sofa/pull/6433)
+→ ready
+- [#6431 [Diffusion] Introduce generic diffusion](https://github.com/sofa-framework/sofa/pull/6431)
+Need to review this and wtill need to get more informaiton to know bout the overhead of compiling everything every template explicitly
+→ to review
+- [#6428 Fix CUDA MechanicalObject global vector offsets for multiple states](https://github.com/sofa-framework/sofa/pull/6428)
+→ wip
+- [#6426 [LinearSystem] Contributions to the global matrix in the order of the scene graph traversal](https://github.com/sofa-framework/sofa/pull/6426)
+→ ready
+- [#6425 [LinearSystem] Add tests: the global matrix depends on the addresses of the components](https://github.com/sofa-framework/sofa/pull/6425)
+→ close
+- [#6421 [FEM] Refactor PolarDecomposition and add an affine motion fit for rotation extraction](https://github.com/sofa-framework/sofa/pull/6421)
+→ ready
+- [#6411 [Mass] Fix MeshMatrixMass totalMass when initialized from vertexMass/edgemass](https://github.com/sofa-framework/sofa/pull/6411)
+We nee da review from Hugo
+→ keep to review
+- [#6410 [Mass] Make MeshMatrixMass positive definite on hexahedra and quads](https://github.com/sofa-framework/sofa/pull/6410)
+Generate the legacy reference file 
+→ then ready
+- [#6381 [Constraint/Lagrangian] Replace d_index by d_indices in StopperLagrangianConstraint](https://github.com/sofa-framework/sofa/pull/6381)
+Relaunch the CI, if green 
+→ then ready
+- [#6377 [HyperElastic] Fix inverted Stable Neo-Hookean scene and add regression coverage](https://github.com/sofa-framework/sofa/pull/6377)
+→ ready
+- [#6374 [Core] Simplify Data access from MultiVecId in Multi2Mapping](https://github.com/sofa-framework/sofa/pull/6374)
+Some conflicts to be solved
+→ then ready 
+- [#6370 [Simulation] add warnings if mapping in/out is out of the context](https://github.com/sofa-framework/sofa/pull/6370)
+→ ready
+- [#6340 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6340)
+→ ready
+- [#6334 [Core,IntegrationScheme] Replace legacy propagation by mapping-graph based propagation](https://github.com/sofa-framework/sofa/pull/6334)
+Some conflicts to be solved
+→ then ready
+- [#6332 [Core] Rename `accFromF` to `solveLinearSystem` in `BaseMass`](https://github.com/sofa-framework/sofa/pull/6332)
+Some conflicts to be solved
+→ then ready
+- [#6325 [CI] Use python based ci script on unix ci](https://github.com/sofa-framework/sofa/pull/6325)
+→ wip 
+- [#6224 [all] Lifecycle v26.12 auto-generated](https://github.com/sofa-framework/sofa/pull/6224)
+→ wip
+- [#6196 [FEM] Add component for source term integration based on new FEM framework - constant source terms](https://github.com/sofa-framework/sofa/pull/6196)
+Take the time to take into account feedback, then ready
+→ keep to review
+- [#6190 [Plugins] Set SofaDistanceGrid as supported plugin](https://github.com/sofa-framework/sofa/pull/6190)
+→ wip
+- [#6145 [Framework] Cmake: set warnings-as-errors in all the Framework targets](https://github.com/sofa-framework/sofa/pull/6145)
+Conflicts to be merged so that we can quickly merge it. Hugo assigned to follow it. Based on another PR, to be merged first (with conflicts)
+→ keep to review
+
+#### SOFAPYTHON3 PR review
+- [#644 [Bindings] Add bindings for computeStress](https://github.com/sofa-framework/SofaPython3/pull/644)
+Trigger unit tests and take review time
+→ keep to review
+- [#643 Transition to `buildStiffnessMatrix` over `addKToMatrix` in ForceField](https://github.com/sofa-framework/SofaPython3/pull/643)
+We should avoid showcasing the use of `addKToMatrix` in ForceField. It could be done in another PR
+→ keep to review
+- [#642 Full force field example in Python](https://github.com/sofa-framework/SofaPython3/pull/642)
+Give the example a try, then ready by next week
+→ keep to review
+- [#634 Bindings for quadrature data and element Jacobian](https://github.com/sofa-framework/SofaPython3/pull/634)
+Themis gives a last look at it, then ready
+→ keep to review
+- [#618 Replace deprecated PYBIND11_OVERLOAD* by PYBIND11_OVERRIDE*](https://github.com/sofa-framework/SofaPython3/pull/618)
+Merge if CI is green
+→ keep to review
+- [#546 Add basic support for Eigen matrices in Data](https://github.com/sofa-framework/SofaPython3/pull/546)
+pybind can bind eigen matrix/vector with numpy arrays. CI is red due to an issue at stubfile generation. Unit tests will be triggered to check and some review time by next week
+→ keep to review
+
+#### BEAMADAPTER PR review
+- [#241 [Mapping] new component : Visual Beam Mapping](https://github.com/sofa-framework/BeamAdapter/pull/241)
+The new mapping dynamically creates a slave MappedObject and an AdaptiveBeamMapping. This might not be visited through the MappingGraph. Check to be performed with #6334, if it fails the mapping should maybe not be a slave
+→ keep to review
+- [#231 [src] Add option to get the tip dof id of a beam/wire](https://github.com/sofa-framework/BeamAdapter/pull/231)
+→ ready
+
+#### REGRESSION PR review
+- [#145 [NewReg] Generate reference for EulerExplicitIntegrationScheme.scn due to MeshMatrixMass fix](https://github.com/sofa-framework/Regression/pull/145)
+The regression in SOFA still needs to be refactored so that each OS has its own reference. This implies adding a new action that'll generate the references for the devs. 
+→ keep to review
+- [#142 Add reference states for the Stable Neo-Hookean inverted-tetrahedra scene](https://github.com/sofa-framework/Regression/pull/142)
+We are going to remove the regression for this scene as it behavior is not the one intended.
+→ closed
+- [#141 [scripts] Fix error ouput. All scenes are considered failing](https://github.com/sofa-framework/Regression/pull/141)
+→ closed
+- [#123 Remove SofaDistanceGrid references](https://github.com/sofa-framework/Regression/pull/123)
+→ wip
+
+#### VERIFICATION-VALIDATION PR review
+- [#2 [verification] Add verification cases for the LinearSmallStrainFEMForceField](https://github.com/sofa-framework/Verification-Validation/pull/2)
+Introduces the Linear validation
+→ keep to review
+- [#1 [src] Introduce main verification core classes and scripts](https://github.com/sofa-framework/Verification-Validation/pull/1)
+Introduction of the V&V core code. It is waiting for two SOFA PR. Check the differentiation happens with simpy
+→ keep to review
+
+#### SOFADISTANCEGRID PR review
+- [#2 Add regression tests files](https://github.com/sofa-framework/SofaDistanceGrid/pull/2)
+→ wip
+
+#### SOFTROBOTS.INVERSE PR review
+- [#92 Bug fix max iterations](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/92)
+Paul will review it
+→ keep to review
+
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6413 [All] Fix remaining deprecation warnings](https://github.com/sofa-framework/sofa/pull/6413)
+- [#6371 [Simulation] Reset solver after each use in PrecomputedConstraintCorrection](https://github.com/sofa-framework/sofa/pull/6371)
+- [#6361 [Core] Introduce `resetVec` to deprecate `resetForce` and `resetAcc`](https://github.com/sofa-framework/sofa/pull/6361)
+
+#### DOC PR merged
+- [#230 Add documentation for CorotationalFEMForceField, RotationMethods and tangent](https://github.com/sofa-framework/doc/pull/230)
+- [#229 move ODESolver to other folder to follow new design](https://github.com/sofa-framework/doc/pull/229)
+
+#### SOFAGLFW PR merged
+- [#299 [GLFW] add feature: write rendered frames](https://github.com/sofa-framework/SofaGLFW/pull/299)
+
+#### COSSERAT PR merged
+- [#189 adapt to #6281 (`addDForce`)](https://github.com/SofaDefrost/Cosserat/pull/189)
+- [#192 [Painless] Add articulated rigid and fix SE3 [phi, rho] ordering in ad, BCH, and Jacobians ](https://github.com/SofaDefrost/Cosserat/pull/192)
+
+
+---
 # 29/10/2026
 ### News
 - Registration for the [SOFA Week 2026](https://www.sofa-framework.org/sofa-events/sofa-week-2026/) is still open, save your seat!

@@ -11,7 +11,7 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ### Technical discussions
 - [#653 [Bindings] Refactor Sofa.Component bindings layout](https://github.com/sofa-framework/SofaPython3/pull/653)
-→ A full refactoring of the SofaPython3 bindings. It was AI-aided. It also fixes parts of the stubgen. Now the overal bindings structure follows more the SOFA core, making it cleaner to use. 
+→ A full refactoring of the SofaPython3 bindings. It was AI-aided. It also fixes parts of the stubgen. Now the overall bindings structure follows more the SOFA core, making it cleaner to use. 
 → A compat layer has been added and the python scenes inside have been cleaned. But the ones in other plugins should also be fixed at one point. 
 → This will have to wait for the next release
 → We need to review.
@@ -20,8 +20,8 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 → We could also at one point enable SIMD also in the dev preset (not for the release)
 → We need to make a PR on SOFA enabling it to see if the builders follow. 
 - We could update the contributing policies stating that 
-    - A PR without desciption is not allowed
-        - We should add a bot closing automatically the PR when no desctription is given
+    - A PR without description is not allowed
+        - We should add a bot closing automatically the PR when no description is given
     - for no answer for sometimes a PR should be closed
  
 
@@ -29,8 +29,8 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 #### SOFA PR review
 - [#6446 [Core] Rename `BaseMechanicalState` to `BaseVectorState`](https://github.com/sofa-framework/sofa/pull/6446)
 This pr gives a proposition of renaming BaseMachanicalState into BaseVectorState. 
-One issue about the name is that the old sementic isn't kept,opting for something like PhysicalState might solve this but this is not the most generic naming possible anyways, and do we really need to keep this old semantics.
-This choice was led by the fact that they only dealt with vector algebra + we usualy call unknown a 'state vector'.
+One issue about the name is that the old semantic isn't kept,opting for something like PhysicalState might solve this but this is not the most generic naming possible anyway, and do we really need to keep this old semantics.
+This choice was led by the fact that they only dealt with vector algebra + we usually call unknown a 'state vector'.
 This PR will not break anything because we keep an alias of the old name.
 → keep to review
 - [#6445 [Core] Fix vOp operations truncating the target vector when an operand is empty](https://github.com/sofa-framework/sofa/pull/6445)

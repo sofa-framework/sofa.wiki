@@ -2,6 +2,143 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 19/11/2026
+### News
+
+- The [program of the symposium](https://www.sofa-framework.org/sw26/program) is out !! This year we will have 9 live demonstrations and 15 presentation divided into 5 themes ! 
+- The [program of the STC](https://www.sofa-framework.org/stc22/program) is ready too.
+
+Looking forward to meeting you there.
+→ For those of you who didn't do it already, registrations are [still open](https://www.sofa-framework.org/sofa-events/sofa-week-2026/registration/) ! 
+
+### Technical discussions
+- BGFX: what to do with it ? Especially, how to parametrize it properly in the scene ? The current version was first done manually, implementing the equivalent to 'OGLModel', then claud eimplemented all drawTools. These needs to be made human-friendly. To make it more versatile, we might need an intermediare layer with buffer that can be then forwarded to any shader. 
+- For BaseMatrix and derived classes, if you want to add an element you need to use the virtual 'add' method of BaseMatrix. The issue is that to make it work properly with any types, this method is overloaded multiple times in the base class with the intended types as input. Alex found a new design that make it more efficient and changes this issue but it is quite complexe. A PR will be introduced in the future. 
+→ tiny step towards autodiff of a simulation step.
+
+
+### PR review
+#### SOFA PR review
+- [#6459 [Snapshot] Turn SnapshotManager into a component](https://github.com/sofa-framework/sofa/pull/6459)
+Turns the SnapshotManager into a component to enable to use its functions in bindings in python. It was previously saved into the GUI internat datas, now that it is in the graph it can be accessed by any one. 
+→ 
+- [#6458 [LinearSystem] Fix out-of-bounds crash in MatrixProjectionMethod for coupling terms](https://github.com/sofa-framework/sofa/pull/6458)
+When running a scene in debug mode, some undefined behavior triggered. This fixes this error. It comes from the fact that for building teh 'off diagonal' block for interaction forcefields, we cannot expect these blocks to be symetric when the spring are linking two different objects. Now this special case is taken into account.  
+→ keep to review
+- [#6456 [AnimationLoop] Support static equilibrium in FreeMotionAnimationLoop](https://github.com/sofa-framework/sofa/pull/6456)
+This pr introduces changes to FreeMotionAnimationLoop that enables the use of StaticEquilibirum with a FreeMotionAnimationLoop.
+→ keep to review
+- [#6452 [Helper] AdvancedTimer: define IdFactory functions out-of-line](https://github.com/sofa-framework/sofa/pull/6452)
+Fix crashes in teh timer. The issue was coming from inlining function with static variables that then didn't match in sub plugins that had their own copy. 
+→ ready
+- [#6451 [Config] Trigger an error when a non-void function does not return](https://github.com/sofa-framework/sofa/pull/6451)
+→ ready
+- [#6450 [FEM.HyperElastic] Extend OgdenMaterial to N-term Ogden model](https://github.com/sofa-framework/sofa/pull/6450)
+→ ready
+- [#6448 [IntegrationScheme] Rename mechanics-related nomenclature in Forward Euler](https://github.com/sofa-framework/sofa/pull/6448)
+This pr proposes a more generic naming convention for local variables in the explicit IS. While the idea is good and wanted, it confuses the rhs with the force vector which is not always the same vector. We need to think of another way of naming it like 'Energy gradient' for the forces and rhs for the full rhs vector. 
+→ keep to review
+- [#6447 [LinearSolver.Iterative] ADD: CompressedRowSparseMatrix support in PCGLinearSolver](https://github.com/sofa-framework/sofa/pull/6447)
+WAit for hgis answer. The PR is interesting but raised some issue, the preconditionned is refactored at each step, or it might also cause issue with multithreading. 
+→ keep to review
+- [#6446 [Core] Rename `BaseMechanicalState` to `BaseVectorState`](https://github.com/sofa-framework/sofa/pull/6446)
+Wait for hugo's review. 
+→ keep to review
+- [#6444 [CMake] Fix relocatable install patch command with Xcode generator](https://github.com/sofa-framework/sofa/pull/6444)
+→ ready
+- [#6443 [Simulation.Core] Fix: Keep a node bbox written after its creation ](https://github.com/sofa-framework/sofa/pull/6443)
+→ ready
+- [#6442 [Simulation.Graph] Add tests for the node bounding box](https://github.com/sofa-framework/sofa/pull/6442)
+→ to be closed
+- [#6431 [Diffusion] Introduce generic diffusion](https://github.com/sofa-framework/sofa/pull/6431)
+→ ready
+- [#6411 [Mass] Fix MeshMatrixMass totalMass when initialized from vertexMass/edgemass](https://github.com/sofa-framework/sofa/pull/6411)
+→ ready
+
+#### SOFAPYTHON3 PR review
+- [#656 [materials] A library of pre-configured materials and models for soft robots](https://github.com/sofa-framework/SofaPython3/pull/656)
+This work introduced a python 'prefab' introducing some materials for soft robots. It proposes multiples parameters set given the material law the user whant to use (yeoh, linear...). The issue is that for Mooney Rivling, the parameter set from the litterature doesn't use the same parameter set and order. For now, to merge it quickly we can comment the mooney rivlin part and add a comment stating that those parameters are currently incompatible with SOFA but will be updated int he future. We could add the mass density too in another PR because this is also a parameter of the material. 
+→ keep to review
+- [#653 [Bindings] Refactor Sofa.Component bindings layout](https://github.com/sofa-framework/SofaPython3/pull/653)
+Need to review this. The comment is a good point but out of scope of this PR. Need to review this ! 
+→ keep to review
+- [#649 [Bindings] Add bindings for the element rotations of CorotationalFEMForceField](https://github.com/sofa-framework/SofaPython3/pull/649)
+Themis did the changes requested, avoiding the copy. One good point is that we would need a standardized way of dealing with all SOFA types. 
+→ ready
+- [#643 Transition to `buildStiffnessMatrix` over `addKToMatrix` in ForceField](https://github.com/sofa-framework/SofaPython3/pull/643)
+NEed to solve conflict then have the CI green on at least one OS 
+→ then ready
+- [#629 [Bindings] Add bindings for Snapshot](https://github.com/sofa-framework/SofaPython3/pull/629)
+This introduces bindings for snapshot features. Need to review ! 
+→ keep to review
+- [#618 Replace deprecated PYBIND11_OVERLOAD* by PYBIND11_OVERRIDE*](https://github.com/sofa-framework/SofaPython3/pull/618)
+When CI is green we can merge
+→ keep to review
+- [#546 Add basic support for Eigen matrices in Data](https://github.com/sofa-framework/SofaPython3/pull/546)
+NEed to fix the unit tests on ubuntu. 
+→ wip
+
+#### BEAMADAPTER PR review
+- [#247 [Mapping] AdaptiveBeamVisualMapping: resize the output state](https://github.com/sofa-framework/BeamAdapter/pull/247)
+Fix an issue when the lenght of the beam is 0. Need to factorize to fix another part of the code. 
+→ keep to review
+
+#### SOFAGLFW PR review
+- [#308 Various changes on style management](https://github.com/sofa-framework/SofaGLFW/pull/308)
+Main contribution is that the style now can affect the background of the viewe + the colors of the scene graph.So even after this PR we would need to rework some styles to make they colors more user friendly. 
+→ to review
+
+#### VERIFICATION-VALIDATION PR review
+- [#2 [verification] Add verification cases for the LinearSmallStrainFEMForceField](https://github.com/sofa-framework/Verification-Validation/pull/2)
+→ ready
+- [#1 [src] Introduce main verification core classes and scripts](https://github.com/sofa-framework/Verification-Validation/pull/1)
+→ ready
+
+#### SOFTROBOTS.INVERSE PR review
+- [#94 Introduce an actuator to optimize spring stiffnesses](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/94)
+This recreates the SOFA.Diff example. 
+→ keep to review
+
+#### SOFAGYM PR review
+- [#67 Full migration to SOFA 26 and gymnasium](https://github.com/SofaDefrost/SofaGym/pull/67)
+Need to answer the comment
+→ keep to review
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6441 [Simulation] Replace calls to accumulateForce by vOp](https://github.com/sofa-framework/sofa/pull/6441)
+- [#6445 [Core] Fix vOp operations truncating the target vector when an operand is empty](https://github.com/sofa-framework/sofa/pull/6445)
+- [#6424 [FEM] Account for rotation matrix derivatives in tangent stiffness for CorotationalFEMForceField](https://github.com/sofa-framework/sofa/pull/6424)
+- [#6457 [Visual] Avoid crash when position is not initialized](https://github.com/sofa-framework/sofa/pull/6457)
+- [#6440 [AnimationLoop] Replace `endIntegration` with `resetVec`](https://github.com/sofa-framework/sofa/pull/6440)
+- [#6290 [FEM] Expand source term integration to non-constant sources and example](https://github.com/sofa-framework/sofa/pull/6290)
+- [#6455 [StateContainer] Fix type casting in MechanicalObject](https://github.com/sofa-framework/sofa/pull/6455)
+- [#6145 [Framework] Cmake: set warnings-as-errors in all the Framework targets](https://github.com/sofa-framework/sofa/pull/6145)
+- [#6438 [Framework] Fix remaining warnings](https://github.com/sofa-framework/sofa/pull/6438)
+
+#### SOFAPYTHON3 PR merged
+- [#642 Full force field example in Python](https://github.com/sofa-framework/SofaPython3/pull/642)
+
+#### BEAMADAPTER PR merged
+- [#245 [tests] Fix RequiredPlugin warnings by using pluginName instead of name](https://github.com/sofa-framework/BeamAdapter/pull/245)
+- [#246 [Mapping] AdaptiveBeamVisualMapping: keep a constant output size when the instrument has no beam](https://github.com/sofa-framework/BeamAdapter/pull/246)
+- [#244 [ActionController] Add new action to activate/deactivate tool and also expose the last action in a Data](https://github.com/sofa-framework/BeamAdapter/pull/244)
+- [#243 [ActionController] Fix keyboard event to change tool and export actions](https://github.com/sofa-framework/BeamAdapter/pull/243)
+
+#### SOFAGLFW PR merged
+- [#306 Storage and UI for recent files](https://github.com/sofa-framework/SofaGLFW/pull/306)
+
+#### REGRESSION PR merged
+- [#149 Add regression references for source term integration components](https://github.com/sofa-framework/Regression/pull/149)
+- [#148 Report an invalid filter regex as an argument error](https://github.com/sofa-framework/Regression/pull/148)
+- [#147 Return a non-zero exit code when a scene crashed](https://github.com/sofa-framework/Regression/pull/147)
+
+#### COSSERAT PR merged
+- [#195 [liegroups] Audit and fixes of the Lie group library, plus KinematicChain and articulated rigids mapping](https://github.com/SofaDefrost/Cosserat/pull/195)
+
+
+---
+
 # 12/11/2026
 ### News
 - Hugo is participating in the [Graphiz](https://project.inria.fr/graphyz3/) conference. Very interesting contribution in the domain of simulation for animation where presented and will be of interest for the project !  

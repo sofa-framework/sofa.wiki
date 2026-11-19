@@ -20,8 +20,8 @@ Looking forward to meeting you there.
 ### PR review
 #### SOFA PR review
 - [#6459 [Snapshot] Turn SnapshotManager into a component](https://github.com/sofa-framework/sofa/pull/6459)
-Turns the SnapshotManager into a component to enable to use its functions in bindings in python. It was previously saved into the GUI internat datas, now that it is in the graph it can be accessed by any one. 
-→ 
+Turns the SnapshotManager into a component to enable to use its functions in bindings in python. It was previously saved into the GUI internat datas, now that it is in the graph it can be accessed by any one. This PR needs to be reviewed
+→ keep to review
 - [#6458 [LinearSystem] Fix out-of-bounds crash in MatrixProjectionMethod for coupling terms](https://github.com/sofa-framework/sofa/pull/6458)
 When running a scene in debug mode, some undefined behavior triggered. This fixes this error. It comes from the fact that for building teh 'off diagonal' block for interaction forcefields, we cannot expect these blocks to be symetric when the spring are linking two different objects. Now this special case is taken into account.  
 → keep to review

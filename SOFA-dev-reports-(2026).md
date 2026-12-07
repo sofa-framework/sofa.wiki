@@ -1,6 +1,75 @@
 Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-meeting](https://www.sofa-framework.org/sofa-dev-meeting)
 
+
 ----
+
+# 03/12/2026
+### News
+
+- No recording from the SOFA Week : link deactivated a week after!
+
+### Technical discussions
+- Eulalie embeded Python binaries
+    - Suffering user XP: users often struggle when installing SOFA to find the appropriate Python (same build)
+    - Compliance is using
+        - the astral version of Python (astral distributes uv)
+        - a fork of sofa/tools/post-install-fixup
+        - a fork of SofaPython3 initializing a Python environment
+    - Changes could be reintegrated within default plugins from SOFA
+- SOFA-Emscripten project at UCalgary
+    - Teacher ([Christian Frisson](https://profiles.ucalgary.ca/christian-frisson)) in robotics/mechatronics, interested in contributing to SOFA. He wants to put a student to work on SOFA with Emscripten
+    - Hugo will make feedback to the teacher about what has already been done
+- Updates on plugins
+    - [SofaCUDALinearSolver](https://github.com/SofaDefrost/SofaCUDALinearSolver/): let's use it! Performance gain noticed above 1000 dofs. Soon it will also support Lagrangian constraints. Shipping it with the release would be a real plus (cudss which is available on conda). In the plugin, cudss will be made required
+    - [Cosserat](https://github.com/SofaDefrost/Cosserat/): many updates ongoing. A lot of refactoring seems required on the code and the component API (*all-in-one components*)
+    - SofaScotch : core of SOFA uses Eigen for permutation/reordering methods, previously the default was metis (but no longer maintained). A good candidate would be Scotch
+- [#6477 [CI] Pluginize SofaImGui from SofaGLFW](https://github.com/sofa-framework/sofa/pull/6477) & [#311 [CI] Pluginize SofaImGui & plugin refactoring](https://github.com/sofa-framework/SofaGLFW/pull/311)
+    - Compilation of SofaImGUI now requires the SofaGLFW
+    - We will make the split : keep both plugins as is, but if working with separate repository is too much of a burden, then merge within SOFA main repository (applications/plugins)
+
+
+### PR review
+#### SOFA PR review
+- [#6446 [Core] Rename `BaseMechanicalState` to `BaseVectorState`](https://github.com/sofa-framework/sofa/pull/6446)
+Then chosen name fits the expectations that a component name should reflect what it does. Change from Vector to Tensor and it will make it even more generic. 
+→ ready  
+
+
+### PR merged within the week
+#### COSSERAT PR merged
+- [#211 [liegroups] Rename LieGroupBase to LieGroup and RealSpace as Rn.](https://github.com/SofaDefrost/Cosserat/pull/211)
+- [#210 Remove un-needed comments in headers and #includes.](https://github.com/SofaDefrost/Cosserat/pull/210)
+- [#209 [mapping] Frames2Strain: only access the components of the strain type](https://github.com/SofaDefrost/Cosserat/pull/209)
+- [#208 Fix/cosserat prefab strain2frames](https://github.com/SofaDefrost/Cosserat/pull/208)
+- [#203 Fix/strain2frames section lookup](https://github.com/SofaDefrost/Cosserat/pull/203)
+- [#201 Feat/cosserat prefab bias forcefield](https://github.com/SofaDefrost/Cosserat/pull/201)
+- [#199 Fix/cosserat mapping tangent and sections](https://github.com/SofaDefrost/Cosserat/pull/199)
+- [#197 [forcefield] BeamHookeLawForceField: fix the sign of the Rayleigh stiffness in addKToMatrix (Vec6d)](https://github.com/SofaDefrost/Cosserat/pull/197)
+- [#196 [docs] README: fix image links, document liegroups, articulated rigid…](https://github.com/SofaDefrost/Cosserat/pull/196)
+- [#207 Make liegroups a real CMake target](https://github.com/SofaDefrost/Cosserat/pull/207)
+- [#206 Minor fixes in CMakeList and a test. ](https://github.com/SofaDefrost/Cosserat/pull/206)
+- [#204 [python] Cosserat prefab: use Strain2FramesCosseratMapping and CosseratBiasForceField](https://github.com/SofaDefrost/Cosserat/pull/204)
+- [#200 Feat/cosserat bias forcefield](https://github.com/SofaDefrost/Cosserat/pull/200)
+- [#198 merge current main in to this branch](https://github.com/SofaDefrost/Cosserat/pull/198)
+
+#### SOFACUDALINEARSOLVER PR merged
+- [#17 fix example scenes](https://github.com/SofaDefrost/SofaCUDALinearSolver/pull/17)
+- [#16 Move cuDSS setup and warm-up to init() in CUDASparseCholeskySolverCUDSS](https://github.com/SofaDefrost/SofaCUDALinearSolver/pull/16)
+- [#15 FIX mismatched free of CPU work buffer and device memory leak on resize](https://github.com/SofaDefrost/SofaCUDALinearSolver/pull/15)
+- [#12 FIX cuDSS detection](https://github.com/SofaDefrost/SofaCUDALinearSolver/pull/12)
+- [#13 cuDSS API compatibility layer](https://github.com/SofaDefrost/SofaCUDALinearSolver/pull/13)
+- [#14 Rename files to fix typo](https://github.com/SofaDefrost/SofaCUDALinearSolver/pull/14)
+- [#11 Introduce variant based on cuDSS](https://github.com/SofaDefrost/SofaCUDALinearSolver/pull/11)
+
+
+---
+
+
+# 26/11/2026
+
+No SOFA-dev meeting since it is the [SOFA Week 2026](https://www.sofa-framework.org/about/news/the-sofa-week-2026-experience/) :tada:
+
+---
 
 # 19/11/2026
 ### News

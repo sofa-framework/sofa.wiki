@@ -6,7 +6,8 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 # 03/12/2026
 ### News
 
-- No recording from the SOFA Week : link deactivated a week after!
+- Discover our article about the [SOFA Week 2026 experience](https://www.sofa-framework.org/about/news/the-sofa-week-2026-experience)
+- Congrats to the [winner of the SOFA Awards 2026](https://www.sofa-framework.org/about/news/two-winners-of-the-sofa-awards-2026)
 
 ### Technical discussions
 - Eulalie embeded Python binaries

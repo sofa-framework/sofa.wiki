@@ -109,7 +109,7 @@ Fix crashes in teh timer. The issue was coming from inlining function with stati
 This pr proposes a more generic naming convention for local variables in the explicit IS. While the idea is good and wanted, it confuses the rhs with the force vector which is not always the same vector. We need to think of another way of naming it like 'Energy gradient' for the forces and rhs for the full rhs vector. 
 → keep to review
 - [#6447 [LinearSolver.Iterative] ADD: CompressedRowSparseMatrix support in PCGLinearSolver](https://github.com/sofa-framework/sofa/pull/6447)
-WAit for hgis answer. The PR is interesting but raised some issue, the preconditionned is refactored at each step, or it might also cause issue with multithreading. 
+Wait for his answer. The PR is interesting but raised some issue, the preconditionned is refactored at each step, or it might also cause issue with multithreading. 
 → keep to review
 - [#6446 [Core] Rename `BaseMechanicalState` to `BaseVectorState`](https://github.com/sofa-framework/sofa/pull/6446)
 Wait for hugo's review. 

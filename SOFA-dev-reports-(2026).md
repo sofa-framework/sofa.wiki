@@ -3,6 +3,127 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 10/12/2026
+### News
+
+- Job offer about SOFA: [Research Engineer F/M - Software development for an open source simulation framework](https://recrutement.inria.fr/public/classic/fr/offres/2026-10807)
+- [Oz project](https://oz-vfx.org/) is getting attention
+
+### Technical discussions
+- [#6491 [Plugins] Package SofaCHOLMOD with its CHOLMOD dependency](https://github.com/sofa-framework/sofa/pull/6491)
+    - Several solutions:
+        - Recompile CholMod without the GPL part activated, meaning without supernodal factorization
+        - Or we keep it as is, in a plugin
+        - We could also contact the authors
+    - One good news: MacOS has a SDK named "accelerate" (blas, MT) which could be faster than CholMod and MKL could be a solution for speeding up (even for lower number of DoFs + metis).
+    - For scenes with just a few DoFs, a speed-up is proposed on SparseLDL in a PR[#6473](https://github.com/sofa-framework/sofa/pull/6473)
+    - Conclusion: keep CholMod as a plugin and create new plugins for both accelerate and MKL (external plugins so far)
+- Update policy of PR merging through GHA
+    - Add master protection rule for `Based on previous pr`, no merge is authorized while the flag is set
+    - The ci-depends-on mechanism has been revived.
+        - It is not correlated to the build action anymore, it has its own action `PR_ci_depends_on_status.yml` that triggers at PR creation and each modification of the PR description. So if at the end, before merging this status is still red although the PR you depend on have been merged, to rerun the check you'll want to go in the Github UI in the checks tab and rerun the check by hand. Another way is to modify the PR description, but this is more a hack. 
+        - The protection will be added again after this meeting, meaning every PR currently open will need to be updated to be mergeable. After update, this time (and only this time) you'll not be able to manually launch it in the UI, you'll need to modify the description to run the check.
+
+### PR review
+#### SOFA PR review
+- [#6466 [example] Add example of diffusion on a 2d grid](https://github.com/sofa-framework/sofa/pull/6466)
+→ ready
+- [#6463 [SolidMechanics.Spring] RestShapeSpringsForceField on Rigid: Fix torque of small rotations](https://github.com/sofa-framework/sofa/pull/6463)
+→ ready
+- [#6462 [examples] Add validation examples on 2d elements in 2d space](https://github.com/sofa-framework/sofa/pull/6462)
+CI said no + Themis' comment. Wait for CI then ready
+→ keep to review
+- [#6461 [FEM] Show edges in VonMisesStress](https://github.com/sofa-framework/sofa/pull/6461)
+→ ready
+- [#6460 [Core] Support colored triangles and quads](https://github.com/sofa-framework/sofa/pull/6460)
+→ ready
+- [#6459 [Snapshot] Turn SnapshotManager into a component](https://github.com/sofa-framework/sofa/pull/6459)
+Using `getRootContext` will access root info instead of the current node `getContext`. Check this more deeply. Design as a component is a good first compromise. One commit will reply to comments
+→ keep to review
+- [#6458 [LinearSystem] Fix out-of-bounds crash in MatrixProjectionMethod for coupling terms](https://github.com/sofa-framework/sofa/pull/6458)
+Reviews to be taken into account. To be merged for v26.12
+→ keep to review
+- [#6456 [AnimationLoop] Support static equilibrium in FreeMotionAnimationLoop](https://github.com/sofa-framework/sofa/pull/6456)
+Skipped because we want to have the Newton for this
+→ wip
+- [#6448 [IntegrationScheme] Rename mechanics-related nomenclature in Forward Euler](https://github.com/sofa-framework/sofa/pull/6448)
+→ ready
+- [#6446 [Core] Rename `BaseMechanicalState` to `BaseDOFState`](https://github.com/sofa-framework/sofa/pull/6446)
+Vote will be done
+→ keep to review
+- [#6435 [CI] Set new python version to 3.14](https://github.com/sofa-framework/sofa/pull/6435)
+**Milestoned v27.06**
+→ ready
+- [#6401 [HyperElastic] Introduce StableNeoHookeanMaterial](https://github.com/sofa-framework/sofa/pull/6401)
+Initial port of the material existing for the legacy FEM where timestep is very important (issue). In this new implementation, eigen values can be clamped and it now works fine even with large time steps. Formulation is now based on F deformation gradient instead of C (right Cauchy Green) to avoid singularities
+→ ready
+- [#6358 [all] Rename `applyJ` to `applyJacobianVectorProduct`](https://github.com/sofa-framework/sofa/pull/6358)
+Changes applied on the mappings in SOFA. Alex will work again on the PR and update the migration guide. **Milestoned v27.06**
+→ keep to review
+- [#6325 [CI] Use python based ci script on unix ci](https://github.com/sofa-framework/sofa/pull/6325)
+Errors on destinations (bakpaul)
+→ wip
+
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6476 [FEM.Elastic] Condition matrices in PolarDecomposition and refactor](https://github.com/sofa-framework/sofa/pull/6476)
+- [#6497 [CI] Change ci-depend-on check job title ](https://github.com/sofa-framework/sofa/pull/6497)
+- [#6495 [CI] Fix ci-depends-on mechanism](https://github.com/sofa-framework/sofa/pull/6495)
+- [#6493 [CI] Bring back git configuration as gh is not used naymore](https://github.com/sofa-framework/sofa/pull/6493)
+- [#6492 [CI] Fix docker tag guess from CI branch name](https://github.com/sofa-framework/sofa/pull/6492)
+- [#6467 [Simulation.Core] Use release/acquire ordering in the task scheduler](https://github.com/sofa-framework/sofa/pull/6467)
+- [#6478 [CI] Update pixi lockfile](https://github.com/sofa-framework/sofa/pull/6478)
+- [#6490 [CI]Fix path to composite action for github auth](https://github.com/sofa-framework/sofa/pull/6490)
+- [#6485 [CI] try to fix github denial of service](https://github.com/sofa-framework/sofa/pull/6485)
+- [#6452 [Helper] AdvancedTimer: define IdFactory functions out-of-line](https://github.com/sofa-framework/sofa/pull/6452)
+- [#6451 [Config] Trigger an error when a non-void function does not return](https://github.com/sofa-framework/sofa/pull/6451)
+- [#6444 [CMake] Fix relocatable install patch command with Xcode generator](https://github.com/sofa-framework/sofa/pull/6444)
+- [#6443 [Simulation.Core] Fix: Keep a node bbox written after its creation ](https://github.com/sofa-framework/sofa/pull/6443)
+
+#### SOFAPYTHON3 PR merged
+- [#546 Add basic support for Eigen matrices in Data](https://github.com/sofa-framework/SofaPython3/pull/546)
+- [#657 FIX multi-config output dir for SofaRuntime and SofaTypes test data](https://github.com/sofa-framework/SofaPython3/pull/657)
+
+#### CI PR merged
+- [#90 Use internal GH_TOKEN for posting message](https://github.com/sofa-framework/ci/pull/90)
+- [#88 Reduce docker images sizes of ~5Go/20Go](https://github.com/sofa-framework/ci/pull/88)
+
+#### COSSERAT PR merged
+- [#236 Remove unused HookeSeratPCSForceFieldRigid](https://github.com/SofaDefrost/Cosserat/pull/236)
+- [#237 Add missing files to CMakeLists.txt](https://github.com/SofaDefrost/Cosserat/pull/237)
+- [#215 Clean SE3 so it stops redefining multiple ad(). ad(t,t) is now name lieBracket](https://github.com/SofaDefrost/Cosserat/pull/215)
+- [#232 Unify the BeamHookeLawForceField\<Vec3\> to rely on a single code path.](https://github.com/SofaDefrost/Cosserat/pull/232)
+- [#214 Cosmetic cleaning](https://github.com/SofaDefrost/Cosserat/pull/214)
+- [#217 Remove compilation warning caused by ununsed definition](https://github.com/SofaDefrost/Cosserat/pull/217)
+- [#231 [forcefield] add LinearStrainElementForceField, strain slopes condens…](https://github.com/SofaDefrost/Cosserat/pull/231)
+- [#227 [liegroups] LSE kernel: use the public Lie group interface](https://github.com/SofaDefrost/Cosserat/pull/227)
+- [#229 [forcefield] add CosseratFramesForceField, constant strain rod acting…](https://github.com/SofaDefrost/Cosserat/pull/229)
+- [#225 Merge pull request #204 from SofaDefrost/fix/cosserat-prefab-strain2f…](https://github.com/SofaDefrost/Cosserat/pull/225)
+- [#224 [forcefield] share the beam section stiffness between force fields](https://github.com/SofaDefrost/Cosserat/pull/224)
+- [#223 Feat/linear strain element](https://github.com/SofaDefrost/Cosserat/pull/223)
+- [#222 [main] merge main in `mapping/frames2strain-bisection`](https://github.com/SofaDefrost/Cosserat/pull/222)
+- [#220 [cosserat] Merge main into dev_2 ](https://github.com/SofaDefrost/Cosserat/pull/220)
+- [#218 Fix the compilation on windows.](https://github.com/SofaDefrost/Cosserat/pull/218)
+- [#213 [liegroups] Make delegated method in child of LieGroup private.](https://github.com/SofaDefrost/Cosserat/pull/213)
+- [#216 [cmake] link liegroups publicly and export its target](https://github.com/SofaDefrost/Cosserat/pull/216)
+
+#### SOFTROBOTS PR merged
+- [#355 Update addDForce signature](https://github.com/SofaDefrost/SoftRobots/pull/355)
+
+#### SOFTROBOTS.INVERSE PR merged
+- [#95 Introduce simple example of a cable actuated soft cylinder](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/95)
+
+#### MODELORDERREDUCTION PR merged
+- [#184 remove unused STLIB loading](https://github.com/SofaDefrost/ModelOrderReduction/pull/184)
+
+#### SOFAGYM PR merged
+- [#67 Full migration to SOFA 26 and gymnasium](https://github.com/SofaDefrost/SofaGym/pull/67)
+
+
+---
+
+
 # 03/12/2026
 ### News
 

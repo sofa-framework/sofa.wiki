@@ -3,6 +3,157 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
 
 ----
 
+# 17/12/2026
+### News
+
+- Job offer about SOFA: interviews ongoing
+
+### Technical discussions
+- Core-dev seminar
+- Vote result: https://openfeedback.io/d2fYDVyns5PgCJB1sO6y (**BaseStateVariables**, BaseSystemState, BaseDofState, BaseVectorState)
+- Milestone PRs in order to prepare v26.12 branch freezing
+- [#6519 [Snapshot] SnapshotManager Inside Node](https://github.com/sofa-framework/sofa/pull/6519)
+    - Design : component vs node. 
+    - Not enough time to completely explore this possibility
+    - To be closed
+- [#6486 [Sofa.Core] ADD second-order pushforward through mappings](https://github.com/sofa-framework/sofa/pull/6486)
+    - for now, only the explicit part is computed (so adding the energy to the system, for now)
+    - a variable should be added in order to allow or de-activate this computation of second-order terms in the integration scheme when `pushforwardSecondOrderTangent` is triggered
+- Work on regressions
+    - References for each OS is required
+    - Paul is working on an action to generate such references
+    - code seems functional and it should be usable by mid-January
+- Tests could be run also using the offscreen option, possibly without auto-loading
+
+
+### PR review
+#### SOFA PR review
+- [#6517 [Core] DrawColoredMesh: fix crash when drawing a colored mesh without some element types](https://github.com/sofa-framework/sofa/pull/6517)
+→ ready
+- [#6503 [MultiThreading] ParallelTetrahedronFEMForceField : fix data race and optimize](https://github.com/sofa-framework/sofa/pull/6503)
+→ keep to review
+- [#6498 [StateContainer] REMOVE rendering from MechanicalObject in favor of VisualPointCloud and VisualVectorField](https://github.com/sofa-framework/sofa/pull/6498)
+Conflicts to be solved. Big change for users
+→ keep to review
+- [#6489 [Core] FIX reference cycle between components and their matrix accumulators](https://github.com/sofa-framework/sofa/pull/6489)
+Wait for ci
+→ then ready
+- [#6486 [Sofa.Core] ADD second-order pushforward through mappings](https://github.com/sofa-framework/sofa/pull/6486)
+See technical discussions
+→ keep to review
+- [#6484  [LinearSolver.Iterative] Set PCG stopping criterion to use the unpreconditioned residual](https://github.com/sofa-framework/sofa/pull/6484)
+→ ready
+- [#6483 [LinearAlgebra] ADD header-only helpers to iterate over sparse matrix rows and entries](https://github.com/sofa-framework/sofa/pull/6483)
+Fix conflict 
+→ then ready
+- [#6479 [FEM.Hyperealstic] ADD parallel computation of the element stiffness matrices in HyperelasticityFEMForceField](https://github.com/sofa-framework/sofa/pull/6479)
+→ merged
+- [#6475 [SolidMechanics.FEM.Elastic] FIX stiffness matrix of HexahedralFEMForceField](https://github.com/sofa-framework/sofa/pull/6475)
+Depends on [#6474](https://github.com/sofa-framework/sofa/pull/6474)
+→ keep to review
+- [#6474 [SolidMechanics.Testing] ADD generic derivative checks for force fields](https://github.com/sofa-framework/sofa/pull/6474)
+Linking on MacOS is failing
+→ keep to review
+- [#6472 [Simulation.Core] ADD support for several mechanical states in a Node](https://github.com/sofa-framework/sofa/pull/6472)
+The current state won't bring new features (because no multiple mapping can be added currently) so this can wait. This is still unsure about what use-case would require this feature. Bringing use-cases would be nice for the next dev meeting
+→ keep to review
+- [#6471 [Core] Introduce StateVectorAlgebra to share vector arithmetic between states](https://github.com/sofa-framework/sofa/pull/6471)
+→ keep to review
+- [#6470 [Mass] ADD FEMCapacity for diffusion problems, sharing a BaseFEMMassMatrix with FEMMass](https://github.com/sofa-framework/sofa/pull/6470)
+CUDA version of the mass upcoming after this PR but this PR is fine. Questions about the componentState is done. Order of mass integration has been raised in order to cover non-constant mass density
+→ ready
+- [#6464 [AnimationLoop] Introduce simulation level NewtonRaphson](https://github.com/sofa-framework/sofa/pull/6464)
+Should be merged in v26.12
+→ keep to review
+- [#6459 [Snapshot] Turn SnapshotManager into a component](https://github.com/sofa-framework/sofa/pull/6459)
+Two PR on plugins linked to it. One last review needed
+→ keep to review
+- [#6448 [IntegrationScheme] Rename mechanics-related nomenclature in Forward Euler](https://github.com/sofa-framework/sofa/pull/6448)
+Agreement on name, LGTM
+→ ready
+- [#6446 [Core] Rename `BaseMechanicalState` to `BaseDOFState`](https://github.com/sofa-framework/sofa/pull/6446)
+See technical discussion
+→ keep to review
+- [#6325 [CI] Use python based ci script on unix ci](https://github.com/sofa-framework/sofa/pull/6325)
+Fix timeout and scene failing
+→ keep to review
+
+
+#### SOFAPYTHON3 PR review
+- [#660 Fix Timer.getRecords when called from inside a running timer step](https://github.com/sofa-framework/SofaPython3/pull/660)
+Timers are a nightmare, this updates also the timer scene. Let's go
+→ ready
+- Apply changes from SOFA #6464 - #659#659
+Requires [#660](https://github.com/sofa-framework/SofaPython3/pull/660) so it needs to be rebased. And it should wait for the Newton PR
+→ keep to review
+- [#656 [materials] A library of pre-configured materials and models for soft robots](https://github.com/sofa-framework/SofaPython3/pull/656)
+Info about the density has been added, then ready
+→ ready
+
+### PR merged within the week
+#### SOFA PR merged
+- [#6525 [GL.Component.Shader] FIX memory leak of the image in OglTexture](https://github.com/sofa-framework/sofa/pull/6525)
+- [#6524 [IO.Mesh] FIX memory leaks in MeshVTKLoader](https://github.com/sofa-framework/sofa/pull/6524)
+- [#6528 [GitHub] Restore pull_request_target with ref guard](https://github.com/sofa-framework/sofa/pull/6528)
+- [#6518 [GitHub] User launcher and associated token](https://github.com/sofa-framework/sofa/pull/6518)
+- [#6523 [FEM.Elastic] FIX memory leak of the tetrahedra in TetrahedronFEMForceField](https://github.com/sofa-framework/sofa/pull/6523)
+- [#6522 [Mapping.Linear] FIX memory leak in SkinningMapping::getJs](https://github.com/sofa-framework/sofa/pull/6522)
+- [#6521 [Mapping.Linear] FIX memory leak of the Jacobian matrix in barycentric mappers](https://github.com/sofa-framework/sofa/pull/6521)
+- [#6516 [Scene] DiffusionFEMForceField: add required plugins](https://github.com/sofa-framework/sofa/pull/6516)
+- [#6499  [FEM.Elastic] TriangularFEMForceFieldOptim: read the Young modulus and Poisson ratio once per loop](https://github.com/sofa-framework/sofa/pull/6499)
+- [#6520 [CI] Add workflow_dispatch action to test PR 6507](https://github.com/sofa-framework/sofa/pull/6520)
+- [#6494 [Simulation.Core] Correct sign of negative nbThreads in TaskSchedulerUser](https://github.com/sofa-framework/sofa/pull/6494)
+- [#6515 [FEM.Elastic] ADD fixed range in VonMisesStress](https://github.com/sofa-framework/sofa/pull/6515)
+- [#6514 [GitHub] Action replacing pull_request_target with pull_request](https://github.com/sofa-framework/sofa/pull/6514)
+- [#6496 [examples] ADD twisted bar example](https://github.com/sofa-framework/sofa/pull/6496)
+- [#6473 [LinearSolver.Direct] ADD factorization and solve on blocks in SparseLDLSolver](https://github.com/sofa-framework/sofa/pull/6473)
+- [#6509 [Simulation] FIX skipped scope](https://github.com/sofa-framework/sofa/pull/6509)
+- [#6508 [Sofa.Core] CLEAN Deprecate BaseMapping::disable](https://github.com/sofa-framework/sofa/pull/6508)
+- [#6469 [StateContainer] Deprecated c2 in MechanicalObject](https://github.com/sofa-framework/sofa/pull/6469)
+- [#6458 [LinearSystem] Fix out-of-bounds crash in MatrixProjectionMethod for coupling terms](https://github.com/sofa-framework/sofa/pull/6458)
+- [#6462 [examples] Add validation examples on 2d elements in 2d space](https://github.com/sofa-framework/sofa/pull/6462)
+- [#6505 [SofaCUDA] FIX module name not found when registering components](https://github.com/sofa-framework/sofa/pull/6505)
+- [#6502 [Config] store SOFA_FLOATING_POINT_TYPE in exported config file](https://github.com/sofa-framework/sofa/pull/6502)
+- [#6480 [LinearSolver.Iterative] FIX addMInvJtLocal in MatrixLinearSolver](https://github.com/sofa-framework/sofa/pull/6480)
+- [#6481  [LinearSolver] ADD tests for J·A⁻¹·Jᵀ computation in direct solvers](https://github.com/sofa-framework/sofa/pull/6481)
+- [#6466 [example] Add example of diffusion on a 2d grid](https://github.com/sofa-framework/sofa/pull/6466)
+- [#6463 [SolidMechanics.Spring] RestShapeSpringsForceField on Rigid: Fix torque of small rotations](https://github.com/sofa-framework/sofa/pull/6463)
+
+#### BEAMADAPTER PR merged
+- [#248 [Mapping] AdaptiveBeamMapping: fix out-of-bounds accesses with a changing distribution](https://github.com/sofa-framework/BeamAdapter/pull/248)
+
+#### CI PR merged
+- [#92 Prepare pre-job hook for regression generation](https://github.com/sofa-framework/ci/pull/92)
+
+#### COSSERAT PR merged
+- [#252 Merge Main here on Dec 16 ](https://github.com/SofaDefrost/Cosserat/pull/252)
+- [#251 [forcefield] Remove unused and obsolete force fields](https://github.com/SofaDefrost/Cosserat/pull/251)
+- [#249 [forcefield] Remove unused and obsolete force fields](https://github.com/SofaDefrost/Cosserat/pull/249)
+- [#250 Merge on Dec 14.  ](https://github.com/SofaDefrost/Cosserat/pull/250)
+- [#246 [tutorials] Migrate scenes to BeamHookeLawForceField youngModuluses/poissonRatios](https://github.com/SofaDefrost/Cosserat/pull/246)
+- [#243 [tutorials] Fix tutorials after BeamHookeLawForceField renaming](https://github.com/SofaDefrost/Cosserat/pull/243)
+- [#241 [liegroups] Removes non-needed public API & some public/private confusion](https://github.com/SofaDefrost/Cosserat/pull/241)
+- [#234 [Cosserat] Unify stiffness from parameters](https://github.com/SofaDefrost/Cosserat/pull/234)
+- [#248 Merge Main on Dec 14.  ](https://github.com/SofaDefrost/Cosserat/pull/248)
+- [#247 Merge Main on Dec. 14](https://github.com/SofaDefrost/Cosserat/pull/247)
+- [#240 [Cosserat] Fix the broken tutorials using BeamHookForceField and add minimal deprecation layer (as an example)](https://github.com/SofaDefrost/Cosserat/pull/240)
+- [#245 Merge Main on dec 14](https://github.com/SofaDefrost/Cosserat/pull/245)
+- [#244 FIX window CI ](https://github.com/SofaDefrost/Cosserat/pull/244)
+- [#238 Activate tests on the CI.](https://github.com/SofaDefrost/Cosserat/pull/238)
+- [#239 Fix failing tests](https://github.com/SofaDefrost/Cosserat/pull/239)
+- [#235 Remove unused inner CMakeLists.txt](https://github.com/SofaDefrost/Cosserat/pull/235)
+- [#233 [all] Apply clang-format](https://github.com/SofaDefrost/Cosserat/pull/233)
+
+#### SOFTROBOTS PR merged
+- [#357 [ci] Fix the missing unzip on windows runner.](https://github.com/SofaDefrost/SoftRobots/pull/357)
+- [#356 Convert double to SReal in forcefields](https://github.com/SofaDefrost/SoftRobots/pull/356)
+
+#### SOFTROBOTS.INVERSE PR merged
+- [#96 [ci] Fix missing "unzip" on the the windows runner.](https://github.com/SofaDefrost/SoftRobots.Inverse/pull/96)
+
+
+---
+
 # 10/12/2026
 ### News
 

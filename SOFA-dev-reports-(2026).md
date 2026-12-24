@@ -16,14 +16,14 @@ Join us every Thursday **9:30 am CET** online: [www.sofa-framework.org/sofa-dev-
     - Design : component vs node. 
     - Not enough time to completely explore this possibility
     - To be closed
-- [#6486 [Sofa.Core] ADD second-order pushforward through mappings](https://github.com/sofa-framework/sofa/pull/6486)
+- [#6486 [Sofa.Core] ADD second-order push-forward through mappings](https://github.com/sofa-framework/sofa/pull/6486)
     - for now, only the explicit part is computed (so adding the energy to the system, for now)
     - a variable should be added in order to allow or de-activate this computation of second-order terms in the integration scheme when `pushforwardSecondOrderTangent` is triggered
 - Work on regressions
     - References for each OS is required
     - Paul is working on an action to generate such references
     - code seems functional and it should be usable by mid-January
-- Tests could be run also using the offscreen option, possibly without auto-loading
+- Tests could be run also using the off-screen option, possibly without auto-loading
 
 
 ### PR review
